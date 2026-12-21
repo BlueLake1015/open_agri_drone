@@ -24,8 +24,9 @@ Vendor parts in steps/vendor/:
     3320_bc_pcb.step        BC PCB V1.3 with heatsink and connectors (dZ -23.497, extract_solids >=1mm³)
     3331_attach_pcb.step    Attachment interface PCB (used 3x, rotated per position)
 
-The 3310 and 3320 board bodies match the KiCad sources in src/pcb exactly
-(Dev-Kit V1.2 main board, V1.3 battery board).
+The 3310 assembly includes the 3330 carrier. The original 3331 model
+differs from the active KiCad layout. See verification/README.md for
+substrate comparisons and the separate V1.4 profile.
 
 Poses are full rigid transforms (see quiver.common.place) from the Fusion
 360 v148 master.
@@ -36,6 +37,7 @@ from pathlib import Path
 from build123d import Compound
 
 from quiver.common import load_step, place
+from quiver.design import current
 
 _DIR = Path(__file__).parent
 
@@ -49,6 +51,20 @@ _BC_PCB_DZ = -23.497
 _RIGHT_ATTACH_POSE = ((182.94, 133.0023, 38.1179), (0, 90, 0))
 _LEFT_ATTACH_POSE = ((-182.94, -133.0023, 38.1179), (180, -90, 0))
 _REAR_ATTACH_POSE = ((-133.0, 110.0, -158.55), (180, 0, 90))
+
+
+def attachment_boards():
+    """Use the same model and placements for the assembly and interference review."""
+    design = current.get()
+    offsets = design.attachment_offsets_mm if design else {}
+    for site, pose in (("right", _RIGHT_ATTACH_POSE), ("left", _LEFT_ATTACH_POSE),
+                       ("bottom", _REAR_ATTACH_POSE)):
+        attach = load_step(_DIR, "3331_attach_pcb", vendor=True)
+        if attach:
+            u, v = offsets.get(site, (0, 0))
+            delta = (u, v, 0) if site == "bottom" else (0, u, v)
+            pos = tuple(a + b for a, b in zip(pose[0], delta))
+            yield site, place(attach, pos, pose[1])
 
 
 def make_assembly() -> Compound | None:
@@ -79,10 +95,7 @@ def make_assembly() -> Compound | None:
 
     # --- Attachment PCBs — one per interface ---
 
-    for pose in (_RIGHT_ATTACH_POSE, _LEFT_ATTACH_POSE, _REAR_ATTACH_POSE):
-        attach = load_step(_DIR, "3331_attach_pcb", vendor=True)
-        if attach:
-            children.append(place(attach, *pose))
+    children.extend(board for _, board in attachment_boards())
 
     if not children:
         return None

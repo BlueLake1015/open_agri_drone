@@ -44,6 +44,20 @@ editable copies of the active mechanical models, KiCad projects and harness
 sections. The [profile guide](profiles/README.md) describes the configuration
 fields and the separate geometry, board and assembly checks.
 
+## Check PCB fit
+
+The reference 3331 model conflicts with the active KiCad layout and its
+mounting plates. Run the [V1.4 candidate](profiles/interface-v14/profile.yaml)
+with KiCad 9 to review a placement correction separately.
+
+```sh
+python -m quiver.variant build interface-v14 --parts --boards --board-fit
+```
+
+Open `review.md` under the printed output directory. The [board fit
+record](verification/README.md#board-fit) gives the reference comparison
+and limits of the checks.
+
 ## Edit frame geometry
 
 Run `python -m quiver.variant editor frame` and open the resulting HTML.

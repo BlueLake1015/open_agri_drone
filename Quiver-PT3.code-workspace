@@ -10,6 +10,7 @@
   "tasks": {
     "version": "2.0.0",
     "inputs": [
+      { "id": "kicad", "type": "promptString", "description": "KiCad 9 CLI command or path", "default": "kicad-cli" },
       { "id": "profile", "type": "promptString", "description": "Profile folder name", "default": "custom" },
       { "id": "part", "type": "promptString", "description": "BOM ID or all editable sources", "default": "1111" }
     ],
@@ -20,6 +21,15 @@
         "command": "${workspaceFolder}/.venv/bin/python",
         "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
         "args": ["-m", "quiver.variant", "editor", "frame"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: review V1.4 PCB fit with KiCad 9",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "build", "interface-v14", "--boards", "--board-fit", "--cli", "${input:kicad}"],
         "options": { "cwd": "${workspaceFolder}" },
         "problemMatcher": []
       },

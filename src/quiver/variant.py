@@ -107,16 +107,17 @@ def check_pairings(variant):
     for key, pair in catalog["board_models"].items():
         layout = REPO_ROOT / items[key].design_ref / pair["layout"]
         layout_hash = sha256(layout.read_bytes()).hexdigest()
-        model_hash = None
-        if pair["model"]:
-            base = BOARD_MODELS / pair["model"]
-            model_hash = sha256(variant.design.steps.get(base, base).read_bytes()).hexdigest()
-        if model_hash is None:
-            state = "no separate assembly model"
-        elif layout_hash != pair["layout_sha256"] and model_hash == pair["model_sha256"]:
+        parent = catalog["board_models"][pair.get("embedded_in", key)]
+        base = BOARD_MODELS / parent["model"]
+        model_hash = sha256(variant.design.steps.get(base, base).read_bytes()).hexdigest()
+        if layout_hash != pair["layout_sha256"] and model_hash == parent["model_sha256"]:
             state = "layout changed, reference STEP still selected"
-        elif model_hash != pair["model_sha256"]:
+        elif model_hash != parent["model_sha256"]:
             state = "changed STEP requires comparison with layout"
+        elif "embedded_in" in pair:
+            state = "embedded in " + pair["embedded_in"]
+        elif key == "3331":
+            state = "reference STEP differs from active board, run --board-fit"
         else:
             state = "matches recorded files"
         checks[key] = {"status": state, "layout_sha256": layout_hash, "model_sha256": model_hash}
@@ -297,7 +298,8 @@ class Variant:
 def resolve(directory: Path) -> Variant:
     raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
-                 "beam_wall_mm", "bore_diameters_mm"}, "profile")
+                 "beam_wall_mm", "bore_diameters_mm", "attachment_board_model",
+                 "attachment_offsets_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -358,6 +360,16 @@ def resolve(directory: Path) -> Variant:
             if path.name in sketches:
                 raise ValueError(f"{path.name}: choose a local STEP or a sketch, not both")
             local_sources(item, path, steps)
+    choice = raw.get("attachment_board_model", "reference")
+    if choice not in ("reference", "v1.4"):
+        raise ValueError("attachment_board_model must be reference or v1.4")
+    if choice == "v1.4":
+        entry = compatibility()["board_models"]["3331"]
+        base = BOARD_MODELS / entry["model"]
+        if base in steps:
+            raise ValueError("3331: choose a local model or v1.4, not both")
+        steps[base] = REPO_ROOT / entry["v14_model"]
+        items["3331"].notes += " V1.4 STEP selected for fit review only."
     for path in steps.values():
         if not path.is_file():
             raise ValueError(f"missing STEP {path}")
@@ -365,7 +377,14 @@ def resolve(directory: Path) -> Variant:
         customize(item, overrides.get(item.id, {}), materials)
     if items["1310"].material != items["1320"].material:
         raise ValueError("1310 and 1320 share stock and must have the same material")
-    return Variant(directory, gps, bom, Design(stock, steps), plates, inactive, beams, sketches, bores)
+    offsets = {}
+    for site, values in fields(raw.get("attachment_offsets_mm", {}), {"right", "left", "bottom"},
+                               "attachment_offsets_mm").items():
+        if (not isinstance(values, list) or len(values) != 2 or
+                any(type(v) not in (int, float) or not math.isfinite(v) for v in values)):
+            raise ValueError(f"{site}: expected two finite in-plane offsets in mm")
+        offsets[site] = tuple(values)
+    return Variant(directory, gps, bom, Design(stock, steps, offsets), plates, inactive, beams, sketches, bores)
 
 
 def create_sketches(directory, ids):
@@ -422,7 +441,7 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / original.with_suffix(".brep").name
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
-    return Design(variant.design.stock, steps), resized
+    return Design(variant.design.stock, steps, variant.design.attachment_offsets_mm), resized
 
 
 def write_changes(variant, output):
@@ -442,7 +461,58 @@ def write_changes(variant, output):
                     writer.writerow([key, field, original[field], value])
 
 
-def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
+def write_review(output, name, status):
+    """Summarize only the evidence produced in this build's fresh directory."""
+    def rows(path):
+        with (output / path).open(newline="", encoding="utf-8") as stream:
+            return list(csv.DictReader(stream))
+
+    lines = [f"# Design review for {name}", "",
+             "**Open findings**" if status else "Requested steps completed.",
+             "This is a digital review. It does not qualify hardware for manufacture or use.",
+             "", "## Inputs and outputs", "",
+             "- [Selected BOM](bom.csv) and [changes](changes.csv)",
+             "- [Settings](profile.yaml) and [resolved sources](design.json)"]
+    if (output / "geometry/parts.csv").exists():
+        count = len(rows("geometry/parts.csv"))
+        lines.append(f"- [Geometry checks](geometry/parts.csv) covered {count} parts.")
+    else:
+        lines.append("- Geometry export skipped.")
+    lines.append("- [Assembly export](assembly.step)" if (output / "assembly.step").exists()
+                 else "- Assembly export skipped.")
+    audit = output / "boards/summary.txt"
+    lines += ["", "## Electrical checks", ""]
+    if audit.exists():
+        lines += ["```text", audit.read_text(encoding="utf-8").rstrip(), "```",
+                  "", "[Detailed findings](boards/findings.csv)"]
+    else:
+        lines.append("KiCad rules and connectivity checks skipped.")
+    lines += ["", "## PCB geometry", ""]
+    if (output / "board-fit").is_dir():
+        bodies = rows("board-fit/substrates.csv")
+        mounts = rows("board-fit/mounts.csv")
+        lines += ["| Board | Substrate | Layout openings | Model openings |",
+                  "| --- | --- | ---: | ---: |"]
+        for row in bodies:
+            lines.append("| {id} | {status} | {layout_openings} | {model_openings} |".format(**row))
+        lines += ["", "[Substrate measurements](board-fit/substrates.csv)", "",
+                  "| 3331 site | Maximum hole offset (mm) | Plate alignment | Overlaps with supports |",
+                  "| --- | ---: | --- | ---: |"]
+        for row in mounts:
+            if row["max_hole_offset_mm"]:
+                site = row["site"]
+                hits = sum(r["site"] == site and r["status"] == "overlap" for r in mounts)
+                alignment = "review" if row["misaligned"] == "True" else "matched"
+                lines.append(f"| {site} | {row['max_hole_offset_mm']} | {alignment} | {hits} |")
+        lines += ["", "[Mount checks](board-fit/mounts.csv) cover the three populated 3331 models "
+                  "against the plates and spacers only. Face contact can have zero overlap. "
+                  "Clearance, tolerances and connector engagement remain unverified."]
+    else:
+        lines.append("PCB geometry checks skipped. The reference 3331 model has known fit issues.")
+    (output / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
     name = variant.directory.name
     parent = OUTPUT / name
@@ -456,7 +526,7 @@ def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
         design, resized = build_models(variant, output, drawings=parts)
         pairings = check_pairings(variant)
         for key, check in pairings["board_models"].items():
-            if "changed" in check["status"]:
+            if "changed" in check["status"] or "differs" in check["status"]:
                 print(f"Review {key}: {check['status']}")
         manifest = {
             "pairings": pairings,
@@ -464,6 +534,7 @@ def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
             "plate_thickness_mm": variant.plates,
             "beam_wall_mm": variant.beams,
             "bore_diameters_mm": variant.bores,
+            "attachment_offsets_mm": design.attachment_offsets_mm,
             "sketches": {key: sha256(path.read_bytes()).hexdigest()
                          for key, path in variant.sketches.items()},
             "inactive_local_designs": variant.inactive,
@@ -493,10 +564,16 @@ def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
         if boards:
             from quiver.board_review import audit
             status = audit(cli, output / "boards", variant.bom)
+        if board_fit:
+            from quiver.board_fit import review
+            fit_status = review(cli, output / "board-fit", variant.bom, design,
+                                compatibility()["board_models"], BOARD_MODELS)
+            status = max(status, fit_status)
         if assembly:
             from quiver.assembly import export
             with use_design(design):
                 export(output / "assembly.step", primary_gps=variant.gps)
+        write_review(output, name, status)
         # Keep each run with its own inputs and reports. Never mix exports from
         # a previous configuration with results of a partial run.
         shutil.copy2(variant.directory / "profile.yaml", output / "profile.yaml")
@@ -556,8 +633,10 @@ def main():
         if command == "build":
             sub.add_argument("--parts", action="store_true", help="check and export DXFs and meshes")
             sub.add_argument("--boards", action="store_true", help="review four KiCad projects")
+            sub.add_argument("--board-fit", action="store_true",
+                             help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
-            sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for --boards")
+            sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for board checks")
     args = parser.parse_args()
     try:
         directory = profile_path(args.name)
@@ -578,7 +657,7 @@ def main():
                 print(f"{item.id:10} {editable(item):18} {item.name}")
         else:
             status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
-                                 assembly=args.assembly, cli=args.cli)
+                                 board_fit=args.board_fit, assembly=args.assembly, cli=args.cli)
             print(f"Review files: {target}")
             return status
     except (OSError, ValueError, RuntimeError, TypeError, BomError, yaml.YAMLError, subprocess.CalledProcessError) as exc:

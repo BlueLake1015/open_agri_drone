@@ -175,11 +175,53 @@ def test_component_catalog_detects_board_drift(workspace):
     report = variant.check_pairings(profile)
     assert report["mount"] == "2331"
     assert report["controller"]["target"] == "Pixhawk6C"
-    assert report["board_models"]["3330"]["status"] == "no separate assembly model"
-    for key in ["3310", "3320", "3331"]:
+    assert report["board_models"]["3330"]["status"] == "embedded in 3310"
+    assert report["board_models"]["3330"]["model_sha256"] == report["board_models"]["3310"]["model_sha256"]
+    assert "differs" in report["board_models"]["3331"]["status"]
+    for key in ["3310", "3320"]:
         assert report["board_models"][key]["status"] == "matches recorded files"
     variant.fork(workspace, ["3320"])
     layout, = (workspace / "local/3320").glob("*/*.kicad_pcb")
     layout.write_bytes(layout.read_bytes() + b"\n")
     report = variant.check_pairings(variant.resolve(workspace))
     assert "layout changed" in report["board_models"]["3320"]["status"]
+
+
+def test_interface_candidate_is_opt_in(workspace):
+    base = variant.BOARD_MODELS / "3331_attach_pcb.step"
+    assert base not in variant.resolve(workspace).design.steps
+    with pytest.raises(ValueError, match="attachment_board_model"):
+        configure(workspace, attachment_board_model="unknown")
+    study = configure(workspace, attachment_board_model="v1.4")
+    assert study.design.steps[base].name == "QuiverAttachPCB_V1_4.step"
+    variant.fork(workspace, ["3331"])
+    (workspace / "local/3331" / base.name).touch()
+    with pytest.raises(ValueError, match="choose a local model"):
+        variant.resolve(workspace)
+
+
+@pytest.mark.parametrize("erc,fit", [(1, 0), (0, 1), (0, 0)])
+def test_combine_board_results(workspace, monkeypatch, erc, fit):
+    monkeypatch.setattr("quiver.board_review.audit", lambda *args: erc)
+    monkeypatch.setattr("quiver.board_fit.review", lambda *args: fit)
+    status, path = variant.run(variant.resolve(workspace), boards=True, board_fit=True)
+    assert status == max(erc, fit)
+    assert (path / "design.json").is_file()
+
+
+@pytest.mark.parametrize("offsets", [
+    {"right": [0]}, {"left": [1, 2, 3]}, {"bottom": [0, False]},
+    {"top": [1, 2]}, {"bottom": [float("inf"), 0]}, {"right": "00"}
+])
+def test_bad_attachment_offsets(workspace, offsets):
+    with pytest.raises(ValueError):
+        configure(workspace, attachment_offsets_mm=offsets)
+
+
+def test_review_does_not_claim_skipped_checks(workspace):
+    _, output = variant.run(variant.resolve(workspace))
+    report = (output / "review.md").read_text()
+    assert "KiCad rules and connectivity checks skipped" in report
+    assert "PCB geometry checks skipped" in report
+    assert "Geometry export skipped" in report
+    assert "Assembly export skipped" in report

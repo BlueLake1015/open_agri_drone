@@ -104,6 +104,60 @@ on disk. The [Python source tests](../src/tests/test_pcb_sources.py) also
 check component quantities, designators, placement exceptions and recovered
 library files.
 
+## Board fit
+
+The [Dev-Kit results](board-fit/devkit/substrates.csv) compare each
+KiCad 9.0.9 board-only STEP with the substrate inside the corresponding
+assembly model. Board 3330 is embedded in 3310. The comparison uses
+[fixed translations](../bom/compatibility.yaml) from the KiCad export
+origin to the assembly STEP coordinates. It checks bounds, internal
+opening counts and volumes on both sides of the solid intersection.
+The allowances are 0.0001 mm for bounds and projected hole alignment,
+and 0.001 mm³ for the sum of the two substrate differences or each
+board/support overlap sum. These allowances handle numerical noise in
+file translation and solid operations. Physical tolerances remain open.
+
+| Board | Layout substrate in mm | Openings | Original assembly |
+| --- | --- | ---: | --- |
+| 3310 | 235.1 × 213.682728 × 1.51 | 129 | Matches |
+| 3320 | 172.2 × 91.85 × 1.51 | 161 | Matches |
+| 3330 | 70 × 60 × 1.51 | 8 | Matches |
+| 3331 | 23.5 × 15.8 × 1.11 | 14 | Differs. Model measures 24 × 16 × 1.51 with four openings. |
+
+The thicknesses are those of the exported solid. For example, 3331 has
+a 1.2 mm nominal stack and a 1.11 mm substrate in the KiCad export.
+The checks exclude via drilling, copper, mask, graphics and component
+placement from the substrate comparison.
+
+### Attachment interface
+
+Each populated 3331 model is checked against all three spacers and all
+three plates. Solid pairs with overlapping bounding boxes are intersected
+and their volumes summed for each board/support pair. A zero sum permits
+face contact. For the mating 2112 plate, the four 2 mm hole axes are
+projected into the board plane and matched one-to-one to minimize the
+largest separation. The [reference poses](board-fit/devkit/mounts.csv)
+fail both tests. Substituting V1.4 alone leaves 8.7232 mm³ of overlap on
+each side.
+
+| Site | Original overlap in mm³ | Original hole offset in mm | V1.4 with offsets, overlap in mm³ | V1.4 with offsets, hole offset in mm |
+| --- | ---: | ---: | ---: | ---: |
+| Right | 21.3827 | 0.88213 | 0 | 0.0000283 |
+| Left | 21.3827 | 0.88213 | 0 | 0.0000283 |
+| Bottom | 1.9433 | 0.08043 | 0 | 0.0000283 |
+
+The [candidate profile](../profiles/interface-v14/profile.yaml) selects
+the existing V1.4 STEP and moves only within the mounting planes. Its
+[substrates](board-fit/interface-v14/substrates.csv) and [18 support
+checks](board-fit/interface-v14/mounts.csv) pass the numerical criteria.
+The geometry review cannot establish fastener fit, connector engagement,
+material tolerances or clearances to other parts of the aircraft.
+No reference placement or fabrication file was changed.
+
+Repeat the [two profile builds](../profiles/README.md#board-fit-and-interference)
+and inspect each run's `review.md`. The reference run should return 1 and
+the candidate should return 0. Electrical warnings remain visible in both.
+
 ## Mechanical review
 
 The [mechanical exporter](../src/manufacturing/README.md) checked four DXFs
@@ -194,9 +248,10 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 336 cases. Both reference assembly partitions passed
+The suite collected 352 cases. Both reference assembly partitions passed
 97 cases each and skipped two placement records each for the alternate
-configuration. The 138 other cases passed, including the bore and pad
-comparison checks. The combined result was **332 passed, 4 skipped, 0 failed**.
-The assembly partitions ran against the pushed checkpoint. The remaining
-tests ran with the follow-up changes. KiCad checks run separately.
+configuration. The 154 remaining cases passed, including the 18 support
+checks on the V1.4 profile. The combined result was **348 passed, 4 skipped,
+0 failed**. The assembly partitions started before the optional offsets
+were added. The three original board poses were rechecked with the final
+placement code. The KiCad profile builds ran separately.

@@ -16,21 +16,27 @@ controller:
   target: Pixhawk6C
 board_models:
   '3310':
+    layout_to_step_mm: [-200, 150, 34]
     layout: Quiver_PT3_Main_PCB-rounded.kicad_pcb
     layout_sha256: 8df30db422c980bd0e0f854ff14ddea36cca79be5b685e712eb4f3163490e46c
     model: 3310_main_pcb.step
     model_sha256: ddfa71217d99512a2b92945e2e4d6acefd4a35032be559f809394e19ece0cb7a
   '3320':
+    layout_to_step_mm: [-150, -1, 11.697]
     layout: Front_PCB.kicad_pcb
     layout_sha256: da57bd0e9a3d96e80709840cb3e2435fef7ac287ea3869b9b41c0ac0ee417251
     model: 3320_bc_pcb.step
     model_sha256: 1b65cc2858c95ce112faf0efca5b96a1b41b5e2e88f07dfe3019f1bd7f89e0af
   '3330':
+    embedded_in: '3310'
+    layout_to_step_mm: [-150, 100, 40.7]
     layout: Quiver_PT3_FC_PCB.kicad_pcb
     layout_sha256: 533673399c2ef747ba87bf1be4a90e343c660e1a20f8e8f8d13a7ccbbc12108b
     model: null
     model_sha256: null
   '3331':
+    layout_to_step_mm: [0, 0, 0]
+    v14_model: src/pcb/attach_pcb/QuiverAttachPCB_V1_4.step
     layout: QuiverAttachPCB.kicad_pcb
     layout_sha256: f71641ac1f32a0bf74ed3009d1b5bfd1c8115a4d16cb8afee743ef4881e250be
     model: 3331_attach_pcb.step

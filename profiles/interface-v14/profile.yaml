@@ -1,0 +1,7 @@
+# Review candidate only. Register the four 2 mm holes to each 2112 plate.
+primary_gps: holybro-f9p
+attachment_board_model: v1.4
+attachment_offsets_mm:
+  right: [-0.0023, 0.8821]  # Y, Z
+  left: [0.0023, 0.8821]    # Y, Z
+  bottom: [0, -0.0804]      # X, Y

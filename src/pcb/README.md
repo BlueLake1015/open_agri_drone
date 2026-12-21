@@ -45,4 +45,9 @@ libraries: `3320_bc_pcb.step` includes the 3324 heatsink with its screws
 and a few connector and component bodies. A plain KiCad export is missing
 them, so before replacing a CAD model, check that its board body matches
 the KiCad source and carry those parts over. The board bodies in 3310 and
-3320 match the V1.2 and V1.3 sources exactly.
+3320 agree with the V1.2 and V1.3 substrate exports within the numerical
+limits of the [board fit check](../../verification/README.md#board-fit).
+The main assembly STEP also contains the 3330 carrier substrate.
+The original 3331 assembly STEP differs from the active KiCad board.
+Use [the V1.4 profile](../../profiles/interface-v14/profile.yaml) to review
+the alternative model and its mounting positions separately.

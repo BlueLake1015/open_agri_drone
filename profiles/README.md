@@ -25,6 +25,7 @@ Keep edits in `profiles/`. The `build/` directory is disposable.
 
 | File | Contents |
 | --- | --- |
+| `review.md` | Summary of completed and skipped checks, with links to the current run's evidence |
 | `profile.yaml` | Input settings used for this run |
 | `bom.csv` | Selected components, material, finish, supply and source references |
 | `changes.csv` | Selection and field differences against the 143-line master BOM |
@@ -96,7 +97,8 @@ its local files together in version control.
   update the 3D assembly automatically. For 3310, 3320 or 3331, place a
   reviewed STEP of the same name as the [board model](../src/quiver/equipment/pcb/steps/vendor/)
   directly under `local/<ID>/`, alongside the KiCad project directory.
-  The carrier 3330 has no independent assembly model.
+  The carrier 3330 is embedded in the main 3310 assembly STEP. Editing the
+  carrier layout requires a separate check against that assembly.
 - **Harness.** Each of the 28 lines gets an editable section from the
   [guide](../docs/Manufacturing/Harness-Manufacturing-Guide.mdx), including
   any shared range. Only the selected line refers to the new document.
@@ -150,6 +152,38 @@ The `pairings` entry in `design.json` reports differing layout or STEP file
 hashes. The reference hashes record file identity only. Any change, including
 silkscreen or line endings, may trigger review. No physical dimensions
 are inferred from a hash.
+
+## Board fit and interference
+
+The original assembly uses an older 3331 board. The opt-in
+[interface-v14 profile](interface-v14/profile.yaml) selects the existing
+V1.4 model and registers its four mounting holes to each 2112 plate.
+The original assembly and upstream pose records remain unchanged.
+
+```sh
+python -m quiver.variant build interface-v14 --parts --boards --board-fit
+python -m quiver.variant build devkit --board-fit
+```
+
+Use KiCad 9 on PATH or append `--cli build/kicad-toolchain/cli` in this
+workspace. The second command intentionally returns 1 for the reference
+discrepancies. Inspect `review.md`, `board-fit/substrates.csv` and
+`board-fit/mounts.csv` in the printed directory. The four numbered STEP
+files in `board-fit/` are bare substrates in KiCad coordinates.
+
+To try the same placement in another profile, copy both
+`attachment_board_model: v1.4` and the `attachment_offsets_mm` mapping.
+The two values per side are global Y and Z translations in millimetres.
+The bottom pair uses X and Y. Omitted offsets are zero. Board depth and
+orientation stay fixed. Omit the model setting to keep the original STEP
+or provide your own forked 3331 STEP. Selecting both a local model and
+the V1.4 model is an error. Add `--assembly` to export the chosen placement.
+
+The check returns 1 on a substrate difference, hole misalignment or solid
+overlap. It also retains any failure from `--boards`. It expects a single,
+flat substrate per layout, populated 3331 models and the PT3 four-hole
+pattern. Ambiguous assets or missing inputs stop the run. See the
+[measurement limits](../verification/README.md#board-fit) before interpreting results.
 
 ## Export and verify
 
