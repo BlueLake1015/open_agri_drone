@@ -24,7 +24,7 @@ board_models:
   '3320':
     layout_to_step_mm: [-150, -1, 11.697]
     layout: Front_PCB.kicad_pcb
-    layout_sha256: da57bd0e9a3d96e80709840cb3e2435fef7ac287ea3869b9b41c0ac0ee417251
+    layout_sha256: 02a07ba5afe350adafdb57e24c0b0364f4064fe318121f99660c6231ceac3c93
     model: 3320_bc_pcb.step
     model_sha256: 1b65cc2858c95ce112faf0efca5b96a1b41b5e2e88f07dfe3019f1bd7f89e0af
   '3330':

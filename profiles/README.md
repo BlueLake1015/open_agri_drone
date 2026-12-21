@@ -64,8 +64,8 @@ The optional `supplier` mapping takes `name` and either `part_number` or
 `url`. A changed supplier, custom source, material or dimension clears the
 old price. Provide `unit_cost_usd` only with a new quote. Lines included
 in kits inherit their purchasing relationship. Stock 1310 and 1320 must
-share a material. Material names and prices are procurement data. They
-do not change stiffness, colour, density or tolerances in the model.
+share a material. Material names select available densities for the optional mass estimate.
+They do not change stiffness, colour or tolerances in CAD.
 
 ## Edit actual design files
 
@@ -185,6 +185,63 @@ flat substrate per layout, populated 3331 models and the PT3 four-hole
 pattern. Ambiguous assets or missing inputs stop the run. See the
 [measurement limits](../verification/README.md#board-fit) before interpreting results.
 
+## Assembly interference and partial mass
+
+The [mechanical-review profile](mechanical-review/profile.yaml) combines
+the V1.4 interface placement and the optional cap repair. It leaves the
+reference profile untouched. Run from the repository root.
+
+```sh
+python -m quiver.variant build mechanical-review --parts --mass --interference
+```
+
+This command can take several minutes. It returns 1 for measured overlaps
+or incomplete checks and still writes the report. An input or tool error
+prevents publication. Omit `--interference` to calculate mass alone.
+Add `--assembly` to export the same placed model as STEP. Add `--boards
+--board-fit` with KiCad 9 to include the electrical and interface checks.
+
+- **Cap.** Set `repair_cap: true` to generate the [2412 candidate](../src/printing/README.md)
+  under `models/` and use the same file for the mesh, interference check
+  and assembly. It only accepts the original source revision. To use a
+  forked 2412, omit this option. Without either change the reference
+  assembly retains the original cap.
+- **Interference.** Open `interference/review.html` offline. Search by BOM
+  number and filter overlaps and incomplete cases. The CSV lists pairs
+  that passed the bounding box filter. Suffixes such as `-1` identify
+  successive instances of the same label in assembly order. The scan
+  compares different instances at their current poses. It omits contacts
+  within a purchased assembly, unmodeled items, moving clearances and
+  manufacturing tolerances. An overlap is a review finding. Review
+  whether it is an intentional fit, an import defect or a design issue.
+- **Mass.** Inspect `mass/instances.csv`, `mass/materials.json` and
+  `mass/summary.json`. The subtotal and coordinates only cover included
+  bodies. The summary also lists BOM entries without a separate CAD
+  instance, including items already embedded in other models. Avoid
+  counting those twice.
+
+The [materials catalog](../bom/materials.yaml) supplies initial bulk
+densities for aluminum, copper and a comparable carbon tube. It leaves
+unknown densities empty. A profile can provide a positive effective
+density for a selected material in g/cm³, or a mass in grams **per
+placed instance** of a quoted BOM ID. For example, the following input
+overrides the aluminum density for a sensitivity study.
+
+```yaml
+density_g_cm3:
+  Aluminum: 2.68
+unit_mass_g: {}
+```
+
+A unit mass takes precedence over density. The model puts that mass at
+the geometric centroid, an approximation for equipment with nonuniform
+mass distribution. Mixed-solid components require a unit mass. Parts with
+unknown data or invalid solids remain excluded. Printed parts need a
+process-specific effective density or a mass estimate from the slicer.
+The calculation uses the world-coordinate system of the CAD assembly
+and assumes uniform gravity. It cannot establish the aircraft's balance
+from a partial model.
+
 ## Export and verify
 
 ```sh
@@ -202,6 +259,6 @@ The mechanical review writes four DXFs and eleven selected meshes under
 
 Review [known design limitations](../verification/README.md) before relying
 on any output. The mesh exporter retains the separate cap repair candidate.
-The assembly uses the original cap unless a local replacement is provided.
+The assembly uses the original cap unless a local replacement or the repair option is selected.
 No profile establishes clearance, structural strength, compliance, electronic
 compatibility or readiness for operation.

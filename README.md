@@ -4,7 +4,7 @@
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The four board projects pass local KiCad error
-checks with 43 warnings. See the [interactive frame editor](profiles/frame/README.md). The [mechanical review files](src/manufacturing/README.md)
+checks with 24 warnings. See the [interactive frame editor](profiles/frame/README.md). The [mechanical review files](src/manufacturing/README.md)
 include a candidate repair for the enclosure cap. Upstream Gerbers predate
 local main, battery and carrier artwork edits. This snapshot has no physical
 validation. The specifications below describe Arrow's design.

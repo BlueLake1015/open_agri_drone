@@ -7,7 +7,7 @@ trial was used. The upstream main, battery and carrier Gerbers predate these edi
 
 ## Board checks
 
-KiCad 9.0.9 found **zero errors and 43 warnings** across four projects.
+KiCad 9.0.9 found **zero errors and 24 warnings** across four projects.
 The [original rules](upstream/rules.csv) and [original library messages](upstream/libraries.csv)
 record six errors and 789 warnings. The [current rules](rules.csv) and
 [current library messages](libraries.csv) retain all remaining categories.
@@ -15,10 +15,10 @@ record six errors and 789 warnings. The [current rules](rules.csv) and
 | Board | Errors before → after | ERC warnings | DRC warnings | Pins checked |
 | --- | ---: | ---: | ---: | ---: |
 | Attachment interface | 2 → 0 | 0 | 0 | 32 |
-| Battery | 0 → 0 | 0 | 5 | 268 |
+| Battery | 0 → 0 | 0 | 0 | 268 |
 | Flight-controller carrier | 0 → 0 | 0 | 0 | 414 |
-| Main | 4 → 0 | 1 | 37 | 842 |
-| **Total** | **6 → 0** | **1** | **42** | **1556** |
+| Main | 4 → 0 | 0 | 24 | 842 |
+| **Total** | **6 → 0** | **0** | **24** | **1556** |
 
 - **Main PCB.** Reduced the radius of four rounded trace corners to 0.36 mm
   and moved the adjacent segment endpoints to retain tangency. Track widths,
@@ -62,18 +62,45 @@ record six errors and 789 warnings. The [current rules](rules.csv) and
   courtyard line or rectangle graphics, the files matched. Pad, mask,
   track and drill definitions were unchanged during this pass.
 
+### Changes since the 43-warning review
+
+- Battery Q1 and Q9 now have 5.80 × 7.50 mm rectangular courtyards on
+  B.CrtYd, mirrored from the local F.CrtYd definition. This design choice
+  encloses the 5.26 × 6.25 mm maximum package dimensions in the
+  [Vishay SiR570DP drawing, page 7](https://www.vishay.com/docs/78218/sir570dp.pdf#page=7)
+  and the existing 7 mm pad span. The source layout change consists of
+  two graphical rectangles. No production layers were edited.
+- The active main schematic library now uses a native KiCad 9 symbol
+  export of the original EasyEDA archive. The archive is retained and
+  still supplies the footprints. The C19 symbol matches the embedded
+  definition after removing the library prefix and one indentation level.
+  To regenerate the library in a scratch directory, run
+  `kicad-cli sym upgrade --force -o EasyEDA_Lib.kicad_sym path/to/EasyEDA_Lib.elibz`.
+- Across 16 Phoenix Contact headers, the original layouts specify
+  `F&B.Cu` for the two non-plated locating holes. KiCad's library writer
+  expanded these to `*.Cu` during recovery. Four project-local library
+  files now retain the original layer sets. The board holes and pads
+  are unchanged. The earlier serialized pad comparison missed this
+  difference. The updated audit compares layer sets before serialization
+  and tests read the raw layout and library definitions.
+- The [1778719](https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-4-hv-25-smd-wh-r44-1778719?type=pdf#page=6)
+  and [1778735](https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-6-hv-25-smd-wh-r44-1778735?type=pdf#page=6)
+  drawings give 2.5 mm pitch and locating-pin separation equal to contact
+  span plus 2.8 mm. Tests check the 10.3 and 15.3 mm separations and
+  retain the project's 1 mm holes. These checks cover selected dimensions.
+  They do not establish solderability, polarity or physical fit.
+
 ### Remaining warnings
 
-The [item-by-item list](findings.csv) identifies 40 footprint mismatches,
-one symbol mismatch and two missing courtyards on battery board Q1 and Q9.
+All 24 [remaining warnings](findings.csv) are main PCB footprint mismatches.
 Review the original device and package drawings before changing these
 definitions. No revised production files have been released.
 
 ### Pad comparison
 
-The [pad comparison](pads.csv) covers all 40 footprint warnings and 218
+The [pad comparison](pads.csv) covers all 24 footprint warnings and 84
 board pads. After KiCad 9.0.9 serialized both sides in local coordinates,
-29 footprint pairs had identical pad blocks apart from UUIDs and ordering.
+13 footprint pairs had identical pad blocks apart from UUIDs and ordering.
 For the other 11 pairs the maximum per-axis difference was 1 nm in pad
 position. None of the compared pad blocks differed in hole size, layer
 selection, pad shape or rotation.
@@ -81,7 +108,7 @@ selection, pad shape or rotation.
 This comparison is specific to the project libraries and KiCad exporter.
 It excludes footprint-wide overrides, drawing layers and 3D models. A
 recovered library can share a common source with the layout. The result
-cannot verify the vendor's dimensions or clear the 43 outstanding warnings.
+cannot verify the vendor's dimensions or clear the 24 outstanding warnings.
 
 After the base board review, run
 `python3 src/quiver/footprint_review.py` with KiCad 9's `pcbnew` Python
@@ -176,6 +203,56 @@ STEP solids with the reference volumes, areas and individual face centres
 of mass and areas. The 12 beam views passed DXF checks. These are geometric
 comparisons, without structural analysis or build tolerances.
 
+## Whole-assembly review
+
+The [mechanical-review profile](../profiles/mechanical-review/profile.yaml)
+uses the V1.4 interface and regenerated 2412 cap. The
+[static scan](mechanical-review/interference/summary.json) checked
+3,240 pairs across 81 distinct placed instances.
+Bounding boxes ruled out 3,043 pairs. The
+[remaining 197 pairs](mechanical-review/interference/pairs.csv)
+include **30 with measured overlap** and **31 incomplete checks**.
+There were 3 pairs in both groups, leaving 58 pairs for review.
+The scan returned 1 because these findings are open. The separate KiCad and board-fit
+run on the same profile returned 0 with 24 warnings.
+
+| Pair to review | Sum of measured intersections in mm³ | Interpretation |
+| --- | ---: | --- |
+| Battery 3410 and PCB cover 2313 | 904.25 | Partial. A battery solid failed validation. |
+| Battery 3410 and mount 2312 | 664.53 | Partial for the same reason. |
+| GNSS mount 2331 and PCB stack 3310 | 555.07 | Inspect the carrier region in the stack. |
+| Battery 3410 and battery board 3320 | 32.52 | Partial. Inspect the connector area. |
+
+The cap regenerated as a valid solid and passed mesh checks. Its
+intersection with the enclosure shell measured zero. Each hinge showed
+about 0.008 mm³ of overlap with the cap. This small result needs a
+tolerance review. The cap remains an opt-in candidate.
+
+The scan sums intersections above zero for solid pairs and flags an
+instance pair above 0.001 mm³. An invalid solid or failed Boolean
+operation makes a comparison incomplete even when another pair of solids
+overlaps. In particular, the lower plate and all four landing gear adapters
+had failed intersections. Invalid geometry also affected the altimeter
+and the cap-to-LiDAR comparisons. Checks use the in-memory assembly, including its existing
+simplifications of vendor models. An exploratory BREP round trip changed
+some near-contact results and validity flags. The recorded values are
+specific to the direct import with the pinned dependencies.
+
+No fasteners, wires, or small components absent from the model are
+inferred. The model omits some components within the main and battery
+board assemblies. No dynamic clearance or physical fit is implied.
+
+### Partial mass and centroid
+
+The [mass inventory](mechanical-review/mass/instances.csv) covers 20 of
+81 modeled instances. The aluminum plates and beams, carbon tubes and
+copper busbars total about 2.253 kg under the
+[material assumptions](../bom/materials.yaml). The subset's
+[centroid](mechanical-review/mass/summary.json) is approximately
+(0.00, 1.53, −113.16) mm in assembly coordinates. The other 61 instances
+and BOM items without separate geometry are excluded. Whole-aircraft mass
+and balance remain unknown for this profile.
+
 ## Separate teaching boards
 
 The [passive electronics labs](../labs/electronics/README.md) include a
@@ -248,10 +325,9 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 352 cases. Both reference assembly partitions passed
+The suite collected 371 cases. Both reference assembly partitions passed
 97 cases each and skipped two placement records each for the alternate
-configuration. The 154 remaining cases passed, including the 18 support
-checks on the V1.4 profile. The combined result was **348 passed, 4 skipped,
-0 failed**. The assembly partitions started before the optional offsets
-were added. The three original board poses were rechecked with the final
-placement code. The KiCad profile builds ran separately.
+configuration. The 173 other cases passed, including profile integration,
+material estimates, interference reporting and PCB source checks.
+The combined result was **367 passed, 4 skipped, 0 failed**.
+The KiCad profile builds and full static scan ran separately.

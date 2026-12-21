@@ -1,5 +1,2 @@
 board,check,severity,rule,count
-battery_pcb,drc,warning,lib_footprint_mismatch,3
-battery_pcb,drc,warning,missing_courtyard,2
-main_pcb,drc,warning,lib_footprint_mismatch,37
-main_pcb,erc,warning,lib_symbol_mismatch,1
+main_pcb,drc,warning,lib_footprint_mismatch,24

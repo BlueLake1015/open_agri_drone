@@ -1,7 +1,4 @@
 board,ref,library,footprint,pads,result,max_axis_delta_nm
-battery_pcb,J1,Samacsys,1778719,8,identical pad blocks,0
-battery_pcb,J2,Samacsys,1778719,8,identical pad blocks,0
-battery_pcb,J3,Samacsys,1778735,10,identical pad blocks,0
 main_pcb,C10,EasyEDA_Lib,CAP-TH_BD8.0-P3.50-D0.6-FD,2,identical pad blocks,0
 main_pcb,C11,EasyEDA_Lib,CAP-TH_BD10.0-P5.00-D0.6-FD_2,2,identical pad blocks,0
 main_pcb,C12,EasyEDA_Lib,CAP-TH_BD8.0-P3.50-D0.6-FD,2,identical pad blocks,0
@@ -19,20 +16,7 @@ main_pcb,D5,PCM_JLCPCB,D_SMB,2,pad coordinates differ,1.000000
 main_pcb,D6,EasyEDA_Lib,SMB_L4.6-W3.6-LS5.3-RD,2,pad coordinates differ,1.000000
 main_pcb,D7,EasyEDA_Lib,SMB_L4.6-W3.6-LS5.3-RD,2,pad coordinates differ,1.000000
 main_pcb,D8,EasyEDA_Lib,SMC_L7.1-W6.2-LS8.1-RD,2,identical pad blocks,0
-main_pcb,J10,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J12,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J13,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J16,Samacsys,1778719,8,identical pad blocks,0
 main_pcb,J17,EasyEDA_Lib,CONN-TH_SM03B-GHS-TB-LF-SN,5,pad coordinates differ,1.000000
-main_pcb,J19,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J2,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J21,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J24,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J29,Samacsys,1778735,10,identical pad blocks,0
-main_pcb,J30,Samacsys,1778735,10,identical pad blocks,0
-main_pcb,J37,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J38,Samacsys,1778719,8,identical pad blocks,0
-main_pcb,J6,Samacsys,1778719,8,identical pad blocks,0
 main_pcb,J9,Samacsys,SM04B-GHS-TB,6,identical pad blocks,0
 main_pcb,Q1,EasyEDA_Lib,POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL,9,identical pad blocks,0
 main_pcb,Q2,EasyEDA_Lib,POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL,9,identical pad blocks,0

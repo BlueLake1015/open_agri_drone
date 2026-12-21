@@ -293,13 +293,16 @@ class Variant:
     beams: dict[str, float]
     sketches: dict[str, Path]
     bores: dict[str, dict[str, float]]
+    repair_cap: bool
+    density: dict[str, float]
+    masses: dict[str, float]
 
 
 def resolve(directory: Path) -> Variant:
     raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "bore_diameters_mm", "attachment_board_model",
-                 "attachment_offsets_mm"}, "profile")
+                 "attachment_offsets_mm", "repair_cap", "density_g_cm3", "unit_mass_g"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -384,7 +387,20 @@ def resolve(directory: Path) -> Variant:
                 any(type(v) not in (int, float) or not math.isfinite(v) for v in values)):
             raise ValueError(f"{site}: expected two finite in-plane offsets in mm")
         offsets[site] = tuple(values)
-    return Variant(directory, gps, bom, Design(stock, steps, offsets), plates, inactive, beams, sketches, bores)
+    repair = raw.get("repair_cap", False)
+    if type(repair) is not bool or (repair and (local / "2412").exists()):
+        raise ValueError("repair_cap requires a boolean and the original 2412 source")
+    if repair:
+        items["2412"].unit_cost_usd = None
+        items["2412"].notes = (items["2412"].notes or "") + " Repaired cap for digital review."
+    density = fields(raw.get("density_g_cm3", {}), {i.material for i in items.values() if i.material},
+                     "density_g_cm3")
+    masses = fields(raw.get("unit_mass_g", {}), {k for k in items if k.isdigit()}, "unit_mass_g")
+    for key, value in [*density.items(), *masses.items()]:
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{key}: expected a positive finite density or unit mass")
+    return Variant(directory, gps, bom, Design(stock, steps, offsets), plates, inactive, beams,
+                   sketches, bores, repair, density, masses)
 
 
 def create_sketches(directory, ids):
@@ -441,6 +457,15 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / original.with_suffix(".brep").name
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
+    if variant.repair_cap:
+        from build123d import import_step
+        from quiver.part_review import cap_candidate
+        original = REPO_ROOT / variant.bom.by_id()["2412"].design_ref
+        target = output / "models/2412_review_candidate.step"
+        target.parent.mkdir(exist_ok=True)
+        cap_candidate(import_step(original), sha256(original.read_bytes()).hexdigest(), target)
+        steps[original] = target
+        resized["2412"] = (target, None)
     return Design(variant.design.stock, steps, variant.design.attachment_offsets_mm), resized
 
 
@@ -509,10 +534,29 @@ def write_review(output, name, status):
                   "Clearance, tolerances and connector engagement remain unverified."]
     else:
         lines.append("PCB geometry checks skipped. The reference 3331 model has known fit issues.")
+    lines += ["", "## Assembly review", ""]
+    if (output / "interference").is_dir():
+        counts = json.loads((output / "interference/summary.json").read_text())
+        lines += ["[Static interference](interference/review.html) covered {instances} placed "
+                  "instances. The [pair list](interference/pairs.csv) includes candidates from "
+                  "{instance_pairs} comparisons.".format(**counts), "",
+                  "| Pairs with overlap | Pairs with incomplete checks |",
+                  "| ---: | ---: |", "| {overlaps} | {incomplete} |".format(**counts), "",
+                  "A pair can appear in both counts. Incomplete checks may miss overlaps."]
+    else:
+        lines.append("Assembly interference check skipped.")
+    if (output / "mass").is_dir():
+        info = json.loads((output / "mass/summary.json").read_text())
+        lines += ["", "[Partial mass estimate](mass/instances.csv) covers {included} of {instances} "
+                  "CAD instances. The subtotal is {subtotal_g} g. The [centroid](mass/summary.json) "
+                  "applies only to this subset.".format(**info)]
+    else:
+        lines += ["", "Mass estimate skipped."]
     (output / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False, cli="kicad-cli"):
+def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
+        mass=False, interference=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
     name = variant.directory.name
     parent = OUTPUT / name
@@ -535,6 +579,9 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False, 
             "beam_wall_mm": variant.beams,
             "bore_diameters_mm": variant.bores,
             "attachment_offsets_mm": design.attachment_offsets_mm,
+            "repair_cap": variant.repair_cap,
+            "density_g_cm3": variant.density,
+            "unit_mass_g": variant.masses,
             "sketches": {key: sha256(path.read_bytes()).hexdigest()
                          for key, path in variant.sketches.items()},
             "inactive_local_designs": variant.inactive,
@@ -569,10 +616,20 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False, 
             fit_status = review(cli, output / "board-fit", variant.bom, design,
                                 compatibility()["board_models"], BOARD_MODELS)
             status = max(status, fit_status)
-        if assembly:
-            from quiver.assembly import export
+        if assembly or mass or interference:
+            from quiver.assembly import export_model, make_assembly
+            from quiver.interference import instances, render, scan
             with use_design(design):
-                export(output / "assembly.step", primary_gps=variant.gps)
+                model = make_assembly(primary_gps=variant.gps)
+            placed = instances(model, variant.bom)
+            if assembly:
+                export_model(model, output / "assembly.step")
+            if mass:
+                from quiver.mass import estimate
+                estimate(placed, variant, output / "mass")
+            if interference:
+                status = max(status, scan(placed, output / "interference"))
+                render(output / "interference", name)
         write_review(output, name, status)
         # Keep each run with its own inputs and reports. Never mix exports from
         # a previous configuration with results of a partial run.
@@ -636,6 +693,8 @@ def main():
             sub.add_argument("--board-fit", action="store_true",
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
+            sub.add_argument("--mass", action="store_true", help="estimate mass of covered CAD instances")
+            sub.add_argument("--interference", action="store_true", help="check static assembly overlaps")
             sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for board checks")
     args = parser.parse_args()
     try:
@@ -657,7 +716,8 @@ def main():
                 print(f"{item.id:10} {editable(item):18} {item.name}")
         else:
             status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
-                                 board_fit=args.board_fit, assembly=args.assembly, cli=args.cli)
+                                 board_fit=args.board_fit, assembly=args.assembly, mass=args.mass,
+                                 interference=args.interference, cli=args.cli)
             print(f"Review files: {target}")
             return status
     except (OSError, ValueError, RuntimeError, TypeError, BomError, yaml.YAMLError, subprocess.CalledProcessError) as exc:

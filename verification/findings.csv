@@ -1,9 +1,4 @@
 board,check,severity,rule,affected_items,message
-battery_pcb,drc,warning,lib_footprint_mismatch,Footprint J1,Footprint '1778719' does not match copy in library 'Samacsys'.
-battery_pcb,drc,warning,lib_footprint_mismatch,Footprint J2,Footprint '1778719' does not match copy in library 'Samacsys'.
-battery_pcb,drc,warning,lib_footprint_mismatch,Footprint J3,Footprint '1778735' does not match copy in library 'Samacsys'.
-battery_pcb,drc,warning,missing_courtyard,Footprint Q1,Footprint has no courtyard defined
-battery_pcb,drc,warning,missing_courtyard,Footprint Q9,Footprint has no courtyard defined
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C10,Footprint 'CAP-TH_BD8.0-P3.50-D0.6-FD' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C11,Footprint 'CAP-TH_BD10.0-P5.00-D0.6-FD_2' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C12,Footprint 'CAP-TH_BD8.0-P3.50-D0.6-FD' does not match copy in library 'EasyEDA_Lib'.
@@ -21,24 +16,10 @@ main_pcb,drc,warning,lib_footprint_mismatch,Footprint D5,Footprint 'D_SMB' does 
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint D6,Footprint 'SMB_L4.6-W3.6-LS5.3-RD' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint D7,Footprint 'SMB_L4.6-W3.6-LS5.3-RD' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint D8,Footprint 'SMC_L7.1-W6.2-LS8.1-RD' does not match copy in library 'EasyEDA_Lib'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J10,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J12,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J13,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J16,Footprint '1778719' does not match copy in library 'Samacsys'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint J17,Footprint 'CONN-TH_SM03B-GHS-TB-LF-SN' does not match copy in library 'EasyEDA_Lib'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J19,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J2,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J21,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J24,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J29,Footprint '1778735' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J30,Footprint '1778735' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J37,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J38,Footprint '1778719' does not match copy in library 'Samacsys'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J6,Footprint '1778719' does not match copy in library 'Samacsys'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint J9,Footprint 'SM04B-GHS-TB' does not match copy in library 'Samacsys'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint Q1,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint Q2,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint Q3,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint U4,Footprint 'PWRM-TH_YLPTEC_URBXXXXS-6WR3' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint U5,Footprint 'CONN-TH_5P-P2.50_ZX-XH2.54-5PZZ' does not match copy in library 'EasyEDA_Lib'.
-main_pcb,erc,warning,lib_symbol_mismatch,Symbol C19 [EEFCX1E220R],Symbol 'EEFCX1E220R' doesn't match copy in library 'EasyEDA_Lib'

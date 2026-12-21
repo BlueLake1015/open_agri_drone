@@ -230,14 +230,14 @@
 		(at -5.15 2.1)
 		(size 1 1)
 		(drill 1)
-		(layers "*.Cu" "*.Mask")
+		(layers "F&B.Cu" "*.Mask")
 		(uuid "badb4ec8-fc07-4919-830c-054fc6dbbb48")
 	)
 	(pad "" np_thru_hole circle
 		(at 5.15 2.1)
 		(size 1 1)
 		(drill 1)
-		(layers "*.Cu" "*.Mask")
+		(layers "F&B.Cu" "*.Mask")
 		(uuid "216e4cbf-9d21-44c9-a871-bddd832a6959")
 	)
 	(pad "" smd rect

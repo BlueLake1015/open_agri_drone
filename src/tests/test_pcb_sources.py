@@ -123,3 +123,44 @@ def test_contact_symbols_use_passive_pins():
     for data in [schematic, "".join(path.read_text() for path in libraries)]:
         assert "(pin unspecified " not in data
         assert data.count("(pin passive line") == 25
+
+
+def test_battery_switch_courtyards():
+    folder = REPO_ROOT / "src/pcb/battery_pcb"
+    project, = folder.glob("*.kicad_pcb")
+    module, = (folder / "recovered/EasyEDA_Lib.pretty").glob("POWERPAK*.kicad_mod")
+    placed = re.findall(r'^\t\(footprint "EasyEDA_Lib:POWERPAK-.*?^\t\)$',
+                        project.read_text(), re.M | re.S)
+    assert sorted(re.search(r'\(property "Reference" "(\w+)"', p)[1] for p in placed) == ["Q1", "Q9"]
+    for side, fp in [("F", module.read_text()), *(("B", p) for p in placed)]:
+        rect, = re.findall(r'\(fp_rect\n.*?\(layer "([^"]+)"\)', fp, re.S)
+        assert rect == f"{side}.CrtYd"
+        assert "(start -2.9 -3.75)" in fp and "(end 2.9 3.75)" in fp
+
+
+@pytest.mark.parametrize("board,count", [("main_pcb", 13), ("battery_pcb", 3)])
+def test_phoenix_hole_layer_sets_and_positions(board, count):
+    # FootprintSave can silently expand the original front/back layer mask.
+    folder = REPO_ROOT / "src/pcb" / board
+    layout, = folder.glob("*.kicad_pcb")
+    placed = re.findall(r'^\t\(footprint "Samacsys:17787.*?^\t\)$', layout.read_text(), re.M | re.S)
+    assert len(placed) == count
+    for name, contacts in [("1778719", 4), ("1778735", 6)]:
+        module = folder / f"recovered/Samacsys.pretty/{name}.kicad_mod"
+        span = 2.5 * (contacts - 1)
+        for fp in [module.read_text(), *(s for s in placed if f"Samacsys:{name}" in s)]:
+            holes = re.findall(r'\(pad "" np_thru_hole circle\s+\(at ([-.\d]+) [^)]*\)\s+'
+                               r'\(size 1 1\)\s+\(drill 1\)\s+\(layers "F&B.Cu" "\*.Mask"\)', fp)
+            assert sorted(map(float, holes)) == pytest.approx([-(span + 2.8)/2, (span + 2.8)/2])
+            xs = sorted(map(float, re.findall(r'\(pad "\d+" smd rect\s+\(at ([-.\d]+) ', fp)))
+            assert xs == pytest.approx([2.5 * i - span/2 for i in range(contacts)])
+
+
+def test_c19_native_library_matches_cache():
+    folder = REPO_ROOT / "src/pcb/main_pcb"
+    name = "EEFCX1E220R"
+    lib = (folder / "EasyEDA_Lib/EasyEDA_Lib.kicad_sym").read_text()
+    sch = (folder / "Power_control.kicad_sch").read_text()
+    symbol = re.search(r'^\t\(symbol "' + name + r'".*?^\t\)$', lib, re.S | re.M)[0]
+    embedded = re.search(r'^\t\t\(symbol "EasyEDA_Lib:' + name + r'".*?^\t\t\)$', sch, re.S | re.M)[0]
+    assert "\n".join(line[1:] for line in embedded.splitlines()).replace("EasyEDA_Lib:" + name, name) == symbol

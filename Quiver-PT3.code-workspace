@@ -34,6 +34,15 @@
         "problemMatcher": []
       },
       {
+        "label": "Quiver: review assembly interference and partial mass",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "build", "mechanical-review", "--parts", "--mass", "--interference"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
         "label": "Quiver: list customizable parts",
         "type": "process",
         "command": "${workspaceFolder}/.venv/bin/python",

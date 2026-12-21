@@ -64,6 +64,17 @@ def serialize(writer, footprint, directory):
     return path.read_text(encoding="utf-8")
 
 
+def pad_layers(footprint):
+    """Check layer sets before FootprintSave can expand F&B.Cu to *.Cu."""
+    counts = Counter()
+    for pad in footprint.Pads():
+        layers = pad.GetLayerSet()
+        if footprint.IsFlipped():
+            layers.FlipStandardLayers()
+        counts[pad.GetNumber(), pad.GetAttribute(), layers.FmtHex()] += 1
+    return counts
+
+
 def review(findings, output):
     import pcbnew
 
@@ -92,11 +103,14 @@ def review(findings, output):
             original = pcbnew.FootprintLoad(str(library_path(directory, lib)), part)
             if not original:
                 raise ValueError(f"{name}: missing footprint {lib}:{part}")
+            layers_match = pad_layers(placed) == pad_layers(original)
             actual = serialize(writer, placed, Path(temp) / f"board{index}.pretty")
             expected = serialize(writer, original, Path(temp) / f"library{index}.pretty")
             if len(pads(actual)) != len(placed.Pads()) or len(pads(expected)) != len(original.Pads()):
                 raise ValueError(f"{name}: incomplete pad export for {ref}")
             status, delta = compare(actual, expected)
+            if not layers_match:
+                status, delta = "different pad layer sets before export", None
             rows.append([name, ref, lib, part, len(pads(actual)), status, delta])
     output.parent.mkdir(exist_ok=True, parents=True)
     with output.open("w", newline="", encoding="utf-8") as stream:

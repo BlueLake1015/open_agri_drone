@@ -18,8 +18,9 @@ and 2333 belongs to Here4. The remaining ten designs are shared.
   the adjacent boundaries with a 0.01 mm tolerance. The separate
   `2412_review_candidate.step` passed solid validation before and after
   reimport. Its reported volume changed from 343301.28 to 343292.72 mm³.
-  Review the seam and fit independently. The original STEP remains in CAD
-  and still contains the defect.
+  Review the seam and fit independently. The original STEP remains in the reference assembly.
+  The [mechanical review profile](../../profiles/mechanical-review/profile.yaml)
+  uses the repaired STEP for both the mesh and the placed assembly.
 
 The 2321 and 2412 workarounds are tied to the source file digests.
 Changes to the source require another review. The mesh exporter discards

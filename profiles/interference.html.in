@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiver PT3 · Interference review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#162e32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;padding:32px 20px;margin:auto}h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px;letter-spacing:-.03em}
+header{color:#14736b;font-size:13px;font-weight:700;letter-spacing:.15em}p{margin:6px 0 18px;max-width:86ch}
+section{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}article{background:white;border:1px solid #d5dedd;border-radius:10px;padding:14px;flex:1 1 125px}
+strong{font-size:26px;display:block}small{font-size:14px}input,select{display:block;color:inherit;background:white;font:inherit;border:1px solid #809797;border-radius:6px;padding:9px;width:100%}
+label{flex:1 1 190px;font-size:14px;font-weight:600}.panel{overflow:auto;background:white;border-radius:8px;max-height:58vh;border:1px solid #cfd9d8}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:11px 14px;border-bottom:1px solid #e4e9e9}th{position:sticky;top:0;background:#15393e;color:white}
+tr:hover{background:#edf5f4}td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+.alert{color:#a0390f;font-weight:700}#count{display:block;padding:0 0 10px}footer{margin-top:16px;color:#40585b;font-size:14px}
+</style>
+<main>
+<header>QUIVER PT3 &nbsp; / &nbsp; STATIC CAD</header>
+<h1>Assembly interference review</h1>
+<p id="profile"></p>
+<section id="counts" aria-label="Scan totals"></section>
+<p>A pair can have both a measured overlap and an incomplete check. Invalid solids and failed intersections contribute no volume to the sum. A zero value alone cannot establish clearance.</p>
+<section>
+<label>Part or BOM number<input id="query" type="search" placeholder="Search either component"></label>
+<label>Show<select id="filter">
+<option value="review">Needs review</option><option value="overlap">Measured overlaps</option>
+<option value="incomplete">Incomplete checks</option><option value="all">All candidates</option></select></label>
+<label>Sort by<select id="sort"><option value="volume">Largest measured overlap</option><option value="name">First component</option></select></label>
+</section>
+<output id="count" aria-live="polite"></output>
+<div class="panel" tabindex="0" aria-label="Candidate pairs">
+<table><thead><tr><th>Component A</th><th>Component B</th><th>Sum (mm³)</th><th>Invalid pairs</th><th>Failed pairs</th></tr></thead><tbody id="results"></tbody></table>
+</div>
+<footer>Volumes are summed over distinct solid pairs within each component pair. The numerical reporting threshold is 0.001 mm³. Small overlaps may reflect model precision. Check the mating surfaces and tolerances before changing the design.</footer>
+</main>
+<script>
+const data=__SCAN_DATA__;
+const el=id=>document.getElementById(id);
+el('profile').textContent=data.profile+' · '+data.summary.instances+' placed instances';
+for (const [field,title] of [['instance_pairs','Component pairs'],['separated','Separated boxes'],['candidates','Candidates'],['overlaps','Overlaps'],['incomplete','Incomplete']]){
+ const card=document.createElement('article');
+ const value=document.createElement('strong');
+ value.textContent=data.summary[field].toLocaleString('en');
+ card.append(value,title); el('counts').append(card);
+}
+function display(){
+ const q=el('query').value.trim().toLowerCase(), mode=el('filter').value;
+ const rows=data.rows.filter(r=>{
+  const hit=r.overlap==='True', unknown=+r.invalid_pairs>0 || +r.failed_pairs>0;
+  return (r.left+' '+r.right).toLowerCase().includes(q) &&
+   ({review:hit||unknown,overlap:hit,incomplete:unknown,all:true})[mode];
+ });
+ rows.sort((a,b)=>el('sort').value==='name'?a.left.localeCompare(b.left):b.overlap_sum_mm3-a.overlap_sum_mm3);
+ el('count').textContent=rows.length+' of '+data.rows.length+' candidate pairs';
+ el('results').replaceChildren();
+ for(const row of rows){
+  const tr=document.createElement('tr');
+  for(const key of ['left','right','overlap_sum_mm3','invalid_pairs','failed_pairs']){
+   const cell=tr.insertCell();cell.textContent=row[key];
+   if(key==='overlap_sum_mm3'?row.overlap==='True':+row[key]>0)cell.className='alert';
+  }
+  el('results').append(tr);
+ }
+}
+for(const id of ['query','sort','filter'])el(id).addEventListener('input',display);
+display();
+</script>
+</html>

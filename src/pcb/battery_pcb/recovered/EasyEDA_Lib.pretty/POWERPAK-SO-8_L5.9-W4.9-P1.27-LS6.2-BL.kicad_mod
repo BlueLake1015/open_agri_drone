@@ -588,6 +588,17 @@
 		(layer "User.3")
 		(uuid "61f544d2-9df7-4642-b28b-8900f56bd7c0")
 	)
+	(fp_rect
+		(start -2.9 -3.75)
+		(end 2.9 3.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "8e0f9fee-0183-40b7-9b22-7cef4128e9c6")
+	)
 	(pad "1" smd rect
 		(at -1.905 2.9)
 		(size 0.75 1.2)

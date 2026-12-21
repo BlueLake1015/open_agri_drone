@@ -1,0 +1,23 @@
+# Screening densities only. A null value requires a profile input.
+Aluminum:
+  density_g_cm3: 2.70
+  source: https://aluminium.org.au/wp-content/uploads/2025/03/250321-Al-Data-Ingots-Castings-Foundry.pdf#page=8
+Copper:
+  density_g_cm3: 8.94
+  source: https://queries.copper.org/resources/properties/atomic_properties.php
+Carbon fiber 3K:
+  # Illustrative 140 g / (pi * (15^2 - 14^2) cm³) for a 1 m tube.
+  density_g_cm3: 1.537
+  source: https://www.vortex-rc.com/product/30x28x1000mm-3k-cf-tube-carbon-fiber-fibre-tube-3k-roll-wrapped/
+PETG-CF:
+  density_g_cm3: null
+  source: Effective print density depends on walls and infill.
+EPP foam:
+  density_g_cm3: null
+  source: Foam grade is unspecified.
+Steel:
+  density_g_cm3: null
+  source: Mixed latch assembly requires a unit mass.
+Zinc die-cast:
+  density_g_cm3: null
+  source: Mixed hinge assembly requires a unit mass.

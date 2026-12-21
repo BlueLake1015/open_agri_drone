@@ -3,7 +3,7 @@
 The active project in `open_agri_drone` is the Quiver PT3 Dev-Kit. The branch
 `pt3/workspace` starts at [Arrow commit 0369b57](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
 This is a development snapshot. The [verification report](verification/README.md)
-records the board corrections, 43 remaining warnings and mechanical review
+records the board corrections, 24 remaining warnings and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
 ## Open the project
@@ -57,6 +57,13 @@ python -m quiver.variant build interface-v14 --parts --boards --board-fit
 Open `review.md` under the printed output directory. The [board fit
 record](verification/README.md#board-fit) gives the reference comparison
 and limits of the checks.
+
+## Review the placed assembly
+
+Run `python -m quiver.variant build mechanical-review --parts --mass --interference`.
+The [offline report](profiles/README.md#assembly-interference-and-partial-mass)
+lists overlaps and incomplete CAD checks. Expect exit code 1 on this
+profile. The mass report covers a subset of the placed parts.
 
 ## Edit frame geometry
 

@@ -15050,6 +15050,17 @@
 			(layer "User.3")
 			(uuid "61f544d2-9df7-4642-b28b-8900f56bd7c0")
 		)
+		(fp_rect
+			(start -2.9 -3.75)
+			(end 2.9 3.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "a8c88965-f130-4573-8b0e-9c6e4f67fb0c")
+		)
 		(pad "1" smd rect
 			(at -1.905 -2.9 90)
 			(size 0.75 1.2)
@@ -23501,6 +23512,17 @@
 			(fill yes)
 			(layer "User.3")
 			(uuid "ec7fc6aa-c535-4944-a94d-96886e669fc3")
+		)
+		(fp_rect
+			(start -2.9 -3.75)
+			(end 2.9 3.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "1624f829-c93f-4936-b182-e3180055d2b2")
 		)
 		(pad "1" smd rect
 			(at -1.905 -2.9 90)
