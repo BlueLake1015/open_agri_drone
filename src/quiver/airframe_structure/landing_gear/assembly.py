@@ -61,19 +61,16 @@ from pathlib import Path
 
 from build123d import Compound, Cylinder, Part
 
+from quiver.design import Stock, current
 from quiver.common import ALUMINUM, CARBON_FIBER, FOAM, PETG, load_step, place
 
 _DIR = Path(__file__).parent
 
 # Carbon-fiber tube dimensions (shared by vertical and horizontal tubes)
 _TUBE_OD = 30        # outer diameter (mm)
-_TUBE_WALL = 1       # wall thickness (mm); 30x28 tube, matches BOM + Fusion v148
+_TUBE_WALL = Stock.tube_wall_mm
 _VERT_TUBE_LENGTH = 400    # vertical tube length (mm)
 _HORIZ_TUBE_LENGTH = 500   # horizontal tube length (mm)
-
-# Foam sleeve dimensions (cushioning around horizontal tube at landing points)
-_FOAM_OD = 40        # outer diameter (mm)
-_FOAM_LENGTH = 66    # length along tube axis (mm)
 
 # Leg tilt from vertical (degrees), outward in X (Fusion v148).
 _TILT_ANGLE = 21.0
@@ -91,10 +88,6 @@ _JOINT_X, _JOINT_Z = 273.4005, -527.8913
 # Horizontal tube axis, through the tube joints
 _HORIZ_TUBE_X, _HORIZ_TUBE_Z = _JOINT_X, _JOINT_Z
 
-# Foam sleeves sit near the ends of each horizontal tube, concentric on it
-# (Fusion v148 draws them 2 mm above the tube axis).
-_FOAM_Y = 217.00    # 250 - 66/2: flush with tube ends
-
 # Corner definitions: (X sign, Y sign)
 _CORNERS = [
     ( 1,  1),   # FR -- front right
@@ -107,7 +100,9 @@ _CORNERS = [
 def _make_tube(length: float, label: str) -> Part:
     """Generate a carbon-fiber tube (hollow cylinder, centered at origin)."""
     outer = Cylinder(radius=_TUBE_OD / 2, height=length)
-    inner = Cylinder(radius=_TUBE_OD / 2 - _TUBE_WALL, height=length)
+    design = current.get()
+    wall = design.stock.tube_wall_mm if design else _TUBE_WALL
+    inner = Cylinder(radius=_TUBE_OD / 2 - wall, height=length)
     tube = outer - inner
     tube.label = label
     return tube
@@ -151,11 +146,15 @@ def make_assembly() -> Compound | None:
 
     # --- Foam sleeves (generated, cushioning at landing points) ---
     # Cylindrical sleeves that wrap around the horizontal tubes near each leg.
+    design = current.get()
+    stock = design.stock if design else Stock()
+    length = stock.sleeve_length_mm
+    centre = (_HORIZ_TUBE_LENGTH - length) / 2
     for sx, sy in _CORNERS:
-        foam_outer = Cylinder(radius=_FOAM_OD / 2, height=_FOAM_LENGTH)
-        foam_inner = Cylinder(radius=_TUBE_OD / 2, height=_FOAM_LENGTH)
+        foam_outer = Cylinder(radius=stock.sleeve_diameter_mm / 2, height=length)
+        foam_inner = Cylinder(radius=_TUBE_OD / 2, height=length)
         foam = foam_outer - foam_inner
-        place(foam, (sx * _HORIZ_TUBE_X, sy * _FOAM_Y, _HORIZ_TUBE_Z), (90, 0, 0))  # along Y
+        place(foam, (sx * _HORIZ_TUBE_X, sy * centre, _HORIZ_TUBE_Z), (90, 0, 0))  # along Y
         foam.label = "1350-Foam"
         foam.color = FOAM
         children.append(foam)

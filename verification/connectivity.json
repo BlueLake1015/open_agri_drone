@@ -1,0 +1,22 @@
+{
+  "attach_pcb": {
+    "nets": 10,
+    "pins": 32,
+    "sha256": "2b7d32414a2d9aaa5ef93821fb482a5b3fef56752fe44ca22eb06dab102ddd51"
+  },
+  "battery_pcb": {
+    "nets": 55,
+    "pins": 268,
+    "sha256": "d8b858810639f9b5e8a754c624619118dc02e81b05dd5bb722805cede5e1b091"
+  },
+  "fc_pcb": {
+    "nets": 203,
+    "pins": 414,
+    "sha256": "ee69c9f8a308687c36a4e2f5d1d3e00c5b7fd93808510f3ffeada55929a61d32"
+  },
+  "main_pcb": {
+    "nets": 399,
+    "pins": 842,
+    "sha256": "c2c8a41bd7964401501dadcc8fd9712cc7ccfd42ee49a316e792dff5b6442f05"
+  }
+}

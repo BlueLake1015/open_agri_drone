@@ -1,0 +1,9 @@
+# Copy this profile with python -m quiver.variant create my-design
+primary_gps: holybro-f9p
+stock:
+  tube_wall_mm: 1
+  sleeve_length_mm: 66
+  sleeve_diameter_mm: 40
+materials:
+  3d-print: PETG-CF
+parts: {}

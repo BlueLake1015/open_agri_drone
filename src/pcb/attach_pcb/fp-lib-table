@@ -1,3 +1,4 @@
 (fp_lib_table
   (lib (name "EasyEDA_Lib")(type "EasyEDA / JLCEDA Pro")(uri "${KIPRJMOD}/EasyEDA_Lib/EasyEDA_Lib.elibz")(options "")(descr ""))
+  (lib (name "Snapeda")(type "KiCad")(uri "${KIPRJMOD}/recovered/Snapeda.pretty")(options "")(descr "Recovered project cache. Verify against original vendor data."))
 )

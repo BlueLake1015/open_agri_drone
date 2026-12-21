@@ -1,0 +1,434 @@
+(footprint "USB421603A"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "USB4216-03-A-3")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 0 -0.288 180)
+		(layer "F.SilkS")
+		(uuid "88824f44-577b-4ac0-9ee0-7738c3306ae5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "USB421603A"
+		(at 0 -0.288 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "617bfabd-d5a8-4b22-bd3d-abe58a7c9595")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://gct.co/connector/usb4216"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8bc29c14-b37a-4865-a841-e088b66ba2ba")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "USB Connectors USB C Receptacle, Short Body, USB2.0, 16Pin, Horizontal, SMT"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb67515b-32e3-4d2c-9f78-534f25ffb488")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "3.51"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "681b948e-a2c7-4dff-b234-b221c39f10ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "640-USB4216-03-A"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "980c17a8-177b-4169-9c51-0d0ca3cfadcc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/GCT/USB4216-03-A?qs=Tc%252BHE9vUsnv1G2UWLFIexA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45901f5f-bd28-4fd9-baff-4766ebda3895")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "GCT (GLOBAL CONNECTOR TECHNOLOGY)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d67df886-ed9d-4af1-866d-a150ff254977")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "USB4216-03-A"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d5e3c062-f120-4adf-a3b9-cae594696f19")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.47 -1.6)
+		(end -4.47 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4785d0e4-5b1c-404d-bfa6-730cce05d482")
+	)
+	(fp_line
+		(start -4.47 2.7)
+		(end -4.47 3.337)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3c43a7ac-bffa-4e9d-bff3-e46a5635f9eb")
+	)
+	(fp_line
+		(start -4.47 3.337)
+		(end 4.47 3.337)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b25694b7-fbf8-4ba9-8f5f-bd5bdb406de2")
+	)
+	(fp_line
+		(start -3.2 -4.5)
+		(end -3.2 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f2d381e8-f33a-497a-a99d-64520160e170")
+	)
+	(fp_line
+		(start -3.2 -4.4)
+		(end -3.2 -4.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e1fe4b69-17be-4e1b-972c-b0fabe9a974a")
+	)
+	(fp_line
+		(start 4.47 -1.6)
+		(end 4.47 -0.3)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "78b40ec6-f3b2-4436-8463-bd26f9d5d91d")
+	)
+	(fp_line
+		(start 4.47 3.337)
+		(end 4.47 2.7)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4e8eb931-21fb-4ebc-b65e-9e3bac6aa61e")
+	)
+	(fp_arc
+		(start -3.2 -4.5)
+		(mid -3.15 -4.45)
+		(end -3.2 -4.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d61f8313-9708-4110-81ac-d604792a7023")
+	)
+	(fp_arc
+		(start -3.2 -4.4)
+		(mid -3.25 -4.45)
+		(end -3.2 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9251b810-7e72-4028-9e45-8f3d23a49b67")
+	)
+	(fp_line
+		(start -6.5 -4.913)
+		(end 6.5 -4.9255)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "63882a89-2e9a-46f2-a680-4c1c985879c8")
+	)
+	(fp_line
+		(start -6.5 4.338)
+		(end -6.5 -4.913)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "41e6604f-c5c6-47bf-92f7-9249ce8a5110")
+	)
+	(fp_line
+		(start 6.5 -4.9255)
+		(end 6.5 4.3255)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "31444254-673a-4b82-ac8a-7c9f2af8133f")
+	)
+	(fp_line
+		(start 6.5 4.3255)
+		(end -6.5 4.338)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "972902de-7dad-40a9-89c3-8c891a673c49")
+	)
+	(fp_line
+		(start -4.47 -3.163)
+		(end 4.47 -3.163)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7ffe06dd-645e-498d-bc56-f3b8b48d4000")
+	)
+	(fp_line
+		(start -4.47 3.337)
+		(end -4.47 -3.163)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "63fbcdf4-1b10-453c-a661-eb9770cf0365")
+	)
+	(fp_line
+		(start 4.47 -3.163)
+		(end 4.47 3.337)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "259ec5b8-37ae-47b7-aa72-673ed94ff240")
+	)
+	(fp_line
+		(start 4.47 3.337)
+		(end -4.47 3.337)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8db77350-f924-427a-a6f6-10b12bea83d8")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -0.288 180)
+		(layer "F.Fab")
+		(uuid "cb90a29d-dd20-4b92-bd9d-7eb7232693fc")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -3 -2.063)
+		(size 0.65 0.65)
+		(drill 0.65)
+		(layers "*.Cu" "*.Mask")
+		(uuid "89db03ed-011d-494c-8117-d334751f76eb")
+	)
+	(pad "" np_thru_hole circle
+		(at 3 -2.063)
+		(size 0.65 0.65)
+		(drill 0.65)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4d12b1f0-e0fc-489d-833a-cdbff576f5c6")
+	)
+	(pad "A1" smd rect
+		(at -3.2 -3.338)
+		(size 0.6 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0fce89ff-ef4b-4c73-95b8-8d7db4e7217a")
+	)
+	(pad "A4" smd rect
+		(at -2.4 -3.338)
+		(size 0.6 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c014bda7-3562-480c-86e7-0f07d72a6e34")
+	)
+	(pad "A5" smd rect
+		(at -1.25 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "41df3f55-0bea-48e6-beae-b487cdc02416")
+	)
+	(pad "A6" smd rect
+		(at -0.25 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "bc2dfa94-7807-4f2a-99a2-8278f686a956")
+	)
+	(pad "A7" smd rect
+		(at 0.25 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "de277be5-9db4-45f0-ae63-82f4806d36f3")
+	)
+	(pad "A8" smd rect
+		(at 1.25 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1f660917-f1d3-4af5-89b6-9e3058d661f2")
+	)
+	(pad "B1" smd rect
+		(at 3.2 -3.338)
+		(size 0.6 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d14fcdfb-35a2-44c9-bd6f-e90278fc009d")
+	)
+	(pad "B4" smd rect
+		(at 2.4 -3.338)
+		(size 0.6 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ef2d7785-2d7c-44e7-b042-d2f79f9cccd8")
+	)
+	(pad "B5" smd rect
+		(at 1.75 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "a3c0ce91-709d-47c8-b5f3-c9a8bdeacba9")
+	)
+	(pad "B6" smd rect
+		(at 0.75 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ccdd011e-0ee8-46d6-8ff1-316f837869c5")
+	)
+	(pad "B7" smd rect
+		(at -0.75 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "946f2683-23da-4c98-b547-66da9b725c1a")
+	)
+	(pad "B8" smd rect
+		(at -1.75 -3.338)
+		(size 0.3 1.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3917f4fa-0757-4faf-891f-470b33e2acfb")
+	)
+	(pad "G1" thru_hole oval
+		(at -4.32 -2.75 90)
+		(size 1.8 1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d2735e5e-0a08-4ee1-908d-0ba1950a4851")
+	)
+	(pad "G2" thru_hole oval
+		(at 4.32 -2.75 90)
+		(size 1.8 1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f6bee473-a23d-4062-a3a4-736d8314b7e6")
+	)
+	(pad "G3" thru_hole oval
+		(at 4.32 1.25 90)
+		(size 2.2 1)
+		(drill oval 1.8 0.6)
+		(layers "*.Cu" "F.Mask" "F.Paste")
+		(remove_unused_layers no)
+		(uuid "ab20bb01-94e2-4a18-904f-e86067bc545b")
+	)
+	(pad "G4" thru_hole oval
+		(at -4.32 1.25 90)
+		(size 2.2 1)
+		(drill oval 1.8 0.6)
+		(layers "*.Cu" "F.Mask" "F.Paste")
+		(remove_unused_layers no)
+		(uuid "3f4bdbb4-68c5-49c9-88a4-b6ed131e10d6")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/USB4215-03-A.stp"
+		(offset
+			(xyz 0 -3.5 1.7)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

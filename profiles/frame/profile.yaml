@@ -1,0 +1,9 @@
+primary_gps: holybro-f9p
+stock:
+  tube_wall_mm: 1
+  sleeve_length_mm: 66
+  sleeve_diameter_mm: 40
+plate_thickness_mm: {}
+beam_wall_mm: {}
+materials: {}
+parts: {}

@@ -1,0 +1,498 @@
+(footprint "XT60PWF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "XT60PW-F-4")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 8.34386 7.919596 180)
+		(layer "F.SilkS")
+		(uuid "007d3f46-81b4-49e3-8872-03ee6f2337f0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "XT60PWF"
+		(at 3.6 -6.663 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "29414f9c-f03b-4d49-945f-f180c56328f0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.tme.eu/Document/1191bc2fa3aee3c446e5a895fd8f7983/XT60PW-F.pdf"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07108b2d-2c42-49ce-9f72-913403da78c1")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Socket; DC supply; XT60; female; PIN: 2; on PCBs; THT; Colour: yellow"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "440b2aa9-8e48-4dab-b2be-ab264187bcf5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "8.4"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "349f2528-9898-44f9-8b00-3952ba5d1e08")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "TME Electronic Components Part Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d771a894-44f8-4a80-9ffa-28a6a2bec566")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "TME Electronic Components Price/Stock" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3af186ad-7859-469f-8bdb-70128bfc3eab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Amass"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ce96ad15-882a-4295-b1bf-f424f300536e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "XT60PW-F"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "98735840-40ef-4b87-8a0b-6b7c6dee0266")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -7.75 1.974999)
+		(end -7.75 4.475)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d7f15caa-8dd4-42b2-bb0f-211f190c7ef8")
+	)
+	(fp_line
+		(start -7.75 4.475)
+		(end -7.5 4.475)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "86023751-f7f6-4919-9c3c-a8c70e9493ad")
+	)
+	(fp_line
+		(start -7.5 4.475)
+		(end -6.4 6.975)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "038ab050-78a3-4f68-b47f-9151feea492f")
+	)
+	(fp_line
+		(start -3.6 8.525)
+		(end -3.6 8.525)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b8164d13-4b67-4ef4-8f47-cc25bbe12fb3")
+	)
+	(fp_line
+		(start -3.599999 8.625)
+		(end -3.599999 8.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "397df99c-7a50-43ce-a5ee-9ea74f3e30c6")
+	)
+	(fp_line
+		(start 7.5 4.475)
+		(end 6 7.825)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e1926df0-4dab-4475-ac5a-a014d594936a")
+	)
+	(fp_line
+		(start 7.75 1.974999)
+		(end 7.75 4.475)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b3283bd2-0c70-4745-a434-7ca9d7b84571")
+	)
+	(fp_line
+		(start 7.75 4.475)
+		(end 7.5 4.475)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "be93bcba-1a30-4951-b154-28fe164f56a3")
+	)
+	(fp_arc
+		(start -3.6 8.525)
+		(mid -3.55 8.575)
+		(end -3.599999 8.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "87ccc74d-0d7f-4fc7-96de-573b16fa3807")
+	)
+	(fp_arc
+		(start -3.599999 8.625)
+		(mid -3.65 8.575)
+		(end -3.6 8.525)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e8f3a582-1351-47ff-ae05-2e81ccc04b27")
+	)
+	(fp_line
+		(start -7.75 -1.674999)
+		(end -7.75 4.475)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "eb0e3444-e4da-4b9a-9093-6cc55ed72e07")
+	)
+	(fp_line
+		(start -7 -9.375001)
+		(end -7 -2.525)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "3e131a88-b2ce-49b5-a492-f3a93d8fff79")
+	)
+	(fp_line
+		(start -7 -9.375001)
+		(end -7 -1.674999)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "aa5116b9-f9c9-4d51-9c56-bf44d8c653ac")
+	)
+	(fp_line
+		(start 6 -1.675)
+		(end -6 -1.675)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "ae7d0d57-7ffe-45a7-ac62-82b7a205adca")
+	)
+	(fp_line
+		(start 7 -9.375001)
+		(end -7 -9.375001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "deb4acf5-8288-435b-bb75-c02203e35c1a")
+	)
+	(fp_line
+		(start 7 -9.375001)
+		(end -7 -9.375001)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "7fd0bd9e-a133-4305-86b0-29c38d90b77d")
+	)
+	(fp_line
+		(start 7 -2.525)
+		(end 7 -9.375001)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "6090a695-497c-4cb9-a057-0b2f9cb76e53")
+	)
+	(fp_line
+		(start 7 -1.674999)
+		(end 7 -9.375001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "f5767713-9ca8-41d5-92ff-5f75f39ca26e")
+	)
+	(fp_line
+		(start 7.75 -1.674999)
+		(end -7.75 -1.674999)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "d4f4d7c8-4172-4529-ac2a-7eab6895a9bd")
+	)
+	(fp_line
+		(start 7.75 0.975001)
+		(end 7.75 -1.674999)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "20604ee5-2730-4d7d-bd73-078d73e7e034")
+	)
+	(fp_line
+		(start -10 -10.375)
+		(end -10 9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bc41f876-ea2a-4e37-a764-9595319ca85d")
+	)
+	(fp_line
+		(start -10 9)
+		(end 10 9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f177b92f-d674-402e-b1b3-20db54380938")
+	)
+	(fp_line
+		(start 10 -10.375)
+		(end -10 -10.375)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cd951638-601b-4b15-9def-9b715b3e0e57")
+	)
+	(fp_line
+		(start 10 9)
+		(end 10 -10.375)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "67dd6d1e-4b27-49c0-8c11-6982b445887f")
+	)
+	(fp_line
+		(start -7.75 4.475)
+		(end -7.5 4.475)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "35850c42-2343-4b98-b99b-3266a271981b")
+	)
+	(fp_line
+		(start -7.5 4.475)
+		(end -6 7.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "81d87b56-eefb-4c0f-83f5-b0010a481e21")
+	)
+	(fp_line
+		(start -6 7.825)
+		(end 1 7.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a324964c-8eb5-4083-8947-c8280a66e2c5")
+	)
+	(fp_line
+		(start 1 7.825)
+		(end 6 7.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b236a767-ba8b-4fa3-8fe3-e4bb79354c21")
+	)
+	(fp_line
+		(start 6 7.825)
+		(end 7.5 4.475)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c6acf11b-6ca2-4cf6-915f-260cf8adfb66")
+	)
+	(fp_line
+		(start 7.5 4.475)
+		(end 7.75 4.475)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c96bc943-bbdb-47b2-bf62-6f0cd433f31e")
+	)
+	(fp_line
+		(start 7.75 2.475)
+		(end 7.75 0.975001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "695a8b44-fc13-4336-81ff-363dd21c8ff5")
+	)
+	(fp_line
+		(start 7.75 4.475)
+		(end 7.75 2.475)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b97b4926-ac29-4ed0-a258-b7c89b988896")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 3.6 -6.663 180)
+		(layer "F.Fab")
+		(uuid "e5ecc484-d9e3-42f7-9039-b532b32ed21e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -3.599999 5.975)
+		(size 4.05 4.05)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "294baa89-392e-404b-9458-8a8baa96c88c")
+	)
+	(pad "2" thru_hole circle
+		(at 3.599999 5.975)
+		(size 4.05 4.05)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "204db98f-5589-4180-bf08-ad4ed1bfa3e7")
+	)
+	(pad "3" thru_hole circle
+		(at -6.75 -0.025)
+		(size 2.7 2.7)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d9b7e6ff-afc2-4ea3-bda7-e76cb85cfbaf")
+	)
+	(pad "4" thru_hole circle
+		(at 6.75 -0.025)
+		(size 2.7 2.7)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e6a269b4-a1b1-451f-bad7-47b1b4d7eb85")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/XT60PW-F.stp"
+		(offset
+			(xyz 0 -6 -0.03)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 -180)
+		)
+	)
+)

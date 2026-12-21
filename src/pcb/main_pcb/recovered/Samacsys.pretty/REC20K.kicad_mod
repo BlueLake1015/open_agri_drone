@@ -1,0 +1,312 @@
+(footprint "REC20K"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "REC20K")
+	(tags "Power Supply")
+	(property "Reference" "REF**"
+		(at 25.645639 -7.984722 90)
+		(layer "F.SilkS")
+		(uuid "2c855737-6148-4b4c-9921-c762d469bac9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "REC20K"
+		(at 10.16 -2.54 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b7433617-41b1-4d7b-8a17-4cbc0a114446")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://recom-power.com/pdf/Econoline/REC20K-Z.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "887e42ca-7ee8-47b0-95ba-690a48e54eb4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "20W DC/DC-Converter \\'ECONOLINE\\' 1\"x1\" 2kV reg 4:1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe3a850e-c343-495a-849b-d217acfb7a7a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b63d852d-d95b-46fe-85f1-5634fb1fb823")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "da60508e-ff2a-4ae0-877a-5a5e21244bf1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "08123531-f105-49fd-9c66-cec4b3be3536")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "RECOM Power"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f34e7e51-6f69-4e34-b5c5-ebd9b249e382")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "REC20K-4805SZ"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ce16f0e-43ec-4116-99fe-6fcb8619a9c6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -2.54 -15.24)
+		(end 22.86 -15.24)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c0052be8-3e51-4b3c-b094-981abf0ce7b5")
+	)
+	(fp_line
+		(start -2.54 10.16)
+		(end -2.54 -15.24)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6defe299-95d5-44b8-9cae-7cc71b67fd41")
+	)
+	(fp_line
+		(start 22.86 -15.24)
+		(end 22.86 10.16)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b65df075-f7ef-48e3-8f15-7f3e7e762bab")
+	)
+	(fp_line
+		(start 22.86 10.16)
+		(end -2.54 10.16)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6fdb5ef8-bc56-45bd-b3ee-83d06d35ea38")
+	)
+	(fp_line
+		(start -3.54 -16.24)
+		(end 23.86 -16.24)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5fcc754e-97cc-4960-bca7-112532b83d9e")
+	)
+	(fp_line
+		(start -3.54 11.16)
+		(end -3.54 -16.24)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "703cb0dc-7467-49cd-80ac-eac16359e55c")
+	)
+	(fp_line
+		(start 23.86 -16.24)
+		(end 23.86 11.16)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "546a5b66-f476-4259-ad46-c8eb8f49f275")
+	)
+	(fp_line
+		(start 23.86 11.16)
+		(end -3.54 11.16)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "15835eb7-5611-4e5f-975e-07eb4f66eac7")
+	)
+	(fp_line
+		(start -2.54 -15.24)
+		(end 22.86 -15.24)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "88bef23a-a44f-4cb0-81bd-5b65c2882485")
+	)
+	(fp_line
+		(start -2.54 10.16)
+		(end -2.54 -15.24)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b367b589-f8f0-47f2-973f-a05f32ee96f6")
+	)
+	(fp_line
+		(start 22.86 -15.24)
+		(end 22.86 10.16)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8b683b45-0448-461e-967e-afa10e5e4e87")
+	)
+	(fp_line
+		(start 22.86 10.16)
+		(end -2.54 10.16)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c43f077e-99ae-479d-955a-358b5e612c83")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 10.16 -2.54 0)
+		(layer "F.Fab")
+		(uuid "ed8870cc-4365-4f2c-87ab-c9a57ece1365")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "123af893-0275-4eee-8b84-fec8b36da160")
+	)
+	(pad "2" thru_hole circle
+		(at 0 -5.079999)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a021e3e3-f474-4219-be4a-b34eab36b1cd")
+	)
+	(pad "3" thru_hole circle
+		(at 0 -12.7)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "dd23a261-1db8-4c9b-a149-d9b0a38bb5c4")
+	)
+	(pad "4" thru_hole circle
+		(at 20.32 -12.7)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9f10ee05-b640-434b-9b40-1c71e93fbe16")
+	)
+	(pad "5" thru_hole circle
+		(at 20.32 -2.54)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6d32a005-fe95-4776-965e-31610c13faea")
+	)
+	(pad "6" thru_hole circle
+		(at 20.32 7.62)
+		(size 1.5 1.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "56be3660-c149-4eea-af25-f2ea76a1ade5")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/REC20K-4805SZ.stp"
+		(offset
+			(xyz 10.15999969 2.539999924 0.4)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 90 0 0)
+		)
+	)
+)

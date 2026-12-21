@@ -1,0 +1,56 @@
+board,check,severity,rule,message,count
+attach_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Snapeda'.,21
+attach_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Snapeda'.,21
+attach_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Molex 2077601281',1
+attach_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda',20
+battery_pcb,drc,warning,lib_footprint_issues,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' not found in library 'EasyEDA_Lib'.,2
+battery_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'PCM_JLCPCB'.,10
+battery_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Samacsys'.,26
+battery_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Snapeda'.,8
+battery_pcb,drc,warning,lib_footprint_mismatch,Footprint 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' does not match copy in library 'Capacitor_SMD'.,5
+battery_pcb,drc,warning,lib_footprint_mismatch,Footprint 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' does not match copy in library 'Resistor_SMD'.,30
+battery_pcb,erc,warning,footprint_link_issues,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' not found in library 'EasyEDA_Lib'.,2
+battery_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'PCM_JLCPCB'.,10
+battery_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Samacsys'.,26
+battery_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Snapeda'.,8
+battery_pcb,erc,warning,lib_symbol_issues,Symbol 'SMCJ75CA_C310078' not found in symbol library 'EasyEDA_Lib',1
+battery_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'PCM_JLCPCB-Diodes',8
+battery_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Samacsys',7
+battery_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Samacsys_kicad_sym',19
+battery_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda',6
+battery_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda_kicad_sym',2
+fc_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Samacsys_kicad_sym'.,24
+fc_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Snapeda_kicad_sym'.,2
+fc_pcb,drc,warning,lib_footprint_mismatch,Footprint 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' does not match copy in library 'Capacitor_SMD'.,14
+fc_pcb,drc,warning,lib_footprint_mismatch,Footprint 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' does not match copy in library 'Resistor_SMD'.,12
+fc_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Samacsys_kicad_sym'.,24
+fc_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Snapeda_kicad_sym'.,2
+fc_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Samacsys_kicad_sym',24
+fc_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda_kicad_sym',1
+main_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'PCM_JLCPCB'.,3
+main_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Samacsys'.,71
+main_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Samacsys_kicad_sym'.,7
+main_pcb,drc,warning,lib_footprint_issues,The current configuration does not include the footprint library 'Snapeda'.,18
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'C1206' does not match copy in library 'EasyEDA_Lib'.,6
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'CAP-SMD_L7.3-W4.3-RD_PA300LV227M0J' does not match copy in library 'EasyEDA_Lib'.,1
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'CAP-TH_BD10.0-P5.00-D0.6-FD_2' does not match copy in library 'EasyEDA_Lib'.,3
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'CAP-TH_BD8.0-P3.50-D0.6-FD' does not match copy in library 'EasyEDA_Lib'.,3
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'CONN-TH_5P-P2.50_ZX-XH2.54-5PZZ' does not match copy in library 'EasyEDA_Lib'.,1
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'CONN-TH_SM03B-GHS-TB-LF-SN' does not match copy in library 'EasyEDA_Lib'.,1
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'C_0603_1608Metric_Pad1.08x0.95mm_HandSolder' does not match copy in library 'Capacitor_SMD'.,2
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' does not match copy in library 'Capacitor_SMD'.,4
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' does not match copy in library 'EasyEDA_Lib'.,3
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'PWRM-TH_YLPTEC_URBXXXXS-6WR3' does not match copy in library 'EasyEDA_Lib'.,1
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' does not match copy in library 'Resistor_SMD'.,33
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'SMB_L4.6-W3.6-LS5.3-RD' does not match copy in library 'EasyEDA_Lib'.,2
+main_pcb,drc,warning,lib_footprint_mismatch,Footprint 'SMC_L7.1-W6.2-LS8.1-RD' does not match copy in library 'EasyEDA_Lib'.,1
+main_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'PCM_JLCPCB'.,3
+main_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Samacsys'.,71
+main_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Samacsys_kicad_sym'.,7
+main_pcb,erc,warning,footprint_link_issues,The current configuration does not include the footprint library 'Snapeda'.,18
+main_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'PCM_JLCPCB-Diodes',3
+main_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Samacsys',25
+main_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Samacsys_kicad_sym',53
+main_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda',33
+main_pcb,erc,warning,lib_symbol_issues,The current configuration does not include the symbol library 'Snapeda_kicad_sym',3
+main_pcb,erc,warning,lib_symbol_mismatch,Symbol 'EEFCX1E220R' doesn't match copy in library 'EasyEDA_Lib',1

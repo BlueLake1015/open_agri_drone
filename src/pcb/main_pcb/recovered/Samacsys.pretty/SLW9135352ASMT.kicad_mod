@@ -1,0 +1,450 @@
+(footprint "SLW9135352ASMT"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SLW-913535-2A-SMT-3")
+	(tags "Switch")
+	(property "Reference" "REF**"
+		(at 6.3 0 0)
+		(layer "F.SilkS")
+		(uuid "78843715-2de3-4fb9-b7a6-8855c2f348aa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SLW9135352ASMT"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "59f56890-d17b-4d27-b9cb-a360340cb217")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.sameskydevices.com/product/resource/supplyframepdf/slw-913535-2a-smt.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "25b580b5-9b78-4ae5-8c57-1ecc43d67170")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "9.1 x 3.5 x 3.5 mm, 2 mm Raised Slide Actuator, Vertical, Surface Mount, Slide Switch"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "40574e0e-ab0e-41ce-a823-b3f79bd1f30f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "ALTIUM_VALUE" "SLW-913535-2A-SMT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "124705a3-2233-4cb1-9d73-2be40a1a8267")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "PRICE" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b5547cf1-56e1-469e-9451-d79101ecb807")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "SUPPLIER PART NUMBER" "179-SLW-913535-2ASMT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "55e9c5be-117c-46d3-9372-cb22ed9229e8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MFR" "CUI Devices"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af3aada9-b601-4036-a452-4e7eec98c2a5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "SLW-913535-2A-SMT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d2e54c19-d5f1-43a2-90b9-a66b52ae0d8e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "SUPPLIER" "Mouser"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9afd6a72-ff00-4041-8c26-fd6e1d79d9fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "5.9"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0fffb731-b24b-4ee2-a132-45e0391c6dc3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "179-SLW-913535-2ASMT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1235931d-5724-4460-851c-ae3ba2983bef")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Same-Sky/SLW-913535-2A-SMT?qs=1Kr7Jg1SGW948I6fIY1VRA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f26a11f6-81af-4a5f-bb5f-5327c5d6908d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Same Sky"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "56489017-37bd-4d5b-a8cb-e1c320608a8e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "SLW-913535-2A-SMT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6076e20c-00cc-4fdf-b37f-c3707dc165ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -4.55 -1.75)
+		(end -4.55 1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "247becfd-e440-420d-8916-954c3fdd84e8")
+	)
+	(fp_line
+		(start -4.55 1.75)
+		(end -3.413 1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0503ab54-9c99-43fb-9d3b-8af0abe733ff")
+	)
+	(fp_line
+		(start -4.095 -1.75)
+		(end -3.413 -1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c3d6a303-4a25-448e-977b-b0366fd8770f")
+	)
+	(fp_line
+		(start -3.64 -1.75)
+		(end -4.55 -1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "79fa7a59-1c2a-45da-be0a-2d8c1b226e3a")
+	)
+	(fp_line
+		(start -2.5 -4.3)
+		(end -2.5 -4.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f7dfbe44-376a-4748-803a-6df2d29467f1")
+	)
+	(fp_line
+		(start -2.5 -4.2)
+		(end -2.5 -4.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5a78d5c9-63b1-40d8-9665-59100f7fd16f")
+	)
+	(fp_line
+		(start 3.64 1.75)
+		(end 4.55 1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6a74a6a4-9993-4205-b1bf-2580c748564b")
+	)
+	(fp_line
+		(start 4.55 -1.75)
+		(end 3.412 -1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "349ec40a-d0e6-4ef6-8dd4-871a74ecd413")
+	)
+	(fp_line
+		(start 4.55 1.75)
+		(end 4.55 -1.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9bb1ddf5-de0a-41a0-a878-441dda408080")
+	)
+	(fp_arc
+		(start -2.5 -4.3)
+		(mid -2.45 -4.25)
+		(end -2.5 -4.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "13569cc2-3bb9-4b28-b981-5f02697e7f93")
+	)
+	(fp_arc
+		(start -2.5 -4.2)
+		(mid -2.55 -4.25)
+		(end -2.5 -4.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c666b7aa-2f80-4783-83eb-9d9953680639")
+	)
+	(fp_line
+		(start -5.55 -4.8)
+		(end 5.55 -4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "11963aed-bad4-4d1c-8c57-711ca0a6c83f")
+	)
+	(fp_line
+		(start -5.55 4.8)
+		(end -5.55 -4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "689cdc9f-a67c-465e-a54a-0177d9135a32")
+	)
+	(fp_line
+		(start 5.55 -4.8)
+		(end 5.55 4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "34e187f9-f87c-425e-a572-06dbaaf02698")
+	)
+	(fp_line
+		(start 5.55 4.8)
+		(end -5.55 4.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6dc726db-9790-4083-9a5a-4faeb7702232")
+	)
+	(fp_line
+		(start -4.55 -1.75)
+		(end 4.55 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "714b7811-782d-437e-ac1a-0a8ee02b003d")
+	)
+	(fp_line
+		(start -4.55 1.75)
+		(end -4.55 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8c1f9839-73a8-404c-bb30-ba2d1a282414")
+	)
+	(fp_line
+		(start 4.55 -1.75)
+		(end 4.55 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "13bd7417-829c-4882-ba56-b85fa58c00b1")
+	)
+	(fp_line
+		(start 4.55 1.75)
+		(end -4.55 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "aee23aae-074c-4bf6-8ac4-71fba33a8b6d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "5f7190f2-27e6-4ad3-bca1-076758771789")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.5 -2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d0aa1243-3d5f-44f6-b094-2c8e78a4e2eb")
+	)
+	(pad "2" smd rect
+		(at 0 -2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "88080d0f-7816-48f3-a686-d1071c7d7b11")
+	)
+	(pad "3" smd rect
+		(at 2.5 -2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6d4fcafa-b4fc-4ab7-a2c2-f1e310f2ccb9")
+	)
+	(pad "4" smd rect
+		(at -2.5 2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "66374343-ece4-4f20-a413-32d7b639c45d")
+	)
+	(pad "5" smd rect
+		(at 0 2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3754478d-7231-4b3e-b0cd-e0e419fae03a")
+	)
+	(pad "6" smd rect
+		(at 2.5 2.825)
+		(size 1.2 1.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "33843102-d30f-4fc7-bd3b-c039c6a78fdd")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/SLW-913535-2A-SMT.stp"
+		(offset
+			(xyz 0 0 3.509999938)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

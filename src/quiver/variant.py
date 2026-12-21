@@ -1,0 +1,548 @@
+"""Create independent PT3 design profiles and export their review files."""
+from __future__ import annotations
+
+import argparse
+import csv
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+import yaml
+
+from quiver.bom import Bom, BomError, Item, REPO_ROOT, Supplier, load_bom
+from quiver.bom.render import render_csv
+from quiver.design import FRAME_BEAMS, FRAME_PLATES, Design, Stock, use_design
+from quiver.gps import DEFAULT_PRIMARY_GPS, PRIMARY_GPS_OPTIONS, validate_primary_gps
+
+PROFILES = REPO_ROOT / "profiles"
+OUTPUT = REPO_ROOT / "build/variants"
+MATERIALS = {"laser-cut", "cut-to-length", "3d-print", "harness"}
+PARAMETRIC = {"1310", "1320", "1350", "1412"}
+MECHANICAL = {"1330", "1340", "1411", "2112", "2420", "2430"}
+BOARD_MODELS = REPO_ROOT / "src/quiver/equipment/pcb/steps/vendor"
+
+
+class ProfileLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep)
+        if len(result) != len(node.value):
+            raise ValueError(f"duplicate YAML key near line {node.start_mark.line + 1}")
+        return result
+
+
+def fields(data, keys, context):
+    if not isinstance(data, dict):
+        raise ValueError(f"{context} must be a mapping")
+    for key in data:
+        if key not in keys:
+            raise ValueError(f"{context}: unknown or inactive key {key!r} (quote part IDs)")
+    return data
+
+
+def text(value, field):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be non-empty text")
+    return value.strip()
+
+
+def profile_path(name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name):
+        raise ValueError("use a lowercase profile name with letters, digits, underscores or hyphens")
+    return PROFILES / name
+
+
+def create(name, gps):
+    validate_primary_gps(gps)
+    directory = profile_path(name)
+    directory.mkdir(parents=True, exist_ok=False)
+    data = {"primary_gps": gps, "stock": asdict(Stock()), "plate_thickness_mm": {},
+            "beam_wall_mm": {}, "materials": {}, "parts": {}}
+    (directory / "profile.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return directory
+
+
+def compatibility():
+    return yaml.load((REPO_ROOT / "bom/compatibility.yaml").read_text(encoding="utf-8"),
+                     Loader=ProfileLoader)
+
+
+def select_gps(bom: Bom, gps: str):
+    validate_primary_gps(gps)
+    options = compatibility()["primary_gps"]
+    option = options[gps]
+    excluded = {entry["mount"] for entry in options.values()} - {option["mount"]}
+    for group in bom.categories:
+        group.items = [item for item in group.items if item.id not in excluded]
+    receiver = bom.by_id()["3250"]
+    receiver.design_ref = str(Path(receiver.design_ref).with_name(option["model"]))
+    receiver.unit_cost_usd = option.get("unit_cost_usd", receiver.unit_cost_usd)
+    receiver.suppliers = [s for s in receiver.suppliers if s.part_number == option["part_number"]]
+    if (len(receiver.suppliers) != 1 or not (REPO_ROOT / receiver.design_ref).is_file()
+            or option["mount"] not in bom.by_id()):
+        raise ValueError(f"incomplete receiver definition for {gps}")
+    receiver.notes = option["notes"]
+
+
+def check_pairings(variant):
+    """Report source drift without asserting physical compatibility."""
+    catalog = compatibility()
+    items = variant.bom.by_id()
+    controller = catalog["controller"]
+    firmware = json.loads((REPO_ROOT / "verification/firmware.json").read_text())
+    if (controller["id"] != firmware["controller_bom_id"]
+            or controller["target"] != firmware["target"]
+            or controller["carrier"] not in catalog["board_models"]
+            or firmware["controller"] not in items[controller["id"]].name):
+        raise ValueError("controller and firmware records disagree")
+    checks = {}
+    for key, pair in catalog["board_models"].items():
+        layout = REPO_ROOT / items[key].design_ref / pair["layout"]
+        layout_hash = sha256(layout.read_bytes()).hexdigest()
+        model_hash = None
+        if pair["model"]:
+            base = BOARD_MODELS / pair["model"]
+            model_hash = sha256(variant.design.steps.get(base, base).read_bytes()).hexdigest()
+        if model_hash is None:
+            state = "no separate assembly model"
+        elif layout_hash != pair["layout_sha256"] and model_hash == pair["model_sha256"]:
+            state = "layout changed, reference STEP still selected"
+        elif model_hash != pair["model_sha256"]:
+            state = "changed STEP requires comparison with layout"
+        else:
+            state = "matches recorded files"
+        checks[key] = {"status": state, "layout_sha256": layout_hash, "model_sha256": model_hash}
+    return {"board_models": checks, "controller": controller,
+            "mount": catalog["primary_gps"][variant.gps]["mount"]}
+
+
+def apply_stock(items, stock):
+    if stock.tube_wall_mm != Stock.tube_wall_mm:
+        dimensions = f"30x{30 - 2 * stock.tube_wall_mm:g}"
+        for key in ("1310", "1320", "1412"):
+            item = items[key]
+            item.spec = item.spec.replace("30x28", dimensions)
+            item.purchase_note = item.purchase_note.replace("30x28", dimensions)
+            item.unit_cost_usd = None
+            item.suppliers = []
+    if (stock.sleeve_length_mm, stock.sleeve_diameter_mm) != (Stock.sleeve_length_mm, Stock.sleeve_diameter_mm):
+        item = items["1350"]
+        item.spec = f"{stock.sleeve_diameter_mm:g}x30 mm sleeve, {stock.sleeve_length_mm:g} mm long"
+        item.unit_cost_usd = None
+        item.suppliers = []
+        item.purchase_note = "Recheck pack coverage for four custom sleeves."
+
+
+def customize(item: Item, overrides, materials):
+    allowed = {"notes", "unit_cost_usd", "supplier"}
+    if item.sourcing in MATERIALS or item.id in MECHANICAL or item.id == "1350":
+        allowed.update({"material", "finish"})
+    fields(overrides, allowed, item.id)
+    for key in ("material", "finish"):
+        default = materials.get(item.sourcing) if key == "material" else None
+        if key in overrides or default is not None:
+            value = text(overrides.get(key, default), key)
+            if value != getattr(item, key):
+                item.unit_cost_usd = None
+                item.suppliers = []
+                setattr(item, key, value)
+    if "notes" in overrides:
+        item.notes = " ".join(filter(None, [item.notes, text(overrides["notes"], "notes")]))
+    if "supplier" in overrides:
+        if item.included_in:
+            raise ValueError(f"{item.id} is supplied with {item.included_in}")
+        supplier = fields(overrides["supplier"], {"name", "part_number", "url"}, "supplier")
+        if "name" not in supplier or not ("part_number" in supplier or "url" in supplier):
+            raise ValueError("supplier needs a name and a part number or URL")
+        item.suppliers = [Supplier(**{k: text(v, k) for k, v in supplier.items()})]
+        item.unit_cost_usd = None
+    if "unit_cost_usd" in overrides:
+        cost = overrides["unit_cost_usd"]
+        if item.included_in or type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0:
+            raise ValueError(f"{item.id}: invalid unit_cost_usd or included item")
+        item.unit_cost_usd = cost
+
+
+def editable(item):
+    if item.design_ref and item.design_ref.endswith(".json"):
+        return "sketch"
+    if item.id in MECHANICAL:
+        return "mechanical STEP"
+    if item.id in PARAMETRIC:
+        return "stock"
+    return {"3d-print": "STEP", "laser-cut": "STEP", "pcb-assembly": "KiCad",
+            "harness": "harness document"}.get(item.sourcing, "purchased")
+
+
+def harness_section(item, source, destination):
+    """Extract the matching section, including upstream shared ranges like HAR-0004 -> HAR-007."""
+    guide = source.read_text(encoding="utf-8")
+    headings = list(re.finditer(r"^## HAR-(\d+)(?: -> HAR-(\d+))?", guide, re.M))
+    number = int(item.id.split("-")[1])
+    relative = Path(os.path.relpath(source.parent, destination)).as_posix()
+    for i, heading in enumerate(headings):
+        if int(heading[1]) <= number <= int(heading[2] or heading[1]):
+            end = headings[i + 1].start() if i + 1 < len(headings) else len(guide)
+            section = guide[heading.start():end].replace("Assembly-Guides/", f"{relative}/Assembly-Guides/")
+            content = (f"# {item.id} • {item.name}\n\n"
+                       f"[Shared guide and quality checks]({relative}/{source.name})\n\n" + section)
+            (destination / source.name).write_text(content, encoding="utf-8")
+            return
+    raise ValueError(f"{item.id} has no section in {source}")
+
+
+def fork_sources(item, destination):
+    """Make a private source copy without stale production exports or editor state."""
+    source = REPO_ROOT / item.design_ref
+    if item.sourcing == "harness":
+        harness_section(item, source, destination)
+    elif item.sourcing == "pcb-assembly":
+        target = destination / source.name
+        target.mkdir()
+        for path in source.iterdir():
+            if path.name in {"recovered", "EasyEDA_Lib", "EASYEDA_MODELS"}:
+                shutil.copytree(path, target / path.name)
+            elif path.name.endswith("-lib-table") or path.suffix in {
+                ".kicad_sch", ".kicad_pcb", ".kicad_pro", ".kicad_dru"
+            }:
+                shutil.copy2(path, target)
+    elif item.id == "4010":
+        for path in source.glob("4010_*.step"):
+            shutil.copy2(path, destination)
+    else:
+        shutil.copy2(source, destination)
+
+
+def fork(directory, ids):
+    variant = resolve(directory)
+    items = variant.bom.by_id()
+    root = directory / "local"
+    if ids == ["all"]:
+        ids = [key for key, item in items.items()
+               if editable(item) not in {"stock", "purchased"} and not (root / key).exists()
+               and key not in variant.sketches]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate IDs")
+    for key in ids:
+        if key not in items or editable(items[key]) in {"purchased", "stock"}:
+            raise ValueError(f"{key} has no active editable file. See the parts catalog.")
+        if (root / key).exists() or key in variant.sketches:
+            raise ValueError(f"{key} already has local sources")
+    root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=directory) as temp:
+        for key in ids:
+            target = Path(temp) / key
+            target.mkdir()
+            fork_sources(items[key], target)
+        for key in ids:
+            (Path(temp) / key).rename(root / key)
+
+
+def repo_path(path):
+    return str(path.relative_to(REPO_ROOT) if path.is_relative_to(REPO_ROOT) else path)
+
+
+def local_sources(item, directory, steps):
+    """Resolve local files by their canonical names so CAD labels stay stable."""
+    source = REPO_ROOT / item.design_ref
+    target = directory / source.name
+    if item.sourcing == "pcb-assembly":
+        projects = list(target.glob("*.kicad_pro"))
+        if len(projects) != 1 or not all(projects[0].with_suffix(s).is_file()
+                                         for s in (".kicad_sch", ".kicad_pcb")):
+            raise ValueError(f"{target}: missing or ambiguous KiCad project")
+        # A board CAD model is independent of the KiCad project.
+        models = list(BOARD_MODELS.glob(item.id + "_*.step"))
+        if list(directory.glob("*.step")):
+            if len(models) != 1 or list(directory.glob("*.step")) != [directory / models[0].name]:
+                raise ValueError(f"{item.id}: expected a single matching assembly model")
+            steps[models[0]] = directory / models[0].name
+        item.production_bom = None
+    elif item.id == "4010":
+        target = directory
+        for model in source.glob("4010_*.step"):
+            steps[model] = directory / model.name
+    elif editable(item) in {"STEP", "mechanical STEP"}:
+        steps[source] = target
+    if not (target.is_dir() if source.is_dir() else target.is_file()):
+        raise ValueError(f"missing local design {target}")
+    item.design_ref = repo_path(target)
+    if item.id in MECHANICAL:
+        item.notes = (item.notes or "") + " Custom model for fit review. Original supplier fit unconfirmed."
+        item.suppliers = []
+    item.unit_cost_usd = None
+
+
+@dataclass
+class Variant:
+    directory: Path
+    gps: str
+    bom: Bom
+    design: Design
+    plates: dict[str, float]
+    inactive: list[str]
+    beams: dict[str, float]
+    sketches: dict[str, Path]
+
+
+def resolve(directory: Path) -> Variant:
+    raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
+    fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm", "beam_wall_mm"}, "profile")
+    gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
+    bom = load_bom()
+    bom.meta["config"] = directory.name
+    select_gps(bom, gps)
+    items = bom.by_id()
+    stock = Stock(**fields(raw.get("stock", {}), vars(Stock()), "stock"))
+    apply_stock(items, stock)
+    plates = fields(raw.get("plate_thickness_mm", {}), FRAME_PLATES, "plate_thickness_mm")
+    beams = fields(raw.get("beam_wall_mm", {}), FRAME_BEAMS, "beam_wall_mm")
+    sketches = {}
+    for path in sorted((directory / "sketches").glob("*.json")):
+        key = path.stem
+        if key not in FRAME_PLATES and key not in FRAME_BEAMS:
+            raise ValueError(f"{path}: unknown frame part")
+        sketches[key] = path
+        items[key].design_ref = repo_path(path)
+        if key in FRAME_PLATES:
+            plates.setdefault(key, FRAME_PLATES[key])
+        else:
+            beams.setdefault(key, FRAME_BEAMS[key])
+    for key, thickness in {**plates, **beams}.items():
+        if type(thickness) not in (int, float) or not math.isfinite(thickness) or thickness <= 0:
+            raise ValueError(f"{key}: thickness must be a positive finite number")
+        if key in plates:
+            items[key].spec = f"{thickness:g} mm sheet"
+        else:
+            section = "100x30" if key == "1221" else "40x40"
+            items[key].spec = f"{section}x{thickness:g} mm rectangular tube"
+        items[key].unit_cost_usd = None
+    materials = fields(raw.get("materials", {}), MATERIALS, "materials")
+    for kind, value in materials.items():
+        text(value, kind)
+    overrides = fields(raw.get("parts", {}), items, "parts")
+    steps = {}
+    inactive = []
+    local = directory / "local"
+    if local.exists():
+        for path in sorted(local.iterdir()):
+            if path.name.startswith("."):
+                continue
+            item = items.get(path.name)
+            if path.name in {"2331", "2333"} and not item and path.is_dir():
+                inactive.append(path.name)
+                continue
+            if not item or editable(item) in {"purchased", "stock"} or not path.is_dir():
+                raise ValueError(f"{path}: unknown, inactive or purchased design")
+            if path.name in sketches:
+                raise ValueError(f"{path.name}: choose a local STEP or a sketch, not both")
+            local_sources(item, path, steps)
+    for path in steps.values():
+        if not path.is_file():
+            raise ValueError(f"missing STEP {path}")
+    for item in items.values():
+        customize(item, overrides.get(item.id, {}), materials)
+    if items["1310"].material != items["1320"].material:
+        raise ValueError("1310 and 1320 share stock and must have the same material")
+    return Variant(directory, gps, bom, Design(stock, steps), plates, inactive, beams, sketches)
+
+
+def create_sketches(directory, ids):
+    from quiver.frame import extract, save_sketch
+    variant = resolve(directory)
+    items = variant.bom.by_id()
+    choices = FRAME_PLATES | FRAME_BEAMS
+    keys = list(choices) if ids == ["all"] else ids
+    if len(set(keys)) != len(keys):
+        raise ValueError("duplicate sketch IDs")
+    folder = directory / "sketches"
+    for key in keys:
+        if key not in choices or (directory / "local" / key).exists() or key in variant.sketches:
+            raise ValueError(f"{key}: expected a frame part without an existing copy")
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        for key in keys:
+            save_sketch(Path(tmp) / f"{key}.json", extract(key, REPO_ROOT / items[key].design_ref))
+        folder.mkdir(exist_ok=True)
+        for key in keys:
+            (Path(tmp) / f"{key}.json").rename(folder / f"{key}.json")
+
+
+def build_models(variant, output, *, drawings=False):
+    """The review files and assembly must use the same local STEP files."""
+    steps = dict(variant.design.steps)
+    resized = {}
+    if variant.plates or variant.beams:
+        from quiver.frame import export_model, extract, face_drawings
+        from quiver.part_review import resize_plate
+        originals = load_bom().by_id()
+        (output / "models").mkdir()
+        for key, thickness in (variant.plates | variant.beams).items():
+            original = REPO_ROOT / originals[key].design_ref
+            source = steps.get(original, original)
+            target = output / "models" / source.name
+            if key in variant.sketches or key in variant.beams:
+                if key in variant.sketches:
+                    data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
+                else:
+                    data = extract(key, source)
+                export_model(key, data, thickness, target)
+                if drawings and key in variant.beams:
+                    face_drawings(output / "beam-faces", key, data)
+            else:
+                resize_plate(source, thickness, target, anchor_bottom=key == "1111")
+            steps[original] = target
+            resized[key] = (target, thickness)
+    return Design(variant.design.stock, steps), resized
+
+
+def write_changes(variant, output):
+    """Include automatic receiver selection and cleared historical quotes."""
+    base = load_bom().by_id()
+    active = variant.bom.by_id()
+    with (output / "changes.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["id", "field", "master", "profile"])
+        for key, item in base.items():
+            if key not in active:
+                writer.writerow([key, "selected", "yes", "no"])
+                continue
+            original, resolved = asdict(item), asdict(active[key])
+            for field, value in resolved.items():
+                if original[field] != value:
+                    writer.writerow([key, field, original[field], value])
+
+
+def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
+    """Build reports together in a fresh directory, preserving older runs."""
+    name = variant.directory.name
+    parent = OUTPUT / name
+    parent.mkdir(parents=True, exist_ok=True)
+    status = 0
+    with tempfile.TemporaryDirectory(dir=parent) as temp:
+        output = Path(temp) / "review"
+        output.mkdir()
+        (output / "bom.csv").write_text(render_csv(variant.bom, design_fields=True), encoding="utf-8")
+        write_changes(variant, output)
+        design, resized = build_models(variant, output, drawings=parts)
+        pairings = check_pairings(variant)
+        for key, check in pairings["board_models"].items():
+            if "changed" in check["status"]:
+                print(f"Review {key}: {check['status']}")
+        manifest = {
+            "pairings": pairings,
+            "profile": name, "primary_gps": variant.gps, "stock": asdict(variant.design.stock),
+            "plate_thickness_mm": variant.plates,
+            "beam_wall_mm": variant.beams,
+            "sketches": {key: sha256(path.read_bytes()).hexdigest()
+                         for key, path in variant.sketches.items()},
+            "inactive_local_designs": variant.inactive,
+            "models": {
+                str(src.relative_to(REPO_ROOT)): {
+                    "path": str(dst.relative_to(output)) if dst.is_relative_to(output) else repo_path(dst),
+                    "base": "review" if dst.is_relative_to(output) else "repository",
+                    "sha256": sha256(dst.read_bytes()).hexdigest(),
+                } for src, dst in design.steps.items()
+            },
+            "local_files": {
+                str(p.relative_to(variant.directory)): sha256(p.read_bytes()).hexdigest()
+                for p in sorted((variant.directory / "local").rglob("*"))
+                if p.is_file() and p.suffix not in {".kicad_prl", ".lck", ".zip"}
+            },
+            "parts": {i.id: dict(asdict(i), editable=editable(i)) for i in variant.bom.items()},
+        }
+        (output / "design.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if variant.sketches:
+            (output / "sketches").mkdir()
+            for path in variant.sketches.values():
+                shutil.copy2(path, output / "sketches")
+        if parts:
+            from quiver.part_review import generate
+            (output / "geometry").mkdir()
+            generate(output / "geometry", variant.bom, resized=resized)
+        if boards:
+            from quiver.board_review import audit
+            status = audit(cli, output / "boards", variant.bom)
+        if assembly:
+            from quiver.assembly import export
+            with use_design(design):
+                export(output / "assembly.step", primary_gps=variant.gps)
+        # Keep each run with its own inputs and reports. Never mix exports from
+        # a previous configuration with results of a partial run.
+        shutil.copy2(variant.directory / "profile.yaml", output / "profile.yaml")
+        target = parent / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        output.rename(target)
+    return status, target
+
+
+def editor(variant):
+    """Render a self-contained, offline editor. It never writes to the input profile."""
+    if not variant.sketches:
+        raise ValueError("use the sketch command first or open the frame profile")
+    settings = yaml.load((variant.directory / "profile.yaml").read_text(encoding="utf-8"),
+                         Loader=ProfileLoader)
+    thickness = variant.plates | variant.beams
+    items = variant.bom.by_id()
+    parts = {
+        key: {"title": items[key].name, "thickness": thickness[key],
+              "sketch": json.loads(path.read_text(encoding="utf-8"))}
+        for key, path in variant.sketches.items()
+    }
+    data = json.dumps({"parts": parts, "profile": settings, "name": variant.directory.name},
+                      allow_nan=False).replace("<", r"\u003c")
+    template = (REPO_ROOT / "profiles/editor.html.in").read_text(encoding="utf-8")
+    target = OUTPUT / variant.directory.name / "editor.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(template.replace("__PROFILE_DATA__", data), encoding="utf-8")
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for command in ("create", "list", "fork", "sketch", "editor", "build"):
+        sub = commands.add_parser(command)
+        sub.add_argument("name", help="profile folder under profiles/")
+        if command == "create":
+            sub.add_argument("--gps", choices=PRIMARY_GPS_OPTIONS, default=DEFAULT_PRIMARY_GPS)
+        if command in {"fork", "sketch"}:
+            sub.add_argument("ids", nargs="+", help="one or more part IDs, or all")
+        if command == "build":
+            sub.add_argument("--parts", action="store_true", help="check and export DXFs and meshes")
+            sub.add_argument("--boards", action="store_true", help="review four KiCad projects")
+            sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
+            sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for --boards")
+    args = parser.parse_args()
+    try:
+        directory = profile_path(args.name)
+        if args.command == "create":
+            print(create(args.name, args.gps) / "profile.yaml")
+        elif args.command == "editor":
+            print(editor(resolve(directory)))
+        elif args.command == "sketch":
+            create_sketches(directory, args.ids)
+            print(directory / "sketches")
+        elif args.command == "fork":
+            fork(directory, args.ids)
+            print(directory / "local")
+        elif args.command == "list":
+            for item in resolve(directory).bom.items():
+                print(f"{item.id:10} {editable(item):18} {item.name}")
+        else:
+            status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
+                                 assembly=args.assembly, cli=args.cli)
+            print(f"Review files: {target}")
+            return status
+    except (OSError, ValueError, RuntimeError, TypeError, BomError, yaml.YAMLError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

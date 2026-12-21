@@ -51,9 +51,10 @@ def export(output: Path | None = None, primary_gps: str = DEFAULT_PRIMARY_GPS) -
             "Export parts from Fusion 360 and place them in the "
             "appropriate steps/ directories."
         )
-    EXPORT_DIR.mkdir(exist_ok=True)
     out = output or EXPORT_DIR / "quiver_assembly.step"
-    export_step(assembly, str(out))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not export_step(assembly, str(out)):
+        raise RuntimeError(f"STEP export failed: {out}")
     return out
 
 

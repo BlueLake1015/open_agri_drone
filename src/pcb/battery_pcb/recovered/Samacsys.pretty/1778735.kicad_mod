@@ -1,0 +1,301 @@
+(footprint "1778735"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "1778735")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 12.8 -2.95 0)
+		(layer "F.SilkS")
+		(uuid "8ae75c53-49cb-4351-9a03-306acf2b31ce")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "1778735"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "ad128a39-2cdd-42d2-9c16-7b6dcea7238c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1778735/pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac982cce-9395-428c-8543-9422539b9ac3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "PCB header, nominal cross section: 0.5 mm?, color: white, nominal current: 6 A, rated voltage (III/2): 160 V, contact surface: Tin, type of contact: Male connector, Number of potentials: 6, Number of rows: 1, Number of positions per row: 6, number of connections: 6, product range: PTSM 0,5/..-HV-SMD WH, pitch: 2.5 mm, mounting: SMD soldering, pin layout: Linear pad geometry, solder pin [P]: 2 mm, Stecksystem: COMBICON COMPACT PTSM, Locking: without, type of packaging: 44 mm wide tape, Article with anti-rota"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d1a45d18-e753-4fb6-be64-1819a4bd9890")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "7.65"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2b77d1fb-e68c-426b-a542-a8fd1be211d8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "651-1778735"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "27aec06c-7a87-45f4-8334-917fc903d4c4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1778735?qs=o1waKiAPAqcXgH7sF%252BQdVA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f1cc5bbc-f155-452b-9e84-95c1c5e6d64c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Phoenix Contact"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "387f21b7-00ab-4028-86a2-44bd379923ba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "1778735"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "97763beb-0541-4266-a921-edfade3004d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -8.1 1)
+		(end -8.1 1.05)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "0e2b9d39-3661-44a6-afe2-27334ee2d249")
+	)
+	(fp_line
+		(start -11.45 -6.3)
+		(end 11.45 -6.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "722a396d-69a0-45fb-8439-3fd6461386b9")
+	)
+	(fp_line
+		(start -11.45 3)
+		(end -11.45 -6.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "69acf5a8-4fa0-41dc-ba82-935254a5b69c")
+	)
+	(fp_line
+		(start 11.45 -6.3)
+		(end 11.45 3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "338532b3-c8bf-4456-83d1-3532c8ad4148")
+	)
+	(fp_line
+		(start 11.45 3)
+		(end -11.45 3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a86fc8f9-78f1-41d2-b214-1cc4d7181305")
+	)
+	(fp_line
+		(start -10.3 -5.2)
+		(end 10.3 -5.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "44bda0bf-b280-467c-bafa-7966fc7d5d9a")
+	)
+	(fp_line
+		(start -10.3 -0.2)
+		(end -10.3 -5.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1d64e9ad-e1f4-44d2-940a-8e807c6a92cd")
+	)
+	(fp_line
+		(start 10.3 -5.2)
+		(end 10.3 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "26219929-9e45-4d36-8a8a-14d8ed77abb2")
+	)
+	(fp_line
+		(start 10.3 -0.2)
+		(end -10.3 -0.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9c9e7ace-9a89-424f-a968-178f8d48cae5")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "c2e0a16e-ef22-40af-a82b-ca42fd189e0d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "" smd rect
+		(at -9.55 -2.7)
+		(size 2.2 5.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(zone_connect 0)
+		(uuid "9ca60d00-569e-496b-aa94-d6c5966982f5")
+	)
+	(pad "" np_thru_hole circle
+		(at -7.65 -0.6)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(zone_connect 0)
+		(uuid "eaecd7f1-d7d0-4707-8e5f-72bf414e4cee")
+	)
+	(pad "" np_thru_hole circle
+		(at 7.65 -0.6)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(zone_connect 0)
+		(uuid "7138ba2b-5946-4f9b-ae09-ffd82784e7fa")
+	)
+	(pad "" smd rect
+		(at 9.55 -2.7)
+		(size 2.2 5.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(zone_connect 0)
+		(uuid "d1c04919-8037-4884-b4b8-941172f04477")
+	)
+	(pad "1" smd rect
+		(at -6.25 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ce1be001-d65c-4775-8ca0-2a769f1e10dc")
+	)
+	(pad "2" smd rect
+		(at -3.75 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8d0e4265-5d57-4113-ac54-7d01552ca38f")
+	)
+	(pad "3" smd rect
+		(at -1.25 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ea7c0c21-42b6-44d6-9dcf-56c496d94859")
+	)
+	(pad "4" smd rect
+		(at 1.25 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "51a97fd6-a4ee-4786-ba56-00f08c916e06")
+	)
+	(pad "5" smd rect
+		(at 3.75 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fbbaa57e-70d9-4200-9e9d-bead5202e803")
+	)
+	(pad "6" smd rect
+		(at 6.25 0)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "da751b5c-2d05-4bb0-afb3-1c02d289da7c")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/1778735.stp"
+		(offset
+			(xyz -8.350000256 0.2 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

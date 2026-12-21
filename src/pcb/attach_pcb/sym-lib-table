@@ -1,3 +1,5 @@
 (sym_lib_table
   (lib (name "EasyEDA_Lib")(type "EasyEDA (JLCEDA) Pro")(uri "${KIPRJMOD}/EasyEDA_Lib/EasyEDA_Lib.elibz")(options "")(descr ""))
+  (lib (name "Molex 2077601281")(type "KiCad")(uri "${KIPRJMOD}/recovered/Molex 2077601281.kicad_sym")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+  (lib (name "Snapeda")(type "KiCad")(uri "${KIPRJMOD}/recovered/Snapeda.kicad_sym")(options "")(descr "Recovered project cache. Verify against original vendor data."))
 )

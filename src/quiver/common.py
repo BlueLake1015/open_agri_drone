@@ -8,6 +8,8 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
 from OCP.TopAbs import TopAbs_ShapeEnum
 from OCP.TopoDS import TopoDS_Iterator, TopoDS_Shape
 
+from quiver.design import current
+
 logger = logging.getLogger(__name__)
 
 # Material colors for visualization
@@ -107,8 +109,12 @@ def load_step(
     steps_path = subassembly_dir / STEPS_DIR
     if vendor:
         steps_path = steps_path / VENDOR_DIR
-    step_path = steps_path / filename
+    canonical = steps_path / filename
+    design = current.get()
+    step_path = design.steps.get(canonical, canonical) if design else canonical
     if not step_path.exists():
+        if design:
+            raise FileNotFoundError(step_path)
         logger.warning("STEP file missing, part skipped: %s", step_path)
         return None
     raw = import_step(str(step_path))
@@ -120,7 +126,7 @@ def load_step(
     # with the canonical BOM-numbered filename (e.g. "1101-UpperPlate" inside
     # 1111_upper_plate.step). Filenames are the BOM convention, so they win:
     # the BOM cross-check tests and the docs 3D viewer rely on these labels.
-    part.label = step_path.stem
+    part.label = canonical.stem
     return part
 
 

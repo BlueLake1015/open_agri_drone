@@ -11,8 +11,19 @@ KiCad projects for the Quiver's distributed PCB architecture.
 | `fc_pcb/` | 3330 | `Quiver_PT3_FC_PCB` | Flight Controller PCB — Pix32 V6 adapter board |
 | `attach_pcb/` | 3331 | `QuiverAttachPCB` (V1.4) | Attachment Interface PCB (x3) |
 
-Production gerbers live in each project's `production/` folder. Design
-history, update notes, and superseded board revisions remain with the
+The `production/` folders preserve upstream files. **Main, battery and carrier
+Gerbers predate the local edits.** Keep the editable design and
+historical fabrication files distinct. The [verification record](../../verification/README.md)
+covers the corrected sources and remaining warnings.
+
+Each project's `recovered/` directory holds native KiCad libraries reconstructed
+from its own embedded definitions. Keep them project-local. The
+[provenance table](../../verification/recovered.csv) identifies the source
+sheet or reference for each entry. Vendor origins, 3D assets and differences
+between footprints bearing the same name still require independent review.
+Avoid bulk updates from these libraries.
+
+Design history, update notes, and superseded board revisions remain with the
 bounty tasks under
 [`task-grant-bounty/pt3/electronics/`](../../task-grant-bounty/pt3/electronics/).
 

@@ -1,0 +1,8 @@
+board,reference,value,footprint,description
+ladder,J1,PROBES,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,1x5 straight male pin header 2.54 mm pitch
+ladder,R1,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1 kOhm 1% axial through-hole resistor DIN0207 0.25 W
+ladder,R2,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1 kOhm 1% axial through-hole resistor DIN0207 0.25 W
+ladder,R3,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1 kOhm 1% axial through-hole resistor DIN0207 0.25 W
+ladder,R4,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1 kOhm 1% axial through-hole resistor DIN0207 0.25 W
+position,J1,PROBES,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1x3 straight male pin header 2.54 mm pitch
+position,RV1,10k,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,Bourns 3296W-1-103LF 10 kOhm trimmer 10%

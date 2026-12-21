@@ -1,4 +1,15 @@
-# Project Quiver
+# Quiver PT3 engineering workspace
+
+**[Start here](START_HERE.md)** · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
+
+This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
+is archived separately. The four board projects pass local KiCad error
+checks with 43 warnings. See the [interactive frame editor](profiles/frame/README.md). The [mechanical review files](src/manufacturing/README.md)
+include a candidate repair for the enclosure cap. Upstream Gerbers predate
+local main, battery and carrier artwork edits. This snapshot has no physical
+validation. The specifications below describe Arrow's design.
+
+## Upstream project
 
 ![Project Quiver PT3](docs/images/quiver_wide-angle.jpg)
 
@@ -37,8 +48,8 @@ project-quiver/
 ├── src/
 │   ├── quiver/              # CAD assembly — build123d Python package
 │   ├── pcb/                 # KiCad PCB designs (4 custom boards)
-│   ├── printing/            # 3D print profiles and settings
-│   └── manufacturing/       # DXFs and cut sheets for CNC/laser
+│   ├── printing/            # Print geometry review notes
+│   └── manufacturing/       # DXF workflow and stock allocation
 ├── flight-test/             # Historical flight test logs
 └── task-grant-bounty/       # Bounty and grant task specifications
 ```

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiver PT3 · Frame editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#152940;font:15px/1.45 system-ui,sans-serif}
+header{background:#10263b;color:white;display:flex;align-items:center;gap:14px;padding:18px 4vw}
+header strong{letter-spacing:.14em}header span{color:#bdcedb}header small{margin-left:auto;color:#9be0d9}
+main{width:min(1360px,93%);margin:16px auto}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.03em;margin:0 0 18px}
+h2{font-size:17px;margin:0 0 12px}section{display:grid;grid-template-columns:1fr 306px;border:1px solid #d5dfe6;background:white;border-radius:12px;overflow:hidden}
+article{min-width:0;background-color:#f8fbfd;background-image:radial-gradient(#bacfdf 1px,transparent 1px);background-size:18px 18px;display:flex;flex-direction:column}
+nav,footer{display:flex;gap:10px;padding:11px 16px;flex-wrap:wrap;align-items:center}footer{font:13px monospace;color:#435d75;justify-content:space-between}
+aside{padding:16px;border-left:1px solid #d5dfe6}
+label{display:block;color:#40546b;font-size:13px;font-weight:600;margin-bottom:12px}
+input,select,button{padding:10px 12px;border:1px solid #bdcdd8;border-radius:6px;color:inherit;background:white;font:inherit;max-width:100%}
+select,button{cursor:pointer}input,aside select{margin-top:5px;width:100%;font-size:15px}button:hover{border-color:#008b88}button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:#08776e;border-color:#08776e;font-weight:600}
+svg{display:block;width:100%;height:clamp(330px,54vh,625px);flex:none}
+circle{fill:white;stroke:#1b5965;stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer}
+circle.selected,circle:hover{fill:#fc9454;stroke:#9b3b0f;stroke-width:2.5}
+hr{margin:14px 0;border:0;border-top:1px solid #dce5eb}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+p{font-size:14px;color:#475f72;max-width:94ch}code{color:#085d5d}#notice{color:#994818;font-size:13px}#part{flex:1}aside button{font-size:14px}
+@media(max-width:780px){section{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #d5dfe6}header{font-size:13px}svg{height:42vh}}
+</style>
+<header><strong>QUIVER PT3</strong><span>Mechanical design</span><small>OFFLINE • mm</small></header>
+<main><h1>Frame editor</h1>
+<section><article>
+<nav><select id="part" aria-label="Part"></select><select id="side" aria-label="Face"></select></nav>
+<svg viewBox="0 0 500 500" aria-label="Selected frame face" role="img"><g transform="scale(1,-1)" id="view"></g></svg>
+<footer><span id="counts"></span><span id="span"></span></footer>
+</article><aside>
+<h2>Part settings</h2>
+<label>Thickness (mm)<input type="number" step="any" min="0.001" id="wall"></label>
+<button id="profile">Download profile</button><hr>
+<h2>Circular holes</h2>
+<label>Choose a hole<select id="hole"></select></label>
+<div class="pair"><label><span id="axis1"></span><input id="u" type="number" step="any"></label>
+<label><span id="axis2"></span><input id="v" type="number" step="any"></label></div>
+<label>Diameter (mm)<input id="diameter" type="number" min="0.001" step="any"></label>
+<div class="actions"><button id="apply">Apply</button><button id="undo">Undo</button></div><hr>
+<button class="primary" id="save">Download sketch</button>
+<p id="notice" role="status"></p></aside></section>
+<p id="guide"></p>
+<p>Select a circle on the drawing or choose it in the list. Apply edits before changing faces.
+Download each edited part separately. The profile stores thicknesses for all parts. Save the downloads
+in the indicated folders, then rebuild to check the geometry. The preview does not validate strength or fit.</p>
+</main>
+<script type="application/json" id="data">__PROFILE_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {parts,profile,name}=JSON.parse($("data").textContent);
+const part=$("part"), side=$("side"), hole=$("hole"), fields=[$("u"),$("v"),$("diameter")];
+const face=()=>parts[part.value].sketch[side.value];
+const historyByPart={}, dirty=new Set();
+const historyFor=()=>historyByPart[part.value]??=[];
+const notice=()=>$("notice").textContent=dirty.size?"Edited files · "+[...dirty].join(", "):"";
+function section(){return part.value.startsWith("11")?"plate_thickness_mm":"beam_wall_mm"}
+function file(){return part.value+".json"}
+function options(select,values){select.replaceChildren(...values.map(([k,label])=>new Option(label,k)))}
+function path(segments){
+  const remaining=segments.slice(), start=remaining[0][0]; let a=start, result="M"+a;
+  const near=([x,y])=>Math.hypot(a[0]-x,a[1]-y)<1e-6;
+  while(remaining.length){
+    const i=remaining.findIndex(s=>near(s[0])||near(s.at(-1)));
+    if(i<0)throw Error("Disconnected outline");
+    let [s]=remaining.splice(i,1);
+    if(!near(s[0]))s=s.slice().reverse();
+    const b=s.at(-1);
+    if(s.length===2)result+="L"+b;
+    else {
+      const m=s[1], dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+      const cross=(m[0]-a[0])*(b[1]-a[1])-(m[1]-a[1])*(b[0]-a[0]);
+      const r=dist(a,m)*dist(m,b)*dist(b,a)/(2*Math.abs(cross));
+      const large=(a[0]-m[0])*(b[0]-m[0])+(a[1]-m[1])*(b[1]-m[1])>0;
+      result+="A"+r+","+r+" 0 "+Number(large)+" "+Number(cross>0)+" "+b;
+    }
+    a=b;
+  }
+  return result+"Z";
+}
+function draw(){
+  const f=face(), ns="http://www.w3.org/2000/svg", view=$("view");
+  const plate=document.createElementNS(ns,"path");
+  plate.setAttribute("d",[f.outline,...f.cutouts].map(path).join(" "));
+  plate.setAttribute("fill-rule","evenodd");plate.setAttribute("fill","#c7e5e4");
+  plate.setAttribute("stroke","#175465");plate.setAttribute("stroke-width","1.5");
+  plate.setAttribute("vector-effect","non-scaling-stroke");view.replaceChildren(plate);
+  const {x,y,width,height}=plate.getBBox(), pad=Math.max(width,height)*.06;
+  view.parentNode.setAttribute("viewBox",[x-pad,-y-height-pad,width+pad*2,height+pad*2].join(" "));
+  $("span").textContent=width.toFixed(2)+" × "+height.toFixed(2)+" mm";
+  $("counts").textContent=f.holes.length+" holes · "+f.cutouts.length+" cutouts";
+  f.holes.forEach(([x,y,d],i)=>{
+    const circle=document.createElementNS(ns,"circle");
+    circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",d/2);
+    circle.classList.toggle("selected",i===hole.selectedIndex);
+    circle.onclick=()=>{hole.selectedIndex=i;selectHole()};
+    view.append(circle);
+  });
+  $("undo").disabled=!historyFor().length;notice();
+}
+function selectHole(){
+  const values=face().holes[hole.selectedIndex];
+  fields.forEach((f,i)=>{f.disabled=!values;f.value=values?values[i]:""});
+  $("apply").disabled=!values;draw();
+}
+function showFace(index=0){
+  const f=face(), axes=side.value.endsWith("X")?"YZ":"XY";
+  $("axis1").textContent=axes[0]+" (mm)";$("axis2").textContent=axes[1]+" (mm)";
+  options(hole,f.holes.length?f.holes.map((h,i)=>[i,"Hole "+(i+1)+"  ·  Ø "+h[2]]):[[-1,"No circular holes"]]);
+  hole.disabled=!f.holes.length;hole.selectedIndex=index;selectHole();
+}
+function showPart(){
+  const current=parts[part.value];
+  options(side,Object.keys(current.sketch).map(s=>[s,"Face "+s]));
+  $("wall").value=profile[section()]?.[part.value]??current.thickness;
+  $("save").textContent="Download "+file();showFace();
+}
+$("apply").onclick=()=>{
+ const values=fields.map(f=>f.valueAsNumber), index=hole.selectedIndex;
+ if(!values.every(Number.isFinite)||values[2]<=0){$("notice").textContent="Enter finite coordinates and a positive diameter.";return}
+ historyFor().push([side.value,index,face().holes[index]]);
+ face().holes[index]=values;dirty.add(file());showFace(index);
+};
+$("undo").onclick=()=>{
+ const [key,index,old]=historyFor().pop();side.value=key;face().holes[index]=old;
+ if(!historyFor().length)dirty.delete(file());showFace(index);
+};
+function download(filename,data){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/octet-stream"}));
+ a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$("wall").onchange=()=>{
+ const n=$("wall").valueAsNumber;
+ if(!Number.isFinite(n)||n<=0){
+   $("wall").value=profile[section()]?.[part.value]??parts[part.value].thickness;
+   $("notice").textContent="Invalid thickness. Previous value restored.";return
+ }
+ (profile[section()]??={})[part.value]=n;dirty.add("profile.yaml");notice();
+};
+$("save").onclick=()=>download(file(),parts[part.value].sketch);
+$("profile").onclick=()=>download("profile.yaml",profile);
+part.onchange=showPart;side.onchange=()=>showFace();hole.onchange=selectHole;
+options(part,Object.entries(parts).map(([id,p])=>[id,id+"  ·  "+p.title]));
+$("guide").textContent="Profile folder  profiles/"+name+"/   •   Sketch folder  profiles/"+name+"/sketches/";
+showPart();
+</script></html>

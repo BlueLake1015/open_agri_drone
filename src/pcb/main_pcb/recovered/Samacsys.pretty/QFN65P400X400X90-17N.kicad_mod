@@ -1,0 +1,347 @@
+(footprint "QFN65P400X400X90-17N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "QFN16")
+	(tags "Integrated Circuit")
+	(property "Reference" "REF**"
+		(at 0 3.8 0)
+		(layer "F.SilkS")
+		(uuid "dee2eff6-078f-4674-8fcc-281986da1d7a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "QFN65P400X400X90-17N"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3a60159e-6e6d-47f9-9fdc-00871ba69543")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=showdoc&DocId=Data+Sheet%7FTSYS01%7FA%7Fpdf%7FEnglish%7FENG_DS_TSYS01_A.pdf%7FG-NICO-018"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d63a9c50-a2a9-4fc8-b5e4-f984457658f7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Temp Sensor Digital Serial (4-Wire, SPI, I2C) 16-Pin QFN EP - Bulk"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "14445ad7-5837-48ef-a642-9849c21a1fbd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "0.9"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aa68d61f-b2dd-4eb8-b5fa-b3555f74bd32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "824-TSYS01"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "52bf03db-bcd6-4f44-abb5-eef057600edb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Measurement-Specialties/TSYS01?qs=X3dlXJsz9DAvF3tElFUMhA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cfa83002-52f5-4525-86cd-a9ee3d83b8bb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "TE Connectivity"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "16c8aa27-e50b-40f5-9fe3-1c542dff6f79")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "TSYS01"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b81aa7fc-1dda-4a90-988c-abf3516e39d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -2.3745 -1.95)
+		(end -2.3745 -1.7875)
+		(stroke
+			(width 0.325)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2add2627-f8b0-450b-b928-352bcd9f3583")
+	)
+	(fp_line
+		(start -2.625 -2.625)
+		(end 2.625 -2.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1f2306a9-e21b-4313-b170-e5a3d1970aa2")
+	)
+	(fp_line
+		(start -2.625 2.625)
+		(end -2.625 -2.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b8718ed5-068c-4f58-9d80-f669ee710176")
+	)
+	(fp_line
+		(start 2.625 -2.625)
+		(end 2.625 2.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0713179c-47d2-4800-9982-0ef6bebbd51b")
+	)
+	(fp_line
+		(start 2.625 2.625)
+		(end -2.625 2.625)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0a371d2d-a308-469f-9ebb-a76892ac101d")
+	)
+	(fp_line
+		(start -2 -2)
+		(end 2 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "30898caa-640b-48b3-b56c-728fa3d8971b")
+	)
+	(fp_line
+		(start -2 -1.35)
+		(end -1.35 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "283cdbbe-953f-4b9c-a1c1-b5efc93c3032")
+	)
+	(fp_line
+		(start -2 2)
+		(end -2 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "163b05e4-748e-417f-9e2a-d4dcc7b6b644")
+	)
+	(fp_line
+		(start 2 -2)
+		(end 2 2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6cadb2be-277f-41c3-afca-68b25faab8d9")
+	)
+	(fp_line
+		(start 2 2)
+		(end -2 2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ee85db59-4d8b-4961-aa67-719da0cdd00e")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f2617782-9413-44ce-8e06-8df5881832ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.95 -0.975 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6cfff1a2-5068-40f3-ba56-c8158773705e")
+	)
+	(pad "2" smd rect
+		(at -1.95 -0.325 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2b2fbd15-86a1-4d83-8b50-41a53f024824")
+	)
+	(pad "3" smd rect
+		(at -1.95 0.325 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ecd8aa3e-3744-4387-a306-b6e4efb0241d")
+	)
+	(pad "4" smd rect
+		(at -1.95 0.975 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f5b31e7e-e95e-4e8e-a138-946c0e17732b")
+	)
+	(pad "5" smd rect
+		(at -0.975 1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8f023764-82e2-4ea2-b8b4-e8c6d89d1d8c")
+	)
+	(pad "6" smd rect
+		(at -0.325 1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0f5fbfab-b047-4f76-ac8c-0d2dacdbff32")
+	)
+	(pad "7" smd rect
+		(at 0.325 1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "dd2e4c88-d60d-49aa-8bf2-8f43d24a4fd6")
+	)
+	(pad "8" smd rect
+		(at 0.975 1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8c7f294b-7df9-42d8-b5cd-c8c518d38407")
+	)
+	(pad "9" smd rect
+		(at 1.95 0.975 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "21e3434a-ab58-4e67-bd23-c034824358b4")
+	)
+	(pad "10" smd rect
+		(at 1.95 0.325 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "362f94e5-a5eb-4453-b822-0119f14b4d2d")
+	)
+	(pad "11" smd rect
+		(at 1.95 -0.325 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6531e106-1149-4cc5-b6ff-1c0e24a46b6e")
+	)
+	(pad "12" smd rect
+		(at 1.95 -0.975 90)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e21f50fe-0335-4937-8e88-7e5468f00be2")
+	)
+	(pad "13" smd rect
+		(at 0.975 -1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "83105c60-6888-438a-9e1b-86e57fdc337b")
+	)
+	(pad "14" smd rect
+		(at 0.325 -1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0aeb3c8d-f182-4c9a-92a8-aab3faec26a6")
+	)
+	(pad "15" smd rect
+		(at -0.325 -1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9b2e3bd2-4fa6-4aad-8b70-bc1ef4f190b8")
+	)
+	(pad "16" smd rect
+		(at -0.975 -1.95)
+		(size 0.35 0.85)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "161fd5c8-99e5-419c-9331-ee1a2c87d84c")
+	)
+	(pad "17" smd rect
+		(at 0 0)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2361526a-83e3-4bf5-96c2-6d26dbef8079")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/TSYS01.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

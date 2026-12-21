@@ -1,0 +1,4 @@
+(sym_lib_table
+  (lib (name "Samacsys_kicad_sym")(type "KiCad")(uri "${KIPRJMOD}/recovered/Samacsys_kicad_sym.kicad_sym")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+  (lib (name "Snapeda_kicad_sym")(type "KiCad")(uri "${KIPRJMOD}/recovered/Snapeda_kicad_sym.kicad_sym")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+)

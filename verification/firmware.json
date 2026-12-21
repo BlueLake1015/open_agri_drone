@@ -1,0 +1,24 @@
+{
+  "quiver_artifact_commit": "793bd9dc6123c6d7a1cd2a9a6fe6028d48b32427",
+  "source_repository": "https://github.com/ArduPilot/ardupilot",
+  "reported_revision": "20622a390035d439268cb40583b8fb62c033ed50",
+  "target": "Pixhawk6C",
+  "image_size": 1644188,
+  "image_sha256": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff",
+  "reproduced_from_source": false,
+  "controller_bom_id": "3332",
+  "controller": "Holybro Pix32 v6",
+  "target_reference": "https://docs.holybro.com/autopilot/pix32-v6/supported-firmware",
+  "board_id": 56,
+  "version_string": "ArduCopter V4.8.0-dev (20622a39)",
+  "files": {
+    "arducopter-pixhawk6c.abin": "267ba645e503ac6dc2c61f8c35099e0cb0f63d71cbbf5b3551d24a8e24eac0cf",
+    "arducopter-pixhawk6c.apj": "59d6e7abfdb9498f9df5f9895273d711add6ff507f779ba2848195fd84484e7e",
+    "parameters/params-ethernet.param": "135e91bab1f7c8fa66489d85c8925e0dfa460928987e9769d3d5a75a2eef8612",
+    "parameters/params-object-avoidance.param": "37f28c9457d1913c998f95e5f06f047e39890f27bc4857b295c29bfb5d99d60f",
+    "parameters/params-remoteid.param": "4db04c33e20b1471a1d75f06848ffc15f7a1d961405e2e898a6296b9d3aaed32",
+    "parameters/standard-params.param": "5bfc8e7ebe48ffbfa44ae34ec32bfc91cdfdfdf98f51e640cd4d38c1f62a052b",
+    "scripts/relay_delayed_close.lua": "edcaf0261290266c83109c56f15a501455dfa29075dd98e210f99c68c867312d",
+    "tattu-bridge/tattu_bridge.py": "addb4316a66058b651ed9688e2ec164db9706d115ec937e613bf0e3772e93fd5"
+  }
+}

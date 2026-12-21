@@ -1,0 +1,280 @@
+(footprint "HDRV2W110P0X254_1X2_508X254X854P"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "61300211121")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 5.37 0 0)
+		(layer "F.SilkS")
+		(uuid "8de6d4ca-3daa-4924-bf91-9f4785255530")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "HDRV2W110P0X254_1X2_508X254X854P"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "0e40a646-1549-4050-ad9b-732c54c0e3fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://componentsearchengine.com/Datasheets/2/61300211121.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e79c93f2-1769-45b2-a24f-a6ce16651326")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "WURTH ELEKTRONIK - 61300211121 - HEADER, 2.54MM, PIN, THT, VERTICAL, 2WAY"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e5280e1f-5313-42be-a0ad-d063f0e3f01a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "8.54"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "11b8e430-d71f-4fea-aa21-13cbf1792b36")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "710-61300211121"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5b456891-5ebd-404b-84eb-acc367577a78")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Wurth-Elektronik/61300211121?qs=t4813l51qx%252B1A5GYDQxPlw%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8b4cc9bc-a97d-4cd6-987f-9bfc46082cfe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Wurth Elektronik"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5b2c4ddb-689b-4b0b-a942-7868e9b04307")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "61300211121"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a8e3a437-d26e-43e6-974a-f5106b957540")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.345 0)
+		(end -1.345 1.345)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "05b80f6d-40aa-49f6-a17f-55728f9119bc")
+	)
+	(fp_line
+		(start -1.345 1.345)
+		(end 3.885 1.345)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "50e26dbb-bd30-468c-8b4d-acc4d1de85d2")
+	)
+	(fp_line
+		(start 3.885 -1.345)
+		(end 0 -1.345)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d3cfa58c-fdac-4189-bc73-fa135ee93892")
+	)
+	(fp_line
+		(start 3.885 1.345)
+		(end 3.885 -1.345)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "02d68cfe-7228-4694-8ccf-1d86768cb7d0")
+	)
+	(fp_line
+		(start -1.595 -1.595)
+		(end 4.135 -1.595)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "10bc5515-dcc0-4193-8efb-3d1f4b88f891")
+	)
+	(fp_line
+		(start -1.595 1.595)
+		(end -1.595 -1.595)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4d20d2b8-131c-4a0e-914b-93b577cdb4d6")
+	)
+	(fp_line
+		(start 4.135 -1.595)
+		(end 4.135 1.595)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "18739531-681a-4d41-87fb-4a742f485267")
+	)
+	(fp_line
+		(start 4.135 1.595)
+		(end -1.595 1.595)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "82ac711d-e53c-44a2-9106-b7fd2fe6dad6")
+	)
+	(fp_line
+		(start -1.345 -1.345)
+		(end 3.885 -1.345)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8c236e87-f21f-40e4-8e6e-28514560c870")
+	)
+	(fp_line
+		(start -1.345 1.345)
+		(end -1.345 -1.345)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1cb92348-de55-4d51-8244-2f7143f76f8a")
+	)
+	(fp_line
+		(start 3.885 -1.345)
+		(end 3.885 1.345)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bc1ae059-a9b7-4c35-b841-7dd448904f5b")
+	)
+	(fp_line
+		(start 3.885 1.345)
+		(end -1.345 1.345)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a78154cf-f445-4d6c-9ad0-fdefed889e59")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d3f5d297-945c-42cb-9d3f-ff83d05676be")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.95 1.95)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d1867527-46a7-4b6a-9682-2b280db35147")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.95 1.95)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fb01f613-a771-49a7-9aa0-070ac40c4fdf")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/61300211121.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

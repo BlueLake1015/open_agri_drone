@@ -1,0 +1,298 @@
+(footprint "1812L010DR"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "1812L")
+	(tags "Resettable Fuse")
+	(property "Reference" "REF**"
+		(at -0.070711 3.181981 0)
+		(layer "F.SilkS")
+		(uuid "2f91b79e-1d26-4483-8afc-173e4d882f10")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "1812L010DR"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "e778a346-0efe-4dc3-a85b-0d92b0328d32")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1fdf5ee3-80f5-4c71-9b1c-9047fb3ac42d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Resettable Fuses - PPTC PTC 24V POLY 1812 HALOGEN-FREE 1.10A"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "100c4040-7f32-4e43-b3e0-2b4acfa44190")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "1.25"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a4636a7c-b1ec-48bb-a23e-a9d51adf8db2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "576-1812L110/24DR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e2d0f189-45c2-4daa-9492-437cef7c514a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L110-24DR?qs=fp%2Fo%2FcJ74olDQ9douCTKCA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45dc81e5-52e8-469e-ab2c-12218f0f64ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "879b0f98-8c7e-4c39-9ab3-41c53f1f8828")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "1812L110/24DR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "12f5ac0d-7a6b-49dd-bcf8-3c3af4b84f73")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -4 -0.1)
+		(end -4 -0.1)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8106f9b7-8479-49d5-8240-ea2b57d8b439")
+	)
+	(fp_line
+		(start -4 0.1)
+		(end -4 0.1)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "efebdf05-2961-4924-b0f2-e1bd0d3b59a2")
+	)
+	(fp_line
+		(start -1.5 -1.62)
+		(end 1.5 -1.62)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c3cfd8c4-65fd-4013-9ce6-53af832d5ab4")
+	)
+	(fp_line
+		(start -1.5 1.62)
+		(end 1.5 1.62)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "67b21ed5-9d29-4bca-84a2-c94f3efd597b")
+	)
+	(fp_arc
+		(start -4 -0.1)
+		(mid -3.899998 0)
+		(end -4 0.1)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "517c7254-5503-42a8-b9c6-44acc591fcf2")
+	)
+	(fp_arc
+		(start -4 0.1)
+		(mid -4.1 0)
+		(end -4 -0.1)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2a1ac4b7-8cc4-438d-abff-c7ffd1dc1737")
+	)
+	(fp_line
+		(start -4.505 -2.62)
+		(end 4.505 -2.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "82ba0666-881f-42b7-ab7b-d7af9af59439")
+	)
+	(fp_line
+		(start -4.505 2.62)
+		(end -4.505 -2.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "39eacce9-9848-4786-9f14-4b9b6143e190")
+	)
+	(fp_line
+		(start 4.505 -2.62)
+		(end 4.505 2.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ca862eaa-0c23-46a0-9ad3-a423cd2fe794")
+	)
+	(fp_line
+		(start 4.505 2.62)
+		(end -4.505 2.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a723cf3b-df37-416e-86fc-69c6db38ddd2")
+	)
+	(fp_line
+		(start -2.275 -1.62)
+		(end 2.275 -1.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b1b9f533-bf03-45d9-80c0-d6c210bdc5d1")
+	)
+	(fp_line
+		(start -2.275 1.62)
+		(end -2.275 -1.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c6ced76c-db90-485d-95a4-efac150753d7")
+	)
+	(fp_line
+		(start 2.275 -1.62)
+		(end 2.275 1.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9bb72882-5abd-442c-a249-7a34aa8bdc14")
+	)
+	(fp_line
+		(start 2.275 1.62)
+		(end -2.275 1.62)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "813c65df-b131-4d79-9375-c7f52c73eed9")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "76299717-5d58-47c1-8665-c9749c66b664")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.615 0)
+		(size 1.78 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9147b0b6-f920-46ae-8384-5b852b7536ba")
+	)
+	(pad "2" smd rect
+		(at 2.615 0)
+		(size 1.78 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ac78472a-45c9-42a6-8c78-2cafb685222e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/1812L110_24DR.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

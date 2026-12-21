@@ -1,0 +1,266 @@
+(footprint "SOD3716X135N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "sod-123-ren1")
+	(tags "Zener Diode")
+	(property "Reference" "REF**"
+		(at 3.7 0 180)
+		(layer "F.SilkS")
+		(uuid "e7e39a19-1c2c-4435-b709-268746b1f3a6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SOD3716X135N"
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b9c643fd-bc4e-4198-b283-dc063c26a7c5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/85774/mmsz5225.pdf"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ee5b9923-865d-4446-a6eb-0e753b0656cd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Zener Diodes 12 Volt 0.5 Watt 5%"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b91d7bea-f706-4205-9b57-4d7fe3f1dcd5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "1.35"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "98d2af11-1bf4-4006-aea1-163928212dac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "78-MMSZ5242B-E3-08"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7eacd8a-4455-4255-a136-24d485a9899e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Vishay-Semiconductors/MMSZ5242B-E3-08?qs=S660mHfF5o2owmqrKkpQng%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac80e5d3-6ef0-499f-90c2-0b49a847f8c0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Vishay"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1867cb5d-8a7c-486a-9371-b051270ea56b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "MMSZ5242B-E3-08"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3029ef90-168d-4441-a9bf-34ebd7a82c8d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.275 -0.775)
+		(end 1.35 -0.775)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cf4b8dc7-8a78-45d9-9b6d-5ca9530afa7f")
+	)
+	(fp_line
+		(start -1.35 0.775)
+		(end 1.35 0.775)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dfb01883-733d-471d-82a6-8e0aa0efdf46")
+	)
+	(fp_line
+		(start -2.525 -1.675)
+		(end 2.525 -1.675)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a03d3dbb-6bca-4474-a705-70233e0318c4")
+	)
+	(fp_line
+		(start -2.525 1.675)
+		(end -2.525 -1.675)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4cc6c893-9326-4806-96d5-e35d459c750b")
+	)
+	(fp_line
+		(start 2.525 -1.675)
+		(end 2.525 1.675)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fb5673b7-c28d-49fd-a526-cc96449aa22d")
+	)
+	(fp_line
+		(start 2.525 1.675)
+		(end -2.525 1.675)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7cc52b89-bc6b-45f6-a0b5-13cd51ff1336")
+	)
+	(fp_line
+		(start -1.35 -0.775)
+		(end 1.35 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4c824484-58f1-4eaa-920b-4076b1e96733")
+	)
+	(fp_line
+		(start -1.35 -0.15)
+		(end -0.725 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "013b6bca-c18f-410b-82c5-0043cb8a059c")
+	)
+	(fp_line
+		(start -1.35 0.775)
+		(end -1.35 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f2a07e2c-3b6a-4856-a0a5-c3ede7c12290")
+	)
+	(fp_line
+		(start 1.35 -0.775)
+		(end 1.35 0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ed0ee137-dd96-4669-9f5d-8752c210eff7")
+	)
+	(fp_line
+		(start 1.35 0.775)
+		(end -1.35 0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5740d5b3-67ec-459a-afb7-1ed52222da55")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "34965f87-be07-4b43-b0f6-833c0891964d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.65 0 90)
+		(size 0.75 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "70f24e31-255c-4bae-8c4a-da3fb40672b4")
+	)
+	(pad "2" smd rect
+		(at 1.65 0 90)
+		(size 0.75 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1b8aaeb1-959e-402d-967e-2c939bba1166")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/MMSZ5242B-E3-08.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

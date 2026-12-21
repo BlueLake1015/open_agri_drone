@@ -1,0 +1,285 @@
+(footprint "1778719"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "1778719")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 6.8 4.2 0)
+		(layer "F.SilkS")
+		(uuid "f240bbde-f92a-451a-875f-be32998eefda")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "1778719"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2ff23525-7ce6-42b6-8f1c-92f2733c798a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1778719/pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b51c3e12-9a8e-440c-93b1-aae2b04cb754")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "PCB header, nominal cross section: 0.5 mm?, color: white, nominal current: 6 A, rated voltage (III/2): 160 V, contact surface: Tin, type of contact: Male connector, Number of potentials: 4, Number of rows: 1, Number of positions per row: 4, number of connections: 4, product range: PTSM 0,5/..-HV-SMD WH, pitch: 2.5 mm, mounting: SMD soldering, pin layout: Linear pad geometry, solder pin [P]: 2 mm, Stecksystem: COMBICON COMPACT PTSM, Locking: without, type of packaging: 44 mm wide tape, Article with anti-rota"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fbfe59fe-0439-49cc-a4a6-7c1968d42cc5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "7.65"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7f3f00c2-f454-46df-9779-e97ea47d150f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "651-1778719"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f0ee4618-f9e6-4f9e-ae84-2c0a8cfac447")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1778719?qs=o1waKiAPAqfNyRuQw4b1ZA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9bed2b33-f7a8-4da2-83c0-ccb586b9ab36")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Phoenix Contact"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f67cde55-cedf-49bc-a7bb-babfbb10d0e3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "1778719"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9be5cb8c-6153-4835-b63d-c8c646ca8801")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -5.6 3.7)
+		(end -5.6 3.75)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c37d2ec1-c2fb-4cc3-b2bd-5e7412fbc7ef")
+	)
+	(fp_line
+		(start -8.95 -3)
+		(end 8.95 -3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e05f3fa5-349f-47ee-933d-d94dc73b9fda")
+	)
+	(fp_line
+		(start -8.95 5.1)
+		(end -8.95 -3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "91a8e6b1-0438-454b-b32c-2d3b105f3a8b")
+	)
+	(fp_line
+		(start 8.95 -3)
+		(end 8.95 5.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cef640da-96b3-406d-a3ee-52660d7db518")
+	)
+	(fp_line
+		(start 8.95 5.1)
+		(end -8.95 5.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6ea57feb-11aa-4e97-9770-96532aa59405")
+	)
+	(fp_line
+		(start -7.8 -2.5)
+		(end 7.8 -2.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9891f291-2b53-48de-a5a3-8e9155312dba")
+	)
+	(fp_line
+		(start -7.8 2.5)
+		(end -7.8 -2.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1b4b7ace-3b82-4d30-8a93-84f4431fa8c0")
+	)
+	(fp_line
+		(start 7.8 -2.5)
+		(end 7.8 2.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "83e92f12-bc6e-4556-8356-a27369e73735")
+	)
+	(fp_line
+		(start 7.8 2.5)
+		(end -7.8 2.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c75b5747-8b18-493d-a2b3-810a9d00c35a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.7 0)
+		(layer "F.Fab")
+		(uuid "75f242b5-def1-449c-9d9f-5b291933e4cc")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "" smd rect
+		(at -7.05 0)
+		(size 2.2 5.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8010fe25-5904-4f25-8648-77a7b4de3775")
+	)
+	(pad "" np_thru_hole circle
+		(at -5.15 2.1)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "0e14a58b-0223-4208-b085-e28f0666974e")
+	)
+	(pad "" np_thru_hole circle
+		(at 5.15 2.1)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "f90a2ed0-4a83-4e08-9ea6-4cb4e9893837")
+	)
+	(pad "" smd rect
+		(at 7.05 0)
+		(size 2.2 5.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e759d80b-0242-47b9-8c0a-57d01aa63c3e")
+	)
+	(pad "1" smd rect
+		(at -3.75 2.7)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "356b2ed9-f1ec-4419-85b2-6fd7fa61b64f")
+	)
+	(pad "2" smd rect
+		(at -1.25 2.7)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ed5746e1-f25a-41ca-a4f0-fa0124972122")
+	)
+	(pad "3" smd rect
+		(at 1.25 2.7)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d6280afa-6bc6-4281-8390-8ca5f5dbd786")
+	)
+	(pad "4" smd rect
+		(at 3.75 2.7)
+		(size 1.2 4.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "86bf3e58-d26d-4def-ba97-ba63a01c92c1")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/1778719.stp"
+		(offset
+			(xyz -5.85 -2.5 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

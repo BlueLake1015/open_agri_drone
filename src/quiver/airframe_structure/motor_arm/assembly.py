@@ -32,13 +32,14 @@ from pathlib import Path
 
 from build123d import Axis, Compound, Cylinder, Part
 
+from quiver.design import Stock, current
 from quiver.common import ALUMINUM, CARBON_FIBER, load_step, place
 
 _DIR = Path(__file__).parent
 
 # Arm tube dimensions (carbon-fiber tube)
 _TUBE_OD = 30        # outer diameter (mm)
-_TUBE_WALL = 1       # wall thickness (mm); 30x28 tube, matches BOM + Fusion v148
+_TUBE_WALL = Stock.tube_wall_mm
 _TUBE_LENGTH = 360   # length (mm)
 
 # X and Y offsets (signed per corner) along the 45-deg diagonals
@@ -57,7 +58,9 @@ _ARM_POSITIONS = [
 def _make_arm_tube() -> Part:
     """Generate a carbon-fiber arm tube, running along +Y from its origin."""
     outer = Cylinder(radius=_TUBE_OD / 2, height=_TUBE_LENGTH, align=None)
-    inner = Cylinder(radius=_TUBE_OD / 2 - _TUBE_WALL, height=_TUBE_LENGTH, align=None)
+    design = current.get()
+    wall = design.stock.tube_wall_mm if design else _TUBE_WALL
+    inner = Cylinder(radius=_TUBE_OD / 2 - wall, height=_TUBE_LENGTH, align=None)
     tube = outer - inner
     tube = tube.rotate(Axis.X, -90)
     tube.label = "1412-Arm"

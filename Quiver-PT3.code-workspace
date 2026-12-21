@@ -1,0 +1,92 @@
+{
+  "folders": [
+    { "name": "Quiver PT3", "path": "." }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["src/tests", "labs"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "inputs": [
+      { "id": "profile", "type": "promptString", "description": "Profile folder name", "default": "custom" },
+      { "id": "part", "type": "promptString", "description": "BOM ID or all editable sources", "default": "1111" }
+    ],
+    "tasks": [
+      {
+        "label": "Quiver: generate offline frame editor",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "editor", "frame"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: list customizable parts",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "list", "${input:profile}"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: copy editable sources into profile",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "fork", "${input:profile}", "${input:part}"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: build profile BOM and geometry",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "build", "${input:profile}", "--parts"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: quick file checks and labs",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": [
+          "-m", "pytest", "-q",
+          "labs", "src/tests/test_pcb_sources.py",
+          "src/tests/test_board_review.py",
+          "src/tests/test_firmware_inventory.py", "src/tests/test_variant.py",
+          "src/tests/test_part_review.py", "-k", "not test_complete_part_export",
+          "src/tests/test_bom.py::test_bom_validates",
+          "src/tests/test_bom.py::test_generated_outputs_are_fresh"
+        ],
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: export and check review geometry",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.part_review"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: check CAD, board sources and BOM",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "pytest", "-q", "src/tests", "labs"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "group": { "kind": "test", "isDefault": true },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

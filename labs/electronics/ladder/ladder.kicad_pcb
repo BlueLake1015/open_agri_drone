@@ -1,0 +1,780 @@
+(kicad_pcb
+    (version 20241229)
+    (generator "pcbnew")
+    (general (thickness 1.6))
+    (paper "A4")
+    (layers
+        (0 "F.Cu" signal)
+        (2 "B.Cu" signal)
+        (5 "F.SilkS" user "F.Silkscreen")
+        (7 "B.SilkS" user "B.Silkscreen")
+        (1 "F.Mask" user)
+        (3 "B.Mask" user)
+        (25 "Edge.Cuts" user)
+        (31 "F.CrtYd" user "F.Courtyard")
+        (29 "B.CrtYd" user "B.Courtyard")
+        (35 "F.Fab" user)
+        (33 "B.Fab" user)
+    )
+    (setup (pad_to_mask_clearance 0))
+    (net 0 "")
+    (net 1 "/T0")
+    (net 2 "/T1")
+    (net 3 "/T2")
+    (net 4 "/T3")
+    (net 5 "/T4")
+    (gr_rect (start 100 70) (end 144 118) (stroke (width 0.1) (type default)) (fill no) (layer "Edge.Cuts") (uuid "2b8465c1-ee2d-5db9-b66c-50da8c509e94"))
+    (gr_text "01   RESISTANCE" (at 122 74 0) (layer "F.SilkS") (uuid "e9385c49-16d7-5f79-aa91-604f95fc1d44") (effects (font (size 1.42 1.42) (thickness 0.227))))
+    (gr_text "OHMMETER ONLY   /   REV A" (at 122 114.5 0) (layer "F.SilkS") (uuid "867d4c7e-06ec-5b75-8a2b-086896b870c8") (effects (font (size 0.9 0.9) (thickness 0.144))))
+    (footprint "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical" (layer "F.Cu") (uuid "8a7b6dd5-50c1-5e16-810c-941bc6560ab1") (at 106 89)
+        (descr "Through hole straight pin header, 1x05, 2.54mm pitch, single row")
+        (tags "Through hole pin header THT 1x05 2.54mm single row")
+        (property "Reference" "J1"
+            (at 0 -2.38 0)
+            (layer "F.SilkS")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (property "Value" "PROBES"
+            (at 0 12.54 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (path "/451c6a38-aad1-5c05-818a-a8eb10846f23")
+        (sheetname "Root")
+        (sheetfile "ladder.kicad_sch")
+        (attr through_hole)
+        (fp_line
+            (start -1.38 -1.38)
+            (end 0 -1.38)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start -1.38 0)
+            (end -1.38 -1.38)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start -1.38 1.27)
+            (end -1.38 11.54)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start -1.38 1.27)
+            (end 1.38 1.27)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start -1.38 11.54)
+            (end 1.38 11.54)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start 1.38 1.27)
+            (end 1.38 11.54)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start -1.77 -1.77)
+            (end 1.77 11.93)
+            (stroke
+                (width 0.05)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.CrtYd")
+        )
+        (fp_line
+            (start -1.27 -0.635)
+            (end -0.635 -1.27)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start -1.27 11.43)
+            (end -1.27 -0.635)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start -0.635 -1.27)
+            (end 1.27 -1.27)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 1.27 -1.27)
+            (end 1.27 11.43)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 1.27 11.43)
+            (end -1.27 11.43)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_text user "${REFERENCE}"
+            (at 0 5.08 90)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (pad "1" thru_hole rect
+            (at 0 0)
+            (size 1.7 1.7)
+            (drill 1)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 1 "/T0") (pinfunction "Pin_1") (pintype "passive") (uuid "0b33acb5-db08-5c5c-84f2-a5e4073505b6")
+        )
+        (pad "2" thru_hole circle
+            (at 0 2.54)
+            (size 1.7 1.7)
+            (drill 1)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 2 "/T1") (pinfunction "Pin_2") (pintype "passive") (uuid "21d202bd-9665-5a6c-935d-660fcec25e55")
+        )
+        (pad "3" thru_hole circle
+            (at 0 5.08)
+            (size 1.7 1.7)
+            (drill 1)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 3 "/T2") (pinfunction "Pin_3") (pintype "passive") (uuid "6495984f-2dd6-5ca8-88be-ad13d4cd57de")
+        )
+        (pad "4" thru_hole circle
+            (at 0 7.62)
+            (size 1.7 1.7)
+            (drill 1)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 4 "/T3") (pinfunction "Pin_4") (pintype "passive") (uuid "5c8aa4a0-7f1c-50a7-a730-612d7a6aeca1")
+        )
+        (pad "5" thru_hole circle
+            (at 0 10.16)
+            (size 1.7 1.7)
+            (drill 1)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 5 "/T4") (pinfunction "Pin_5") (pintype "passive") (uuid "070a87bb-d6c2-5c26-ae60-e1f876c56686")
+        )
+        (embedded_fonts no)
+        (model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+            (offset
+                (xyz 0 0 0)
+            )
+            (scale
+                (xyz 1 1 1)
+            )
+            (rotate
+                (xyz 0 0 0)
+            )
+        )
+    )
+    (gr_text "T0" (at 110.6 89.0 0) (layer "F.SilkS") (uuid "6844af06-293a-5032-9c3e-cd685557be19") (effects (font (size 1 1) (thickness 0.16))))
+    (gr_text "T1" (at 110.6 91.53999999999999 0) (layer "F.SilkS") (uuid "0936b6ab-1901-56db-8c09-ad74d78cbf22") (effects (font (size 1 1) (thickness 0.16))))
+    (gr_text "T2" (at 110.6 94.08 0) (layer "F.SilkS") (uuid "1760eff6-4c57-50e1-9936-8e0feaa6fac4") (effects (font (size 1 1) (thickness 0.16))))
+    (gr_text "T3" (at 110.6 96.62 0) (layer "F.SilkS") (uuid "d4723f62-1846-57ab-8452-a1fd2e19c962") (effects (font (size 1 1) (thickness 0.16))))
+    (gr_text "T4" (at 110.6 99.16 0) (layer "F.SilkS") (uuid "e73b2ae6-e3c3-5a18-bf90-9008ebe57aea") (effects (font (size 1 1) (thickness 0.16))))
+    (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (layer "F.Cu") (uuid "ffd3df07-fe65-53db-b654-e8ee0883bb25") (at 119 82)
+        (descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+        (tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+        (property "Reference" "R1"
+            (at 5.08 -2.37 0)
+            (layer "F.SilkS")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (property "Value" "1k"
+            (at 5.08 2.37 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (path "/7a9d1322-9769-5f3b-945e-cbd761eebfc0")
+        (sheetname "Root")
+        (sheetfile "ladder.kicad_sch")
+        (attr through_hole)
+        (fp_line
+            (start 1.04 0)
+            (end 1.81 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start 9.12 0)
+            (end 8.35 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start 1.81 -1.37)
+            (end 8.35 1.37)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start -1.05 -1.5)
+            (end 11.21 1.5)
+            (stroke
+                (width 0.05)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.CrtYd")
+        )
+        (fp_line
+            (start 0 0)
+            (end 1.93 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 10.16 0)
+            (end 8.23 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_rect
+            (start 1.93 -1.25)
+            (end 8.23 1.25)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.Fab")
+        )
+        (fp_text user "${REFERENCE}"
+            (at 5.08 0 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (pad "1" thru_hole circle
+            (at 0 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 1 "/T0") (pintype "passive") (uuid "b3d94696-879b-54e7-b62e-2933f7cb7f77")
+        )
+        (pad "2" thru_hole circle
+            (at 10.16 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 2 "/T1") (pintype "passive") (uuid "bfdf9400-27d7-5662-a6bf-c8f0b19c3f59")
+        )
+        (embedded_fonts no)
+        (model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+            (offset
+                (xyz 0 0 0)
+            )
+            (scale
+                (xyz 1 1 1)
+            )
+            (rotate
+                (xyz 0 0 0)
+            )
+        )
+    )
+    (gr_text "1k" (at 134 82 0) (layer "F.SilkS") (uuid "78f73be9-3bbf-5c1a-9391-43f1af712198") (effects (font (size 1 1) (thickness 0.16))))
+    (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (layer "F.Cu") (uuid "a14ca9ff-6580-5611-be64-f1bc342346b4") (at 119 90)
+        (descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+        (tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+        (property "Reference" "R2"
+            (at 5.08 -2.37 0)
+            (layer "F.SilkS")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (property "Value" "1k"
+            (at 5.08 2.37 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (path "/7a67deac-5826-5863-95c1-ff2171bbd8c7")
+        (sheetname "Root")
+        (sheetfile "ladder.kicad_sch")
+        (attr through_hole)
+        (fp_line
+            (start 1.04 0)
+            (end 1.81 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start 9.12 0)
+            (end 8.35 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start 1.81 -1.37)
+            (end 8.35 1.37)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start -1.05 -1.5)
+            (end 11.21 1.5)
+            (stroke
+                (width 0.05)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.CrtYd")
+        )
+        (fp_line
+            (start 0 0)
+            (end 1.93 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 10.16 0)
+            (end 8.23 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_rect
+            (start 1.93 -1.25)
+            (end 8.23 1.25)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.Fab")
+        )
+        (fp_text user "${REFERENCE}"
+            (at 5.08 0 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (pad "1" thru_hole circle
+            (at 0 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 3 "/T2") (pintype "passive") (uuid "a6bb57c7-c5e3-5240-86c4-84c68790b25f")
+        )
+        (pad "2" thru_hole circle
+            (at 10.16 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 2 "/T1") (pintype "passive") (uuid "e1c8a700-a075-5f63-9394-835249515a06")
+        )
+        (embedded_fonts no)
+        (model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+            (offset
+                (xyz 0 0 0)
+            )
+            (scale
+                (xyz 1 1 1)
+            )
+            (rotate
+                (xyz 0 0 0)
+            )
+        )
+    )
+    (gr_text "1k" (at 134 90 0) (layer "F.SilkS") (uuid "378fbd15-2101-5f2f-ad51-9fb12d502080") (effects (font (size 1 1) (thickness 0.16))))
+    (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (layer "F.Cu") (uuid "ddcd0e43-7ea2-5169-840b-93b201843ba1") (at 119 98)
+        (descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+        (tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+        (property "Reference" "R3"
+            (at 5.08 -2.37 0)
+            (layer "F.SilkS")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (property "Value" "1k"
+            (at 5.08 2.37 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (path "/9219c26d-6147-568d-b3e6-4d43f5784198")
+        (sheetname "Root")
+        (sheetfile "ladder.kicad_sch")
+        (attr through_hole)
+        (fp_line
+            (start 1.04 0)
+            (end 1.81 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start 9.12 0)
+            (end 8.35 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start 1.81 -1.37)
+            (end 8.35 1.37)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start -1.05 -1.5)
+            (end 11.21 1.5)
+            (stroke
+                (width 0.05)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.CrtYd")
+        )
+        (fp_line
+            (start 0 0)
+            (end 1.93 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 10.16 0)
+            (end 8.23 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_rect
+            (start 1.93 -1.25)
+            (end 8.23 1.25)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.Fab")
+        )
+        (fp_text user "${REFERENCE}"
+            (at 5.08 0 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (pad "1" thru_hole circle
+            (at 0 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 3 "/T2") (pintype "passive") (uuid "71cf8b1d-b3fc-5752-9da5-758a7f2ccd1a")
+        )
+        (pad "2" thru_hole circle
+            (at 10.16 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 4 "/T3") (pintype "passive") (uuid "3d191f82-72cf-5f53-8d2a-15f01fa46916")
+        )
+        (embedded_fonts no)
+        (model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+            (offset
+                (xyz 0 0 0)
+            )
+            (scale
+                (xyz 1 1 1)
+            )
+            (rotate
+                (xyz 0 0 0)
+            )
+        )
+    )
+    (gr_text "1k" (at 134 98 0) (layer "F.SilkS") (uuid "e94ada32-6e61-514f-be53-ec1065e514de") (effects (font (size 1 1) (thickness 0.16))))
+    (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (layer "F.Cu") (uuid "170ec47f-763c-5626-a067-2597512532e7") (at 119 106)
+        (descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
+        (tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
+        (property "Reference" "R4"
+            (at 5.08 -2.37 0)
+            (layer "F.SilkS")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (property "Value" "1k"
+            (at 5.08 2.37 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (path "/3bb552e8-23a8-5306-9f7b-513f73696e67")
+        (sheetname "Root")
+        (sheetfile "ladder.kicad_sch")
+        (attr through_hole)
+        (fp_line
+            (start 1.04 0)
+            (end 1.81 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_line
+            (start 9.12 0)
+            (end 8.35 0)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start 1.81 -1.37)
+            (end 8.35 1.37)
+            (stroke
+                (width 0.12)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.SilkS")
+        )
+        (fp_rect
+            (start -1.05 -1.5)
+            (end 11.21 1.5)
+            (stroke
+                (width 0.05)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.CrtYd")
+        )
+        (fp_line
+            (start 0 0)
+            (end 1.93 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_line
+            (start 10.16 0)
+            (end 8.23 0)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (layer "F.Fab")
+        )
+        (fp_rect
+            (start 1.93 -1.25)
+            (end 8.23 1.25)
+            (stroke
+                (width 0.1)
+                (type solid)
+            )
+            (fill no)
+            (layer "F.Fab")
+        )
+        (fp_text user "${REFERENCE}"
+            (at 5.08 0 0)
+            (layer "F.Fab")
+            (effects
+                (font
+                    (size 1 1)
+                    (thickness 0.15)
+                )
+            )
+        )
+        (pad "1" thru_hole circle
+            (at 0 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 5 "/T4") (pintype "passive") (uuid "e3240116-ab6d-5a3e-9c57-c4a9b2b12354")
+        )
+        (pad "2" thru_hole circle
+            (at 10.16 0)
+            (size 1.6 1.6)
+            (drill 0.8)
+            (layers "*.Cu" "*.Mask")
+            (remove_unused_layers no)
+            (net 4 "/T3") (pintype "passive") (uuid "f9958f63-22b0-53a1-8bb5-434dc4295184")
+        )
+        (embedded_fonts no)
+        (model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+            (offset
+                (xyz 0 0 0)
+            )
+            (scale
+                (xyz 1 1 1)
+            )
+            (rotate
+                (xyz 0 0 0)
+            )
+        )
+    )
+    (gr_text "1k" (at 134 106 0) (layer "F.SilkS") (uuid "ddc06101-e7ad-5754-b723-51361add4506") (effects (font (size 1 1) (thickness 0.16))))
+    (segment (start 106.00 89.00) (end 113.00 82.00) (width 0.45) (layer "F.Cu") (net 1) (uuid "17fc06fd-1ca6-53e5-a0ac-22bbd54d746a"))
+    (segment (start 113.00 82.00) (end 119.00 82.00) (width 0.45) (layer "F.Cu") (net 1) (uuid "51cbb187-d0f6-5605-8cee-ce55481ff8a3"))
+    (segment (start 106.00 91.54) (end 111.54 86.00) (width 0.45) (layer "B.Cu") (net 2) (uuid "06587db7-5f92-5295-b08e-4c26106d37a7"))
+    (segment (start 111.54 86.00) (end 129.16 86.00) (width 0.45) (layer "B.Cu") (net 2) (uuid "07aad1f7-7e74-57f6-863a-f8be14cf4d97"))
+    (segment (start 129.16 82.00) (end 129.16 86.00) (width 0.45) (layer "B.Cu") (net 2) (uuid "5d4e9715-f5e5-5d01-ba79-0aa73b24c1a3"))
+    (segment (start 129.16 86.00) (end 129.16 90.00) (width 0.45) (layer "B.Cu") (net 2) (uuid "f0adc04f-8850-524e-8989-ec3ee7e339af"))
+    (segment (start 106.00 94.08) (end 119.00 94.08) (width 0.45) (layer "F.Cu") (net 3) (uuid "489c8a53-b731-5562-a70b-bf62a2ed5f77"))
+    (segment (start 119.00 90.00) (end 119.00 94.08) (width 0.45) (layer "F.Cu") (net 3) (uuid "03f7825b-deb0-549c-8411-8453edfcc2fc"))
+    (segment (start 119.00 94.08) (end 119.00 98.00) (width 0.45) (layer "F.Cu") (net 3) (uuid "8af814ee-ec8e-56eb-8cbc-576c400e076b"))
+    (segment (start 106.00 96.62) (end 111.38 102.00) (width 0.45) (layer "B.Cu") (net 4) (uuid "c80baaf1-ef91-5598-a57f-ef56c96cc6fc"))
+    (segment (start 111.38 102.00) (end 129.16 102.00) (width 0.45) (layer "B.Cu") (net 4) (uuid "ab488914-f6a6-5fc5-b813-f8f911b20b9d"))
+    (segment (start 129.16 98.00) (end 129.16 102.00) (width 0.45) (layer "B.Cu") (net 4) (uuid "3bee2fa8-d465-5ba6-85ad-6ec266599149"))
+    (segment (start 129.16 102.00) (end 129.16 106.00) (width 0.45) (layer "B.Cu") (net 4) (uuid "794ea069-39c2-5219-9de5-e17e992a39fc"))
+    (segment (start 106.00 99.16) (end 112.84 106.00) (width 0.45) (layer "F.Cu") (net 5) (uuid "c498ced4-ae91-5848-a679-8490e6af7fca"))
+    (segment (start 112.84 106.00) (end 119.00 106.00) (width 0.45) (layer "F.Cu") (net 5) (uuid "3f7ede76-64c7-56d9-9c19-d21e0a13c6c1"))
+)

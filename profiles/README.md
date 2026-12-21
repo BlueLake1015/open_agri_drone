@@ -1,0 +1,139 @@
+# Customizing Quiver PT3
+
+Start with [custom/profile.yaml](custom/profile.yaml). The master BOM and
+original CAD and KiCad sources remain shared until you request an editable
+copy. The reference commands without a profile still use the base design.
+
+For a graphical editor and independent beam and plate sketches, open the
+[frame profile](frame/README.md). Run `python -m quiver.variant editor frame`
+to generate a standalone editor with the current profile data.
+
+## First review
+
+Run these commands from the repository root with the [environment](../START_HERE.md)
+activated. The [workspace](../Quiver-PT3.code-workspace) also includes tasks
+to list parts, copy editable sources and export the selected geometry.
+
+```sh
+python -m quiver.variant list custom
+python -m quiver.variant build custom
+```
+
+Open the printed directory under `build/variants/custom/`. Each run gets a
+new directory, so an older model cannot appear in a later BOM-only run.
+Keep edits in `profiles/`. The `build/` directory is disposable.
+
+| File | Contents |
+| --- | --- |
+| `profile.yaml` | Input settings used for this run |
+| `bom.csv` | Selected components, material, finish, supply and source references |
+| `changes.csv` | Selection and field differences against the 143-line master BOM |
+| `design.json` | Resolved item data, CAD substitutions, local file hashes and inactive mount copies |
+| `models/` | Generated plate STEP files for any thickness overrides |
+
+The resolved BOM has 142 lines. The profile chooses one primary receiver
+and one mount. `holybro-f9p` selects 2331 and `here4` selects 2333. The
+backup receiver stays unchanged. Line 3250 uses the selected model and the
+indicative historical quote from the master data. A local copy of the other
+mount is retained and ignored. Remove any YAML overrides for inactive IDs.
+
+## What you can edit
+
+| Input | Effect |
+| --- | --- |
+| `stock.tube_wall_mm` | Changes the common bore of the three tube designs, their stock descriptions and CAD. The outside diameter and cut lengths stay fixed. |
+| `stock.sleeve_length_mm` and `stock.sleeve_diameter_mm` | Rebuilds the four sleeves and keeps their outer ends aligned with the skids. |
+| `plate_thickness_mm` | Rebuilds plates 1111, 1112 and 1113 individually from their mating faces. The lower face of 1111 and upper faces of 1112 and 1113 stay fixed. Other parts keep their poses. |
+| `beam_wall_mm` | Rebuilds the walls of 1211, 1212 and 1221. The input is a per-ID mapping like the plate thickness settings. |
+| `materials` | Sets descriptive defaults for `3d-print`, `cut-to-length`, `laser-cut` or `harness`. A laser-cut default also affects copper busbars. Prefer individual overrides for dissimilar materials. |
+| `parts` | Overrides a specific item's material or finish where applicable. Add notes, supplier details or a price. Quote the part ID. |
+
+For example, the following profile records a finish proposal for one plate.
+All omitted settings inherit the reference values.
+
+```yaml
+primary_gps: here4
+parts:
+  "1111":
+    finish: "Anodized sample"
+    notes: "Check fit and surface requirements before approval."
+```
+
+The optional `supplier` mapping takes `name` and either `part_number` or
+`url`. A changed supplier, custom source, material or dimension clears the
+old price. Provide `unit_cost_usd` only with a new quote. Lines included
+in kits inherit their purchasing relationship. Stock 1310 and 1320 must
+share a material. Material names and prices are procurement data. They
+do not change stiffness, colour, density or tolerances in the model.
+
+## Edit actual design files
+
+Create another profile to keep experiments separate, then select sources
+by their BOM IDs. The last command is optional and copies all remaining
+editable sources without replacing local edits.
+
+```sh
+python -m quiver.variant create study --gps here4
+python -m quiver.variant fork study 1111 2312 3330 HAR-0001
+python -m quiver.variant fork study all
+```
+
+Open `profiles/study/local/<ID>/`. Preserve the source filenames, part
+origins, axes and board project directories. Move a local folder outside
+`local/` to revert that item to the shared source. Record the profile and
+its local files together in version control.
+
+- **Mechanical.** There are 25 editable mechanical lines and 26 STEP files.
+  The two busbars share ID 4010. Six of these lines are purchased mechanical
+  components whose models can be replaced for fit review. Their internal
+  manufacturing designs are unavailable. A forked STEP takes precedence
+  over its base file. Plate thickness changes use the forked profile as
+  input and require a uniform section.
+- **Electronics.** The four project copies include schematics, layouts and
+  local libraries. Old fabrication exports are excluded. The KiCad review
+  uses the selected project, including child sheets. Changed connectivity
+  remains flagged against the upstream baseline. Editing KiCad cannot
+  update the 3D assembly automatically. For 3310, 3320 or 3331, place a
+  reviewed STEP of the same name as the [board model](../src/quiver/equipment/pcb/steps/vendor/)
+  directly under `local/<ID>/`, alongside the KiCad project directory.
+  The carrier 3330 has no independent assembly model.
+- **Harness.** Each of the 28 lines gets an editable section from the
+  [guide](../docs/Manufacturing/Harness-Manufacturing-Guide.mdx), including
+  any shared range. Only the selected line refers to the new document.
+  Changing text does not change board wiring or validate connections.
+- **Purchased hardware.** The remaining 81 lines represent purchased
+  modules, hardware, consumables and tools. You can track sources and
+  quotes. A supplier change cannot change a module's geometry, pinout,
+  driver or firmware. Vendor internals and the archived controller image
+  stay outside the profile.
+
+## Component records
+
+The [compatibility catalog](../bom/compatibility.yaml) links both receiver
+options to mounts and vendor models, the carrier to its controller and
+firmware target, and each layout to its baseline model when available.
+The `pairings` entry in `design.json` reports differing layout or STEP file
+hashes. The reference hashes record file identity only. Any change, including
+silkscreen or line endings, may trigger review. No physical dimensions
+are inferred from a hash.
+
+## Export and verify
+
+```sh
+python -m quiver.variant build study --parts
+python -m quiver.variant build study --boards --cli build/kicad-toolchain/cli
+python -m quiver.variant build study --assembly
+```
+
+Combine the flags to keep outputs in one run. Omit `--cli` if KiCad 9 is
+on PATH. Board errors or changes in pin membership return exit code 1
+with reports under `boards/`. Input or tool errors prevent publication.
+The mechanical review writes four DXFs and eleven selected meshes under
+`geometry/`. The full assembly export can take several minutes and roughly
+600 MB. STEP colours may be absent on compound parts.
+
+Review [known design limitations](../verification/README.md) before relying
+on any output. The mesh exporter retains the separate cap repair candidate.
+The assembly uses the original cap unless a local replacement is provided.
+No profile establishes clearance, structural strength, compliance, electronic
+compatibility or readiness for operation.

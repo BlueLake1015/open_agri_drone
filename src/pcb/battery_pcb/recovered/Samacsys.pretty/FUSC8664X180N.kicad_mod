@@ -1,0 +1,246 @@
+(footprint "FUSC8664X180N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "3425L200/60MR")
+	(tags "Fuse")
+	(property "Reference" "REF**"
+		(at 0.181429 -4.2 180)
+		(layer "F.SilkS")
+		(uuid "12ea68a4-62f6-4809-a03e-eb14424edbb5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "FUSC8664X180N"
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2669d058-b884-4b93-b676-63f5cf6a4245")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=bc6d850b-99e2-4108-9141-9afcdeb5e383&filename=littelfuse-pptc-3425l-datasheet"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6cd59c06-d23c-4a04-ab96-67f775de0c17")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Resettable Fuses - PPTC 3425L Series PPTC"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9df6f6a2-be43-4cbd-bc2c-9897bad164e9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "1.8"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "918f1aaa-fe8a-4daa-9fd4-67d5c189e2f8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "576-3425L200/60MR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b7c91f41-63fd-42b1-b26e-0e5b615f76fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/3425L200-60MR?qs=Jm2GQyTW%2Fbiqdph8lH2A%2FA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ba7ede2e-dfc1-47f5-9dfc-2864b72007cc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6e6c61c-8ca0-4f37-b25b-7e2cb0a41ff1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "3425L200/60MR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e461958f-f8dd-4560-88f6-87e81afb0e14")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start 0 -3.075)
+		(end 0 3.075)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "838bae0f-d52f-4f96-8cdf-85aff53f5644")
+	)
+	(fp_line
+		(start -5.105 -3.605)
+		(end 5.105 -3.605)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fcfd8340-a91a-4d66-a87b-674be55d5251")
+	)
+	(fp_line
+		(start -5.105 3.605)
+		(end -5.105 -3.605)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "79de3de0-8068-40f9-a7ee-8c0e42b552cd")
+	)
+	(fp_line
+		(start 5.105 -3.605)
+		(end 5.105 3.605)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b1e9b952-e853-4c8c-a76a-e0b63dd596c8")
+	)
+	(fp_line
+		(start 5.105 3.605)
+		(end -5.105 3.605)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e7eaab8e-9a5d-4423-ba02-689fbdf735b3")
+	)
+	(fp_line
+		(start -4.325 -3.175)
+		(end 4.325 -3.175)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "162da92f-05e7-4eca-a1f5-0b21987d9a5e")
+	)
+	(fp_line
+		(start -4.325 3.175)
+		(end -4.325 -3.175)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "17cd1e6f-2e16-4251-81e8-647d9aaf9ba5")
+	)
+	(fp_line
+		(start 4.325 -3.175)
+		(end 4.325 3.175)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cd07fb4d-5588-45fe-bb1b-906e8c565139")
+	)
+	(fp_line
+		(start 4.325 3.175)
+		(end -4.325 3.175)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7631fe2d-7e9c-4dab-bfc4-4365084dd9c0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "25d2a28e-92f1-473a-b9d9-4dc8581ba690")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -3.49 0)
+		(size 2.73 6.71)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1376afae-f26d-4125-9074-4907ee3a521c")
+	)
+	(pad "2" smd rect
+		(at 3.49 0)
+		(size 2.73 6.71)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "722e15a9-9dbe-4f45-b90f-befe37e9a754")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/3425L200_60MR.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,35 +1,47 @@
-# Manufacturing
+# PT3 mechanical review files
 
-DXFs, cut sheets, and fabrication drawings for CNC and laser-cut parts.
+Run `python -m quiver.part_review` in the installed environment from the
+repository root. The command stages all exports and checks them before
+publishing to `build/part-review/`. Use `--output` to select a separate
+directory. Each row of `parts.csv` records the source STEP digest, material,
+quantity, GPS variant, bounds in mm and solid volume in mm³. The
+[reference inventory](../../verification/parts.csv) records the local run.
 
-> **Status:** no fabrication drawings are checked in yet — part geometry
-> currently lives in the STEP files under
-> [`src/quiver/`](../quiver/) (e.g.
-> `quiver/airframe_structure/plates/steps/1111_upper_plate.step`), and
-> Dev-Kit foam cut profiles are in
-> [`task-grant-bounty/Dev-Kit/data/`](../../task-grant-bounty/Dev-Kit/data/).
-> Contributions of per-part DXFs and drawings are welcome.
+## Frame sketches and hollow sections
 
-## Metal parts
+The [frame profile](../../profiles/frame/README.md) adds editable contours and
+individual orthographic DXF views for all four faces of each hollow section.
+Use `python -m quiver.variant build frame --parts` to generate these views
+and six corresponding STEP models.
 
-The following BOM subcategories contain CNC or laser-cut metal parts:
+## Flat geometry
 
-| BOM | Subcategory | Material | Parts |
-|---|---|---|---|
-| 1100 | Plates | Aluminum sheet (1mm, 4mm) | Upper, middle (1mm) and lower (4mm) plates |
-| 1200 | Beams | Aluminum tube (40x40x1mm, 100x30x2mm) | Cockpit beams; battery walls (one part, used on both sides) |
-| 1400 | Motor Arm | Aluminum (30mm) | Arm connectors |
-| 1300 | Landing Gear | Aluminum (30mm) | Main adapters (two mirror-image hands) |
+| ID | Stock | Closed boundaries including the perimeter |
+| --- | --- | ---: |
+| 1111 | 1 mm aluminium | 59 |
+| 1112 | 1 mm aluminium | 59 |
+| 1113 | 4 mm aluminium | 55 |
+| 3324 | 5 mm aluminium | 3 |
 
-## Organization
+Each DXF is the upper planar face translated to Z = 0 with original XY
+coordinates. The exporter checks thickness and volume, then reopens the
+DXF to verify units, bounds, loop closure and perimeter lengths. Keep the
+original STEP as the reference for features. These nominal profiles carry
+no manufacturing tolerances, offsets or process qualification. No flat
+pattern was assumed for hollow beams 1211, 1212 and 1221 or bent busbars
+4010. Those require separate fabrication drawings.
 
-Store DXF and drawing files named with BOM prefixes matching the CAD
-assembly convention:
+## Tube stock
 
-```
-manufacturing/
-    1111_upper_plate.dxf
-    1112_middle_plate.dxf
-    1113_lower_plate.dxf
-    ...
-```
+The [stock allocation](tube-stock.csv) covers the ten lengths in the CAD
+assemblies with the five stock tubes budgeted in the BOM. Two 500 mm
+lengths consume a full nominal metre before any cutting loss. Pooling
+the three identical tubes budgeted under 1310 and 1320 leaves at least
+100 mm per stock tube for losses, trim and stock variation. Confirm actual
+stock dimensions and material equivalence before using the allocation.
+The tests compare lengths and counts with the CAD constants and BOM.
+
+## Printed parts
+
+See the [mesh review notes](../printing/README.md) for the adapter, altitude
+sensor mount and enclosure cap. The export contains both GPS options.

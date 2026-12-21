@@ -24,6 +24,11 @@ suite cross-checks part IDs and quantities against the CAD assembly.
 | `fasteners.yaml` | Screws, rivets, inserts, washers (`FAST-`) |
 | `consumables.yaml` | Adhesives, filament (`CONS-`), tools (`TOOL-`) |
 
+The [compatibility catalog](compatibility.yaml) is a separate profile input
+for receiver options, controller references and PCB model tracking. Its
+layout and model hashes are historical comparison records. Review any
+changed hardware against its source before updating those records.
+
 ## Item schema
 
 ```yaml

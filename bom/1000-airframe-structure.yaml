@@ -75,12 +75,12 @@ items:
     qty: 4
     sourcing: cut-to-length
     material: Carbon fiber 3K
-    spec: 30x28 mm tube; see landing_gear assembly for cut length
+    spec: 30x28 mm tube, cut to 400 mm
     design_ref: src/quiver/airframe_structure/landing_gear/assembly.py
     unit_cost_usd: 45.00
     purchase:
       qty: 2
-      note: 30x28x1000 mm stock, any color; each tube yields two legs
+      note: 30x28x1000 mm stock, any color. Pool with 1320 per src/manufacturing/tube-stock.csv.
     suppliers:
       - name: RJXHobby
         url: https://www.rjxhobby.com/carbon-fiber/carbon-fiber-tube/rjx-1pcs-colored-3k-carbon-fiber-tube-1000mm-od-21-30mm
@@ -89,12 +89,12 @@ items:
     qty: 2
     sourcing: cut-to-length
     material: Carbon fiber 3K
-    spec: 30x28 mm tube; see landing_gear assembly for cut length
+    spec: 30x28 mm tube, cut to 500 mm
     design_ref: src/quiver/airframe_structure/landing_gear/assembly.py
     unit_cost_usd: 45.00
     purchase:
       qty: 1
-      note: 30x28x1000 mm stock, any color; one tube yields both skids
+      note: 30x28x1000 mm stock, any color. Pool with 1310 to allow for cut losses.
     suppliers:
       - name: RJXHobby
         url: https://www.rjxhobby.com/carbon-fiber/carbon-fiber-tube/rjx-1pcs-colored-3k-carbon-fiber-tube-1000mm-od-21-30mm

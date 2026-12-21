@@ -1,3 +1,6 @@
 (fp_lib_table
-  (lib (name "EasyEDA_Lib")(type "EasyEDA / JLCEDA Pro")(uri "${KIPRJMOD}/EasyEDA_Lib/EasyEDA_Lib.elibz")(options "")(descr ""))
+  (lib (name "EasyEDA_Lib")(type "KiCad")(uri "${KIPRJMOD}/recovered/EasyEDA_Lib.pretty")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+  (lib (name "PCM_JLCPCB")(type "KiCad")(uri "${KIPRJMOD}/recovered/PCM_JLCPCB.pretty")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+  (lib (name "Samacsys")(type "KiCad")(uri "${KIPRJMOD}/recovered/Samacsys.pretty")(options "")(descr "Recovered project cache. Verify against original vendor data."))
+  (lib (name "Snapeda")(type "KiCad")(uri "${KIPRJMOD}/recovered/Snapeda.pretty")(options "")(descr "Recovered project cache. Verify against original vendor data."))
 )

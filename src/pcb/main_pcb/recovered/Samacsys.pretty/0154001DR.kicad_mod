@@ -1,0 +1,338 @@
+(footprint "0154001DR"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SMD-NANO2")
+	(tags "Fuse")
+	(property "Reference" "REF**"
+		(at 3.959798 3.535534 0)
+		(layer "F.SilkS")
+		(uuid "358224a9-917d-433b-9340-5563f97c1643")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "0154001DR"
+		(at 0 -0.021 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "23a45219-14bc-4182-98b2-5e617e2a5ffb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_154_154t_154l_154tl_datasheet.pdf.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "358f38e4-1c58-4f9a-9689-1cd541a99bf4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Littelfuse Surface Mount Fuse 1A, 125V ac/dc"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7652bdd8-cd46-474c-96bc-03c0683e1c7b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "533bbf29-9b1d-4dec-b6be-4b9a21082319")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "576-0154001.DR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5ed08bf0-8075-4114-bc63-d4da774f531d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/0154001.DR?qs=gu7KAQ731UTuTU2jXDgQVQ%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f318f928-efa0-434b-b27c-fd43af51a550")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cefa7f1f-6f47-4f23-8df3-1b66c05e5d6c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "0154001.DR"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1fa708d4-64b7-40af-8454-9a350008b139")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -5.9 0)
+		(end -5.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8d2a6580-750a-4324-828a-8dd158a8ccad")
+	)
+	(fp_line
+		(start -5.8 0)
+		(end -5.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "457ef09f-1648-48f8-8aa3-d8fdd697849c")
+	)
+	(fp_line
+		(start -4.865 -2.515)
+		(end 4.865 -2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8be9ec8e-15df-41fc-b25e-080e2654f0d7")
+	)
+	(fp_line
+		(start -4.865 -2.199999)
+		(end -4.865 -2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "21fa7c62-a906-4d91-9ab0-23ce1b7d3220")
+	)
+	(fp_line
+		(start -4.865 2.515)
+		(end -4.865 2.199999)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "77f832dc-48c2-4d57-8ed5-a45fcdd4be35")
+	)
+	(fp_line
+		(start 4.865 -2.515)
+		(end 4.865 -2.199999)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "728cf4f1-6217-4dd3-ac6b-f40da577e458")
+	)
+	(fp_line
+		(start 4.865 2.199999)
+		(end 4.865 2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "321d430d-7426-49cb-b6a0-c8b973f52f81")
+	)
+	(fp_line
+		(start 4.865 2.515)
+		(end -4.865 2.515)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cea2a8ae-4c4c-472f-94fd-a870b826b857")
+	)
+	(fp_arc
+		(start -5.9 0)
+		(mid -5.85 -0.05)
+		(end -5.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "78993ce0-023c-4478-a809-ebc382e1a8df")
+	)
+	(fp_arc
+		(start -5.8 0)
+		(mid -5.85 0.05)
+		(end -5.9 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "89489904-a453-49b5-8d32-38bed89f10c9")
+	)
+	(fp_line
+		(start -6 -3)
+		(end 6 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fd463c32-a7e0-421c-ae7a-15e77f43f648")
+	)
+	(fp_line
+		(start -6 3)
+		(end -6 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3941c5ed-1156-4725-9f78-f8e8d4483d36")
+	)
+	(fp_line
+		(start 6 -3)
+		(end 6 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "79817672-7e88-49cf-8227-49d9d16a16e8")
+	)
+	(fp_line
+		(start 6 3)
+		(end -6 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e6daf98d-b06b-4911-b934-b16c104881aa")
+	)
+	(fp_line
+		(start -4.865 -2.515)
+		(end -4.865 2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3ad5d581-4701-4ea3-9d0d-8253aef9d61e")
+	)
+	(fp_line
+		(start -4.865 2.515)
+		(end 4.865 2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7ccf326e-eac2-41a4-8195-3e68be9c2836")
+	)
+	(fp_line
+		(start 4.865 -2.515)
+		(end -4.865 -2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1fceabf5-0d85-40e8-bdd3-c538b6f4b2ea")
+	)
+	(fp_line
+		(start 4.865 2.515)
+		(end 4.865 -2.515)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "60778c6f-9b4f-4796-9d29-5d971ca5404f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -0.021 0)
+		(layer "F.Fab")
+		(uuid "8a92af4f-cda3-4d85-b58c-80eb88ac0811")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -3.190001 0 90)
+		(size 3.81 4.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "dd1e79d0-fcce-48a0-abf9-d3a698a853b6")
+	)
+	(pad "2" smd rect
+		(at 3.190001 0 90)
+		(size 3.81 4.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "92010dfd-0f5a-44ca-aa0c-ff261bf75c82")
+	)
+	(embedded_fonts no)
+	(model "0154001.DR.stp"
+		(offset
+			(xyz 0 0.01999999925 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)

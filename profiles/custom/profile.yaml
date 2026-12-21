@@ -1,0 +1,38 @@
+# Editable PT3 profile. Run "python -m quiver.variant build custom" from the repository root.
+# Choose holybro-f9p or here4. The matching mount and receiver are selected together.
+primary_gps: holybro-f9p
+
+# These settings change the model and the corresponding parts list entries.
+stock:
+  tube_wall_mm: 1
+  sleeve_length_mm: 66
+  sleeve_diameter_mm: 40
+
+# Omit a plate to use its original STEP. Uncomment individual IDs to rebuild from the mating face.
+plate_thickness_mm: {
+  # "1111": 1,
+  # "1112": 1,
+  # "1113": 4
+}
+
+# Set individual beam walls in millimetres. Omitted entries keep their STEP geometry.
+beam_wall_mm: {
+  # "1211": 1,
+  # "1212": 1,
+  # "1221": 2
+}
+
+# These values describe material choices. They do not predict strength or change CAD colours.
+materials:
+  3d-print: PETG-CF
+
+# Remove the braces and uncomment a block to change individual parts. Quote numeric IDs.
+parts: {}
+#  "1111":
+#    finish: "Enter the proposed surface finish"
+#    notes: "Pending review"
+#  "2312":
+#    material: "Enter the proposed material"
+#    supplier:
+#      name: "Enter supplier name"
+#      part_number: "Enter supplier part number"

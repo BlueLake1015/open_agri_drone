@@ -1,0 +1,246 @@
+(footprint "NANOSMDC016F2"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "NANOSMDC012F-2")
+	(tags "Resettable Fuse")
+	(property "Reference" "REF**"
+		(at 0 2.1 0)
+		(layer "F.SilkS")
+		(uuid "94f3f59a-6e16-431f-bf87-3eb1ae595e1a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "NANOSMDC016F2"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "e3221200-73ee-47ae-97d6-4f6c124a1465")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_nanosmdc_datasheet.pdf.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d7ff3f9-4581-4c17-9705-2dae11b9e940")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Littelfuse 0.35A Resettable Surface Mount Fuse, 16V dc"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7e40076f-6188-4cb3-830f-b4ca9374c3c3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "1"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "be77bc4f-2284-47ec-8de4-bfcb4f11e2ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "650-NANOSMDC035F-2"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a113b024-1039-4910-b633-82f53d2bf55d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/NANOSMDC035F-2?qs=QV10cN0MjFt0SLIS3qwbpg%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2437349b-2ffd-4343-81a2-fd0568448357")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4b0df2f1-c1f2-4c4c-bfa1-540590a7bc24")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "NANOSMDC035F-2"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8eae70f1-80c8-42ea-871f-0ac72da7b321")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start 0 -0.692)
+		(end 0 0.692)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d0dd680d-ad6f-4bfa-a1fc-02cc40f54caf")
+	)
+	(fp_line
+		(start -2.305 -1.155)
+		(end 2.305 -1.155)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e90a72aa-d1d0-4291-9969-d14598baa1b6")
+	)
+	(fp_line
+		(start -2.305 1.155)
+		(end -2.305 -1.155)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c0a0bdfa-4976-48c4-bff6-5f16da56f542")
+	)
+	(fp_line
+		(start 2.305 -1.155)
+		(end 2.305 1.155)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "50b0cd89-c96e-4882-9ab6-2cfb94449aef")
+	)
+	(fp_line
+		(start 2.305 1.155)
+		(end -2.305 1.155)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5a0d277e-78c2-498f-a0bb-da580ad8837d")
+	)
+	(fp_line
+		(start -1.6 -0.792)
+		(end 1.6 -0.792)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ce569666-2196-4124-af49-8265efcd2ce7")
+	)
+	(fp_line
+		(start -1.6 0.792)
+		(end -1.6 -0.792)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "089f8df7-2b3b-4a81-ac91-98ddbf55f368")
+	)
+	(fp_line
+		(start 1.6 -0.792)
+		(end 1.6 0.792)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2d9fc68f-9cea-4ebd-95a0-d49c96b9f16b")
+	)
+	(fp_line
+		(start 1.6 0.792)
+		(end -1.6 0.792)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "13b70231-16f0-4bc7-979e-b542a8cd7e35")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "89750b0b-ca0e-4ad0-a200-c8e89b6fe54c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.475 0)
+		(size 1.16 1.81)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "155ec89a-2c5f-4d6b-b432-6afac14b4a66")
+	)
+	(pad "2" smd rect
+		(at 1.475 0)
+		(size 1.16 1.81)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "77d4aa08-3387-4c70-9486-60a10ab6c2bd")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/NANOSMDC035F-2.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

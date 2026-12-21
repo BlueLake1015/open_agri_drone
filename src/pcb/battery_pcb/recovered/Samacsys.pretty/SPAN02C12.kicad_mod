@@ -1,0 +1,383 @@
+(footprint "SPAN02C12"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SPAN02C-12-4")
+	(tags "Power Supply")
+	(property "Reference" "REF**"
+		(at 7.8 1.1 0)
+		(layer "F.SilkS")
+		(uuid "1576a0da-3a38-475e-8ec7-e2b76804e2f2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SPAN02C12"
+		(at 7.8 1.1 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "ef2fe782-3a0c-4767-b96c-5c9d30fce043")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.datasheetarchive.com/originals/distributors/DKDS-2/37032.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "99336183-f77f-4b62-b6bc-e277fe63488b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Module DC-DC 48VIN 1-OUT 12V 0.167A 2W 7-Pin SIP Module"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5f5d1e97-74eb-490b-8988-25606447331c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "11.1"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d86f16c1-683b-40ba-8fe9-3fc514baa8e5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "709-SPAN02C-12"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "95b96c6b-0c2e-4dfd-93b9-5d603df3bc7c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/MEAN-WELL/SPAN02C-12?qs=5aG0NVq1C4yW3AxiaBiRAA%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "05790024-efa7-4b83-afd6-d2859f132d48")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Mean Well"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a06c369-1eb4-43a7-aecd-a08a5ee85bf7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "SPAN02C-12"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "271aa034-faed-4b4f-83bf-70308e07141d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.2 0)
+		(end -4.2 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1407c957-a43b-44b5-ae3b-e8c240f1cb27")
+	)
+	(fp_line
+		(start -4.2 0)
+		(end -4.2 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8b167d8a-32a2-4667-8c00-750fa7cf57ee")
+	)
+	(fp_line
+		(start -4.1 0)
+		(end -4.1 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b0198caa-ffd1-440b-8072-7ecb8895c06f")
+	)
+	(fp_line
+		(start -2 -3.5)
+		(end -2 5.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "83028ee2-b3be-497d-966d-40c262e1d146")
+	)
+	(fp_line
+		(start -2 5.7)
+		(end 19.8 5.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "159b10d0-b1ef-4beb-bb0f-32271ee8322d")
+	)
+	(fp_line
+		(start 19.8 -3.5)
+		(end -2 -3.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2d814d35-8b75-4520-a6c0-ae32541a6524")
+	)
+	(fp_line
+		(start 19.8 5.7)
+		(end 19.8 -3.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "113f82e0-6fcb-4ffa-b276-cc32f59fec61")
+	)
+	(fp_arc
+		(start -4.2 0)
+		(mid -4.15 -0.05)
+		(end -4.1 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "72e5b9b1-a9d0-47eb-84d3-ce6cde6a50ea")
+	)
+	(fp_arc
+		(start -4.1 0)
+		(mid -4.15 0.05)
+		(end -4.2 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "109162b2-7e25-4a5f-8a98-2a133a155770")
+	)
+	(fp_arc
+		(start -4.1 0)
+		(mid -4.15 0.05)
+		(end -4.2 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a8f9c448-f209-4812-9498-04d66e504b4f")
+	)
+	(fp_line
+		(start -5.2 -4.5)
+		(end -5.2 6.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ed08a33b-3102-4357-8fbf-d55892b23fd4")
+	)
+	(fp_line
+		(start -5.2 6.7)
+		(end 20.8 6.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bd0c1ec4-9f1a-4713-baf9-41d66bf9cb61")
+	)
+	(fp_line
+		(start 20.8 -4.5)
+		(end -5.2 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff032207-81f5-477a-af08-c3a4cc8a8f7b")
+	)
+	(fp_line
+		(start 20.8 6.7)
+		(end 20.8 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "61a5e2f0-7f82-48aa-86c8-b3f3f4ba7c5e")
+	)
+	(fp_line
+		(start -2 -3.5)
+		(end 19.8 -3.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c9d2a4d8-5818-47cb-b10c-2f9875adcc46")
+	)
+	(fp_line
+		(start -2 5.7)
+		(end -2 -3.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fea6cba2-ef7a-440f-ba49-2fd381eaeedf")
+	)
+	(fp_line
+		(start 19.8 -3.5)
+		(end 19.8 5.7)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "765be5d1-8df9-4dbd-8053-d9ca083be0a6")
+	)
+	(fp_line
+		(start 19.8 5.7)
+		(end -2 5.7)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "86b9d02c-980b-4711-9703-347307c08538")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 7.8 1.1 0)
+		(layer "F.Fab")
+		(uuid "d1f4ec1d-8ace-486b-9307-12b7ed796463")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "91f9d833-0f65-4164-b9be-4e54961529dc")
+	)
+	(pad "2" thru_hole circle
+		(at 2.5 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1a029bcd-0923-4045-9a84-4d5aeb1dd2f6")
+	)
+	(pad "3" thru_hole circle
+		(at 5 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fdd7fd87-8e9f-4dbb-99e7-1ae910594493")
+	)
+	(pad "5" thru_hole circle
+		(at 10 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "98d8acdf-8978-4e1d-8543-e1b0f996d7b8")
+	)
+	(pad "6" thru_hole circle
+		(at 12.5 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2c31a92c-d56c-439b-b41b-23a8cfb7e428")
+	)
+	(pad "7" thru_hole circle
+		(at 15 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4dff40c7-2475-45ee-81bb-43e8d178d91e")
+	)
+	(pad "8" thru_hole circle
+		(at 17.5 0)
+		(size 1.25 1.25)
+		(drill 0.78)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ba32daed-bd7a-475f-a077-613657c19b45")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/SPAN02C-12.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

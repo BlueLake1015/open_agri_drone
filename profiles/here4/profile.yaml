@@ -1,0 +1,5 @@
+# Alternate receiver and mount. All other physical inputs use the reference design.
+primary_gps: here4
+parts:
+  "2333":
+    notes: Check fit independently before approving this mount.

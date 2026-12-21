@@ -1,0 +1,318 @@
+(footprint "AMT0450003DB0000G"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "AMT0450003DB0000G-2")
+	(tags "Connector")
+	(property "Reference" "REF**"
+		(at 4.25 -6.25 0)
+		(layer "F.SilkS")
+		(uuid "67d2fb49-6851-4745-a11d-29082fe2a7cb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "AMT0450003DB0000G"
+		(at 4.25 -6.25 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "ab18f80f-7f95-4435-b250-c63a07f13dc0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.anytek.com.cn/Upload/AMT45003DB-91619770b633481b851135e6d1c1bd28.pdf?fbclid=IwZXh0bgNhZW0CMTEAAR79c1L2mcDs0CoZcBK-E5qsXP_d4Rg51Jntg6nmOemahYpdb-XkfpxHXOJxjQ_aem_dlgVXcx349YY-XU5LhBCmA"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0e7e86bf-6a53-4e45-b707-d01f78b99c4c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Terminals Current (A) : 150AScrew : M5Torque : 15 lbf.in BrassTerminal Part+Steel Nut (plating : matte tin)Pin out :  4PINMount Type : DIP"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f19d5b78-723b-43e5-b467-7117d9f8011f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "10.4"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e0216aba-536b-42ef-a075-56ac93e1cb84")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "523-AMT0450003DB000G"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "888bccd1-712f-48f2-9a0c-ba5d28791804")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Amphenol-Anytek/AMT0450003DB0000G?qs=ST9lo4GX8V2tfjjMM7mX%252Bw%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2364bef1-7ad8-460d-bb53-26117494e624")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "Amphenol"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0df65562-7823-4ed5-82d9-f40e5974bddd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "AMT0450003DB0000G"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e0aff02-4233-4fb5-a04e-bde69a4e19f8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -3.8 0)
+		(end -3.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "194ced03-fd3a-48a3-a880-b1d7a056dbdf")
+	)
+	(fp_line
+		(start -3.7 0)
+		(end -3.7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e0681ff9-79a4-41de-bbcf-c2e4357bc0c1")
+	)
+	(fp_line
+		(start -1.75 -9.2)
+		(end -1.75 -3.6)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0d12c9bb-b39c-4088-a4cc-809cb9871fe0")
+	)
+	(fp_line
+		(start 10.25 -9.2)
+		(end 10.25 -3.2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5816cf3d-0511-4d0d-8358-ec1a436d23f9")
+	)
+	(fp_arc
+		(start -3.8 0)
+		(mid -3.75 -0.05)
+		(end -3.7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f801ce73-190d-44ff-ac85-9fff4ee869c5")
+	)
+	(fp_arc
+		(start -3.7 0)
+		(mid -3.75 0.05)
+		(end -3.8 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "706d674f-ca90-4cfe-b864-6baa70eb2076")
+	)
+	(fp_line
+		(start -4.225 -16.725)
+		(end 12.725 -16.725)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7ff0a374-b159-4eb7-9c02-37d5fdaaabd3")
+	)
+	(fp_line
+		(start -4.225 4)
+		(end -4.225 -16.725)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "143e9ab8-4428-49fc-9411-e87e40ac7bb8")
+	)
+	(fp_line
+		(start 12.725 -16.725)
+		(end 12.725 4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "16af937e-23fd-43c9-a3b0-4419437abb7b")
+	)
+	(fp_line
+		(start 12.725 4)
+		(end -4.225 4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b0b13940-43b2-4c27-b234-f4eaaed0c768")
+	)
+	(fp_line
+		(start -1.75 -13.25)
+		(end 10.25 -13.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "318d0504-44e5-403c-ad27-23dda32f6f43")
+	)
+	(fp_line
+		(start -1.75 0.75)
+		(end -1.75 -13.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1d5dbb21-04f9-4c53-8df7-58e40b24b873")
+	)
+	(fp_line
+		(start 10.25 -13.25)
+		(end 10.25 0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5902b209-83f2-4270-ae55-5d18cfc5f9c2")
+	)
+	(fp_line
+		(start 10.25 0.75)
+		(end -1.75 0.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c5118327-eacc-4e01-99ad-df20202d89a1")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 4.25 -6.25 0)
+		(layer "F.Fab")
+		(uuid "de62bb2b-0d69-4634-b4c4-d343b2d36ae7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 -12.5)
+		(size 6.45 6.45)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b966dc6f-5f86-4e39-97f5-f60bfd27a9dd")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 6.45 6.45)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "dae707ba-aee6-4622-88aa-73d583641cf7")
+	)
+	(pad "1" thru_hole circle
+		(at 8.5 -12.5)
+		(size 6.45 6.45)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ce5eda6a-5af7-4656-9aff-20f0aba2ef12")
+	)
+	(pad "1" thru_hole circle
+		(at 8.5 0)
+		(size 6.45 6.45)
+		(drill 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "98016f7f-3c14-48de-a243-cf2abbf095c5")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/AMT0450003DB0000G.stp"
+		(offset
+			(xyz 4.249999936 6.249999906 2.029999941)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
+)

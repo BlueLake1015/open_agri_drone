@@ -8,8 +8,13 @@ on:
     branches:
       - main
       - develop
+      - pt3/workspace
     paths:
       - "src/**"
+      - "profiles/**"
+      - "labs/**"
+      - "verification/**"
+      - "docs/Operations/firmware/**"
       - "bom/**"
       - "docs/Manufacturing/BOM.md"
       - "docs/Manufacturing/quiver-bom.csv"
@@ -17,6 +22,10 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "profiles/**"
+      - "labs/**"
+      - "verification/**"
+      - "docs/Operations/firmware/**"
       - "bom/**"
       - "docs/Manufacturing/BOM.md"
       - "docs/Manufacturing/quiver-bom.csv"
@@ -39,10 +48,16 @@ jobs:
         run: pip install -e "./src[dev]" -c src/constraints.txt
 
       - name: Run tests
-        run: python -m pytest src/tests/ -q
+        run: python -m pytest src/tests/ labs/ -q
 
       - name: Check generated BOM outputs are current
         run: python -m quiver.bom render --check
+
+      - name: Validate design profiles and render their parts lists
+        run: |
+          for profile in profiles/*/profile.yaml; do
+            python -m quiver.variant build "$(basename "$(dirname "$profile")")" || exit 1
+          done
 
       - name: Export full assembly (smoke test)
         run: python -m quiver.assembly -o /tmp/quiver_assembly.step

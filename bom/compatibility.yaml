@@ -1,0 +1,37 @@
+primary_gps:
+  holybro-f9p:
+    mount: '2331'
+    model: 3250_gnss_holybro_neo_f9p.step
+    part_number: H-RTK NEO-F9P Rover, DroneCAN 4-Pin, SKU 12072
+    notes: Holybro NEO-F9P with mount 2331.
+  here4:
+    mount: '2333'
+    model: 3250_gnss_here4.step
+    part_number: Here4
+    notes: Here4 with mount 2333. Indicative October 2026 quote.
+    unit_cost_usd: 255
+controller:
+  id: '3332'
+  carrier: '3330'
+  target: Pixhawk6C
+board_models:
+  '3310':
+    layout: Quiver_PT3_Main_PCB-rounded.kicad_pcb
+    layout_sha256: 8df30db422c980bd0e0f854ff14ddea36cca79be5b685e712eb4f3163490e46c
+    model: 3310_main_pcb.step
+    model_sha256: ddfa71217d99512a2b92945e2e4d6acefd4a35032be559f809394e19ece0cb7a
+  '3320':
+    layout: Front_PCB.kicad_pcb
+    layout_sha256: da57bd0e9a3d96e80709840cb3e2435fef7ac287ea3869b9b41c0ac0ee417251
+    model: 3320_bc_pcb.step
+    model_sha256: 1b65cc2858c95ce112faf0efca5b96a1b41b5e2e88f07dfe3019f1bd7f89e0af
+  '3330':
+    layout: Quiver_PT3_FC_PCB.kicad_pcb
+    layout_sha256: 533673399c2ef747ba87bf1be4a90e343c660e1a20f8e8f8d13a7ccbbc12108b
+    model: null
+    model_sha256: null
+  '3331':
+    layout: QuiverAttachPCB.kicad_pcb
+    layout_sha256: f71641ac1f32a0bf74ed3009d1b5bfd1c8115a4d16cb8afee743ef4881e250be
+    model: 3331_attach_pcb.step
+    model_sha256: e390419fc3fb52bc5630c2c70df6b774350aafbb2683b5e696f540b2ab9a1d74

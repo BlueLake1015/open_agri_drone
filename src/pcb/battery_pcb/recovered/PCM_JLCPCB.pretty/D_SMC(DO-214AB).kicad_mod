@@ -1,0 +1,268 @@
+(footprint "D_SMC(DO-214AB)"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SMC_L7.1-W6.2-LS8.1-R-RD footprint")
+	(tags "SMC_L7.1-W6.2-LS8.1-R-RD footprint C35722")
+	(property "Reference" "REF**"
+		(at 0 -5.11 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "88996054-182c-40e9-b2b4-d328383cf68b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_SMC(DO-214AB)"
+		(at 7.4 0 0)
+		(layer "F.Fab")
+		(uuid "348324ef-5895-4e58-82f7-6ecc8be3e2ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://item.szlcsc.com/datasheet/ES3D/240575.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9a2f4b17-64e9-4c44-b5f1-534ee2e96b91")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Diode Configuration:- Voltage - Forward(Vf@If):950mV@3A Voltage - DC Reverse(Vr):200V Current - Rectified:3A Reverse Leakage Current (Ir):10uA@200V Non-Repetitive Peak Forward Surge Current:100A Operating Junction Temperature Range:-50°C~+150°C Operating Ju"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "690edb20-473e-4f9f-991a-f197071b90de")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part" "ES3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6bd808c-f165-489a-a542-c12fa9ffab44")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "onsemi(安森美)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bd33a67b-639c-4480-b2f2-8cda9261a40a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Supplier Part" "C241735"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cea442bd-dee3-4983-bc60-c6bffc345d2c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Supplier" "LCSC"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2efa8cfd-6a43-478d-bf4b-2235df9e319a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part Name" "ES3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f385bdff-2f9f-4a82-8a3c-206ba86dc8bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.6 -3.11)
+		(end -3.6 -2.14)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "abfb8b13-3496-4e89-9f93-7561e0ab7e6c")
+	)
+	(fp_line
+		(start -3.6 -3.11)
+		(end 3.6 -3.11)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c185cf78-7497-4c3f-b6e2-15cb380ff305")
+	)
+	(fp_line
+		(start -3.6 2.14)
+		(end -3.6 3.11)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8191653e-5aad-497c-98c2-250b855aaec2")
+	)
+	(fp_line
+		(start -3.6 3.11)
+		(end 3.6 3.11)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bef69449-8f82-4c7d-a516-f20a736c6b2d")
+	)
+	(fp_line
+		(start -1.19 -3.11)
+		(end -1.19 3.11)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b7537ee4-4f8a-490d-bc27-84181dead1b5")
+	)
+	(fp_line
+		(start 3.6 -3.11)
+		(end 3.6 -2.14)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d762335c-02e1-48c1-8ed6-35c2d2aea60d")
+	)
+	(fp_line
+		(start 3.6 2.14)
+		(end 3.6 3.11)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f9829bd0-2655-426e-b5d6-10dda2296721")
+	)
+	(fp_line
+		(start -3.5 -3)
+		(end 3.5 -3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "670302f9-5826-4f23-95c0-ad01b61c57a0")
+	)
+	(fp_line
+		(start -3.5 3)
+		(end -3.5 -3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "b088ce45-b340-4cfc-8a3c-59a62a96fbee")
+	)
+	(fp_line
+		(start 3.5 -3)
+		(end 3.5 3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "41e9522c-1666-49c9-9904-44212b5e1666")
+	)
+	(fp_line
+		(start 3.5 3)
+		(end -3.5 3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "48909aee-f20c-4aa2-adc0-edcb92c034cb")
+	)
+	(fp_text user "REF**"
+		(at 0 7.11 0)
+		(layer "F.Fab")
+		(uuid "46f076ba-4662-4f07-9b00-cd12ea6ad2ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at 3.44 0 180)
+		(size 3.03 3.82)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.08250825083)
+		(uuid "ac445a4b-530a-4883-b898-de94164c0522")
+	)
+	(pad "2" smd roundrect
+		(at -3.44 0 180)
+		(size 3.03 3.82)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.08250825083)
+		(uuid "f920a661-735c-49c0-95b7-181c0270fd06")
+	)
+	(embedded_fonts no)
+	(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SMC_L7.1-W6.2-LS8.1-R-RD.step"
+		(offset
+			(xyz 0 0 0.1)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

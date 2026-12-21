@@ -38,9 +38,10 @@ def _order_cost(item) -> float | None:
     return round(item.unit_cost_usd * qty, 2)
 
 
-def render_csv(bom: Bom) -> str:
+def render_csv(bom: Bom, *, design_fields: bool = False) -> str:
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=_CSV_COLUMNS, lineterminator="\n")
+    columns = _CSV_COLUMNS + (["finish", "design_ref"] if design_fields else [])
+    writer = csv.DictWriter(buf, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     for cat in bom.categories:
         for item in cat.items:
@@ -65,6 +66,7 @@ def render_csv(bom: Bom) -> str:
                 "order_cost_usd": f"{order_cost:.2f}" if order_cost is not None else "",
                 "order_details": order_details,
                 "notes": item.notes or "",
+                **({"finish": item.finish, "design_ref": item.design_ref} if design_fields else {}),
             })
     return buf.getvalue()
 

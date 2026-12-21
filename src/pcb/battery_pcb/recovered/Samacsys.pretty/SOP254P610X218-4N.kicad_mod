@@ -1,0 +1,308 @@
+(footprint "SOP254P610X218-4N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "SOP")
+	(tags "Relay or Contactor")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "073d21d5-8427-40d8-adb6-5dfd77c3b831")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SOP254P610X218-4N"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "cb819c75-5b2a-4050-8588-c044eab366db")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Datasheet" "http://toshiba.semicon-storage.com/info/docget.jsp?did=14152&prodName=TLP291(SE"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b5f9ef0-9305-4ee0-93a6-59cd5f6013d0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "SPST-NO Solid State Relay Solder 1 A, 750 mA dc Surface Mount, AC/DC MOSFET"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5ed4397d-152f-4fad-9718-7e22679aa9d8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "2.184"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "475fa388-1550-4659-9935-c739c62170e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Part Number" "849-CPC1019N"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80c0492b-9335-456d-987a-d74ee08b2d83")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/IXYS-Integrated-Circuits/CPC1019N?qs=OpMkDkHXivODOFSk3K4MqQ%3D%3D"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "98f12767-d643-440f-84e3-2b48b6411cfa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Name" "LITTELFUSE"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "35364154-22cb-40dd-b9f9-7836c043065d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer_Part_Number" "CPC1019N"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe26d49c-d688-462e-8d1e-3d169b4fba1b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.5 -1.945)
+		(end -2.15 -1.945)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "dea69843-c5da-4b7a-a564-6363f9b927b3")
+	)
+	(fp_line
+		(start -1.8 -2.044)
+		(end 1.8 -2.044)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "31fa9ad6-fb42-4a16-a905-6c2ce5b7ffd9")
+	)
+	(fp_line
+		(start -1.8 2.044)
+		(end -1.8 -2.044)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "00633f9b-e6ce-4ab5-aed3-e6ca8dd63f97")
+	)
+	(fp_line
+		(start 1.8 -2.044)
+		(end 1.8 2.044)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "05acb18f-a7e5-410a-b014-7dbeb1f705da")
+	)
+	(fp_line
+		(start 1.8 2.044)
+		(end -1.8 2.044)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8fd015db-57eb-4c9a-9886-b438fcd9b0b9")
+	)
+	(fp_line
+		(start -3.75 -2.396)
+		(end 3.75 -2.396)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fab4d225-26c7-40eb-b4c8-ed563e4fcc29")
+	)
+	(fp_line
+		(start -3.75 2.396)
+		(end -3.75 -2.396)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9a556fbf-971c-47b5-ba6c-480c3b465277")
+	)
+	(fp_line
+		(start 3.75 -2.396)
+		(end 3.75 2.396)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a7284a29-2c8e-435b-a613-0c3d284bc901")
+	)
+	(fp_line
+		(start 3.75 2.396)
+		(end -3.75 2.396)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "36c80d29-9cdd-498a-a243-7d11dfaba400")
+	)
+	(fp_line
+		(start -1.905 -2.044)
+		(end 1.905 -2.044)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c0cbdc59-cb05-465d-9030-f0afd58d2b9a")
+	)
+	(fp_line
+		(start -1.905 0.496)
+		(end 0.635 -2.044)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9b0453c2-d327-45eb-80a0-dac7fcf31fb8")
+	)
+	(fp_line
+		(start -1.905 2.044)
+		(end -1.905 -2.044)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "eb61d96f-e36a-4b23-91f6-245ade743fe5")
+	)
+	(fp_line
+		(start 1.905 -2.044)
+		(end 1.905 2.044)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d84bf51a-50f2-489f-91d1-bd7cd12c2cd4")
+	)
+	(fp_line
+		(start 1.905 2.044)
+		(end -1.905 2.044)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "29c9b00c-753b-496f-be34-430a195eea50")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "92ff51c3-f815-4ac0-a1ff-61008d628bb2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.825 -1.27 90)
+		(size 0.65 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5cdf213d-7e21-4ba0-80cc-15250a14d9f1")
+	)
+	(pad "2" smd rect
+		(at -2.825 1.27 90)
+		(size 0.65 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "cdc42eca-8164-4048-a83a-bfb96bf93bcd")
+	)
+	(pad "3" smd rect
+		(at 2.825 1.27 90)
+		(size 0.65 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e137d9f8-155c-44c1-8278-f7fbb5123cf8")
+	)
+	(pad "4" smd rect
+		(at 2.825 -1.27 90)
+		(size 0.65 1.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6576eabb-8fad-4b8c-968a-3afb90555e17")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_3RD_PARTY}/Samacsys.3dshapes/CPC1114N.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

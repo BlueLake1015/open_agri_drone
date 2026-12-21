@@ -1,0 +1,102 @@
+# Quiver PT3 workspace
+
+The active project in `open_agri_drone` is the Quiver PT3 Dev-Kit. The branch
+`pt3/workspace` starts at [Arrow commit 0369b57](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
+This is a development snapshot. The [verification report](verification/README.md)
+records the board corrections, 43 remaining warnings and mechanical review
+results. The main, battery and carrier board archives predate local artwork changes.
+
+## Open the project
+
+Open [Quiver-PT3.code-workspace](Quiver-PT3.code-workspace) from this directory.
+The virtual environment was recreated here with Python 3.12. The editor's
+**Quiver: quick file checks and labs** task checks the source inventory, board
+report reader, firmware packages, parts data and offline lessons. The default
+test task also loads two full CAD assemblies and can take several minutes.
+
+For a new checkout, create an environment from the repository root.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e './src[dev]' -c src/constraints.txt
+```
+
+With the environment installed, run the following from the root.
+
+```sh
+. .venv/bin/activate
+python -m pip check
+python -m quiver.bom validate
+python -m quiver.bom render --check
+python -m pytest -q src/tests labs
+```
+
+KiCad checks run separately and require KiCad 9. See [the results and
+commands](verification/README.md#board-checks). Passing Python tests alone
+does not establish electrical correctness or flight readiness.
+
+## Customize your own design
+
+Edit [the custom profile](profiles/custom/profile.yaml) and run
+`python -m quiver.variant build custom` for the selected BOM, source
+inventory and changes. Use `python -m quiver.variant fork custom all` for
+editable copies of the active mechanical models, KiCad projects and harness
+sections. The [profile guide](profiles/README.md) describes the configuration
+fields and the separate geometry, board and assembly checks.
+
+## Edit frame geometry
+
+Run `python -m quiver.variant editor frame` and open the resulting HTML.
+The [frame guide](profiles/frame/README.md) explains how to keep edits and
+generate checked models, beam views and an assembly. Run
+`python -m quiver.firmware_source` to verify the cached upstream sources.
+See [firmware evidence](verification/README.md#firmware-evidence) for the
+initial fetch and remaining limits.
+
+## Mechanical review
+
+Run `python -m quiver.part_review` or use **Quiver: export and check review
+geometry** in the workspace. The [mechanical guide](src/manufacturing/README.md)
+covers the four nominal DXF profiles, the tube stock allocation and the
+[print geometry](src/printing/README.md). Check the cap repair separately
+before adopting it. The generated files are in `build/part-review/`.
+
+## Standalone electronics lessons
+
+Use the [bench course](labs/electronics/README.md) to study a fixed resistor
+ladder and an adjustable position sensor. The boards require only a meter
+for measurement. Check their editable sources and export both sets of
+fabrication files locally with the following command.
+
+```sh
+python -m labs.electronics.check_design --cli build/kicad-toolchain/cli --export
+```
+
+With a system KiCad 9 installation omit the `--cli` option. Results appear in
+`build/bench-electronics/`. This is a separate exercise from the Quiver
+[board audit](verification/README.md#board-checks).
+
+## Source map
+
+| Area | Start here | Scope |
+| --- | --- | --- |
+| Mechanical | [Model guide](src/quiver/README.md) | Python CAD and STEP references, assembly structure and placement tests |
+| Electronics | [Board index](src/pcb/README.md) | Four active KiCad projects. The flight-controller PCB carries a purchased controller. |
+| Parts data | [BOM guide](bom/README.md) | YAML source and generated parts lists |
+| Firmware | [Artifact inventory](verification/firmware.json) | Identity and consistency of the two supplied packages |
+| Learning | [Offline labs](labs/README.md) | Synthetic position estimation and telemetry checks, separate from the aircraft model |
+| Historical evidence | [Flight archive](flight-test/README.md) | Arrow's earlier reports, distinct from local checks |
+
+## Local migration record
+
+The original Git remote remains `origin`. Arrow is `upstream`. The previous
+`master` branch remains at `f453727`. Its complete working tree, including
+uncommitted and ignored files, was archived alongside this repository at
+`../archive/oad-h6-f453727/`. The standalone Quiver copy is archived at
+`../archive/quiver-pt3-0369b57/`. The former `../quiver_pt3` path is now a
+symlink here. Those archives and that symlink are local to this machine.
+
+No hexacopter parameters, old flight simulations, missions or actuator code
+were carried over. The two retained standalone Python labs use their
+[original licence](labs/LICENSE). The upstream [Quiver licence](LICENSE)
+remains at the repository root.

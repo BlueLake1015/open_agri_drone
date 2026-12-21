@@ -1,0 +1,450 @@
+(kicad_sch
+    (version 20250114)
+    (generator "eeschema")
+    (uuid "89338925-7d9e-50b0-969b-6427b5715be3")
+    (paper "A4")
+    (title_block (title "01    Resistance ladder") (rev "A") (company "Bench electronics"))
+    (lib_symbols
+		(symbol "Connector_Generic:Conn_01x05"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x05"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x05_1_1"
+				(rectangle
+					(start -1.27 6.35)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+    )
+	(symbol (lib_id "Connector_Generic:Conn_01x05") (at 170.18 96.52 0) (unit 1)
+        (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+        (uuid "451c6a38-aad1-5c05-818a-a8eb10846f23")
+        (property "Reference" "J1" (at 177.80 95.25 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "PROBES" (at 177.80 97.79 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical" (at 170.18 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (pin "1" (uuid "82608579-b50a-51ac-a0e9-db84c87ba7f5"))
+        (pin "2" (uuid "586d1eb2-0018-5109-b5e5-b5ed720de43a"))
+        (pin "3" (uuid "7f16f88d-e8e7-5300-857b-5cc8b9fff0a9"))
+        (pin "4" (uuid "b9a2742f-c9f6-5748-a12c-65b664254b9e"))
+        (pin "5" (uuid "8426277d-e466-5f0d-81c8-145614706014"))
+        (instances (project "ladder" (path "/89338925-7d9e-50b0-969b-6427b5715be3" (reference "J1") (unit 1))))
+    )
+    (wire (pts (xy 152.40 91.44) (xy 165.10 91.44)) (stroke (width 0) (type default)) (uuid "9b09bbeb-48a0-5f33-a6b7-c9383c05654a"))
+    (label "T0" (at 152.40 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fa32f465-3e04-580d-9c08-2cbb77e05a54"))
+    (wire (pts (xy 152.40 93.98) (xy 165.10 93.98)) (stroke (width 0) (type default)) (uuid "be9ada3b-0cd7-56d1-ae5a-665d4a4c6fc0"))
+    (label "T1" (at 152.40 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ed07978d-8aab-56e8-9b6f-42ab1cdd4d26"))
+    (wire (pts (xy 152.40 96.52) (xy 165.10 96.52)) (stroke (width 0) (type default)) (uuid "f93f3b78-649f-5db3-b5e3-0e862409a4e4"))
+    (label "T2" (at 152.40 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a8beb81a-346e-51f3-94f1-31a5952cbf81"))
+    (wire (pts (xy 152.40 99.06) (xy 165.10 99.06)) (stroke (width 0) (type default)) (uuid "90359285-88b4-56e4-92e8-699210a97a80"))
+    (label "T3" (at 152.40 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0b7fdede-17af-5c4b-bc3f-e100e13d4bb8"))
+    (wire (pts (xy 152.40 101.60) (xy 165.10 101.60)) (stroke (width 0) (type default)) (uuid "687c7782-da38-5dd3-a5aa-f58dfd9c76e0"))
+    (label "T4" (at 152.40 101.60 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4751a7a6-c17f-5c5f-9798-b0dbbc5a2a4d"))
+    (text "01    Resistance ladder" (exclude_from_sim no) (at 146.05 55.88 0) (effects (font (size 2.54 2.54))) (uuid "8c27f46f-12d5-5724-a900-36b413337f19"))
+    (text "Passive bench exercise   /   Use a resistance meter only" (exclude_from_sim no) (at 146.05 63.5 0) (effects (font (size 1.5 1.5))) (uuid "114eb990-2365-51e5-8299-96a2467390a8"))
+	(symbol (lib_id "Device:R") (at 119.38 81.28 0) (unit 1)
+        (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+        (uuid "7a9d1322-9769-5f3b-945e-cbd761eebfc0")
+        (property "Reference" "R1" (at 113.03 80.01 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "1k" (at 113.03 82.55 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 119.38 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (pin "1" (uuid "b776187c-886e-543a-8adb-4ad71a4ed6be"))
+        (pin "2" (uuid "e1d2985c-ebc1-5680-a060-6830375ac13d"))
+        (instances (project "ladder" (path "/89338925-7d9e-50b0-969b-6427b5715be3" (reference "R1") (unit 1))))
+    )
+    (wire (pts (xy 119.38 73.66) (xy 119.38 77.47)) (stroke (width 0) (type default)) (uuid "58673c98-bd96-5495-83eb-d51aa8ea4cd9"))
+    (wire (pts (xy 119.38 85.09) (xy 119.38 88.90)) (stroke (width 0) (type default)) (uuid "a6866e5c-f124-5402-8cf7-c8e2329af808"))
+	(symbol (lib_id "Device:R") (at 119.38 96.52 180) (unit 1)
+        (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+        (uuid "7a67deac-5826-5863-95c1-ff2171bbd8c7")
+        (property "Reference" "R2" (at 113.03 95.25 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "1k" (at 113.03 97.79 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 119.38 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (pin "1" (uuid "be6891bf-43fb-52eb-bdaf-08d914a6d75c"))
+        (pin "2" (uuid "3d11f762-0abb-52cc-b9c7-d61b795c7c82"))
+        (instances (project "ladder" (path "/89338925-7d9e-50b0-969b-6427b5715be3" (reference "R2") (unit 1))))
+    )
+    (wire (pts (xy 119.38 88.90) (xy 119.38 92.71)) (stroke (width 0) (type default)) (uuid "3048fec5-a2a7-51a0-87c5-5d6873efb5a9"))
+    (wire (pts (xy 119.38 100.33) (xy 119.38 104.14)) (stroke (width 0) (type default)) (uuid "982e424a-bcf1-5ec9-bcf3-9f4ded98601a"))
+	(symbol (lib_id "Device:R") (at 119.38 111.76 0) (unit 1)
+        (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+        (uuid "9219c26d-6147-568d-b3e6-4d43f5784198")
+        (property "Reference" "R3" (at 113.03 110.49 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "1k" (at 113.03 113.03 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 119.38 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (pin "1" (uuid "f747f524-2276-510f-916c-0c9280b7910b"))
+        (pin "2" (uuid "cd92abfb-1392-54db-8bd4-f656b953fc27"))
+        (instances (project "ladder" (path "/89338925-7d9e-50b0-969b-6427b5715be3" (reference "R3") (unit 1))))
+    )
+    (wire (pts (xy 119.38 104.14) (xy 119.38 107.95)) (stroke (width 0) (type default)) (uuid "d5b7c371-bef0-596f-a667-6c0caf42e69a"))
+    (wire (pts (xy 119.38 115.57) (xy 119.38 119.38)) (stroke (width 0) (type default)) (uuid "3cfee686-cdf0-53d2-82ae-3cec8d09b323"))
+	(symbol (lib_id "Device:R") (at 119.38 127.0 180) (unit 1)
+        (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+        (uuid "3bb552e8-23a8-5306-9f7b-513f73696e67")
+        (property "Reference" "R4" (at 113.03 125.73 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "1k" (at 113.03 128.27 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 119.38 127.00 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (pin "1" (uuid "61ba44f7-6291-59b2-b3c4-b01ee7f77add"))
+        (pin "2" (uuid "ba130830-47a3-567a-b4f2-460d7bec33b2"))
+        (instances (project "ladder" (path "/89338925-7d9e-50b0-969b-6427b5715be3" (reference "R4") (unit 1))))
+    )
+    (wire (pts (xy 119.38 119.38) (xy 119.38 123.19)) (stroke (width 0) (type default)) (uuid "bc68d1f9-aeeb-5062-9ff5-f9bb942406e9"))
+    (wire (pts (xy 119.38 130.81) (xy 119.38 134.62)) (stroke (width 0) (type default)) (uuid "0bc42a44-0da6-57e6-b698-c9b0e958cbaa"))
+    (wire (pts (xy 119.38 73.66) (xy 132.08 73.66)) (stroke (width 0) (type default)) (uuid "c04b26ce-c27f-5de4-800c-2cdf16bb89fc"))
+    (label "T0" (at 132.08 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc1f7f56-754d-55eb-8d4b-1fd8ab2e9d82"))
+    (wire (pts (xy 119.38 88.90) (xy 132.08 88.90)) (stroke (width 0) (type default)) (uuid "205b1ecd-c790-5f88-9a55-84575eee3457"))
+    (label "T1" (at 132.08 88.90 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a4909006-3f6b-5059-9bf4-f0d4dc86832b"))
+    (junction (at 119.38 88.90) (diameter 0) (color 0 0 0 0) (uuid "83c95239-4a02-5c77-8df1-be87490df08f"))
+    (wire (pts (xy 119.38 104.14) (xy 132.08 104.14)) (stroke (width 0) (type default)) (uuid "61f03b1b-2ecd-513c-ac85-2790bbc3eac4"))
+    (label "T2" (at 132.08 104.14 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cc5f5362-c0c3-5b5a-9974-20353f91b2d9"))
+    (junction (at 119.38 104.14) (diameter 0) (color 0 0 0 0) (uuid "2f63a584-3652-5cf6-ac6f-8664954138b0"))
+    (wire (pts (xy 119.38 119.38) (xy 132.08 119.38)) (stroke (width 0) (type default)) (uuid "1d5120ad-3b3e-527f-b2a9-4bb160a03c68"))
+    (label "T3" (at 132.08 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "870568b8-9ae6-5719-9deb-7297d42e6d81"))
+    (junction (at 119.38 119.38) (diameter 0) (color 0 0 0 0) (uuid "5a85b2e2-1930-5640-99cb-43b5c4465880"))
+    (wire (pts (xy 119.38 134.62) (xy 132.08 134.62)) (stroke (width 0) (type default)) (uuid "bc5e5aa8-d83f-520c-a941-b1ca03665dfd"))
+    (label "T4" (at 132.08 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "33bf4b2f-d48b-5a2b-81df-53b4a4fd174e"))
+    (text "J1 pin 1 = T0    /    T0 to T4 = 4 kOhm nominal" (exclude_from_sim no) (at 146.05 144.78 0) (effects (font (size 1.27 1.27))) (uuid "67c9dfaa-2c48-5fd5-a34e-15e1e57e88ba"))
+    (sheet_instances (path "/" (page "1")))
+)
