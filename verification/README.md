@@ -69,6 +69,28 @@ one symbol mismatch and two missing courtyards on battery board Q1 and Q9.
 Review the original device and package drawings before changing these
 definitions. No revised production files have been released.
 
+### Pad comparison
+
+The [pad comparison](pads.csv) covers all 40 footprint warnings and 218
+board pads. After KiCad 9.0.9 serialized both sides in local coordinates,
+29 footprint pairs had identical pad blocks apart from UUIDs and ordering.
+For the other 11 pairs the maximum per-axis difference was 1 nm in pad
+position. None of the compared pad blocks differed in hole size, layer
+selection, pad shape or rotation.
+
+This comparison is specific to the project libraries and KiCad exporter.
+It excludes footprint-wide overrides, drawing layers and 3D models. A
+recovered library can share a common source with the layout. The result
+cannot verify the vendor's dimensions or clear the 43 outstanding warnings.
+
+After the base board review, run
+`python3 src/quiver/footprint_review.py` with KiCad 9's `pcbnew` Python
+bindings available. In this workspace the private wrapper is
+`build/review/pcbpy src/quiver/footprint_review.py`. The output is
+`build/board-audit/pads.csv`. The script reads only the base projects and
+writes temporary library copies for comparison. Regenerate the base
+findings after a board change before comparing its pads.
+
 ### Repeat the review
 
 Run `python -m quiver.board_review` with KiCad 9 and its standard libraries
@@ -161,11 +183,20 @@ plates. The board results matched the base run. Its selected geometry
 contained four DXFs and eleven STL files. This is a software regression
 exercise. No engineering qualification is implied.
 
+## Mount and enclosure trials
+
+The [bore review](../src/printing/README.md#bore-review) tested changes on
+2311, 2312, 2331, 2341 and 2411 together. All five regenerated bodies
+passed reimport and mesh checks. The 2311 assembly BREP retained all 34
+solids and its printable model contained only the adapter body. A separate
+2333 trial passed native BREP and mesh checks. The experiments used scratch
+profiles and left the reference dimensions unchanged.
+
 ## Python results
 
-The current suite contains 319 cases. The latest run of the 121 cases
-outside the two reference assembly partitions passed. Each existing
-assembly partition previously passed 97 tests and skipped two placement
-records for the alternate configuration. Those two partitions were not
-rerun in this pass. The separate frame profile assembly export and KiCad
-checks are reported above.
+The suite collected 336 cases. Both reference assembly partitions passed
+97 cases each and skipped two placement records each for the alternate
+configuration. The 138 other cases passed, including the bore and pad
+comparison checks. The combined result was **332 passed, 4 skipped, 0 failed**.
+The assembly partitions ran against the pushed checkpoint. The remaining
+tests ran with the follow-up changes. KiCad checks run separately.

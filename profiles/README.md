@@ -107,6 +107,40 @@ its local files together in version control.
   driver or firmware. Vendor internals and the archived controller image
   stay outside the profile.
 
+## Mount and enclosure bores
+
+Use the following command to inspect groups on selected parts in a profile.
+It reads the original or forked STEP before any profile changes.
+
+```sh
+python -m quiver.variant bores custom 2311 2312 2331 2341 2411
+```
+
+The Here4 profile uses 2333 in place of 2331. Each group is identified by
+the axis, original diameter and length of a straight cylindrical section,
+in millimetres. A group can include several locations, including blind
+holes. Inspect the printed count before changing the entire group.
+
+This example restates the original diameter of the four bores on 2341.
+
+```yaml
+bore_diameters_mm:
+  "2341":
+    "Z/3.2/6": 3.2
+```
+
+Run `python -m quiver.variant build custom --parts` to validate the input
+and inspect the meshes. Profile changes apply to generated solids in
+`models/`, with the input STEP and original placements preserved. Use
+`--assembly` in the same command for the assembly export. These inputs
+are separate from the frame editor.
+
+The feature handles complete, axis-aligned cylinders on 2311, 2312, 2331,
+2333, 2341 and 2411. It does not infer a fastener fit or update other
+components. Counterbore stages are independent. Verify wall thickness,
+clearances, and mating hardware separately. See the [print review](../src/printing/README.md)
+for geometry checks and exclusions.
+
 ## Component records
 
 The [compatibility catalog](../bom/compatibility.yaml) links both receiver

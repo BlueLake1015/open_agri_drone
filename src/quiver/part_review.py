@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import ezdxf
 from ezdxf import bbox, edgeminer, edgesmith
 import numpy as np
-from build123d import Axis, ExportDXF, GeomType, Keep, Plane, Shell, Solid, export_step, export_stl, import_step
+from build123d import Axis, ExportDXF, GeomType, Keep, Plane, Shell, Solid, export_step, export_stl, import_brep, import_step
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing
 
 from quiver.bom import REPO_ROOT, load_bom
@@ -196,7 +196,7 @@ def generate(directory, bom=None, *, resized=None):
         if resized and item.id in resized:
             path, thickness = resized[item.id]
         digest = sha256(path.read_bytes()).hexdigest()
-        shape = import_step(path)
+        shape = import_brep(path) if path.suffix == ".brep" else import_step(path)
         if item.id in PLATES:
             solid = single_body(shape)
             out = directory / (path.stem + ".dxf")

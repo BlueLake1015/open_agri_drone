@@ -30,3 +30,26 @@ against the solid within 0.5%. These checks cannot establish clearance,
 strength, self-intersection freedom or fit. The models retain their CAD
 orientation. Printer profiles, process settings and physical samples remain
 unqualified.
+
+## Bore review
+
+The [profile command](../../profiles/README.md#mount-and-enclosure-bores)
+builds adjusted mounts and enclosure bodies in Open CASCADE's native BREP
+format. In trials, STEP round trips changed the measured volume of several
+curved parts. BREP keeps the intermediate solid available for inspection
+without a second STEP conversion. The full assembly is still exported as
+STEP and may lose detail or colour. Use the individual BREP for comparison.
+
+The checks compare the change in material to the expected cylindrical
+volume difference within 0.5% or 0.005 mm³, whichever is larger. They also
+compare all detected circular rims before and after the edit, including
+the axes, centres, axial lengths and requested diameters. After reopening
+the BREP, the volume must agree within a relative tolerance of 1e-8.
+The `--parts` mesh checks still apply. The adapter on 2311 produces
+separate printable and assembly files so that all 33 hardware bodies remain
+in the assembly.
+
+Parts 2313, 2321 and 2412 stay on the original review workflow. A test
+change on 2313 yielded an invalid solid. A 2321 trial lost mesh closure.
+The repaired cap on 2412 exceeded the expected volume change in a trial.
+These trials were discarded. Passing the checks does not qualify a part.

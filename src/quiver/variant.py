@@ -25,6 +25,7 @@ from quiver.gps import DEFAULT_PRIMARY_GPS, PRIMARY_GPS_OPTIONS, validate_primar
 PROFILES = REPO_ROOT / "profiles"
 OUTPUT = REPO_ROOT / "build/variants"
 MATERIALS = {"laser-cut", "cut-to-length", "3d-print", "harness"}
+BORE_PARTS = {"2311", "2312", "2331", "2333", "2341", "2411"}
 PARAMETRIC = {"1310", "1320", "1350", "1412"}
 MECHANICAL = {"1330", "1340", "1411", "2112", "2420", "2430"}
 BOARD_MODELS = REPO_ROOT / "src/quiver/equipment/pcb/steps/vendor"
@@ -64,7 +65,7 @@ def create(name, gps):
     directory = profile_path(name)
     directory.mkdir(parents=True, exist_ok=False)
     data = {"primary_gps": gps, "stock": asdict(Stock()), "plate_thickness_mm": {},
-            "beam_wall_mm": {}, "materials": {}, "parts": {}}
+            "beam_wall_mm": {}, "bore_diameters_mm": {}, "materials": {}, "parts": {}}
     (directory / "profile.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     return directory
 
@@ -290,11 +291,13 @@ class Variant:
     inactive: list[str]
     beams: dict[str, float]
     sketches: dict[str, Path]
+    bores: dict[str, dict[str, float]]
 
 
 def resolve(directory: Path) -> Variant:
     raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
-    fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm", "beam_wall_mm"}, "profile")
+    fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
+                 "beam_wall_mm", "bore_diameters_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -324,6 +327,17 @@ def resolve(directory: Path) -> Variant:
             section = "100x30" if key == "1221" else "40x40"
             items[key].spec = f"{section}x{thickness:g} mm rectangular tube"
         items[key].unit_cost_usd = None
+    bores = fields(raw.get("bore_diameters_mm", {}), BORE_PARTS & items.keys(), "bore_diameters_mm")
+    for key, changes in bores.items():
+        if not isinstance(changes, dict) or not changes:
+            raise ValueError(f"{key}: expected one or more bore groups")
+        for group, diameter in changes.items():
+            text(group, "bore group")
+            if type(diameter) not in (int, float) or not math.isfinite(diameter) or diameter <= 0:
+                raise ValueError(f"{key}: expected a positive diameter")
+        items[key].unit_cost_usd = None
+        changes_text = ", ".join(f"{group} to {d} mm" for group, d in changes.items())
+        items[key].notes = " ".join(filter(None, [items[key].notes, "Bore review " + changes_text]))
     materials = fields(raw.get("materials", {}), MATERIALS, "materials")
     for kind, value in materials.items():
         text(value, kind)
@@ -351,7 +365,7 @@ def resolve(directory: Path) -> Variant:
         customize(item, overrides.get(item.id, {}), materials)
     if items["1310"].material != items["1320"].material:
         raise ValueError("1310 and 1320 share stock and must have the same material")
-    return Variant(directory, gps, bom, Design(stock, steps), plates, inactive, beams, sketches)
+    return Variant(directory, gps, bom, Design(stock, steps), plates, inactive, beams, sketches, bores)
 
 
 def create_sketches(directory, ids):
@@ -399,6 +413,15 @@ def build_models(variant, output, *, drawings=False):
                 resize_plate(source, thickness, target, anchor_bottom=key == "1111")
             steps[original] = target
             resized[key] = (target, thickness)
+    if variant.bores:
+        from quiver.bores import export_bores
+        originals = load_bom().by_id()
+        (output / "models").mkdir(exist_ok=True)
+        for key, changes in variant.bores.items():
+            original = REPO_ROOT / originals[key].design_ref
+            target = output / "models" / original.with_suffix(".brep").name
+            steps[original] = export_bores(key, steps.get(original, original), changes, target)
+            resized[key] = (target, None)
     return Design(variant.design.stock, steps), resized
 
 
@@ -440,6 +463,7 @@ def run(variant, *, parts=False, boards=False, assembly=False, cli="kicad-cli"):
             "profile": name, "primary_gps": variant.gps, "stock": asdict(variant.design.stock),
             "plate_thickness_mm": variant.plates,
             "beam_wall_mm": variant.beams,
+            "bore_diameters_mm": variant.bores,
             "sketches": {key: sha256(path.read_bytes()).hexdigest()
                          for key, path in variant.sketches.items()},
             "inactive_local_designs": variant.inactive,
@@ -503,14 +527,30 @@ def editor(variant):
     return target
 
 
+def list_bores(variant, ids):
+    from build123d import import_step
+    from quiver.bores import groups
+    from quiver.part_review import printable_body
+    items = variant.bom.by_id()
+    for key in ids:
+        if key not in BORE_PARTS or key not in items:
+            raise ValueError(f"{key}: unsupported or inactive part for bore review")
+        source = REPO_ROOT / items[key].design_ref
+        body = printable_body(key, import_step(source), sha256(source.read_bytes()).hexdigest(), source.parent)
+        for group, bores in sorted(groups(body).items()):
+            print(f"{key}  {group:20}  {len(bores)} bores")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ("create", "list", "fork", "sketch", "editor", "build"):
+    for command in ("create", "list", "fork", "sketch", "bores", "editor", "build"):
         sub = commands.add_parser(command)
         sub.add_argument("name", help="profile folder under profiles/")
         if command == "create":
             sub.add_argument("--gps", choices=PRIMARY_GPS_OPTIONS, default=DEFAULT_PRIMARY_GPS)
+        if command == "bores":
+            sub.add_argument("ids", nargs="+", help="mount or enclosure IDs to inspect")
         if command in {"fork", "sketch"}:
             sub.add_argument("ids", nargs="+", help="one or more part IDs, or all")
         if command == "build":
@@ -523,6 +563,8 @@ def main():
         directory = profile_path(args.name)
         if args.command == "create":
             print(create(args.name, args.gps) / "profile.yaml")
+        elif args.command == "bores":
+            list_bores(resolve(directory), args.ids)
         elif args.command == "editor":
             print(editor(resolve(directory)))
         elif args.command == "sketch":

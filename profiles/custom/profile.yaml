@@ -22,6 +22,12 @@ beam_wall_mm: {
   # "1221": 2
 }
 
+# Inspect bore groups with python -m quiver.variant bores custom 2341
+# Each key identifies the original axis, diameter and cylindrical length.
+bore_diameters_mm: {}
+#  "2341":
+#    "Z/3.2/6": 3.2
+
 # These values describe material choices. They do not predict strength or change CAD colours.
 materials:
   3d-print: PETG-CF

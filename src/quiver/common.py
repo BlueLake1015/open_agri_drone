@@ -3,7 +3,7 @@
 import logging
 from pathlib import Path
 
-from build123d import Color, Compound, Location, Solid, import_step
+from build123d import Color, Compound, Location, Solid, import_brep, import_step
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
 from OCP.TopAbs import TopAbs_ShapeEnum
 from OCP.TopoDS import TopoDS_Iterator, TopoDS_Shape
@@ -117,7 +117,7 @@ def load_step(
             raise FileNotFoundError(step_path)
         logger.warning("STEP file missing, part skipped: %s", step_path)
         return None
-    raw = import_step(str(step_path))
+    raw = import_brep(step_path) if step_path.suffix == ".brep" else import_step(str(step_path))
     if extract_solids:
         part = _flatten_solids(raw, min_volume=min_solid_volume)
     else:
