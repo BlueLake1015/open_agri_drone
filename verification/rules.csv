@@ -1,2 +1,2 @@
 board,check,severity,rule,count
-main_pcb,drc,warning,lib_footprint_mismatch,24
+main_pcb,drc,warning,lib_footprint_mismatch,9

@@ -5,6 +5,11 @@ sidebar_position: 3
 
 # Harness Manufacturing Guide
 
+> **Engineering review only.** The connector references below were compared
+> with the project schematics. Several inherited pin tables contain repeated
+> or inconsistent pin identifiers. Do not use this draft to terminate or
+> energize a harness. See the [review record](../../verification/README.md).
+
 ## Purpose
 
 This guide explains how to manufacture and assemble the wiring harnesses for all of the components present on the dev kit build. Modifications include custom cut spool cables, pre made cables, pre crimped cables, and reducing length of default connectors.
@@ -28,15 +33,15 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 | HAR-0001 Pushbutton | Bat_PCB J1 | Pushbutton | Route over the Battery PCB; use the marked zip-tie provision. |
 | HAR-0002 BC_PCB Signal | Bat_PCB J2 | Main_PCB J43 | Direct PCB interconnect. |
 | HAR-0003 BC_PCB SSR | Bat_PCB J3 | Main_PCB J46 | Direct PCB interconnect. |
-| HAR-0004 / HAR-0005 / HAR-0006 / HAR-0007 ESC Power | Main_PCB J27 | ESC power leads | Route through the circular upper-plate opening to the middle plate. |
-| HAR-0008 / HAR-0009 / HAR-0010 / HAR-0011 ESC Signal | Bat_PCB J2 | Main_PCB J43 | No special routing constraint currently noted. |
-| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37 | ATT_INT right/left | Route under the Main PCB to the side circular openings; watch telemetry air-unit clearance. |
+| HAR-0004 / HAR-0005 / HAR-0006 / HAR-0007 ESC Power | Main_PCB J25, J28, J34, J42 | ESC power leads | Route through the circular upper-plate opening to the middle plate. |
+| HAR-0008 / HAR-0009 / HAR-0010 / HAR-0011 ESC Signal | Main_PCB J23, J27, J32, J40 | ESC signal leads | No special routing constraint currently noted. |
+| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37, J30, J38 | ATT_INT right/left | Route under the Main PCB to the side circular openings; watch telemetry air-unit clearance. |
 | HAR-0014 Bottom Payload | Main_PCB J31, J39 | ATT_INT bottom | Route through the right-side and mid-plate openings to the underside; watch cable crowding and zip-tie points. |
 | HAR-0015 Altimeter | Main PCB J8 | NRA15 | Route from the right-side top-plate entry to the bottom plate; watch other cables and marked zip tie. |
 | HAR-0016 360 LIDAR | Main PCB U5 | S2L LIDAR | Route downward toward the connector; use the marked zip tie. |
 | HAR-0017 Front Radar | Main PCB J49 | Front radar | Route from the right-side top-plate entry to the bottom plate; watch other cables and marked zip tie. |
-| HAR-0018 HM30 Power | Main_PCB J27 | HM30 power | Route through the right-side top-plate opening. |
-| HAR-0019 / HAR-0020 HM30 Signal | Bat_PCB J15, J17 | HM30 | Route through the right-side top-plate opening; watch other cables and secure with zip ties. |
+| HAR-0018 HM30 Power | Main_PCB J14 | HM30 power | Route through the right-side top-plate opening. |
+| HAR-0019 / HAR-0020 HM30 Signal | Main_PCB J15, J17 | HM30 | Route through the right-side top-plate opening; watch other cables and secure with zip ties. |
 | HAR-0021 / HAR-0022 Navigation | Main_PCB J7, J9 | F9P/Here 4, Mateksys | Route immediately to the right. |
 | HAR-0023 / HAR-0024 / HAR-0025 PPP2ETH | Main_PCB J35, J36, J41 | PPP2ETH | Direct connections; HAR-0024 routes under the PPP/beacon mount and uses the marked zip tie. |
 | HAR-0026 Remote ID | Main_PCB J20 | Remote ID beacon | Direct connection. |
@@ -57,15 +62,15 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 ## Quality Assurance (QC) Checklist
 - [ ] **Visual:** Check for exposed strands or damaged insulation.
 - [ ] **Mechanical:** Pull-test all crimps lightly to ensure retention.
-- [ ] **Continuity:** Probe Pin 1 to Pin 1 (Tone check).
-- [ ] **Polarity:** Verify Red is Positive, Black is Ground.
+- [ ] **Continuity:** Check against a verified point-to-point drawing for this harness. Pin numbers can differ between ends.
+- [ ] **Polarity:** Verify each conductor independently of insulation color.
 
 
 
 ## HAR-0001 Pushbutton
 | **FROM**    | **TO**  |
 | ------------| ------- |
-| BC_PCB J25|Pushbutton |
+| BC_PCB J1|Pushbutton |
 
 <Steps>
 
@@ -134,7 +139,7 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 ## HAR-0002 BC_PCB Signal
 | **FROM**    | **TO**  |
 | ------------| ------- |
-| BC_PCB J25|Main_PCB J43 |
+| BC_PCB J2|Main_PCB J43 |
 
 
 <Steps>
@@ -201,7 +206,7 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 ## HAR-0003 BC_PCB SSR
 | **FROM**    | **TO**  |
 | ------------| ------- |
-| BC_PCB J25|Main_PCB J46 |
+| BC_PCB J3|Main_PCB J46 |
 
 
 <Steps>

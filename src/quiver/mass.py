@@ -5,6 +5,7 @@ import csv
 import json
 from math import isfinite
 
+import numpy as np
 import yaml
 
 from quiver.bom import REPO_ROOT
@@ -43,6 +44,26 @@ def contribution(part, mass, density):
     return method, mass, point
 
 
+def shift_tensor(mass, offset):
+    """Parallel-axis term in g mm² for displacement in mm."""
+    delta = np.asarray(offset, dtype=float)
+    return mass * ((delta @ delta) * np.eye(3) - np.outer(delta, delta))
+
+
+def inertia(part, mass, center):
+    """Distribute the assigned mass uniformly across the modeled solids."""
+    solids = part.solids()
+    total_volume = sum(s.volume for s in solids)
+    matrix = np.zeros((3, 3))
+    for solid in solids:
+        offset = np.asarray(tuple(solid.center())) - center
+        matrix += np.asarray(solid.matrix_of_inertia) + shift_tensor(solid.volume, offset)
+    matrix *= mass / total_volume
+    if not np.all(np.isfinite(matrix)) or np.linalg.eigvalsh(matrix).min() < -1e-6:
+        raise ValueError("invalid inertia tensor")
+    return matrix
+
+
 def estimate(parts, variant, output):
     output.mkdir()
     items = variant.bom.by_id()
@@ -54,6 +75,7 @@ def estimate(parts, variant, output):
         catalog[material] = dict(density_g_cm3=density, source="profile override")
     (output / "materials.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
     moments = [0.0, 0.0, 0.0]
+    tensors = []
     total = 0.0
     count = 0
     with (output / "instances.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -68,13 +90,21 @@ def estimate(parts, variant, output):
             if mass is None:
                 writer.writerow([name, item.material, density, method, None, None, None, None])
                 continue
+            tensors.append((mass, np.array(point), inertia(part, mass, point)))
             count += 1
             total += mass
             for i, coordinate in enumerate(point):
                 moments[i] += mass * coordinate
             writer.writerow([name, item.material, density if unit is None else None, method,
                              round(mass, 6), *(round(c, 6) for c in point)])
-    summary = dict(scope="covered CAD instances only", included=count, instances=len(parts),
+    center = np.asarray(moments) / total if total else None
+    tensor = None
+    if total:
+        tensor = sum(matrix + shift_tensor(m, position - center)
+                     for m, position, matrix in tensors) * 1e-9
+    summary = dict(subset_inertia_kg_m2=tensor.round(10).tolist() if total else None,
+                   principal_moments_kg_m2=np.linalg.eigvalsh(tensor).round(10).tolist() if total else None,
+                   scope="covered CAD instances only", included=count, instances=len(parts),
                    subtotal_g=round(total, 4), subset_centroid_mm=[
                        round(m / total, 5) for m in moments] if total else None,
                    without_separate_geometry=sorted(items.keys() - {name[:4] for name in parts}))

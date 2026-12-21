@@ -21783,7 +21783,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "SolderJumper_2_Bridged"
 			(at 120.904 33.528 0)
 			(effects
 				(font

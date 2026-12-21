@@ -43,7 +43,7 @@ from pathlib import Path
 from build123d import Compound
 
 from quiver.common import PETG, load_step, place
-from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_MOUNT_DZ, validate_primary_gps
+from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_MOUNT_DZ, shifted_f9p_z, validate_primary_gps
 
 _DIR = Path(__file__).parent
 
@@ -89,7 +89,7 @@ def make_assembly(primary_gps: str = DEFAULT_PRIMARY_GPS) -> Compound | None:
     else:
         gnss_mount = load_step(_DIR, "2331_gnss_mount_base")
         if gnss_mount:
-            place(gnss_mount, (0, 0, F9P_MOUNT_DZ))
+            place(gnss_mount, (0, 0, shifted_f9p_z(F9P_MOUNT_DZ)))
     if gnss_mount:
         gnss_mount.color = PETG
         children.append(gnss_mount)

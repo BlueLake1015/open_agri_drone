@@ -1,0 +1,28 @@
+{
+  "source": "1112_middle_plate.step",
+  "sha256": "15dad6b651895322c2c695254c1623a95acee3feda24f87edf3e24da4aaa7faa",
+  "model": "plane stress, X edge extension, one transverse anchor",
+  "thickness_mm": 1.0,
+  "assumed_young_mpa": 69000,
+  "assumed_poisson": 0.33,
+  "extension_mm": 0.01,
+  "meshes": [
+    {
+      "max_edge_target_mm": 8,
+      "nodes": 263536,
+      "triangles": 524981,
+      "reaction_n": 538.4311012833349,
+      "strain_energy_n_mm": 2.692155506416342,
+      "peak_element_mpa": 13.020725625674462
+    },
+    {
+      "max_edge_target_mm": 4,
+      "nodes": 316118,
+      "triangles": 629974,
+      "reaction_n": 538.0406240434676,
+      "strain_energy_n_mm": 2.6902031202171925,
+      "peak_element_mpa": 14.951060800602766
+    }
+  ],
+  "relative_reaction_change": 0.0007257393260249323
+}

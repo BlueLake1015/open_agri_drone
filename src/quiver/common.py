@@ -77,6 +77,15 @@ def _flatten_solids(compound: Compound, min_volume: float = 0.0) -> Compound:
     return flat
 
 
+def read_binary(path: Path) -> Compound:
+    """Load a generated Open CASCADE binary BREP without text rounding."""
+    from OCP.BinTools import BinTools
+    raw = TopoDS_Shape()
+    if not BinTools.Read_s(raw, str(path)) or raw.IsNull():
+        raise ValueError(f"invalid binary BREP: {path}")
+    return Compound(raw)
+
+
 def load_step(
     subassembly_dir: Path,
     filename: str,
@@ -117,7 +126,10 @@ def load_step(
             raise FileNotFoundError(step_path)
         logger.warning("STEP file missing, part skipped: %s", step_path)
         return None
-    raw = import_brep(step_path) if step_path.suffix == ".brep" else import_step(str(step_path))
+    if step_path.suffix == ".binbrep":
+        raw = read_binary(step_path)
+    else:
+        raw = import_brep(step_path) if step_path.suffix == ".brep" else import_step(str(step_path))
     if extract_solids:
         part = _flatten_solids(raw, min_volume=min_solid_volume)
     else:

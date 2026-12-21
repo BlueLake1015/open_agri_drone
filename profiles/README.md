@@ -166,8 +166,9 @@ python -m quiver.variant build devkit --board-fit
 ```
 
 Use KiCad 9 on PATH or append `--cli build/kicad-toolchain/cli` in this
-workspace. The second command intentionally returns 1 for the reference
-discrepancies. Inspect `review.md`, `board-fit/substrates.csv` and
+workspace. Both commands return 1. The V1.4 board geometry passes, but
+the separate component courtyard and harness audits remain open. The
+reference geometry also has known discrepancies. Inspect `review.md`, `board-fit/substrates.csv` and
 `board-fit/mounts.csv` in the printed directory. The four numbered STEP
 files in `board-fit/` are bare substrates in KiCad coordinates.
 
@@ -198,8 +199,7 @@ python -m quiver.variant build mechanical-review --parts --mass --interference
 This command can take several minutes. It returns 1 for measured overlaps
 or incomplete checks and still writes the report. An input or tool error
 prevents publication. Omit `--interference` to calculate mass alone.
-Add `--assembly` to export the same placed model as STEP. Add `--boards
---board-fit` with KiCad 9 to include the electrical and interface checks.
+Add `--assembly` to export the same placed model as STEP. Add `--boards --board-fit` with KiCad 9 to include the electrical and interface checks.
 
 - **Cap.** Set `repair_cap: true` to generate the [2412 candidate](../src/printing/README.md)
   under `models/` and use the same file for the mesh, interference check
@@ -242,6 +242,85 @@ The calculation uses the world-coordinate system of the CAD assembly
 and assumes uniform gravity. It cannot establish the aircraft's balance
 from a partial model.
 
+## Additional engineering studies
+
+The [fit-review profile](fit-review/profile.yaml) extends mechanical-review
+with three imported solid repairs, a corrected GNSS stack and a numerical
+adjustment to the adapter seating. The [mass study](mass-study/profile.yaml)
+uses the same geometry plus eight indicative component masses from the
+[Dev-Kit report](../docs/Engineering-Reports/Dev-Kit-Engineering-Report.md).
+From the repository root with the Python environment activated, run
+
+```sh
+python -m quiver.variant build fit-review --parts --interference
+python -m quiver.variant build mass-study --mass
+python -m quiver.variant build interface-v14 --boards --board-fit
+```
+
+All three commands use fresh directories. The two reviews with open
+findings return 1 and retain their output. Model repairs can take several
+minutes. Use the same profile name and combine flags to review one design
+in a single directory. Review the [engineering results](../verification/README.md)
+before considering any downstream use.
+
+| Profile field | Input and effect |
+| --- | --- |
+| `vendor_repairs` | List quoted IDs from `3210`, `3220` and `3410`. Rebuilds only the known source revisions and uses the resulting binary BREP files in the placed model. |
+| `f9p_mount_shift_mm` | Finite vertical translation of the Holybro mount and receiver together. A nonzero value requires the F9P choice. |
+| `seat_adapters` | If true, aligns the top of each 1330 with the reference lower plate. Limited to unmodified parts within 0.0001 mm of the nominal plane. |
+
+The binary BREP files are native Open CASCADE shapes. Use
+`quiver.common.read_binary(path)` with a `pathlib.Path` to open them.
+A subsequent STEP export can change topology. The reference models and
+their archived placements are unchanged. Static checks do not test
+cables, screw preload, hinge motion, material compression or build tolerances.
+
+### Plate analysis and drawings
+
+`--parts` also creates nominal SVG sheets and `geometry/circles.csv`
+from the exported DXFs. Coordinates use the original DXF origin. The
+schedule includes stand-alone circles only. Refer to the DXF for arcs,
+slots and other contours. The SVG approximates arcs for display and
+carries no machining tolerances.
+
+Install the optional analysis dependencies alongside the CAD package.
+Use a new output directory for each study. Gmsh needs the platform's
+OpenGL utility library. The default STEP is the reference lower plate.
+To study a profile change, pass the generated plate STEP under `models/`
+as `--step`.
+
+```sh
+python -m pip install -e './src[dev,fea]' -c src/constraints.txt
+python -m quiver.plate_fea --output build/lower-plate-study
+```
+
+The example imposes a 0.01 mm extension in X on opposite straight
+boundaries of a uniform plate. Both ends are free in Y except for one
+node that prevents translation. The calculation uses plane stress with
+illustrative isotropic inputs. Change `--young-mpa`, `--poisson`,
+`--extension-mm` and `--sizes` as required. The two size limits are in
+millimetres, coarse first. The solver checks area, boundary count,
+reactions, strain energy and refinement. Each run records the input
+digest, two Gmsh meshes, numerical arrays and a stress plot. The
+two-dimensional fixture cannot predict bending, vibration, buckling
+or flight loads.
+
+### Package and compare
+
+Use the directories printed by completed builds. The first run is the
+comparison baseline. The example uses shell variables for two output
+paths. Choose a new ZIP path outside the runs.
+
+```sh
+python -m quiver.review_package "$FIRST_RUN" "$SECOND_RUN" --output build/comparison.zip
+```
+
+Open the root README for cost coverage and report links. The package
+contains BOM differences, profile snapshots, recorded checks, generated
+files and SHA-256 checksums. Unpriced entries are listed separately.
+Costs are indicative. The package is for review only. Check which
+profiles, files and checks are included before sharing it.
+
 ## Export and verify
 
 ```sh
@@ -251,7 +330,7 @@ python -m quiver.variant build study --assembly
 ```
 
 Combine the flags to keep outputs in one run. Omit `--cli` if KiCad 9 is
-on PATH. Board errors or changes in pin membership return exit code 1
+on PATH. Board errors, projected conflicts, harness flags or changes in pin membership return exit code 1
 with reports under `boards/`. Input or tool errors prevent publication.
 The mechanical review writes four DXFs and eleven selected meshes under
 `geometry/`. The full assembly export can take several minutes and roughly

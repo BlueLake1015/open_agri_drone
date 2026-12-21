@@ -12078,7 +12078,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "SolderJumper_2_Bridged"
 			(at 0 1.9 0)
 			(layer "F.Fab")
 			(uuid "09ba1781-1b28-4c78-b0f1-592077a6190a")

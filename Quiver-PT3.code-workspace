@@ -34,11 +34,20 @@
         "problemMatcher": []
       },
       {
-        "label": "Quiver: review assembly interference and partial mass",
+        "label": "Quiver: estimate partial mass and inertia",
         "type": "process",
         "command": "${workspaceFolder}/.venv/bin/python",
         "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
-        "args": ["-m", "quiver.variant", "build", "mechanical-review", "--parts", "--mass", "--interference"],
+        "args": ["-m", "quiver.variant", "build", "mass-study", "--mass"],
+        "options": { "cwd": "${workspaceFolder}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Quiver: scan assembly with repaired models",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv/bin/python",
+        "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
+        "args": ["-m", "quiver.variant", "build", "fit-review", "--parts", "--interference"],
         "options": { "cwd": "${workspaceFolder}" },
         "problemMatcher": []
       },

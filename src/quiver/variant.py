@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -296,13 +296,15 @@ class Variant:
     repair_cap: bool
     density: dict[str, float]
     masses: dict[str, float]
+    vendor_repairs: list[str]
 
 
 def resolve(directory: Path) -> Variant:
     raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "bore_diameters_mm", "attachment_board_model",
-                 "attachment_offsets_mm", "repair_cap", "density_g_cm3", "unit_mass_g"}, "profile")
+                 "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
+                 "repair_cap", "density_g_cm3", "unit_mass_g"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -399,8 +401,19 @@ def resolve(directory: Path) -> Variant:
     for key, value in [*density.items(), *masses.items()]:
         if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError(f"{key}: expected a positive finite density or unit mass")
-    return Variant(directory, gps, bom, Design(stock, steps, offsets), plates, inactive, beams,
-                   sketches, bores, repair, density, masses)
+    vendor = raw.get("vendor_repairs", [])
+    if (not isinstance(vendor, list) or any(k not in ("3210", "3220", "3410") for k in vendor)
+            or len(set(vendor)) != len(vendor)):
+        raise ValueError("vendor_repairs requires unique quoted IDs from 3210, 3220, 3410")
+    shift = raw.get("f9p_mount_shift_mm", 0.0)
+    if type(shift) not in (int, float) or not math.isfinite(shift) or (shift and gps != "holybro-f9p"):
+        raise ValueError("f9p_mount_shift_mm requires a finite offset and active F9P mount")
+    seat = raw.get("seat_adapters", False)
+    if type(seat) is not bool or (seat and ("1113" in plates or any(
+            (local / key).exists() for key in ["1113", "1330"]))):
+        raise ValueError("seat_adapters requires a boolean and reference plate and adapters")
+    return Variant(directory, gps, bom, Design(stock, steps, offsets, shift, seat), plates, inactive,
+                   beams, sketches, bores, repair, density, masses, vendor)
 
 
 def create_sketches(directory, ids):
@@ -466,7 +479,10 @@ def build_models(variant, output, *, drawings=False):
         cap_candidate(import_step(original), sha256(original.read_bytes()).hexdigest(), target)
         steps[original] = target
         resized["2412"] = (target, None)
-    return Design(variant.design.stock, steps, variant.design.attachment_offsets_mm), resized
+    if variant.vendor_repairs:
+        from quiver.repair import generate
+        generate(variant.vendor_repairs, output / "models", steps)
+    return replace(variant.design, steps=steps), resized
 
 
 def write_changes(variant, output):
@@ -509,7 +525,8 @@ def write_review(output, name, status):
     lines += ["", "## Electrical checks", ""]
     if audit.exists():
         lines += ["```text", audit.read_text(encoding="utf-8").rstrip(), "```",
-                  "", "[Detailed findings](boards/findings.csv)"]
+                  "", "[Source findings](boards/findings.csv) · [Projected courtyards](boards/courtyards.json) "
+                  "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]
@@ -535,6 +552,8 @@ def write_review(output, name, status):
     else:
         lines.append("PCB geometry checks skipped. The reference 3331 model has known fit issues.")
     lines += ["", "## Assembly review", ""]
+    if (output / "models/repairs.csv").is_file():
+        lines += ["[Vendor model repairs](models/repairs.csv) apply to this review only.", ""]
     if (output / "interference").is_dir():
         counts = json.loads((output / "interference/summary.json").read_text())
         lines += ["[Static interference](interference/review.html) covered {instances} placed "
@@ -548,8 +567,8 @@ def write_review(output, name, status):
     if (output / "mass").is_dir():
         info = json.loads((output / "mass/summary.json").read_text())
         lines += ["", "[Partial mass estimate](mass/instances.csv) covers {included} of {instances} "
-                  "CAD instances. The subtotal is {subtotal_g} g. The [centroid](mass/summary.json) "
-                  "applies only to this subset.".format(**info)]
+                  "CAD instances. The subtotal is {subtotal_g} g. The [centroid and inertia](mass/summary.json) "
+                  "apply only to this subset.".format(**info)]
     else:
         lines += ["", "Mass estimate skipped."]
     (output / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -580,6 +599,9 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "bore_diameters_mm": variant.bores,
             "attachment_offsets_mm": design.attachment_offsets_mm,
             "repair_cap": variant.repair_cap,
+            "vendor_repairs": variant.vendor_repairs,
+            "f9p_mount_shift_mm": design.f9p_mount_shift_mm,
+            "seat_adapters": design.seat_adapters,
             "density_g_cm3": variant.density,
             "unit_mass_g": variant.masses,
             "sketches": {key: sha256(path.read_bytes()).hexdigest()

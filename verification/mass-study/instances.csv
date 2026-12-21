@@ -1,0 +1,82 @@
+instance,material,density_g_cm3,method,mass_g,x_mm,y_mm,z_mm
+1111_upper_plate-1,Aluminum,2.7,uniform density,196.290806,-1e-06,18.660579,20.5
+1112_middle_plate-1,Aluminum,2.7,uniform density,217.643879,-5e-06,9.656858,-20.5
+1113_lower_plate-1,Aluminum,2.7,uniform density,567.829852,-0.00918,-0.021799,-123.0
+1211_cw_long-1,Aluminum,2.7,uniform density,67.342186,-0.011333,-0.011333,-0.0
+1212_ccw_back-1,Aluminum,2.7,uniform density,29.663293,-58.329522,58.329522,0.021565
+1212_ccw_back-2,Aluminum,2.7,uniform density,29.663293,58.329522,-58.329522,0.021565
+1221_battery_wall-1,Aluminum,2.7,uniform density,272.411861,-134.859751,1e-06,-71.806798
+1221_battery_wall-2,Aluminum,2.7,uniform density,272.411861,134.859751,-1e-06,-71.806798
+1310-VerticalTube-1,Carbon fiber 3K,1.537,uniform density,56.012084,194.5596,123.0,-322.5036
+1310-VerticalTube-2,Carbon fiber 3K,1.537,uniform density,56.012084,-194.5596,123.0,-322.5036
+1310-VerticalTube-3,Carbon fiber 3K,1.537,uniform density,56.012084,194.5596,-123.0,-322.5036
+1310-VerticalTube-4,Carbon fiber 3K,1.537,uniform density,56.012084,-194.5596,-123.0,-322.5036
+1320-HorizontalTube-1,Carbon fiber 3K,1.537,uniform density,70.015105,273.4005,0.0,-527.8913
+1320-HorizontalTube-2,Carbon fiber 3K,1.537,uniform density,70.015105,-273.4005,0.0,-527.8913
+1330_main_adapter-1,,,missing mass or density,,,,
+1330_main_adapter-2,,,missing mass or density,,,,
+1330_main_adapter-3,,,missing mass or density,,,,
+1330_main_adapter-4,,,missing mass or density,,,,
+1340_tube_joint-1,,,missing mass or density,,,,
+1340_tube_joint-2,,,missing mass or density,,,,
+1340_tube_joint-3,,,missing mass or density,,,,
+1340_tube_joint-4,,,missing mass or density,,,,
+1350-Foam-1,EPP foam,,missing mass or density,,,,
+1350-Foam-2,EPP foam,,missing mass or density,,,,
+1350-Foam-3,EPP foam,,missing mass or density,,,,
+1350-Foam-4,EPP foam,,missing mass or density,,,,
+1411_arm_connector-1,,,missing mass or density,,,,
+1411_arm_connector-2,,,missing mass or density,,,,
+1411_arm_connector-3,,,missing mass or density,,,,
+1411_arm_connector-4,,,missing mass or density,,,,
+1412-Arm-1,Carbon fiber 3K,1.537,uniform density,50.410875,288.563121,288.563121,0.0
+1412-Arm-2,Carbon fiber 3K,1.537,uniform density,50.410875,-288.563121,288.563121,0.0
+1412-Arm-3,Carbon fiber 3K,1.537,uniform density,50.410875,288.563121,-288.563121,0.0
+1412-Arm-4,Carbon fiber 3K,1.537,uniform density,50.410875,-288.563121,-288.563121,0.0
+2111_attach_spacer-1,PETG-CF,,missing mass or density,,,,
+2111_attach_spacer-2,PETG-CF,,missing mass or density,,,,
+2112_attach_plate-1,Aluminum,2.7,requires unit mass,,,,
+2112_attach_plate-2,Aluminum,2.7,requires unit mass,,,,
+2112_attach_plate-3,Aluminum,2.7,requires unit mass,,,,
+2131_attach_spacer_bottom-1,PETG-CF,,missing mass or density,,,,
+2211_battery_slider-1,PETG-CF,,missing mass or density,,,,
+2211_battery_slider-2,PETG-CF,,missing mass or density,,,,
+2311_main_pcb_mount-1,PETG-CF,,missing mass or density,,,,
+2312_bc_pcb_mount-1,PETG-CF,,missing mass or density,,,,
+2313_bc_pcb_cover-1,PETG-CF,,missing mass or density,,,,
+2321_altitude_sensor_mount-1,PETG-CF,,missing mass or density,,,,
+2331_gnss_mount_base-1,PETG-CF,,missing mass or density,,,,
+2341_ppp_beacon_mount-1,PETG-CF,,missing mass or density,,,,
+2411_main_enclosure-1,PETG-CF,,missing mass or density,,,,
+2412_enclosure_top_cap-1,PETG-CF,,missing mass or density,,,,
+2420_hinge-1,Zinc die-cast,,missing mass or density,,,,
+2420_hinge-2,Zinc die-cast,,missing mass or density,,,,
+2430_latch-1,Steel,,missing mass or density,,,,
+2430_latch-2,Steel,,missing mass or density,,,,
+3111_motor-1,,,missing mass or density,,,,
+3111_motor-2,,,missing mass or density,,,,
+3111_motor-3,,,missing mass or density,,,,
+3111_motor-4,,,missing mass or density,,,,
+3112_propeller-1,,,missing mass or density,,,,
+3112_propeller-2,,,missing mass or density,,,,
+3122_propeller-1,,,missing mass or density,,,,
+3122_propeller-2,,,missing mass or density,,,,
+3201_ppp_adapter-1,,,unit mass at geometric centroid,7,-111.944672,82.967218,44.372541
+3202_drone_beacon-1,,,unit mass at geometric centroid,4,-94.187602,115.497084,46.995985
+3210_oa_lidar-1,,,missing mass or density,,,,
+3220_radar_altimeter-1,,,unit mass at geometric centroid,81,-42.988475,143.000018,-139.861541
+3230_front_telemetry-1,,,missing mass or density,,,,
+3240_rear_telemetry-1,,,missing mass or density,,,,
+3250_gnss_holybro_neo_f9p-1,,,unit mass at geometric centroid,60,0.23224,-3.253868,75.578229
+3260_power_switch-1,,,missing mass or density,,,,
+3270_camera-1,,,unit mass at geometric centroid,95,66.435877,143.645989,-175.534651
+3280_telemetry-1,,,unit mass at geometric centroid,74,99.473643,2.139004,-7.218009
+3290_oa_radar-1,,,unit mass at geometric centroid,92,1.642763,165.069862,-96.050048
+3310_main_pcb-1,,,missing mass or density,,,,
+3320_bc_pcb-1,,,missing mass or density,,,,
+3331_attach_pcb-1,,,missing mass or density,,,,
+3331_attach_pcb-2,,,missing mass or density,,,,
+3331_attach_pcb-3,,,missing mass or density,,,,
+3410_battery-1,,,unit mass at geometric centroid,11400,-0.002863,-24.782981,-69.733467
+4010_busbar_negative-1,Copper,8.94,uniform density,17.000703,-9.790233,-67.569755,18.464227
+4010_busbar_positive-1,Copper,8.94,uniform density,17.000703,9.790233,-67.569755,18.464227

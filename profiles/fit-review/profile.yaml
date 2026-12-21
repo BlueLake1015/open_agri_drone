@@ -1,0 +1,19 @@
+# Review candidate only. Register the four 2 mm holes to each 2112 plate.
+primary_gps: holybro-f9p
+attachment_board_model: v1.4
+attachment_offsets_mm:
+  right: [-0.0023, 0.8821]  # Y, Z
+  left: [0.0023, 0.8821]    # Y, Z
+  bottom: [0, -0.0804]      # X, Y
+
+# Rebuild the cap from its original, revision-checked source.
+repair_cap: true
+# Optional material and unit mass overrides. Leave unknown values out.
+density_g_cm3: {}
+unit_mass_g: {}
+
+# Individual static review models only. Original supplier files stay in place.
+vendor_repairs: ["3210", "3220", "3410"]
+# Align the 2331 feet with the top of the main substrate, retaining receiver seating.
+f9p_mount_shift_mm: -5.09
+seat_adapters: true

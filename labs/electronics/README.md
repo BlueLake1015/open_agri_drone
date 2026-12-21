@@ -175,3 +175,19 @@ meter reading is evidence about the tested specimen only.
 The hardware designs follow the repository's [CERN-OHL-S-2.0 licence](../../LICENSE).
 Python lessons use the [lab licence](../LICENSE). The schematic symbols and
 footprints come from the [KiCad standard libraries](https://www.kicad.org/libraries/license/).
+
+## Offline SPICE check
+
+Use KiCad 9 and ngspice 42 from the repository root. Supply a fresh
+directory. Use `--cli` and `--ngspice` to select the executables.
+
+```sh
+python -m labs.electronics.spice --output build/bench-models
+```
+
+This checks both schematics and layouts, then derives six independent
+DC decks from the validated XML. An ideal 1 mA simulation source probes
+the ladder taps and five intermediate wiper settings. The program compares
+14 equivalent resistances with analytical values and keeps the decks
+and CSV results. This is purely numerical. No physical source is required.
+The simulation omits meter loading, contact resistance and tolerances.

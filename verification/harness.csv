@@ -1,0 +1,29 @@
+id,source,destination,reference_review,section_review
+HAR-0001,BC_PCB J1,Pushbutton,references present,manual pin verification needed
+HAR-0002,BC_PCB J2,Main_PCB J43,references present,manual pin verification needed
+HAR-0003,BC_PCB J3,Main_PCB J46,references present,manual pin verification needed
+HAR-0004,Main_PCB J25,ESC1 PWR,references present,manual pin verification needed
+HAR-0005,Main_PCB J28,ESC2 PWR,references present,manual pin verification needed
+HAR-0006,Main_PCB J34,ESC3 PWR,references present,manual pin verification needed
+HAR-0007,Main_PCB J42,ESC4 PWR,references present,manual pin verification needed
+HAR-0008,Main_PCB J23,ESC1 Signal,references present,table 1 repeats to pin 1
+HAR-0009,Main_PCB J27,ESC2 Signal,references present,table 1 repeats to pin 1
+HAR-0010,Main_PCB J32,ESC3 Signal,references present,table 1 repeats to pin 1
+HAR-0011,Main_PCB J40,ESC4 Signal,references present,table 1 repeats to pin 1
+HAR-0012,"Main_PCB J29, J37",ATT_INT (right),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6"
+HAR-0013,"Main_PCB J30, J38",ATT_INT (left),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6"
+HAR-0014,"Main_PCB J31, J39",ATT_INT (bottom),references present,no recognized pin table
+HAR-0015,Main_PCB J8,NRA15,references present,manual pin verification needed
+HAR-0016,Main_PCB U5,S2l,references present,manual pin verification needed
+HAR-0017,Main_PCB J49,Front Radar,references present,manual pin verification needed
+HAR-0018,Main_PCB J14,HM30 PWR,references present,manual pin verification needed
+HAR-0019,Main_PCB J15,HM30 UART,references present,"table 1 repeats from pin 1, table 1 repeats from pin 2, table 2 repeats from pin 1"
+HAR-0020,Main_PCB J17,HM30 SBUS,references present,"table 1 repeats from pin 1, table 1 repeats from pin 2, table 2 repeats from pin 1"
+HAR-0021,Main_PCB J7,F9P,references present,"table 1 repeats from pin 1, table 1 repeats from pin 2, table 2 repeats from pin 1, table 2 repeats from pin 2"
+HAR-0022,Main_PCB J9,Mateksys,references present,"table 1 repeats from pin 1, table 1 repeats from pin 2, table 2 repeats from pin 1, table 2 repeats from pin 2"
+HAR-0023,Main_PCB J35,PPP2ETH,references present,manual pin verification needed
+HAR-0024,Main_PCB J36,PPP2ETH,references present,manual pin verification needed
+HAR-0025,Main_PCB J41,PPP2ETH,references present,manual pin verification needed
+HAR-0026,Main_PCB J20,Remote ID CAN,references present,manual pin verification needed
+HAR-0027,HM30 LAN & PWR / HM30 LAN & PWR,A8 PWR / A8 Video & Protocol,external only,"table 1 repeats from pin 1, table 1 repeats from pin 2"
+HAR-0028,Antenna 1 / Antenna 2,HM30 / HM30,external only,no recognized pin table

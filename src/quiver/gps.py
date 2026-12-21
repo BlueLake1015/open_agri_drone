@@ -15,3 +15,10 @@ F9P_RECEIVER_POSITION = (0.0, -3.125, 81.6 + F9P_MOUNT_DZ + 10.0)
 def validate_primary_gps(primary_gps: str) -> None:
     if primary_gps not in PRIMARY_GPS_OPTIONS:
         raise ValueError(f"Unknown primary GPS {primary_gps!r}; choose {PRIMARY_GPS_OPTIONS}")
+
+
+def shifted_f9p_z(z):
+    """Apply one profile correction to the receiver and its mount."""
+    from quiver.design import current
+    design = current.get()
+    return z + design.f9p_mount_shift_mm if design else z

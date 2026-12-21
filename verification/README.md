@@ -7,7 +7,8 @@ trial was used. The upstream main, battery and carrier Gerbers predate these edi
 
 ## Board checks
 
-KiCad 9.0.9 found **zero errors and 24 warnings** across four projects.
+KiCad 9.0.9 found **zero errors and nine warnings** on the four source projects.
+The separate missing-courtyard check found **five projected errors**.
 The [original rules](upstream/rules.csv) and [original library messages](upstream/libraries.csv)
 record six errors and 789 warnings. The [current rules](rules.csv) and
 [current library messages](libraries.csv) retain all remaining categories.
@@ -17,8 +18,8 @@ record six errors and 789 warnings. The [current rules](rules.csv) and
 | Attachment interface | 2 → 0 | 0 | 0 | 32 |
 | Battery | 0 → 0 | 0 | 0 | 268 |
 | Flight-controller carrier | 0 → 0 | 0 | 0 | 414 |
-| Main | 4 → 0 | 0 | 24 | 842 |
-| **Total** | **6 → 0** | **0** | **24** | **1556** |
+| Main | 4 → 0 | 0 | 9 | 842 |
+| **Total** | **6 → 0** | **0** | **9** | **1556** |
 
 - **Main PCB.** Reduced the radius of four rounded trace corners to 0.36 mm
   and moved the adjacent segment endpoints to retain tangency. Track widths,
@@ -90,25 +91,67 @@ record six errors and 789 warnings. The [current rules](rules.csv) and
   retain the project's 1 mm holes. These checks cover selected dimensions.
   They do not establish solderability, polarity or physical fit.
 
+### Expanded component and wiring checks
+
+Restored fabrication graphics and rectangular courtyards on 17 main
+board footprints from the active library. Fifteen library warnings
+cleared. A comparison excluding only fabrication, courtyard and User.2
+and User.3 drawing graphics matched the previous layout. No pads,
+tracks, paste, mask or silkscreen changed. For battery JP3 the schematic
+symbol, layout description and two front copper bridges already indicated
+a bridged jumper. Its open-state value label was inconsistent. Both
+editable files now use the bridged value. Pin membership remains unchanged.
+The label correction does not establish the as-built jumper state.
+
+**The source board rule count alone misses five spacing conflicts.**
+For the remaining front-side EasyEDA footprints without courtyards, the
+audit creates a temporary main board with the missing rectangular outlines
+from KiCad's native export of the project library. The separate DRC
+[reports five errors](courtyards.json) between C19 and Z1, C12 and LED3,
+LED3 and U4, D6 and F7, and J17 and J53. No spacing rule or outline
+was reduced. Treat these pairs as unresolved until the actual packages
+and the surrounding layout are reviewed. The overlay checks rectangular
+front-side EasyEDA courtyards only.
+
+The [component inventory](components.csv) joins 324 XML references to
+the historical grouped production BOMs without rewriting either input.
+217 rows have matching value and footprint text, 87 have differing
+footprint text and 13 differ in both fields. The 13 value differences
+are capitalization changes. Seven schematic-only solder jumpers are
+absent from the order files. Text comparisons can flag ordinary aliases.
+A matching row does not verify a package or manufacturer.
+
+The [harness inventory](harness.csv) covers all 28 IDs, including shared
+sections. The two guide summaries and detailed connector references were
+reconciled against the main and battery schematic identifiers. The audit
+checks references in the detailed sections, compares them with the
+routing summary, and flags repeated numeric pin identifiers within each
+table. Thirteen IDs need review for repeated pins or missing recognized
+pin tables. Flags apply to each member of a shared section. Intentional
+splices and external connections need separate review. This does not
+verify end-to-end pin mapping, gauge, color, current capacity or wiring
+continuity. No harness or board is cleared for fabrication.
+
+
 ### Remaining warnings
 
-All 24 [remaining warnings](findings.csv) are main PCB footprint mismatches.
+All nine [remaining warnings](findings.csv) are main PCB footprint mismatches.
 Review the original device and package drawings before changing these
 definitions. No revised production files have been released.
 
 ### Pad comparison
 
-The [pad comparison](pads.csv) covers all 24 footprint warnings and 84
+The [pad comparison](pads.csv) covers all nine footprint warnings and 30
 board pads. After KiCad 9.0.9 serialized both sides in local coordinates,
-13 footprint pairs had identical pad blocks apart from UUIDs and ordering.
-For the other 11 pairs the maximum per-axis difference was 1 nm in pad
+Five footprint pairs had identical pad blocks apart from UUIDs and ordering.
+For the other four pairs the maximum per-axis difference was 1 nm in pad
 position. None of the compared pad blocks differed in hole size, layer
 selection, pad shape or rotation.
 
 This comparison is specific to the project libraries and KiCad exporter.
 It excludes footprint-wide overrides, drawing layers and 3D models. A
 recovered library can share a common source with the layout. The result
-cannot verify the vendor's dimensions or clear the 24 outstanding warnings.
+cannot verify the vendor's dimensions or clear the nine outstanding warnings.
 
 After the base board review, run
 `python3 src/quiver/footprint_review.py` with KiCad 9's `pcbnew` Python
@@ -124,8 +167,8 @@ Run `python -m quiver.board_review` with KiCad 9 and its standard libraries
 installed. In this workspace use the private installation with
 `python -m quiver.board_review --cli build/kicad-toolchain/cli`.
 The command writes eight rule reports, four XML netlists, CSV inventories
-and a summary in `build/board-audit/`. Exit 1 indicates a rule error or
-changed connectivity. Exit 2 indicates an incomplete run. Inspect console
+and a summary in `build/board-audit/`. Exit 1 indicates source or projected errors,
+changed connectivity or harness flags. Exit 2 indicates an incomplete run. Inspect console
 messages for library and font problems. Failed runs can leave earlier reports
 on disk. The [Python source tests](../src/tests/test_pcb_sources.py) also
 check component quantities, designators, placement exceptions and recovered
@@ -182,8 +225,9 @@ material tolerances or clearances to other parts of the aircraft.
 No reference placement or fabrication file was changed.
 
 Repeat the [two profile builds](../profiles/README.md#board-fit-and-interference)
-and inspect each run's `review.md`. The reference run should return 1 and
-the candidate should return 0. Electrical warnings remain visible in both.
+and inspect each run's `review.md`. The V1.4 profile passes the geometry checks.
+Both documented commands return 1 because the first includes the board
+and harness audit and the second uses the older interface model.
 
 ## Mechanical review
 
@@ -205,6 +249,11 @@ comparisons, without structural analysis or build tolerances.
 
 ## Whole-assembly review
 
+Start with the [repaired profile](#repaired-mechanical-profile) for the latest
+results and [open items](OPEN_ITEMS.md) for the remaining work.
+
+### Original mechanical-review profile
+
 The [mechanical-review profile](../profiles/mechanical-review/profile.yaml)
 uses the V1.4 interface and regenerated 2412 cap. The
 [static scan](mechanical-review/interference/summary.json) checked
@@ -213,8 +262,8 @@ Bounding boxes ruled out 3,043 pairs. The
 [remaining 197 pairs](mechanical-review/interference/pairs.csv)
 include **30 with measured overlap** and **31 incomplete checks**.
 There were 3 pairs in both groups, leaving 58 pairs for review.
-The scan returned 1 because these findings are open. The separate KiCad and board-fit
-run on the same profile returned 0 with 24 warnings.
+The scan returned 1 because these findings are open. The earlier electrical review predates the courtyard projection and
+harness checks documented above.
 
 | Pair to review | Sum of measured intersections in mm³ | Interpretation |
 | --- | ---: | --- |
@@ -253,6 +302,81 @@ copper busbars total about 2.253 kg under the
 and BOM items without separate geometry are excluded. Whole-aircraft mass
 and balance remain unknown for this profile.
 
+### Repaired mechanical profile
+
+The [fit-review configuration](../profiles/fit-review/profile.yaml)
+keeps the previous review separate. The [repair record](fit-review/repairs.csv)
+identifies the exact inputs. The battery repair removes a zero-volume
+fragment, reconstructs the damaged spline surface and closes a small
+three-edge opening. The LiDAR repair rebuilds a damaged patch along its
+outer rim and retains the closed shell. The radar housing is partitioned
+into two nonoverlapping solids at X = 45 mm in its local frame, preserving
+its internal voids. Each model is checked after binary BREP reimport.
+Allowed total volume change is 0.06 mm³ per model, with the six bounding
+limits checked to 0.001 mm. Original supplier files are untouched.
+
+The F9P mounting feet and the 3310 and 3330 substrates share four
+3.2 mm holes at X = ±26 and Y = ±18.75 mm. A −5.09 mm translation seats
+the mount on the 28.11 mm upper surface of the main substrate instead of
+inside the carrier. The receiver follows it. A nominal 0.19 mm remains
+between the foot tops and carrier underside. The four lower-plate
+adapters are seated to the Z = −125 mm plane, a correction of about
+0.000014 mm. Clamp engagement and fastener stack-up are unverified.
+
+The [repaired scan](fit-review/summary.json) evaluated all 3,240 instance
+pairs with **zero incomplete comparisons**. The box filter separated
+3,042 pairs. Of the [198 candidates](fit-review/pairs.csv), 29 had
+measured overlap above the numerical threshold. The earlier GNSS mount
+intersection of 555.07 mm³ cleared. The cap-to-LiDAR and altimeter mount
+checks completed with zero measured overlap. The adapter-to-lower-plate
+checks completed without overlap, but some adapter-to-tube contacts
+remain sensitive to model precision.
+
+| Largest remaining pairs | Measured overlap sum in mm³ |
+| --- | ---: |
+| 3410 battery and 2313 cover | 1,176.19 |
+| 3410 battery and 3320 battery board | 1,050.90 |
+| 3410 battery and 2312 mount | 664.53 |
+
+The previous values for these battery pairs were partial. The additional
+volume became measurable after repair. These results call for a supplier
+model and stack-up review before changing the actual enclosure or board.
+The static scan still returns 1 for the 29 outstanding findings. Neither
+the reference nor the repaired model is cleared for production.
+
+### Mass and inertia study
+
+The [mass study](../profiles/mass-study/profile.yaml) adds the upstream
+engineering report's indicative component masses for eight modeled
+items, including the 30 Ah pack. The [28 covered instances](mass-study/instances.csv)
+total approximately 14.066 kg. The [summary](mass-study/summary.json)
+reports their centroid and moment of inertia in assembly axes about
+that centroid. Unit masses are spread uniformly over the modeled volumes
+and shifted using the parallel-axis theorem. The 53 omitted CAD instances,
+embedded components and additional parts outside the CAD inventory
+prevent a whole-aircraft balance calculation. Moving internal parts,
+infill and real mass distribution remain unmeasured.
+
+### Plate fixture simulation
+
+The [plate analysis](../profiles/README.md#plate-analysis-and-drawings)
+used Gmsh 4.13.1 and scikit-fem 11.0.0. The reference plates received the
+same artificial 0.01 mm extension, an assumed elastic modulus of 69,000 MPa
+and Poisson ratio of 0.33. These are illustrative inputs, independent of
+the supplier's actual material. A separate rectangular patch test checks
+the analytical stress, displacement, force and strain energy.
+
+| Plate | Coarse reaction (N) | Refined reaction (N) | Relative change |
+| --- | ---: | ---: | ---: |
+| [1111](plates/1111.json) | 389.57 | 389.25 | 0.083% |
+| [1112](plates/1112.json) | 538.43 | 538.04 | 0.073% |
+| [1113](plates/1113.json) | 624.87 | 622.00 | 0.461% |
+
+Global reactions were relatively stable, while the peak element stresses
+were more mesh-sensitive. No allowable load, failure margin, operating
+condition or structural qualification follows from this fixture test.
+
+
 ## Separate teaching boards
 
 The [passive electronics labs](../labs/electronics/README.md) include a
@@ -262,6 +386,11 @@ netlists matched the independent pin maps and parts list. The fabrication
 export checked all six Gerber layers and the drill count for each board.
 Changing a single resistor value from 1 kΩ to 2 kΩ in a scratch copy caused
 a schematic parity failure and blocked export. No hardware was manufactured.
+
+The [passive circuit checks](bench-spice.csv) used KiCad XML and ngspice
+42. All 14 simulated values matched the independent resistor calculations.
+This is isolated bench simulation. The aircraft circuits have not been
+simulated or validated by this exercise.
 
 ## Firmware evidence
 
@@ -298,6 +427,16 @@ fresh workspace, add `--fetch` to populate an absent directory using Git.
 The tool refuses to overwrite an existing checkout. It never builds,
 installs or executes the retrieved sources.
 
+### Offline package comparison
+
+Run `python -m quiver.firmware_compare path/to/candidate.apj` to distinguish
+an exact package match from agreement of the decompressed images. A
+nonidentical package returns 1, with differences reported separately for
+the internal image, external image and metadata. The self-check used
+the archived file, and tests changed metadata and image size independently.
+It cannot verify an independent build without a separately built artifact.
+The source tool rechecked the pinned checkout and all 21 submodules.
+
 ## Parts and learning checks
 
 The 143-item Dev-Kit BOM passed validation. Its generated documents match
@@ -325,9 +464,9 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 371 cases. Both reference assembly partitions passed
+The suite collected 395 cases. Both reference assembly partitions passed
 97 cases each and skipped two placement records each for the alternate
-configuration. The 173 other cases passed, including profile integration,
-material estimates, interference reporting and PCB source checks.
-The combined result was **367 passed, 4 skipped, 0 failed**.
-The KiCad profile builds and full static scan ran separately.
+configuration. The 197 remaining cases passed with the optional FEA
+dependencies present. The combined result was **391 passed, 4 skipped,
+0 failed**. The full interference scan, KiCad checks, ngspice simulations
+and three two-mesh fixture studies ran separately.

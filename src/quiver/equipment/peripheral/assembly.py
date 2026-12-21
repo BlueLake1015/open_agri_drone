@@ -30,7 +30,7 @@ from pathlib import Path
 from build123d import Compound
 
 from quiver.common import load_step, place
-from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_RECEIVER_POSITION, validate_primary_gps
+from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_RECEIVER_POSITION, shifted_f9p_z, validate_primary_gps
 
 _DIR = Path(__file__).parent
 
@@ -71,7 +71,8 @@ def make_assembly(primary_gps: str = DEFAULT_PRIMARY_GPS) -> Compound | None:
     else:
         gnss = load_step(_DIR, "3250_gnss_holybro_neo_f9p", vendor=True, extract_solids=True)
         if gnss:
-            place(gnss, *_F9P_RECEIVER_POSE)
+            (x, y, z), rot = _F9P_RECEIVER_POSE
+            place(gnss, (x, y, shifted_f9p_z(z)), rot)
     if gnss:
         children.append(gnss)
 

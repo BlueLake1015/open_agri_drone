@@ -921,8 +921,8 @@ Route motor/ESC harnesses with the motor arms.
 
 | Harness | Source | Destination | Routing notes |
 | :--- | :--- | :--- | :--- |
-| HAR-0004 / HAR-0005 / HAR-0006 / HAR-0007 ESC Power | Main_PCB J27 | ESC power leads | Route through the circular hole on the upper plate to the middle plate. No special constraint or fixing noted. |
-| HAR-0008 / HAR-0009 / HAR-0010 / HAR-0011 ESC Signal | Bat_PCB J2 | Main_PCB J43 | No special routing constraint or fixing currently noted. |
+| HAR-0004 / HAR-0005 / HAR-0006 / HAR-0007 ESC Power | Main_PCB J25, J28, J34, J42 | ESC power leads | Route through the circular hole on the upper plate to the middle plate. No special constraint or fixing noted. |
+| HAR-0008 / HAR-0009 / HAR-0010 / HAR-0011 ESC Signal | Main_PCB J23, J27, J32, J40 | ESC signal leads | No special routing constraint or fixing currently noted. |
 
 | HAR-0004 ESC Power | HAR-0008 ESC Signal |
 | :---: | :---: |
@@ -962,9 +962,9 @@ Route HM30 and attachment-interface harnesses while installing the telemetry air
 
 | Harness | Source | Destination | Routing notes |
 | :--- | :--- | :--- | :--- |
-| HAR-0018 HM30 Power | Main_PCB J27 | HM30 power | Route through the right-side top-plate opening. No special constraint or fixing noted. |
-| HAR-0019 / HAR-0020 HM30 Signal | Bat_PCB J15, J17 | HM30 | Route through the right-side top-plate opening. Watch other cables and secure with zip ties. |
-| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37 | ATT_INT right/left | Route underneath the Main PCB to the middle-plate side circular openings. Mirror the path for the opposite side. Watch the telemetry air unit location. |
+| HAR-0018 HM30 Power | Main_PCB J14 | HM30 power | Route through the right-side top-plate opening. No special constraint or fixing noted. |
+| HAR-0019 / HAR-0020 HM30 Signal | Main_PCB J15, J17 | HM30 | Route through the right-side top-plate opening. Watch other cables and secure with zip ties. |
+| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37, J30, J38 | ATT_INT right/left | Route underneath the Main PCB to the middle-plate side circular openings. Mirror the path for the opposite side. Watch the telemetry air unit location. |
 | HAR-0014 Bottom Payload | Main_PCB J31, J39 | ATT_INT bottom | Route from the top plate through the right-side opening and mid-plate openings, then attach to the underside of the bottom plate. Watch the number of cables passing through openings. Fix with zip ties at the marked locations. |
 
 | HAR-0018 HM30 Power | HAR-0019 HM30 Signal — View 1 |

@@ -70,3 +70,20 @@ def test_checkout_drift_is_detected(tmp_path):
     test_file.write_text("changed")
     with pytest.raises(ValueError, match="changes"):
         check_checkout(tmp_path, rev)
+
+
+def test_offline_candidate_comparison(tmp_path):
+    import pytest
+    from quiver.firmware_compare import REFERENCE, compare
+    assert compare(REFERENCE)["exact_package"]
+    path = tmp_path / "candidate.apj"
+    package = json.loads(REFERENCE.read_bytes())
+    package["summary"] = "Example"
+    path.write_text(json.dumps(package))
+    result = compare(path)
+    assert result["same_image"] and not result["exact_package"]
+    assert result["metadata_differences"] == ["summary"]
+    package["image_size"] -= 1
+    path.write_text(json.dumps(package))
+    with pytest.raises(ValueError, match="size"):
+        compare(path)

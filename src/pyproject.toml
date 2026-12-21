@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+fea = ["gmsh==4.13.1", "scikit-fem==11.0.0", "matplotlib>=3.7"]
 dev = [
     "ocp-vscode>=2.0",
     "pytest>=8.0",

@@ -13,6 +13,8 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
+from quiver.harness_review import audit_harness
+from quiver.board_inventory import project_courtyards, write_inventory
 from quiver.bom import REPO_ROOT, Bom, load_bom
 
 
@@ -50,6 +52,8 @@ def inventory(directory: Path) -> None:
     libraries = Counter()
     details = []
     for path in sorted(directory.glob("*.json")):
+        if path.name == "courtyards.json":
+            continue
         board, check = path.stem.rsplit("-", 1)
         report = json.loads(path.read_text(encoding="utf-8"))
         for item in findings(report, check):
@@ -86,7 +90,8 @@ def connectivity(path: Path) -> dict:
 
 
 def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
-    boards = [item for item in (bom or load_bom()).items() if item.sourcing == "pcb-assembly"]
+    selected = bom or load_bom()
+    boards = [item for item in selected.items() if item.sourcing == "pcb-assembly"]
     if bom is None:
         projects = sorted((REPO_ROOT / "src/pcb").glob("*/*.kicad_pro"))
     else:
@@ -127,18 +132,26 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
                 total.update(counts)
                 rows.append(f"{name:14} {check.upper()}  {counts['error']:3} errors  {counts['warning']:4} warnings")
         inventory(Path(temp))
+        archives = {Path(b.design_ref).name: REPO_ROOT / b.production_bom if b.production_bom else None
+                    for b in boards}
+        write_inventory(Path(temp), archives)
+        harness = audit_harness(Path(temp), selected)
+        main, = [p for p in projects if p.parent.name == "main_pcb"]
+        projected = project_courtyards(cli, main, Path(temp))
         for path in Path(temp).iterdir():
             path.replace(output / path.name)
     result = [
         f"KiCad {', '.join(sorted(versions))}",
         *rows,
         "Connectivity changes vs 0369b57: " + (", ".join(changed) or "none"),
-        f"Total: {total['error']} errors, {total['warning']} warnings",
+        f"Source boards: {total['error']} errors, {total['warning']} warnings",
+        f"Separate main-board courtyard projection: {projected} errors",
+        f"Harness IDs with documentation flags: {harness}",
     ]
     text = "\n".join(result) + "\n"
     (output / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
-    return 1 if total["error"] or changed else 0
+    return 1 if total["error"] or changed or projected or harness else 0
 
 
 def main() -> int:

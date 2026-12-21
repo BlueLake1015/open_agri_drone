@@ -122,6 +122,13 @@ def make_assembly() -> Compound | None:
         if adapter:
             adapter.color = ALUMINUM
             place(adapter, (sx * _ADAPTER_X, sy * _LEG_Y, _ADAPTER_Z), leg_rot)
+            design = current.get()
+            if design and design.seat_adapters:
+                from quiver.airframe_structure.plates.assembly import LOWER_PLATE_Z
+                dz = LOWER_PLATE_Z - adapter.bounding_box().max.Z
+                if abs(dz) > 0.0001:
+                    raise ValueError("adapter outside the reference seating precision")
+                place(adapter, (0, 0, dz))
             children.append(adapter)
 
         # --- Vertical tube (generated, angled outward) ---

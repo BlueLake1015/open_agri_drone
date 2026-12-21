@@ -1,0 +1,48 @@
+{
+  "source": "Quiver_PT3_Main_PCB-rounded.kicad_pcb",
+  "added": [
+    "C12",
+    "C19",
+    "D6",
+    "J17",
+    "U4"
+  ],
+  "kicad_version": "9.0.9",
+  "errors": [
+    {
+      "rule": "courtyards_overlap",
+      "items": [
+        "Footprint C19",
+        "Footprint Z1"
+      ]
+    },
+    {
+      "rule": "courtyards_overlap",
+      "items": [
+        "Footprint C12",
+        "Footprint LED3"
+      ]
+    },
+    {
+      "rule": "courtyards_overlap",
+      "items": [
+        "Footprint LED3",
+        "Footprint U4"
+      ]
+    },
+    {
+      "rule": "courtyards_overlap",
+      "items": [
+        "Footprint D6",
+        "Footprint F7"
+      ]
+    },
+    {
+      "rule": "courtyards_overlap",
+      "items": [
+        "Footprint J17",
+        "Footprint J53"
+      ]
+    }
+  ]
+}

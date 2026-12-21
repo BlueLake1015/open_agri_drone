@@ -3,8 +3,13 @@
 **[Start here](START_HERE.md)** · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
-is archived separately. The four board projects pass local KiCad error
-checks with 24 warnings. See the [interactive frame editor](profiles/frame/README.md). The [mechanical review files](src/manufacturing/README.md)
+is archived separately. The four layouts have nine footprint warnings.
+Restoring omitted library courtyards on a scratch copy revealed five
+spacing conflicts. The combined board review flags those and harness
+documentation issues. The [open items](verification/OPEN_ITEMS.md)
+include 29 overlaps in the repaired assembly. Explore the [engineering studies](profiles/README.md#additional-engineering-studies)
+and the [interactive frame editor](profiles/frame/README.md). The
+[mechanical review files](src/manufacturing/README.md)
 include a candidate repair for the enclosure cap. Upstream Gerbers predate
 local main, battery and carrier artwork edits. This snapshot has no physical
 validation. The specifications below describe Arrow's design.

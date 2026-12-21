@@ -34,6 +34,8 @@ class Design:
     stock: Stock = Stock()
     steps: dict[Path, Path] = field(default_factory=dict)
     attachment_offsets_mm: dict[str, tuple[float, float]] = field(default_factory=dict)
+    f9p_mount_shift_mm: float = 0.0
+    seat_adapters: bool = False
 
 
 current = ContextVar[Design | None]("quiver_design", default=None)

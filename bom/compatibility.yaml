@@ -18,13 +18,13 @@ board_models:
   '3310':
     layout_to_step_mm: [-200, 150, 34]
     layout: Quiver_PT3_Main_PCB-rounded.kicad_pcb
-    layout_sha256: 8df30db422c980bd0e0f854ff14ddea36cca79be5b685e712eb4f3163490e46c
+    layout_sha256: c220c2c143e1f9cd78727351d09be3e1c4e300849d6404e393bda6036f0cdb82
     model: 3310_main_pcb.step
     model_sha256: ddfa71217d99512a2b92945e2e4d6acefd4a35032be559f809394e19ece0cb7a
   '3320':
     layout_to_step_mm: [-150, -1, 11.697]
     layout: Front_PCB.kicad_pcb
-    layout_sha256: 02a07ba5afe350adafdb57e24c0b0364f4064fe318121f99660c6231ceac3c93
+    layout_sha256: 056f58d844db8cbb168c531d90db8fbf3e15a6c8ca18bc04a3012d15b7929357
     model: 3320_bc_pcb.step
     model_sha256: 1b65cc2858c95ce112faf0efca5b96a1b41b5e2e88f07dfe3019f1bd7f89e0af
   '3330':
