@@ -1,0 +1,6 @@
+id,listing,basis,sample_qty,kit_count,bom_minus_kit,sample_total_usd,source
+HSUP-003,1704853,"BOM count, compare guide kit rows only",1,0,1,0.89,https://www.digikey.com/en/products/detail/phoenix-contact/1704853/4482510
+HSUP-004,1704857,"BOM count, compare guide kit rows only",18,7,11,28.26,https://www.digikey.com/en/products/detail/phoenix-contact/1704857/4482512
+HSUP-005,1704858,"BOM count, compare guide kit rows only",5,5,0,9.70,https://www.digikey.com/en/products/detail/phoenix-contact/1704858/4482513
+HSUP-006,1704859,"BOM count, compare guide kit rows only",5,5,0,11.65,https://www.digikey.com/en/products/detail/phoenix-contact/1704859/4482514
+PETG-CF,SUNLU 1 kg,"kg rolls in print scenario, excludes waste, labor and hardware",2,,,39.98,https://store.sunlu.com/products/petg-cfpetg-carbon-fiber-3d-printer-filament-1kg?variant=49962007003418

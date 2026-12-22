@@ -1,0 +1,5 @@
+id,switch_kit_assumed,controller_kit_assumed,distinct_sites,separate_demand,bom,demand_minus_bom,status
+FAST-015,0,0,8,8,4,4,verify supplied hardware
+FAST-015,0,4,8,4,4,0,verify supplied hardware
+FAST-015,4,0,8,4,4,0,verify supplied hardware
+FAST-015,4,4,8,0,4,-4,verify supplied hardware

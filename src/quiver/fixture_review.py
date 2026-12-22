@@ -30,7 +30,7 @@ def coupled(stiffness, mass, coupling):
     return delta, np.sqrt(modes)/(2*np.pi)
 
 
-def plates():
+def coefficients():
     items = load_bom().by_id()
     masses = {r["instance"][:4]: float(r["mass_g"])/1000 for r in read(REPORT/"seating-review/instances.csv")
               if r["instance"].startswith("111")}
@@ -43,6 +43,11 @@ def plates():
         k.append(data["meshes"][-1]["reaction_n"]/data["extension_mm"])
         m.append(masses[key])
         conductance.append(modes["meshes"][-1]["conductance_over_k_m"])
+    return k, m, conductance
+
+
+def plates():
+    k, m, conductance = coefficients()
     for ratio in (0, 0.01, 0.1, 1, 10):
         delta, frequencies = coupled(k, m, ratio*min(k))
         # Same network topology for normalized steady conduction with a unit

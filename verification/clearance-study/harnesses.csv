@@ -1,0 +1,29 @@
+id,pin_rows,distinct_source_contacts,repeated_source,conflicts,gauge,peer,kit_below_longest_mm,stock,original,status
+HAR-0001,4,4,,,outside published AWG range,unassessed,0,covers listed sum only,"guide hold, source label differs (4)",HOLD
+HAR-0002,4,4,,,nominal text matches only,unassessed,0,covers listed sum only,guide hold,HOLD
+HAR-0003,6,6,,,nominal text matches only,unassessed,6,below longest cut,"guide hold, destination label differs (3)",HOLD
+HAR-0004,2,2,,,unassessed,unassessed,0,"below sum, clarify quantity basis",manual pin verification needed,HOLD
+HAR-0005,2,2,,,unassessed,unassessed,0,"below sum, clarify quantity basis",manual pin verification needed,HOLD
+HAR-0006,2,2,,,unassessed,unassessed,0,"below sum, clarify quantity basis",manual pin verification needed,HOLD
+HAR-0007,2,2,,,unassessed,unassessed,0,"below sum, clarify quantity basis",manual pin verification needed,HOLD
+HAR-0008,5,5,,ESC1 Signal 1 receives /IO_CH4 and GND,nominal text matches only,unverified,0,"below sum, clarify quantity basis","table 1 repeats to pin 1, guide hold, unverified",HOLD
+HAR-0009,5,5,,ESC2 Signal 1 receives /IO_CH1 and GND,nominal text matches only,unverified,0,"below sum, clarify quantity basis","table 1 repeats to pin 1, guide hold, unverified",HOLD
+HAR-0010,5,5,,ESC3 Signal 1 receives /IO_CH2 and GND,nominal text matches only,unverified,0,"below sum, clarify quantity basis","table 1 repeats to pin 1, guide hold, unverified",HOLD
+HAR-0011,5,5,,ESC4 Signal 1 receives /IO_CH3 and GND,nominal text matches only,unverified,0,"below sum, clarify quantity basis","table 1 repeats to pin 1, guide hold, unverified",HOLD
+HAR-0012,12,10,J29.1 x2 | J29.6 x2,unused source to named peer rail | no common direct wire gauge,"outside published AWG range, strip length requires review",unassessed,0,"below sum, clarify quantity basis","table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4), destination label differs (6)",HOLD
+HAR-0013,12,10,J30.1 x2 | J30.6 x2,unused source to named peer rail | no common direct wire gauge,"outside published AWG range, strip length requires review",unassessed,0,"below sum, clarify quantity basis","table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4), destination label differs (6)",HOLD
+HAR-0014,12,10,J31.1 x2 | J31.6 x2,separate splice and cable qualification needed,"outside published AWG range, strip length requires review",unassessed,,no cut table,"guide hold, source label differs (4), destination label differs (3)",HOLD
+HAR-0015,4,4,,,gauge unspecified,unassessed,0,"below sum, clarify quantity basis",manual pin verification needed,HOLD
+HAR-0016,5,5,,,unassessed,unassessed,,no cut table,manual pin verification needed,HOLD
+HAR-0017,4,4,,,gauge unspecified,unassessed,295,below longest cut,guide hold,HOLD
+HAR-0018,2,2,,contact identity missing,unassessed,unassessed,,no cut table,"guide hold, power cable unverified",HOLD
+HAR-0019,4,4,,,unassessed,both unused | complementary serial labels | role differs | same role,,no cut table,"guide hold, connector view unresolved",HOLD
+HAR-0020,3,3,,,unassessed,both unused | matching signal label | role differs | same role,,no cut table,"guide hold, connector view unresolved",HOLD
+HAR-0021,4,4,,,unassessed,same role,,no cut table,guide hold,HOLD
+HAR-0022,4,4,,,unassessed,unverified,,no cut table,"guide hold, unverified",HOLD
+HAR-0023,4,4,,,unassessed,same role,,no cut table,guide hold,HOLD
+HAR-0024,5,5,,,unassessed,pair role unresolved | same role,,no cut table,"guide hold, pair role unresolved",HOLD
+HAR-0025,6,6,,,unassessed,same role | same serial role,,no cut table,"guide hold, same serial role",HOLD
+HAR-0026,4,4,,,unassessed,unassessed,,no cut table,guide hold,HOLD
+HAR-0027,0,0,,,unassessed,unassessed,,no cut table,"table 1 repeats from pin 1, table 1 repeats from pin 2",HOLD
+HAR-0028,0,0,,,unassessed,unassessed,,no cut table,"premade SMA, verify cable",HOLD

@@ -483,3 +483,32 @@ on any output. The mesh exporter retains the separate cap repair candidate.
 The assembly uses the original cap unless a local replacement or the repair option is selected.
 No profile establishes clearance, structural strength, compliance, electronic
 compatibility or readiness for operation.
+
+## Clearance profile
+
+[clearance-study/profile.yaml](clearance-study/profile.yaml) extends the
+F9P interface comparison. Copy the whole profile directory to retain the
+2341 sketch and the supplier groups. Edit the copy and run
+`python -m quiver.variant build NAME --parts --interference --jobs 4`.
+See [results and limitations](../verification/CLEARANCE.md).
+
+Use `reliefs_mm` for named subtraction tools on the reviewed original
+2211, 2312, 2313, 2321, 2331, 2333, 2411 and 2412 models. Only the active
+receiver mount is available. Six numbers give minimum and maximum XYZ
+corners. Seven give the starting XYZ corner, three positive lengths and
+rotation about the positive Y axis in degrees, in the source STEP frame.
+Tools run in file order. Each must remove material, retain a single valid
+body and preserve the complete cylindrical bore rims. The cap needs
+`repair_cap: true`. Do not combine a relief with a local STEP or bore edits
+on the same part. Face registration requires its original support geometry.
+
+The separate `lower_head_envelope_mm` field takes diameter and height
+for all five lower head envelopes in 2311. Their nominal shanks are
+fixed. Neither the printable body nor FAST-014 changes. Assembly scans
+exclude contacts within the same BOM instance. Review bearing area,
+hardware substitutions, local thickness and sealing separately.
+
+When overriding a supplier-group member in the mass editor, keep the
+downloaded profile and its sketches in a separate folder without the
+overlapping group file. Build that copy with `--mass`. The nine-case
+`--distribution` comparison expects both original groups.

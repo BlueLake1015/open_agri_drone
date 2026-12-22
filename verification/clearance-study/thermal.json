@@ -1,0 +1,116 @@
+{
+  "scope": "X restrained, linear 0 to 1 K differential cycle. Illustrative properties only.",
+  "young_mpa": 69000,
+  "poisson": 0.33,
+  "expansion_per_k": 2.3e-05,
+  "plates": [
+    {
+      "id": "1111",
+      "sha256": "790fac8b249560b0269bbd8555c48a1cad72c697c8abc86de5b46a3f69d9ed6a",
+      "thickness_mm": 1.0,
+      "meshes": [
+        {
+          "size_mm": 12,
+          "circle_points": 12,
+          "reaction_n": 135.99164698494414,
+          "area_rms_range_mpa": 0.673418874160126,
+          "peak_range_mpa": 3.977528888244049,
+          "nodes": 26788
+        },
+        {
+          "size_mm": 6,
+          "circle_points": 18,
+          "reaction_n": 134.87631003266156,
+          "area_rms_range_mpa": 0.6708346020981618,
+          "peak_range_mpa": 5.563965985443071,
+          "nodes": 61477
+        },
+        {
+          "size_mm": 3,
+          "circle_points": 24,
+          "reaction_n": 134.50537262577274,
+          "area_rms_range_mpa": 0.6699824740186121,
+          "peak_range_mpa": 5.545177702783168,
+          "nodes": 110107
+        }
+      ],
+      "last_relative_change": {
+        "reaction_n": 0.0027577887756264907,
+        "area_rms_range_mpa": 0.0012718662242590106,
+        "peak_range_mpa": 0.0033882201197037443
+      }
+    },
+    {
+      "id": "1112",
+      "sha256": "15dad6b651895322c2c695254c1623a95acee3feda24f87edf3e24da4aaa7faa",
+      "thickness_mm": 1.0,
+      "meshes": [
+        {
+          "size_mm": 12,
+          "circle_points": 12,
+          "reaction_n": 187.17183033338728,
+          "area_rms_range_mpa": 0.749406197350132,
+          "peak_range_mpa": 4.787992191206365,
+          "nodes": 47452
+        },
+        {
+          "size_mm": 6,
+          "circle_points": 18,
+          "reaction_n": 186.17999118831068,
+          "area_rms_range_mpa": 0.747487791096832,
+          "peak_range_mpa": 5.375723023385192,
+          "nodes": 105776
+        },
+        {
+          "size_mm": 3,
+          "circle_points": 24,
+          "reaction_n": 185.79415491337832,
+          "area_rms_range_mpa": 0.7467486472721194,
+          "peak_range_mpa": 5.929486629385667,
+          "nodes": 200670
+        }
+      ],
+      "last_relative_change": {
+        "reaction_n": 0.0020766868317909637,
+        "area_rms_range_mpa": 0.0009898160879335816,
+        "peak_range_mpa": 0.09339149248707357
+      }
+    },
+    {
+      "id": "1113",
+      "sha256": "88a54b06c4555c75adc1fb26fde00b9eceb870721cd7b0fa194ec3eafbfd526b",
+      "thickness_mm": 4.0,
+      "meshes": [
+        {
+          "size_mm": 12,
+          "circle_points": 12,
+          "reaction_n": 219.62057486612804,
+          "area_rms_range_mpa": 0.5062726707234638,
+          "peak_range_mpa": 2.4985620612113086,
+          "nodes": 11695
+        },
+        {
+          "size_mm": 6,
+          "circle_points": 18,
+          "reaction_n": 216.14898942590762,
+          "area_rms_range_mpa": 0.5022496492099277,
+          "peak_range_mpa": 3.509083087863593,
+          "nodes": 23847
+        },
+        {
+          "size_mm": 3,
+          "circle_points": 24,
+          "reaction_n": 214.933718421477,
+          "area_rms_range_mpa": 0.5008397800982469,
+          "peak_range_mpa": 3.421659431702357,
+          "nodes": 44485
+        }
+      ],
+      "last_relative_change": {
+        "reaction_n": 0.005654166379085668,
+        "area_rms_range_mpa": 0.0028150102442026093,
+        "peak_range_mpa": 0.025550075308851117
+      }
+    }
+  ]
+}

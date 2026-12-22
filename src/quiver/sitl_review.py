@@ -18,7 +18,7 @@ from quiver.firmware_source import RECORDS, SOURCE, verify, git
 from quiver.parameter_review import PARAMS, BASE, fragment
 
 
-def selection():
+def selection(*, expanded=False):
     """Only the previously reviewed fields. No IO, network or script configuration."""
     original = json.loads((RECORDS / "seating-review/parameters.json").read_text())
     firmware = json.loads((RECORDS / "firmware.json").read_text())
@@ -32,13 +32,16 @@ def selection():
         fields[filename] = fragment(path.read_text())
     selected = {name: value for name, value in fields[BASE].items()
                 if name.startswith("ATC_RAT_") or name == "FRAME_CLASS"}
+    if expanded:
+        selected.update({name: value for name, value in fields[BASE].items()
+                         if name.startswith(("ATC_", "AHRS_", "EK3_"))})
     for row in original["review"]:
         name = row["parameter"]
         selected[name] = fields[row["file"]][name]
     return {k: float(v) for k, v in sorted(selected.items())}
 
 
-def run_host(binary, dialect, values, directory, instance):
+def run_host(binary, dialect, values, directory, instance, *, expanded=False):
     """Send only parameter read requests to the local child. Never arm or set parameters."""
     directory.mkdir()
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
@@ -54,7 +57,7 @@ def run_host(binary, dialect, values, directory, instance):
         parser = dialect.MAVLink(None, srcSystem=255, srcComponent=190)
         parser.robust_parsing = True  # SITL emits a text preamble.
         seen, states = {}, set()
-        keys = selection()
+        keys = selection(expanded=expanded)
         standby = 0
         with (directory / "host.log").open("w") as log:
             proc = subprocess.Popen(argv, cwd=directory, stdout=log, stderr=subprocess.STDOUT)
@@ -96,7 +99,7 @@ def run_host(binary, dialect, values, directory, instance):
                         proc.wait()
 
 
-def study(output, python, jobs):
+def study(output, python, jobs, *, expanded=False):
     firmware = json.loads((RECORDS / "firmware.json").read_text())
     verify(SOURCE, firmware, json.loads((RECORDS / "firmware-source.json").read_text()))
     if git(SOURCE, "status", "--porcelain", "--ignored") or git(
@@ -122,9 +125,9 @@ def study(output, python, jobs):
         dialect = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(dialect)
         binary = host / "build/sitl/bin/arducopter"
-        values = selection()
-        baseline = run_host(binary, dialect, {}, output/"baseline", 121)
-        trial = run_host(binary, dialect, values, output/"selected", 122)
+        values = selection(expanded=expanded)
+        baseline = run_host(binary, dialect, {}, output/"baseline", 121, expanded=expanded)
+        trial = run_host(binary, dialect, values, output/"selected", 122, expanded=expanded)
         result = dict(revision=firmware["reported_revision"], model="SITL quad, disarmed, unhidden groups",
                       scope="Storage and standby only. No target IO or full PT3 parameter load.",
                       requested=values, baseline=baseline, trial=trial,
@@ -138,8 +141,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--python", type=Path, required=True, help="Python in the pinned Waf environment")
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--expanded", action="store_true", help="include archived ATC, AHRS and EK3 fields")
     cli.add_argument("--jobs", type=int, default=4)
     args = cli.parse_args()
     if args.jobs < 1:
         cli.error("jobs must be positive")
-    raise SystemExit(study(args.output.absolute(), args.python, args.jobs))
+    raise SystemExit(study(args.output.absolute(), args.python, args.jobs, expanded=args.expanded))

@@ -153,7 +153,7 @@ def overlay(layout, library):
         if len(boxes) != 1 or '(layer "F.Cu")' not in source.split("(uuid", 1)[0]:
             raise ValueError(f"{ref}: unsupported courtyard projection")
         added.append(ref)
-        block = re.sub(r'uuid "[^"]+"', f'uuid "{uuid.uuid4()}"', boxes[0])
+        block = re.sub(r'uuid "[^"]+"', f'uuid "{uuid.uuid5(uuid.NAMESPACE_URL, "quiver:3310:courtyard:" + ref)}"', boxes[0])
         index = source.index("\t\t(pad ")
         return source[:index] + "".join("\t" + line for line in block.splitlines(True)) + source[index:]
 

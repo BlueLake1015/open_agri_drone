@@ -49,7 +49,7 @@ def place_trial(source, library):
             module = (library / (name + ".kicad_mod")).read_text()
             label, = re.findall(r'^\t\(fp_text user "\$\{REFERENCE\}".*?^\t\)\n', module, re.M | re.S)
             label = label.replace("(at 0 0 0)", f"(at 0 0 {at[3] or 0})")
-            label = re.sub(r'uuid "[^"]+"', f'uuid "{uuid.uuid4()}"', label)
+            label = re.sub(r'uuid "[^"]+"', f'uuid "{uuid.uuid5(uuid.NAMESPACE_URL, "quiver:3310:label:" + ref)}"', label)
             index = block.index("\t\t(pad ")
             block = block[:index] + "".join("\t" + line for line in label.splitlines(True)) + block[index:]
         return block

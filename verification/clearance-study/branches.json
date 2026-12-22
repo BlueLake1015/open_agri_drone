@@ -1,0 +1,94 @@
+{
+  "revision": "20622a390035d439268cb40583b8fb62c033ed50",
+  "sources": {
+    "libraries/AP_Motors/AP_Motors_Class.h": "97150a16dedf8bf7f0097483fc185cac3631a413",
+    "libraries/AP_Motors/AP_Motors_Class.cpp": "4bdfd703927e4fac918328de66f2dcdc229a1598",
+    "libraries/AP_Motors/AP_Motors_Thrust_Linearization.cpp": "3f65ff79990d6af748670d86da152b519601febb",
+    "libraries/AC_Avoidance/AP_OADijkstra.cpp": "f76976a9e1ae2fee9a4925a6e438dfd22e11de5c",
+    "libraries/AC_WPNav/AC_WPNav_OA.cpp": "2de6b68734563388a0e485014ee912f65796150e"
+  },
+  "scope": "Host predicates and extracted guards only. No target outputs or runtime qualification.",
+  "default_mode_in_rc_set_freq": "MODE_PWM_NORMAL",
+  "cases": [
+    {
+      "pwm": 10,
+      "maximum": 60.9,
+      "minimum": 46.2,
+      "synthetic_input": 0,
+      "explicit_case": false,
+      "normal_predicate": false,
+      "digital_predicate": false,
+      "reset": true,
+      "raises_minimum": false
+    },
+    {
+      "pwm": 10,
+      "maximum": 60.9,
+      "minimum": 46.2,
+      "synthetic_input": 46.2,
+      "explicit_case": false,
+      "normal_predicate": false,
+      "digital_predicate": false,
+      "reset": false,
+      "raises_minimum": false
+    },
+    {
+      "pwm": 0,
+      "maximum": 60.9,
+      "minimum": 46.2,
+      "synthetic_input": 46.2,
+      "explicit_case": false,
+      "normal_predicate": true,
+      "digital_predicate": false,
+      "reset": false,
+      "raises_minimum": false
+    },
+    {
+      "pwm": 4,
+      "maximum": 60.9,
+      "minimum": 46.2,
+      "synthetic_input": 46.2,
+      "explicit_case": true,
+      "normal_predicate": false,
+      "digital_predicate": true,
+      "reset": false,
+      "raises_minimum": false
+    },
+    {
+      "pwm": 0,
+      "maximum": 60.9,
+      "minimum": 30.45,
+      "synthetic_input": 46.2,
+      "explicit_case": false,
+      "normal_predicate": true,
+      "digital_predicate": false,
+      "reset": false,
+      "raises_minimum": true
+    },
+    {
+      "pwm": 0,
+      "maximum": 60.9,
+      "minimum": 60.9,
+      "synthetic_input": 60.9,
+      "explicit_case": false,
+      "normal_predicate": true,
+      "digital_predicate": false,
+      "reset": true,
+      "raises_minimum": false
+    }
+  ],
+  "wp_reset_named_occurrences_excluding_line_comments": [
+    [
+      "libraries/AC_Avoidance/AP_OAPathPlanner.h",
+      "79"
+    ]
+  ],
+  "named_masks": {
+    "AC_Avoidance/AP_OADijkstra.cpp": [
+      "OA_OPTION_LOG_DIJKSTRA_POINTS"
+    ],
+    "AC_WPNav/AC_WPNav_OA.cpp": [
+      "OA_OPTION_FAST_WAYPOINTS"
+    ]
+  }
+}

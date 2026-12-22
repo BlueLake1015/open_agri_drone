@@ -27,6 +27,7 @@ OUTPUT = REPO_ROOT / "build/variants"
 SKETCH_PLATES = FRAME_PLATES | {"3324": 5}
 MATERIALS = {"laser-cut", "cut-to-length", "3d-print", "harness"}
 BORE_PARTS = {"2111", "2131", "2211", "2313", "2321", "2311", "2312", "2331", "2333", "2341", "2411", "2412"}
+RELIEF_PARTS = {"2211", "2312", "2313", "2321", "2331", "2333", "2411", "2412"}
 PARAMETRIC = {"1310", "1320", "1350", "1412"}
 MECHANICAL = {"1330", "1340", "1411", "2112", "2420", "2430"}
 BOARD_MODELS = REPO_ROOT / "src/quiver/equipment/pcb/steps/vendor"
@@ -230,13 +231,15 @@ def fork(directory, ids):
     if ids == ["all"]:
         ids = [key for key, item in items.items()
                if editable(item) not in {"stock", "purchased"} and not (root / key).exists()
-               and key not in variant.sketches and key not in variant.design.spacer_depth_mm]
+               and key not in variant.sketches and key not in variant.design.spacer_depth_mm
+               and key not in variant.clearance]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate IDs")
     for key in ids:
         if key not in items or editable(items[key]) in {"purchased", "stock"}:
             raise ValueError(f"{key} has no active editable file. See the parts catalog.")
-        if (root / key).exists() or key in variant.sketches or key in variant.design.spacer_depth_mm:
+        if ((root / key).exists() or key in variant.sketches or key in variant.design.spacer_depth_mm
+                or key in variant.clearance):
             raise ValueError(f"{key} already has local sources")
     root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=directory) as temp:
@@ -298,6 +301,7 @@ class Variant:
     density: dict[str, float]
     masses: dict[str, float]
     vendor_repairs: list[str]
+    clearance: dict
 
 
 def resolve(directory: Path) -> Variant:
@@ -305,7 +309,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
+                 "reliefs_mm", "lower_head_envelope_mm", "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -395,6 +399,26 @@ def resolve(directory: Path) -> Variant:
             if path.name in sketches:
                 raise ValueError(f"{path.name}: choose a local STEP or a sketch, not both")
             local_sources(item, path, steps)
+    clearance = dict(fields(raw.get("reliefs_mm", {}), RELIEF_PARTS & items.keys(), "reliefs_mm"))
+    if clearance or "lower_head_envelope_mm" in raw:
+        from quiver.clearance import dimensions
+        for key, cuts in clearance.items():
+            if not isinstance(cuts, dict) or not cuts:
+                raise ValueError(f"{key}: named reliefs required")
+            for label, values in cuts.items():
+                text(label, "relief label")
+                dimensions(values, (6, 7))
+            items[key].notes = " ".join(filter(None, [items[key].notes,
+                "Clearance study only. Check wall thickness and sealing."]))
+        if "lower_head_envelope_mm" in raw:
+            head = raw["lower_head_envelope_mm"]
+            dimensions(head, (2,))
+            if not (3 < head[0] <= 10 and 0 < head[1] <= 6):
+                raise ValueError("invalid head envelope for M3 comparison")
+            clearance["2311"] = head
+            items["2311"].notes += " Lower screw heads are trial envelopes. FAST-014 remains unresolved."
+        if any(key in bores or (local / key).exists() for key in clearance):
+            raise ValueError("clearance trials require unmodified source parts")
     choice = raw.get("attachment_board_model", "reference")
     if choice not in ("reference", "v1.4"):
         raise ValueError("attachment_board_model must be reference or v1.4")
@@ -422,6 +446,8 @@ def resolve(directory: Path) -> Variant:
     repair = raw.get("repair_cap", False)
     if type(repair) is not bool or (repair and (local / "2412").exists()):
         raise ValueError("repair_cap requires a boolean and the original 2412 source")
+    if "2412" in clearance and not repair:
+        raise ValueError("2412 reliefs require repair_cap on the reviewed original")
     if "2412" in bores and not repair:
         raise ValueError("2412 bore edits require repair_cap on the reviewed original")
     if repair:
@@ -450,7 +476,7 @@ def resolve(directory: Path) -> Variant:
     if register:
         from quiver.seating import SEATS, SUPPORTS
         locked = SEATS.keys() | SUPPORTS.keys()
-        if (not repair or locked & bores.keys()
+        if (not repair or locked & (bores.keys() | clearance.keys())
                 or any((local / key).exists() for key in locked)):
             raise ValueError("register_faces requires original interfaces with the 2412 repair")
     bottom_y = raw.get("bottom_plate_shift_y_mm", 0)
@@ -467,7 +493,7 @@ def resolve(directory: Path) -> Variant:
                     converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
                     seat_adapters=seat, register_faces=register, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
-                   beams, sketches, bores, repair, density, masses, vendor)
+                   beams, sketches, bores, repair, density, masses, vendor, clearance)
 
 
 def create_sketches(directory, ids):
@@ -541,7 +567,21 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / original.with_suffix(".brep").name
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
-    if variant.repair_cap and "2412" not in variant.bores:
+    if variant.clearance:
+        from quiver.clearance import export_trial
+        from quiver.board_fit import write_csv
+        (output / "models").mkdir(exist_ok=True)
+        cuts = []
+        for key, settings in variant.clearance.items():
+            source = REPO_ROOT / variant.bom.by_id()[key].design_ref
+            target = output / "models" / source.with_suffix(".brep").name
+            cuts.extend(export_trial(key, source, settings, target))
+            steps[source] = target
+            if key != "2311":  # no change to the printable adapter
+                resized[key] = (target, None)
+        if cuts:
+            write_csv(output / "reliefs.csv", cuts)
+    if variant.repair_cap and "2412" not in variant.bores and "2412" not in variant.clearance:
         from build123d import import_step
         from quiver.part_review import cap_candidate
         original = REPO_ROOT / variant.bom.by_id()["2412"].design_ref
@@ -663,6 +703,8 @@ def write_review(output, name, status):
                   "A pair can appear in both counts. Incomplete checks may miss overlaps."]
     else:
         lines.append("Assembly interference check skipped.")
+    if (output / "reliefs.csv").is_file():
+        lines.append("[Relief cuts](reliefs.csv) are trial geometry. Verify remaining walls and seal interfaces.")
     if (output / "mass/distribution.json").is_file():
         lines.append("[Partial tensor scenarios](mass/distribution.json) vary print fill and propeller mass share.")
     if (output / "mass/budget.json").is_file():
@@ -710,6 +752,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "spacer_depth_mm": design.spacer_depth_mm,
             "bottom_plate_shift_y_mm": design.bottom_plate_shift_y_mm,
             "bore_diameters_mm": variant.bores,
+            **({"clearance": variant.clearance} if variant.clearance else {}),
             "attachment_offsets_mm": design.attachment_offsets_mm,
             "converter_tail_mm": design.converter_tail_mm,
             "arm_edge_mm": design.arm_edge_mm, "post_height_mm": design.post_height_mm,

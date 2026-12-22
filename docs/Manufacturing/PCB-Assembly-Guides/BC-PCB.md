@@ -45,6 +45,8 @@ It is essential to use a PCB stencil to place the solder paste in the right plac
 
 **1. Adding the Molex battery connector (J9, J10):**
 
+The [Molex six-circuit drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/464/46437/464379201_sd.pdf) lists 46436-9206 and 46562-9206 as mates for 46437-9206. The [Tattu 4.0 Molex listing](https://gensace.de/products/tattu-4-0-30000mah-53-2v-35c-14s1p-lipo-battery-pack-with-molex-plug) uses SKU TA430K14S35MHV and calls the discharge connector 46562-2657. Arrow describes that identifier as a combined assembly in the [PT2 report](../../Engineering-Reports/PT2-Engineering-Report.md), which covers a Tattu 3.5. Obtain the revision drawing for the 4.0 pack before assuming a common mating datum.
+
 The December 2025 guide describes two 46437-9206 modules and left and right guides from a donor identified as `464379-301`. [Molex 464379301](https://www.molex.com/en-us/products/part-detail/464379301) is a one-circuit plug with side guides. Compatibility of the removed guides with the proposed assembly and the suggested manual soldering process are unverified. Keep these steps on hold until the connector review is complete.
 
 The 3320 STEP identifies both modified guide bodies under product

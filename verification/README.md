@@ -1,5 +1,11 @@
 # PT3 verification record
 
+**[Clearance study](CLEARANCE.md) · HOLD for manufacture and operation.**
+The separate trial has three remaining overlapping pairs, all involving
+the battery. Its mass scenario covers 65 of 81 instances. The native PCB
+comparison passed ERC and DRC with no warnings. The original boards and
+fastener list remain active. See the study for assumptions and repeat commands.
+
 Local review on 21–22 December 2026 against Arrow commit
 [`0369b57`](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
 This is a development snapshot. No aircraft, physical board, radio or farm

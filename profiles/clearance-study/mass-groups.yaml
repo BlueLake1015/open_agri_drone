@@ -1,0 +1,13 @@
+# Alternate subtotal only. No distribution within a group or change to CAD inertia.
+# Each count covers all listed instances together, including the supplied cables.
+- label: XRotor X6 Plus G2 sets with cables and propellers
+  members: {"3111": 4, "3112": 2, "3122": 2}
+  sets: 4
+  per_set_g: 748
+  tolerance_g: 10
+  source: https://www.hobbywing.com/en/uploads/file/20250908/30e4cda2632c2286f9cadaf70812d6f2.pdf#page=1
+- label: S2L as listed in BOM
+  members: {"3210": 1}
+  sets: 1
+  per_set_g: 190
+  source: https://www.dfrobot.com/product-2617.html

@@ -1,0 +1,54 @@
+{
+  "status": "HOLD",
+  "layout_sha256": "cdc997fdd5aba7324a531bff953ab3656df38033c06b01525ec6cf80c9f4c3d5",
+  "schematic_sha256": "059f347d709c4dffebc2226cc9d3b360d5e6fb7e1d9c7f7c7b306740fe75e303",
+  "r8_trial": "100k, pending designer confirmation",
+  "offsets_mm": {
+    "C19": [
+      0.15,
+      0
+    ],
+    "Z1": [
+      -0.15,
+      0
+    ],
+    "LED3": [
+      -0.5,
+      -0.65
+    ],
+    "F5": [
+      -0.32,
+      -0.32
+    ],
+    "D6": [
+      -0.04,
+      -0.04
+    ],
+    "F7": [
+      0.27,
+      0.27
+    ],
+    "J53": [
+      0.45,
+      -0.45
+    ]
+  },
+  "erc": "no errors or warnings",
+  "drc": "no errors or warnings",
+  "connectivity": {
+    "nets": 399,
+    "pins": 842,
+    "sha256": "c2c8a41bd7964401501dadcc8fd9712cc7ccfd42ee49a316e792dff5b6442f05"
+  },
+  "drills": {
+    "PTH": {
+      "hits": 892,
+      "command_sha256": "0192f4b41284c831d2f63ab06a20549739c72121af9e632803aefd009a0d2267"
+    },
+    "NPTH": {
+      "hits": 32,
+      "command_sha256": "82cea07c5170baaa997761be9884fecc8f98890e6db51cb9c07617141e5f7141"
+    }
+  },
+  "placements": 157
+}

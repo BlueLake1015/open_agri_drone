@@ -1,6 +1,12 @@
 # Quiver PT3 engineering workspace
 
-**[Start here](START_HERE.md)** · [Latest digital results](verification/INTERFACES.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
+**[Clearance study](verification/CLEARANCE.md) · HOLD for manufacture and operation.**
+The separate trial has three remaining overlapping pairs, all involving
+the battery. Its mass scenario covers 65 of 81 instances. The native PCB
+comparison passed ERC and DRC with no warnings. The original boards and
+fastener list remain active. See the study for assumptions and repeat commands.
+
+**[Start here](START_HERE.md)** · [Earlier interface results](verification/INTERFACES.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
