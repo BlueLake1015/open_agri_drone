@@ -60,8 +60,11 @@ and limits of the checks.
 
 The combined board review currently exits 1. Five component courtyard
 conflicts and 19 harness IDs requiring review are documented in the report.
-The [pin comparison](verification/harness-pins.csv) shows conflicting
-J7/J9 supply and ground labels. Leave these connections on hold.
+The [device comparison](verification/endpoints.csv) checks the selected
+F9P and CubeNode ETH ports. The inherited J7/J9 diagrams disagree with
+the corrected board labels. Both cables remain on hold.
+The [spacer trial](profiles/README.md#attachment-spacers) tests a
+separate correction to the bottom plate placement.
 The [separate main-board trial](verification/README.md#main-board-spacing-trial)
 clears all five projected conflicts and moves two drilled footprints.
 It requires a corresponding CAD revision before adoption.
@@ -75,6 +78,18 @@ review packaging](profiles/README.md#additional-engineering-studies).
 The [offline report](profiles/README.md#assembly-interference-and-partial-mass)
 lists overlaps and incomplete CAD checks. Expect exit code 1 on this
 profile. The mass report covers a subset of the placed parts.
+
+To inspect the battery contacts or edit a side spacer, run the following.
+
+```sh
+python -m quiver.variant build battery-fit --battery-fit
+python -m quiver.variant editor spacers
+python -m quiver.variant build spacers --parts --board-fit
+```
+
+The first command reports the three unresolved battery overlaps and
+returns 1. The last command requires KiCad 9. These profiles are separate
+experiments. Neither changes the reference placement.
 
 ## Edit frame geometry
 

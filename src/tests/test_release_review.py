@@ -109,8 +109,9 @@ def test_signal_polarity_and_connector_disagreement():
     assert len(rows) == 127
     for ref in ("J7", "J9"):
         data = {r["pin"]: r for r in rows if r["ref"] == ref}
-        assert len(data) == 4 and all(r["review"] == "label differs" for r in data.values())
-        assert data["1"]["source_net"] == "+5V" and data["1"]["guide_signal"] == "GND"
+        assert len(data) == 4 and all(r["review"] == "same label" for r in data.values())
+        assert data["1"]["source_net"] == "+5V" and data["1"]["guide_signal"] == "5V"
+        assert data["4"]["source_net"] == data["4"]["guide_signal"] == "GND"
     assert sum(bool(r["destination_net"]) for r in rows) == 10
 
 

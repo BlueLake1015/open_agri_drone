@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 FRAME_PLATES = {"1111": 1, "1112": 1, "1113": 4}
+SPACERS = {"2111": 30, "2131": 30}
 FRAME_BEAMS = {"1211": 1, "1212": 1, "1221": 2}
 
 
@@ -36,6 +37,18 @@ class Design:
     attachment_offsets_mm: dict[str, tuple[float, float]] = field(default_factory=dict)
     f9p_mount_shift_mm: float = 0.0
     seat_adapters: bool = False
+    spacer_depth_mm: dict[str, float] = field(default_factory=dict)
+    bottom_plate_shift_y_mm: float = 0
+
+
+def attachment_shift(site):
+    """Move the plate and its PCB together along the outward spacer normal."""
+    design = current.get()
+    key = "2131" if site == "bottom" else "2111"
+    depths = design.spacer_depth_mm if design else {}
+    delta = depths.get(key, SPACERS[key]) - SPACERS[key]
+    offset = design.bottom_plate_shift_y_mm if design else 0
+    return {"right": (delta, 0, 0), "left": (-delta, 0, 0), "bottom": (0, offset, -delta)}[site]
 
 
 current = ContextVar[Design | None]("quiver_design", default=None)

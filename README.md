@@ -15,6 +15,9 @@ IDs, including conflicting J7 and J9 power labels. Upstream Gerbers
 predate local main, battery and carrier artwork edits.
 
 The [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
+The [battery review](verification/README.md#battery-contact-regions)
+locates the three largest. The [spacer profile](profiles/README.md#attachment-spacers)
+adds an editable side sketch and checks both mounting faces.
 See the [open items](verification/OPEN_ITEMS.md), [engineering studies](profiles/README.md#additional-engineering-studies),
 [interactive frame editor](profiles/frame/README.md) and
 [mechanical review files](src/manufacturing/README.md).

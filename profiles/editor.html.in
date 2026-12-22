@@ -55,7 +55,7 @@ const face=()=>parts[part.value].sketch[side.value];
 const historyByPart={}, dirty=new Set();
 const historyFor=()=>historyByPart[part.value]??=[];
 const notice=()=>$("notice").textContent=dirty.size?"Edited files · "+[...dirty].join(", "):"";
-function section(){return part.value.startsWith("11")?"plate_thickness_mm":"beam_wall_mm"}
+function section(){return part.value==="2111"?"spacer_depth_mm":part.value.startsWith("11")?"plate_thickness_mm":"beam_wall_mm"}
 function file(){return part.value+".json"}
 function options(select,values){select.replaceChildren(...values.map(([k,label])=>new Option(label,k)))}
 function path(segments){

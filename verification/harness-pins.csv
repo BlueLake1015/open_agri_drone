@@ -99,26 +99,26 @@ HAR-0019,W4,main_pcb,J15,4,X,unconnected-(J15-Pad4),marked unused,HM30 UART,4,,e
 HAR-0020,W1,main_pcb,J17,1,IO_PPM_INPUT_AND_SBUS_INPUT,/IO_PPM_INPUT_AND_SBUS_INPUT,same label,HM30 SBUS,1,,external
 HAR-0020,W2,main_pcb,J17,2,GND,GND,same label,HM30 SBUS,2,,external
 HAR-0020,W3,main_pcb,J17,3,X,unconnected-(J17-Pad3),marked unused,HM30 SBUS,3,,external
-HAR-0021,W1,main_pcb,J7,1,GND,+5V,label differs,F9P,1,,external
-HAR-0021,W2,main_pcb,J7,2,CAN1_L,CAN1_H,label differs,F9P,2,,external
-HAR-0021,W3,main_pcb,J7,3,CAN1_H,CAN1_L,label differs,F9P,3,,external
-HAR-0021,W4,main_pcb,J7,4,5V,GND,label differs,F9P,4,,external
-HAR-0022,W1,main_pcb,J9,1,GND,+5V,label differs,Mateksys,1,,external
-HAR-0022,W2,main_pcb,J9,2,CAN1_L,CAN1_H,label differs,Mateksys,2,,external
-HAR-0022,W3,main_pcb,J9,3,CAN1_H,CAN1_L,label differs,Mateksys,3,,external
-HAR-0022,W4,main_pcb,J9,4,5V,GND,label differs,Mateksys,4,,external
+HAR-0021,W1,main_pcb,J7,1,5V,+5V,same label,F9P,1,,external
+HAR-0021,W2,main_pcb,J7,2,CAN1_H,CAN1_H,same label,F9P,2,,external
+HAR-0021,W3,main_pcb,J7,3,CAN1_L,CAN1_L,same label,F9P,3,,external
+HAR-0021,W4,main_pcb,J7,4,GND,GND,same label,F9P,4,,external
+HAR-0022,W1,main_pcb,J9,1,5V,+5V,same label,Mateksys,1,,external
+HAR-0022,W2,main_pcb,J9,2,CAN1_H,CAN1_H,same label,Mateksys,2,,external
+HAR-0022,W3,main_pcb,J9,3,CAN1_L,CAN1_L,same label,Mateksys,3,,external
+HAR-0022,W4,main_pcb,J9,4,GND,GND,same label,Mateksys,4,,external
 HAR-0023,W1,main_pcb,J35,1,5V,+5V,same label,PPP2ETH,1,,external
-HAR-0023,W2,main_pcb,J35,2,CAN2_L,CAN1_H,label differs,PPP2ETH,2,,external
-HAR-0023,W3,main_pcb,J35,3,CAN2_H,CAN1_L,label differs,PPP2ETH,3,,external
+HAR-0023,W2,main_pcb,J35,2,CAN1_H,CAN1_H,same label,PPP2ETH,2,,external
+HAR-0023,W3,main_pcb,J35,3,CAN1_L,CAN1_L,same label,PPP2ETH,3,,external
 HAR-0023,W4,main_pcb,J35,4,GND,GND,same label,PPP2ETH,4,,external
-HAR-0024,W1,main_pcb,J36,1,ETH_RX+,ETH1_0B+,label differs,PPP2ETH,1,,external
-HAR-0024,W2,main_pcb,J36,2,ETH_RX-,ETH1_0B-,label differs,PPP2ETH,2,,external
+HAR-0024,W1,main_pcb,J36,1,ETH1_0B+,ETH1_0B+,same label,PPP2ETH,1,,external
+HAR-0024,W2,main_pcb,J36,2,ETH1_0B-,ETH1_0B-,same label,PPP2ETH,2,,external
 HAR-0024,W3,main_pcb,J36,3,GND,GND,same label,PPP2ETH,3,,external
-HAR-0024,W4,main_pcb,J36,4,ETH_TX+,ETH1_0A+,label differs,PPP2ETH,4,,external
-HAR-0024,W5,main_pcb,J36,5,ETH_TX-,ETH1_0A-,label differs,PPP2ETH,5,,external
+HAR-0024,W4,main_pcb,J36,4,ETH1_0A+,ETH1_0A+,same label,PPP2ETH,4,,external
+HAR-0024,W5,main_pcb,J36,5,ETH1_0A-,ETH1_0A-,same label,PPP2ETH,5,,external
 HAR-0025,W1,main_pcb,J41,1,5V,+5V,same label,PPP2ETH,1,,external
-HAR-0025,W2,main_pcb,J41,2,UART5_RX_TEL2,/UART5_TX_TEL2,label differs,PPP2ETH,2,,external
-HAR-0025,W3,main_pcb,J41,3,UART5_TX_TEL2,/UART5_RX_TEL2,label differs,PPP2ETH,3,,external
+HAR-0025,W2,main_pcb,J41,2,UART5_TX_TEL2,/UART5_TX_TEL2,same label,PPP2ETH,2,,external
+HAR-0025,W3,main_pcb,J41,3,UART5_RX_TEL2,/UART5_RX_TEL2,same label,PPP2ETH,3,,external
 HAR-0025,W4,main_pcb,J41,4,UART5_CTS_TEL2,/UART5_CTS_TEL2,same label,PPP2ETH,4,,external
 HAR-0025,W5,main_pcb,J41,5,UART5_RTS_TEL2,/UART5_RTS_TEL2,same label,PPP2ETH,5,,external
 HAR-0025,W6,main_pcb,J41,6,GND,GND,same label,PPP2ETH,6,,external

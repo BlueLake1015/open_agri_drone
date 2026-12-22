@@ -1,17 +1,18 @@
-"""Planar sketches for the three PT3 frame plates and three hollow sections."""
+"""Planar PT3 sketches and attachment spacer geometry."""
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from math import isclose, isfinite
 from pathlib import Path
 
-from build123d import Axis, Edge, Face, GeomType, Plane, Solid, Wire, export_step, import_step
+from build123d import Axis, Edge, Face, GeomType, Keep, Plane, Solid, Wire, export_step, import_step
 
 from quiver.design import FRAME_BEAMS
 from quiver.part_review import single_body
 
 # Sign of the fixed mating face. Thickness grows away from that face.
-PLATES = {"1111": ("-Z",), "1112": ("+Z",), "1113": ("+Z",)}
+EXTRUSIONS = {"2111": ("+X",), "1111": ("-Z",), "1112": ("+Z",), "1113": ("+Z",)}
 SIDES = ("-X", "+X", "-Z", "+Z")
 
 
@@ -58,7 +59,7 @@ def outline(body, side):
 
 def extract(key, source):
     body = single_body(import_step(source))
-    return {side: outline(body, side) for side in PLATES.get(key, SIDES)}
+    return {side: outline(body, side) for side in EXTRUSIONS.get(key, SIDES)}
 
 
 def number(n):
@@ -107,11 +108,13 @@ def sketch_face(side, data):
 
 def rebuild(key, sketches, thickness):
     """Rebuild from lines, arcs and circles alone. The stock grows inward."""
-    sides = PLATES.get(key, SIDES)
-    if key not in PLATES and key not in FRAME_BEAMS:
+    sides = EXTRUSIONS.get(key, SIDES)
+    if key not in EXTRUSIONS and key not in FRAME_BEAMS:
         raise ValueError(f"unknown frame item {key}")
     if not isinstance(sketches, dict) or set(sketches) != set(sides) or number(thickness) <= 0:
         raise ValueError(f"{key}: check wall thickness and sketch sides")
+    if key == "2111" and number(sketches["+X"]["level"]) != -150:
+        raise ValueError("2111: keep the side wall datum at X = -150 mm")
     if key in FRAME_BEAMS:
         for axis in ("X", "Z"):
             span = number(sketches["+" + axis]["level"]) - number(sketches["-" + axis]["level"])
@@ -165,3 +168,29 @@ def face_drawings(directory, key, sketches):
         drawing.add_shape(flat)
         drawing.write(str(target))
         check_dxf(target, flat)
+
+
+def bottom_spacer(source, depth, target):
+    """Resize the straight end of 2131 while retaining the molded wiring notch."""
+    if sha256(source.read_bytes()).hexdigest() != "b9404f3d3dad5b634efbe39b9164d19c0b86b1b7f99141b55dda81b8a465fd74":
+        raise ValueError("2131: inspect the wiring notch on the changed source first")
+    if number(depth) <= 9.3:
+        raise ValueError("2131: depth intersects the wiring notch")
+    body = single_body(import_step(source))
+    face = body.faces().sort_by(Axis.Z)[0]
+    offset = 30 - depth
+    if offset > 0:
+        result = single_body(body.split(Plane.XY.offset(-125 - depth), keep=Keep.TOP))
+    elif offset < 0:
+        result = single_body(body.fuse(Solid.extrude(face, (0, 0, offset))).clean())
+    else:
+        result = body
+    if not export_step(result, target):
+        raise ValueError("2131: could not export STEP")
+    reread = single_body(import_step(target))
+    for part in (result, reread):
+        box = part.bounding_box()
+        if (abs(box.max.Z + 125) > 1e-5 or abs(box.size.Z - depth) > 1e-5
+                or not isclose(part.volume, body.volume - face.area * offset, abs_tol=0.005)
+                or len(part.faces().sort_by(Axis.Z)[0].inner_wires()) != 5):
+            raise ValueError("2131: unexpected change to notch, axial depth or openings")

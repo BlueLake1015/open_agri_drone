@@ -37,7 +37,7 @@ from pathlib import Path
 from build123d import Compound
 
 from quiver.common import load_step, place
-from quiver.design import current
+from quiver.design import attachment_shift, current
 
 _DIR = Path(__file__).parent
 
@@ -63,8 +63,19 @@ def attachment_boards():
         if attach:
             u, v = offsets.get(site, (0, 0))
             delta = (u, v, 0) if site == "bottom" else (0, u, v)
-            pos = tuple(a + b for a, b in zip(pose[0], delta))
+            pos = tuple(a + b + c for a, b, c in zip(pose[0], delta, attachment_shift(site)))
             yield site, place(attach, pos, pose[1])
+
+
+def battery_board():
+    """Load 3320 with the same simplification and pose for all reviews."""
+    bc_pcb = load_step(
+        _DIR, "3320_bc_pcb", vendor=True,
+        extract_solids=True, min_solid_volume=1.0,
+    )
+    if bc_pcb:
+        place(bc_pcb, (0, 0, _BC_PCB_DZ))
+    return bc_pcb
 
 
 def make_assembly() -> Compound | None:
@@ -85,12 +96,8 @@ def make_assembly() -> Compound | None:
 
     # --- BC PCB — Z offset only ---
 
-    bc_pcb = load_step(
-        _DIR, "3320_bc_pcb", vendor=True,
-        extract_solids=True, min_solid_volume=1.0,
-    )
+    bc_pcb = battery_board()
     if bc_pcb:
-        place(bc_pcb, (0, 0, _BC_PCB_DZ))
         children.append(bc_pcb)
 
     # --- Attachment PCBs — one per interface ---

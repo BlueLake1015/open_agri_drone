@@ -137,11 +137,42 @@ and inspect the meshes. Profile changes apply to generated solids in
 `--assembly` in the same command for the assembly export. These inputs
 are separate from the frame editor.
 
-The feature handles complete, axis-aligned cylinders on 2311, 2312, 2331,
-2333, 2341 and 2411. It does not infer a fastener fit or update other
+The feature handles complete, axis-aligned cylinders on 2111, 2131,
+2211, 2311, 2312, 2313, 2321, 2331, 2333, 2341 and 2411. It does not infer a fastener fit or update other
 components. Counterbore stages are independent. Verify wall thickness,
 clearances, and mating hardware separately. See the [print review](../src/printing/README.md)
 for geometry checks and exclusions.
+
+## Attachment spacers
+
+The [spacers profile](spacers/profile.yaml) demonstrates depth changes on
+both sides and the bottom. These are sample dimensions for fit review.
+Run from the root with KiCad 9 installed for the last command.
+
+```sh
+python -m quiver.variant editor spacers
+python -m quiver.variant build spacers --parts
+python -m quiver.variant build spacers --board-fit
+```
+
+Open the editor HTML and use the [frame editor workflow](frame/README.md)
+with the `profiles/spacers/` directory. The 2111 side sketch uses Y and Z
+coordinates on X = −150 mm. Its outer contour, cable opening and four
+circular holes generate both side spacers. The editor saves the depth
+under `spacer_depth_mm`. Use `sketch NAME 2111` for another profile.
+
+Set `spacer_depth_mm` for quoted IDs `2111` and `2131` in YAML. Both
+original depths are 30 mm. The bottom part 2131 keeps its molded wiring
+notch and extends or trims the straight end. Depths at or below 9.3 mm
+intersect the notch and are rejected. This is a geometric limit only.
+Do not combine a spacer depth or side sketch with a local STEP or bore
+override for the same part. Separate bore-only studies are supported.
+
+The plate and its PCB follow the change in depth along the spacer normal.
+`bottom_plate_shift_y_mm` translates the bottom plate and its PCB together
+in Y. Independent board offsets are then relative to the plate. The
+[spacer results](../verification/README.md#spacer-stack) cover numerical
+alignment. Check the surrounding assembly and fasteners separately.
 
 ## Component records
 
@@ -166,10 +197,10 @@ python -m quiver.variant build devkit --board-fit
 ```
 
 Use KiCad 9 on PATH or append `--cli build/kicad-toolchain/cli` in this
-workspace. Both commands return 1. The V1.4 board geometry passes, but
-the separate component courtyard and harness audits remain open. The
-reference geometry also has known discrepancies. Inspect `review.md`, `board-fit/substrates.csv` and
-`board-fit/mounts.csv` in the printed directory. The four numbered STEP
+workspace. Both commands return 1. The V1.4 board aligns with its
+plate, while the bottom plate-to-spacer mismatch remains. The component
+courtyard and harness audits also remain open. Inspect `review.md`, `board-fit/substrates.csv`, `board-fit/mounts.csv` and
+`board-fit/spacers.csv` in the printed directory. The four numbered STEP
 files in `board-fit/` are bare substrates in KiCad coordinates.
 
 To try the same placement in another profile, copy both
@@ -185,6 +216,19 @@ overlap. It also retains any failure from `--boards`. It expects a single,
 flat substrate per layout, populated 3331 models and the PT3 four-hole
 pattern. Ambiguous assets or missing inputs stop the run. See the
 [measurement limits](../verification/README.md#board-fit) before interpreting results.
+
+## Battery contact review
+
+Use `python -m quiver.variant build battery-fit --battery-fit` to compare
+the repaired 3410 pack with 2312, 2313 and the placed 3320 assembly.
+The command returns 1 for the recorded overlaps and retains the review
+directory. It uses the same board simplification as the full scan. A
+failed or invalid intersection interrupts the run. The separate
+`battery-fit/` directory contains a summary, one row per intersection
+piece and STEP files in assembly coordinates. These are intersection
+volumes for inspection, never replacement parts. The
+[contact record](../verification/README.md#battery-contact-regions)
+explains how to interpret the zero-based indices.
 
 ## Assembly interference and partial mass
 

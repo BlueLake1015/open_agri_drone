@@ -29,7 +29,7 @@ def footprint_review(footprint, historical):
 
 def procurement(fields, archive_code):
     """Keep distinct manufacturer, distributor and historical namespaces."""
-    data = {k: v.strip() for k, v in fields.items() if v and v.strip()}
+    data = {k: v.strip() for k, v in fields.items() if v and v.strip().casefold() not in ("", "n/a", "tbd", "~", "-")}
     maker = next((data[k] for k in ("Manufacturer", "Manufacturer_Name", "MFR",
                                     "MANUFACTURER", "MF") if k in data), "")
     key = next((k for k in ("MPN", "Manufacturer Part", "Manufacturer_Part_Number",

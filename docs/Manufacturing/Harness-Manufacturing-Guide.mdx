@@ -361,6 +361,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
   <Step title="Nailboard">
 
+> **Hold for review.** These inherited drawings show a four-position plug on a five-contact header. The [Phoenix 1814948 mating list](https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948) confirms 1704858 at the board. The ESC end is unresolved.
+
 
 ![HAR-008 Nail Board](Assembly-Guides/assets/images/Harnessing/HAR-008.png)
 
@@ -403,9 +405,9 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
 > **Hold for review.** The shared drawing lists both ground and PWM on destination pin 1. Each ESC cable needs an independently confirmed destination map.
 
-*Connect End A to End B following this chart.*
+The destination numbers below document the unresolved drawing conflict. Do not terminate from this table.
 
-| Wire ID | Color | From: 1704857  | To: 1704858 | Function / Signal |
+| Wire ID | Color | From: 1704858  | To: ESC (disputed) | Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Yellow | **Pin 1** | 4 | GND |
 | **W2** | Green | **Pin 2** | 3 | CAN1_L |
@@ -954,6 +956,8 @@ N/A
 
   <Step title="Nailboard">
 
+> **Hold for review.** The inherited diagrams and wire-data sheet reverse the order of the board signals on J7 and J9. Use the images only to identify the cable. Do not use their signal labels.
+
 
 ![HAR-021 Nail Board](Assembly-Guides/assets/images/Harnessing/HAR-021.png)
 
@@ -987,23 +991,23 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 
   <Step title="Termination &amp; Pinout Map">
 
-> **Hold for review.** J7 and J9 are numbered here as in the wire-data spreadsheet. Their signal order conflicts with the KiCad netlist, including supply and ground. Do not connect either cable.
+> **Hold for review.** The last column now identifies the main-board net. The [Holybro CAN 1 table](https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout) supports this order for the specified F9P. Here4 needs its own review. The [Mateksys reference](https://www.mateksys.com/?portfolio=m9n-g4-3100) gives signal names without a verified contact numbering here. Confirm connector views and cable continuity independently.
 
-*Connect End A to End B following this chart.*
+The destination numbers retain the drawing’s hypothesis for comparison only. Neither cable has been verified.
 
-| Wire ID | Color | From: J9| To: M9N| Function / Signal |
+| Wire ID | Color | From: J9| To: M9N| Main-board net |
 | :--- | :--- | :--- | :--- | :--- |
-| **W1** | Default| **Pin 1** | 1| GND|
-| **W2** | Default| **Pin 2** | 2| CAN1_L|
-| **W3** | Default| **Pin 3** | 3| CAN1_H|
-| **W4** | Default| **Pin 4** | 4| 5V|
+| **W1** | Default| **Pin 1** | 1| 5V|
+| **W2** | Default| **Pin 2** | 2| CAN1_H|
+| **W3** | Default| **Pin 3** | 3| CAN1_L|
+| **W4** | Default| **Pin 4** | 4| GND|
 
-| Wire ID | Color | From: J7| To: F9P| Function / Signal |
+| Wire ID | Color | From: J7| To: F9P| Main-board net |
 | :--- | :--- | :--- | :--- | :--- |
-| **W1** | Default| **Pin 1** | 1| GND|
-| **W2** | Default| **Pin 2** | 2| CAN1_L|
-| **W3** | Default| **Pin 3** | 3| CAN1_H|
-| **W4** | Default| **Pin 4** | 4| 5V|
+| **W1** | Default| **Pin 1** | 1| 5V|
+| **W2** | Default| **Pin 2** | 2| CAN1_H|
+| **W3** | Default| **Pin 3** | 3| CAN1_L|
+| **W4** | Default| **Pin 4** | 4| GND|
 
   </Step>
 
@@ -1026,6 +1030,8 @@ N/A
 <Steps>
 
   <Step title="Nailboard">
+
+> **Hold for review.** HAR-023 and HAR-025 contain outdated main-board labels. See the [CubeNode ETH port definitions](https://github.com/CubePilot/cubepilot-docs/blob/master/cubenode/cubenode-eth/specifications.md) and review below.
 
 
 ![HAR-023 Nail Board](Assembly-Guides/assets/images/Harnessing/HAR-023.png)
@@ -1065,30 +1071,30 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 
   <Step title="Termination &amp; Pinout Map">
 
-> **Hold for review.** J35 CAN bus and polarity labels and J41 transmit and receive labels conflict with KiCad. Confirm the board revision and connector view before assigning signals.
+> **Hold for review.** The last column identifies the KiCad board net. J35 uses CAN1. The J41 drawing’s numbered contacts would place TX against TX, RX against RX, CTS against CTS and RTS against RTS when compared with the device documentation. The peer direction and cable mapping remain unresolved. Ethernet pair naming also requires review.
 
-*Connect End A to End B following this chart.*
+Destination numbers reproduce the proposed contact order solely to expose discrepancies. Do not use these tables to terminate a cable.
 
-| Wire ID | Color | From: J35| To: PPP2ETH| Function / Signal |
+| Wire ID | Color | From: J35| To: PPP2ETH| Main-board net |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| 5V|
-| **W2** | Default| **Pin 2** | 2| CAN2_L|
-| **W3** | Default| **Pin 3** | 3| CAN2_H|
+| **W2** | Default| **Pin 2** | 2| CAN1_H|
+| **W3** | Default| **Pin 3** | 3| CAN1_L|
 | **W4** | Default| **Pin 4** | 4| GND|
 
-| Wire ID | Color | From: J36| To: PPP2ETH| Function / Signal |
+| Wire ID | Color | From: J36| To: PPP2ETH| Main-board net |
 | :--- | :--- | :--- | :--- | :--- |
-| **W1** | Default| **Pin 1** | 1| ETH_RX+|
-| **W2** | Default| **Pin 2** | 2| ETH_RX-|
+| **W1** | Default| **Pin 1** | 1| ETH1_0B+|
+| **W2** | Default| **Pin 2** | 2| ETH1_0B-|
 | **W3** | Default| **Pin 3** | 3| GND|
-| **W4** | Default| **Pin 4** | 4| ETH_TX+|
-| **W5** | Default| **Pin 5** | 5| ETH_TX-|
+| **W4** | Default| **Pin 4** | 4| ETH1_0A+|
+| **W5** | Default| **Pin 5** | 5| ETH1_0A-|
 
-| Wire ID | Color | From: J41| To: PPP2ETH| Function / Signal |
+| Wire ID | Color | From: J41| To: PPP2ETH| Main-board net |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| 5V|
-| **W2** | Default| **Pin 2** | 2| UART5_RX_TEL2|
-| **W3** | Default| **Pin 3** | 3| UART5_TX_TEL2|
+| **W2** | Default| **Pin 2** | 2| UART5_TX_TEL2|
+| **W3** | Default| **Pin 3** | 3| UART5_RX_TEL2|
 | **W4** | Default| **Pin 4** | 4| UART5_CTS_TEL2|
 | **W5** | Default| **Pin 5** | 5| UART5_RTS_TEL2|
 | **W6** | Default| **Pin 6** | 6| GND|

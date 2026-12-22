@@ -34,6 +34,7 @@ from pathlib import Path
 
 from build123d import Compound
 
+from quiver.design import attachment_shift
 from quiver.common import ALUMINUM, PETG, load_step, place
 
 _DIR = Path(__file__).parent
@@ -68,7 +69,8 @@ def make_assembly() -> Compound | None:
     right_plate = load_step(_DIR, "2112_attach_plate")
     if right_plate:
         right_plate.color = ALUMINUM
-        children.append(place(right_plate, *_RIGHT_PLATE_POSE))
+        place(right_plate, *_RIGHT_PLATE_POSE)
+        children.append(place(right_plate, attachment_shift("right")))
 
     # --- Left side (2120) ---
 
@@ -81,7 +83,8 @@ def make_assembly() -> Compound | None:
     left_plate = load_step(_DIR, "2112_attach_plate")
     if left_plate:
         left_plate.color = ALUMINUM
-        children.append(place(left_plate, *_LEFT_PLATE_POSE))
+        place(left_plate, *_LEFT_PLATE_POSE)
+        children.append(place(left_plate, attachment_shift("left")))
 
     # --- Bottom (2130) ---
 
@@ -95,7 +98,8 @@ def make_assembly() -> Compound | None:
     bottom_plate = load_step(_DIR, "2112_attach_plate")
     if bottom_plate:
         bottom_plate.color = ALUMINUM
-        children.append(place(bottom_plate, *_BOTTOM_PLATE_POSE))
+        place(bottom_plate, *_BOTTOM_PLATE_POSE)
+        children.append(place(bottom_plate, attachment_shift("bottom")))
 
     if not children:
         return None

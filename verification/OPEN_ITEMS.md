@@ -7,10 +7,11 @@ The [verification record](README.md) contains the evidence and scope of each che
 
 | Item | Evidence | What would close it |
 | --- | --- | --- |
-| Battery fit | [Static scan](fit-review/pairs.csv), especially 3410 against 2312, 2313 and 3320 | Identify the installed pack and connector revision, check the bounding surfaces against supplier drawings and confirm the mating stack. Repeat the scan on reviewed geometry. |
+| Battery fit | [23 regions across three pairs](battery-fit/contacts.csv), covering 3410 against 2312, 2313 and 3320 | Identify the installed pack and connector revision, check the bounding surfaces against supplier drawings and confirm the mating stack. Repeat the scan on reviewed geometry. |
 | Mount stack and joints | The concentric landing gear trial cleared six numerical overlaps. Enclosure hinges and the controller carrier remain open. | Resolve the 0.19 mm nominal carrier gap and obtain fits, fastener dimensions, preload assumptions and tolerances. Classify each residual intersection. |
+| Attachment stack | [Reference](spacers/reference.csv) and [separate trial](spacers/trial.csv) | Review the bottom plate correction independently of spacer depth changes. Verify surrounding geometry and fastener engagement before adoption. |
 | Main board | [Reference conflicts](courtyards.json) and [separate spacing trial](main-spacing.json) | Check the five remaining trial footprint warnings. Review changed C12 and J53 drills, trace entry, connector engagement and populated geometry. Confirm the parts and rerun KiCad and fit checks before adopting the trial. |
-| Wiring | [19 flagged harnesses](harness.csv) and [pin comparison](harness-pins.csv) | Resolve J7/J9 power orientation, J35 CAN, J41 TX/RX and ESC contacts first. Confirm both ends, conductor grades, lengths and continuity. |
+| Wiring | [19 flagged harnesses](harness.csv) and [pin comparison](harness-pins.csv) | Confirm J7/J9 cable orientation, J36 Ethernet pairs, J41 signal directions and ESC contacts against the [device review](endpoints.csv). Confirm both ends, conductor grades, lengths and continuity. |
 | Purchased components | [Schematic comparison](components.csv) | Review 106 schematic references without part-number candidates, including seven jumpers. Verify manufacturer codes, case aliases and land patterns before ordering. |
 | Manufacturing package | Historical board production folders | Generate a new revision with traceable plots, drills, placement files, drawings and inspection records after the preceding reviews. |
 

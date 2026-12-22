@@ -200,15 +200,15 @@ main_pcb,J11,M9N-G4-3100,Samacsys_kicad_sym:M9N-G4-3100,SAMTEC,SSQ-104-01-L-D,Ma
 main_pcb,J12,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J13,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J14,XT30PW-F,Snapeda:XT30PW-F_AMASS_XT30PW-F,Amass,XT30PW-F,MP,,,,empty,XT30PW-F,XT30PW-F_AMASS_XT30PW-F,same text,same text
-main_pcb,J15,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J15,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J16,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J17,SM03B-GHS-TB(LF)(SN),EasyEDA_Lib:CONN-TH_SM03B-GHS-TB-LF-SN,JST,SM03B-GHS-TB(LF)(SN),Manufacturer Part,LCSC,C514175,,empty,SM03B-GHS-TB(LF)(SN),CONN-TH_SM03B-GHS-TB-LF-SN,same text,same text
-main_pcb,J18,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J18,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J19,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J2,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
-main_pcb,J20,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J20,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J21,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
-main_pcb,J22,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J22,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J23,1814948,Samacsys:1814948,Phoenix Contact,1814948,Manufacturer_Part_Number,Mouser,651-1814948,,empty,1814948,1814948,same text,same text
 main_pcb,J24,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J25,XT60PW-F,Samacsys:XT60PWF,Amass,XT60PW-F,Manufacturer_Part_Number,,,,empty,XT60PW-F,XT60PWF,same text,same text
@@ -222,32 +222,32 @@ main_pcb,J31,1814951,Samacsys:1814951,Phoenix Contact,1814951,Manufacturer_Part_
 main_pcb,J32,1814948,Samacsys:1814948,Phoenix Contact,1814948,Manufacturer_Part_Number,Mouser,651-1814948,,empty,1814948,1814948,same text,same text
 main_pcb,J33,USB4216-03-A,Samacsys:USB421603A,GCT (GLOBAL CONNECTOR TECHNOLOGY),USB4216-03-A,Manufacturer_Part_Number,Mouser,640-USB4216-03-A,,empty,USB4216-03-A,USB421603A,same text,same text
 main_pcb,J34,XT60PW-F,Samacsys:XT60PWF,Amass,XT60PW-F,Manufacturer_Part_Number,,,,empty,XT60PW-F,XT60PWF,same text,same text
-main_pcb,J35,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
-main_pcb,J36,SM05B-GHS-TB_LF__SN_,Samacsys:SM05B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM05B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM05B-GHS-TB_LF__SN_,SM05B-GHS-TB,same text,same text
+main_pcb,J35,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J36,SM05B-GHS-TB_LF__SN_,Samacsys:SM05B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM05B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM05B-GHS-TB_LF__SN_,SM05B-GHS-TB,same text,same text
 main_pcb,J37,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J38,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
 main_pcb,J39,1814935,Samacsys:1814935,Phoenix Contact,1814935,Manufacturer_Part_Number,Mouser,651-1814935,,empty,1814935,1814935,same text,same text
 main_pcb,J4,AXK6S00547YG,Samacsys:AXK6S00547YG,Panasonic,AXK6S00547YG,Manufacturer_Part_Number,Mouser,769-AXK6S00547YG,,empty,AXK6S00547YG,AXK6S00547YG,same text,same text
 main_pcb,J40,1814948,Samacsys:1814948,Phoenix Contact,1814948,Manufacturer_Part_Number,Mouser,651-1814948,,empty,1814948,1814948,same text,same text
-main_pcb,J41,SM06B-GHS-TB_LF__SN_,Samacsys:SM06B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM06B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM06B-GHS-TB_LF__SN_,SM06B-GHS-TB,same text,same text
+main_pcb,J41,SM06B-GHS-TB_LF__SN_,Samacsys:SM06B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM06B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM06B-GHS-TB_LF__SN_,SM06B-GHS-TB,same text,same text
 main_pcb,J42,XT60PW-F,Samacsys:XT60PWF,Amass,XT60PW-F,Manufacturer_Part_Number,,,,empty,XT60PW-F,XT60PWF,same text,same text
 main_pcb,J43,1814948,Samacsys:1814948,Phoenix Contact,1814948,Manufacturer_Part_Number,Mouser,651-1814948,,empty,1814948,1814948,same text,same text
 main_pcb,J44,AMT0450003DB0000G,Samacsys:AMT0450003DB0000G,Amphenol,AMT0450003DB0000G,Manufacturer_Part_Number,Mouser,523-AMT0450003DB000G,,empty,AMT0450003DB0000G,AMT0450003DB0000G,same text,same text
 main_pcb,J45,AMT0450003DB0000G,Samacsys:AMT0450003DB0000G,Amphenol,AMT0450003DB0000G,Manufacturer_Part_Number,Mouser,523-AMT0450003DB000G,,empty,AMT0450003DB0000G,AMT0450003DB0000G,same text,same text
 main_pcb,J46,1814951,Samacsys:1814951,Phoenix Contact,1814951,Manufacturer_Part_Number,Mouser,651-1814951,,empty,1814951,1814951,same text,same text
 main_pcb,J47,GIGABLOX_NANO_SWITCH_REVA_MODULE,Snapeda:GIGABLOX_NANO_SWITCH_REVA_MODULE_LSHM-120-02.5-L-DV-A-S-K-TR,SAMTEC,LSHM-120-02.5-L-DV-A-S-K-TR,Manufacturer_Part_Number,Mouser,200-LSHM1202.5LDVASK,,empty,GIGABLOX_NANO_SWITCH_REVA_MODULE,GIGABLOX_NANO_SWITCH_REVA_MODULE_LSHM-120-02.5-L-DV-A-S-K-TR,same text,same text
-main_pcb,J48,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J48,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J49,1814935,Samacsys:1814935,Phoenix Contact,1814935,Manufacturer_Part_Number,Mouser,651-1814935,,empty,1814935,1814935,same text,same text
-main_pcb,J5,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J5,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J50,1814935,Samacsys:1814935,Phoenix Contact,1814935,Manufacturer_Part_Number,Mouser,651-1814935,,empty,1814935,1814935,same text,same text
 main_pcb,J51,GIGABLOX_NANO_SWITCH_REVA_MODULE,Snapeda:GIGABLOX_NANO_SWITCH_REVA_MODULE_LSHM-120-02.5-L-DV-A-S-K-TR,SAMTEC,LSHM-120-02.5-L-DV-A-S-K-TR,Manufacturer_Part_Number,Mouser,200-LSHM1202.5LDVASK,,empty,GIGABLOX_NANO_SWITCH_REVA_MODULE,GIGABLOX_NANO_SWITCH_REVA_MODULE_LSHM-120-02.5-L-DV-A-S-K-TR,same text,same text
-main_pcb,J52,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J52,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J53,1814935,Samacsys:1814935,Phoenix Contact,1814935,Manufacturer_Part_Number,Mouser,651-1814935,,empty,1814935,1814935,same text,same text
-main_pcb,J54,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J54,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J6,1778719,Samacsys:1778719,Phoenix Contact,1778719,Manufacturer_Part_Number,Mouser,651-1778719,,empty,1778719,1778719,same text,same text
-main_pcb,J7,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J7,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,J8,1814935,Samacsys:1814935,Phoenix Contact,1814935,Manufacturer_Part_Number,Mouser,651-1814935,,empty,1814935,1814935,same text,same text
-main_pcb,J9,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,Mouser,N/A,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
+main_pcb,J9,SM04B-GHS-TB_LF__SN_,Samacsys:SM04B-GHS-TB,JST (JAPAN SOLDERLESS TERMINALS),SM04B-GHS-TB(LF)(SN),Manufacturer_Part_Number,,,,empty,SM04B-GHS-TB_LF__SN_,SM04B-GHS-TB,same text,same text
 main_pcb,JP1,SolderJumper_2_Bridged,Snapeda:SolderJumper-2_P1.3mm_Bridged2Bar_RoundedPad1.0x1.5mm,,,,,,,empty,,,schematic only,missing
 main_pcb,JP2,SolderJumper_2_Open,Snapeda:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,,,,,empty,,,schematic only,missing
 main_pcb,JP5,SolderJumper_2_Open,Snapeda:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,,,,,empty,,,schematic only,missing

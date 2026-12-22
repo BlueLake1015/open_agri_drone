@@ -50,7 +50,10 @@ The `--parts` mesh checks still apply. The adapter on 2311 produces
 separate printable and assembly files so that all 33 hardware bodies remain
 in the assembly.
 
-Parts 2313, 2321 and 2412 stay on the original review workflow. A test
-change on 2313 yielded an invalid solid. A 2321 trial lost mesh closure.
-The repaired cap on 2412 exceeded the expected volume change in a trial.
-These trials were discarded. Passing the checks does not qualify a part.
+New bore trials cover the side and bottom spacers, battery slider,
+battery PCB cover and altitude sensor mount. The 2313 and 2321 trials
+retain face boundaries during the Boolean operations. Automatic face
+merging previously invalidated the cover and reopened the cone seam
+during meshing. The reopened BREP and final mesh checks still apply.
+The 2412 cap remains outside the bore editor. Its earlier trial exceeded
+the expected volume change. Passing these checks does not qualify a part.

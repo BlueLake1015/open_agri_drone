@@ -34,7 +34,7 @@ def read_solids(path):
     return solids
 
 
-def common_volume(a, b):
+def common_solids(a, b):
     """Report only solid overlap. Touching a face is not a volume clash."""
     op = BRepAlgoAPI_Common(a.wrapped, b.wrapped)
     if not op.IsDone() or op.Shape().IsNull():
@@ -42,10 +42,14 @@ def common_volume(a, b):
     overlap = Compound(op.Shape())
     if not overlap.is_valid:
         raise ValueError("invalid intersection")
-    volumes = [solid.volume for solid in overlap.solids()]
-    if any(not isfinite(v) or v < 0 for v in volumes):
+    solids = overlap.solids()
+    if any(not isfinite(v) or v < 0 for v in (s.volume for s in solids)):
         raise ValueError("invalid intersection volume")
-    return sum(volumes, 0.0)
+    return solids
+
+
+def common_volume(a, b):
+    return sum((s.volume for s in common_solids(a, b)), 0.0)
 
 
 def substrate_face(solid):
@@ -122,6 +126,56 @@ def hole_error(board, plate, site):
     return min(max(dist(a, b) for a, b in zip(centers, order)) for order in permutations(target))
 
 
+def bolt_rims(part, axis, high, *, spacer=False):
+    """Select the four corner bore centers on one mating face."""
+    from quiver.bores import groups
+    idx = "XYZ".index(axis)
+    box = part.bounding_box()
+    plane = tuple(box.max if high else box.min)[idx]
+    centers = []
+    for group in groups(part).values():
+        for bore in group:
+            if bore.axis != axis or (not spacer and abs(2 * bore.radius - 3) > LENGTH_EPS_MM):
+                continue
+            point = tuple(bore.end if high else bore.start)
+            if abs(point[idx] - plane) < LENGTH_EPS_MM:
+                centers.append(point)
+    if len(centers) != 4 or len(set(centers)) != 4:
+        raise ValueError(f"{part.label}: expected four attachment bolt rims, found {len(centers)}")
+    return centers
+
+
+def bolt_error(a, b):
+    """One-to-one correspondence using full 3D distances, including seating gaps."""
+    if len(a) != 4 or len(b) != 4:
+        raise ValueError("expected four mating rim centers")
+    return min(max(dist(x, y) for x, y in zip(a, order)) for order in permutations(b))
+
+
+def check_spacers():
+    """Compare the spacer ends with their airframe and plate independently."""
+    from quiver.airframe_structure.beams.assembly import make_assembly as beams
+    from quiver.airframe_structure.plates.assembly import make_assembly as plates
+
+    walls = [p for p in beams().children if p.label.startswith("1221")]
+    left, right = sorted(walls, key=lambda p: p.bounding_box().center().X)
+    bottom, = [p for p in plates().children if p.label.startswith("1113")]
+    parts = mounts().children
+    rows = []
+    for index, (site, frame) in enumerate([("right", right), ("left", left), ("bottom", bottom)]):
+        spacer, plate = parts[2 * index:2 * index + 2]
+        outer = site == "right"
+        axis = "Z" if site == "bottom" else "X"
+        inner_rims = bolt_rims(spacer, axis, not outer, spacer=True)
+        outer_rims = bolt_rims(spacer, axis, outer, spacer=True)
+        inner = bolt_error(inner_rims, bolt_rims(frame, axis, outer))
+        external = bolt_error(outer_rims, bolt_rims(plate, axis, not outer))
+        rows.append(dict(site=site, spacer=spacer.label, frame=frame.label,
+                         frame_error_mm=round(inner, 7), plate_error_mm=round(external, 7),
+                         misaligned=max(inner, external) > LENGTH_EPS_MM))
+    return rows
+
+
 def check_mounts():
     """Check all three populated boards against every spacer and plate."""
     support = mounts()
@@ -195,6 +249,10 @@ def review(cli: str, output: Path, bom, design, catalog, model_dir):
     write_csv(output / "substrates.csv", rows)
     with use_design(design):
         checks = check_mounts()
+        spacers = check_spacers()
+    write_csv(output / "spacers.csv", spacers)
+    for row in spacers:
+        print(f"Spacer {row['site']} rim offsets: {row['frame_error_mm']}, {row['plate_error_mm']} mm")
     write_csv(output / "mounts.csv", checks)
     hits = [row for row in checks if row["status"] == "overlap"]
     offsets = [row for row in checks if row["misaligned"]]
@@ -202,4 +260,5 @@ def review(cli: str, output: Path, bom, design, catalog, model_dir):
         print(f"3331 {row['site']} overlaps {row['support']} by {row['overlap_sum_mm3']} mm³")
     for row in offsets:
         print(f"3331 {row['site']} hole offset {row['max_hole_offset_mm']} mm")
-    return int(bool(hits or offsets) or any(row["status"] != "match" for row in rows))
+    return int(bool(hits or offsets) or any(row["misaligned"] for row in spacers)
+               or any(row["status"] != "match" for row in rows))

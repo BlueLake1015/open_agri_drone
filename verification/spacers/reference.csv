@@ -1,0 +1,4 @@
+site,spacer,frame,frame_error_mm,plate_error_mm,misaligned
+right,2111_attach_spacer,1221_battery_wall,0.0,3.63e-05,False
+left,2111_attach_spacer,1221_battery_wall,0.0,3.63e-05,False
+bottom,2131_attach_spacer_bottom,1113_lower_plate,0.0,0.0804276,True

@@ -60,7 +60,7 @@ def compare(runs, work):
         for index, folder in enumerate(runs, 1):
             profile, data = read_run(folder)
             subtotal, missing = costs(data)
-            checks = [name for name in ("geometry", "boards", "board-fit", "interference", "mass")
+            checks = [name for name in ("geometry", "boards", "board-fit", "battery-fit", "interference", "mass")
                       if (folder / name).is_dir()]
             lines.append(f"| [{index}. {profile}](run-{index}/review.md) | {subtotal:,.2f} | "
                          f"{missing} | {', '.join(checks) or 'BOM only'} |")

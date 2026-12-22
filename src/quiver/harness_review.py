@@ -7,6 +7,7 @@ import re
 from xml.etree import ElementTree
 
 from quiver.bom import REPO_ROOT
+from quiver.endpoint_review import compare_endpoint
 
 GUIDE = REPO_ROOT / "docs/Manufacturing/Harness-Manufacturing-Guide.mdx"
 HEADINGS = re.compile(r"^## HAR-(\d+)(?: -> HAR-(\d+))?", re.M)
@@ -154,9 +155,13 @@ def audit_harness(directory, bom):
     catalog = {}
     nets = {}
     pin_rows = []
+    endpoints = []
+    items = bom.by_id()
     for board in ("battery_pcb", "main_pcb"):
         xml = ElementTree.parse(directory / f"{board}.xml")
         catalog[board] = {node.attrib["ref"] for node in xml.findall("./components/comp")}
+        if board == "main_pcb":
+            headers = {n.attrib["ref"]: n.findtext("value") for n in xml.findall("./components/comp")}
         for net in xml.findall("./nets/net"):
             for node in net.findall("node"):
                 nets[board, node.attrib["ref"], node.attrib["pin"]] = net.attrib["name"]
@@ -197,6 +202,7 @@ def audit_harness(directory, bom):
                 issues = []
             if "**Hold for review.**" in section:
                 issues.append("guide hold")
+            rows = []
             if all_refs:
                 route, = routes
                 rows = list(compare_route(section, route, ids, key, nets))
@@ -205,6 +211,10 @@ def audit_harness(directory, bom):
                     for issue, count in Counter(row[field] for row in rows).items():
                         if issue not in ("same label", "marked unused", "generic label", "external"):
                             issues.append(f"{side} {issue} ({count})")
+            external, problems = compare_endpoint(key, rows, items, headers,
+                                                  [header for header, _ in pin_tables(section)])
+            endpoints.extend(external)
+            issues.extend(problems)
             flagged += int(bool(notes or issues))
             pending = "premade SMA, verify cable" if premade else "manual pin verification needed"
             writer.writerow([item.id, " / ".join(a for a, _ in routes), " / ".join(b for _, b in routes),
@@ -216,4 +226,9 @@ def audit_harness(directory, bom):
             "destination", "contact", "destination_net", "destination_review"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(pin_rows)
+    with (directory / "endpoints.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["id", "ref", "pin", "source_net", "scope", "guide_contact",
+                         "device_role", "comparison", "reference"])
+        writer.writerows(endpoints)
     return flagged

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from math import isclose, isfinite, pi
 
-from build123d import CenterOf, Compound, GeomType, Plane, Solid, Vector, export_brep, import_brep, import_step
+from build123d import CenterOf, Compound, GeomType, Plane, SkipClean, Solid, Vector, export_brep, import_brep, import_step
 
 from quiver.part_review import printable_body, single_body
 
@@ -100,7 +100,13 @@ def export_bores(key, source, changes, target):
     shape = import_step(source)
     body = printable_body(key, shape, sha256(source.read_bytes()).hexdigest(), target.parent)
     requested = expected_rims(groups(body), changes)
-    result = resize(body, changes)
+    # Automatic face merging invalidates 2313 and rejoins the split 2321
+    # cone seam. Retain the original faces and still verify the cut and rims.
+    if key in {"2313", "2321"}:
+        with SkipClean():
+            result = resize(body, changes)
+    else:
+        result = resize(body, changes)
     if not export_brep(result, target):
         raise ValueError(f"{target}: BREP export failed")
     reread = single_body(import_brep(target))

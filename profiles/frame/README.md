@@ -32,7 +32,9 @@ python -m quiver.variant editor study
 python -m quiver.variant build study --parts
 ```
 
-The sketch command accepts individual IDs as well. It refuses to overwrite a
+The `all` option includes the six frame parts and the 2111 side spacer.
+The [spacer profile](../spacers/profile.yaml) demonstrates that seventh
+sketch separately. The sketch command accepts individual IDs as well. It refuses to overwrite a
 sketch or mix it with a forked STEP for the same part. `fork study all` skips
 already sketched parts. Keep the chosen sketches under version control.
 

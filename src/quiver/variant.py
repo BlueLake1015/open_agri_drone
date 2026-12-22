@@ -19,13 +19,13 @@ import yaml
 
 from quiver.bom import Bom, BomError, Item, REPO_ROOT, Supplier, load_bom
 from quiver.bom.render import render_csv
-from quiver.design import FRAME_BEAMS, FRAME_PLATES, Design, Stock, use_design
+from quiver.design import FRAME_BEAMS, FRAME_PLATES, SPACERS, Design, Stock, use_design
 from quiver.gps import DEFAULT_PRIMARY_GPS, PRIMARY_GPS_OPTIONS, validate_primary_gps
 
 PROFILES = REPO_ROOT / "profiles"
 OUTPUT = REPO_ROOT / "build/variants"
 MATERIALS = {"laser-cut", "cut-to-length", "3d-print", "harness"}
-BORE_PARTS = {"2311", "2312", "2331", "2333", "2341", "2411"}
+BORE_PARTS = {"2111", "2131", "2211", "2313", "2321", "2311", "2312", "2331", "2333", "2341", "2411"}
 PARAMETRIC = {"1310", "1320", "1350", "1412"}
 MECHANICAL = {"1330", "1340", "1411", "2112", "2420", "2430"}
 BOARD_MODELS = REPO_ROOT / "src/quiver/equipment/pcb/steps/vendor"
@@ -229,13 +229,13 @@ def fork(directory, ids):
     if ids == ["all"]:
         ids = [key for key, item in items.items()
                if editable(item) not in {"stock", "purchased"} and not (root / key).exists()
-               and key not in variant.sketches]
+               and key not in variant.sketches and key not in variant.design.spacer_depth_mm]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate IDs")
     for key in ids:
         if key not in items or editable(items[key]) in {"purchased", "stock"}:
             raise ValueError(f"{key} has no active editable file. See the parts catalog.")
-        if (root / key).exists() or key in variant.sketches:
+        if (root / key).exists() or key in variant.sketches or key in variant.design.spacer_depth_mm:
             raise ValueError(f"{key} already has local sources")
     root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=directory) as temp:
@@ -302,7 +302,7 @@ class Variant:
 def resolve(directory: Path) -> Variant:
     raw = yaml.load((directory / "profile.yaml").read_text(encoding="utf-8"), Loader=ProfileLoader)
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
-                 "beam_wall_mm", "bore_diameters_mm", "attachment_board_model",
+                 "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
                  "repair_cap", "density_g_cm3", "unit_mass_g"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
@@ -314,21 +314,30 @@ def resolve(directory: Path) -> Variant:
     apply_stock(items, stock)
     plates = fields(raw.get("plate_thickness_mm", {}), FRAME_PLATES, "plate_thickness_mm")
     beams = fields(raw.get("beam_wall_mm", {}), FRAME_BEAMS, "beam_wall_mm")
+    spacers = fields(raw.get("spacer_depth_mm", {}), SPACERS, "spacer_depth_mm")
     sketches = {}
     for path in sorted((directory / "sketches").glob("*.json")):
         key = path.stem
-        if key not in FRAME_PLATES and key not in FRAME_BEAMS:
+        if key not in FRAME_PLATES and key not in FRAME_BEAMS and key != "2111":
             raise ValueError(f"{path}: unknown frame part")
         sketches[key] = path
         items[key].design_ref = repo_path(path)
-        if key in FRAME_PLATES:
+        if key == "2111":
+            spacers.setdefault(key, SPACERS[key])
+        elif key in FRAME_PLATES:
             plates.setdefault(key, FRAME_PLATES[key])
         else:
             beams.setdefault(key, FRAME_BEAMS[key])
-    for key, thickness in {**plates, **beams}.items():
+    for key, thickness in {**plates, **beams, **spacers}.items():
         if type(thickness) not in (int, float) or not math.isfinite(thickness) or thickness <= 0:
             raise ValueError(f"{key}: thickness must be a positive finite number")
-        if key in plates:
+        if key in spacers:
+            if key == "2131" and thickness <= 9.3:
+                raise ValueError("2131: depth intersects the wiring notch")
+            if (directory / "local" / key).exists():
+                raise ValueError(f"{key}: choose spacer depth or local STEP")
+            items[key].spec = f"{thickness:g} mm spacer"
+        elif key in plates:
             items[key].spec = f"{thickness:g} mm sheet"
         else:
             section = "100x30" if key == "1221" else "40x40"
@@ -336,6 +345,8 @@ def resolve(directory: Path) -> Variant:
         items[key].unit_cost_usd = None
     bores = fields(raw.get("bore_diameters_mm", {}), BORE_PARTS & items.keys(), "bore_diameters_mm")
     for key, changes in bores.items():
+        if key in spacers:
+            raise ValueError(f"{key}: choose spacer geometry or bore groups")
         if not isinstance(changes, dict) or not changes:
             raise ValueError(f"{key}: expected one or more bore groups")
         for group, diameter in changes.items():
@@ -412,7 +423,12 @@ def resolve(directory: Path) -> Variant:
     if type(seat) is not bool or (seat and ("1113" in plates or any(
             (local / key).exists() for key in ["1113", "1330", "1340"]))):
         raise ValueError("seat_adapters requires a boolean and reference plate, adapters and joints")
-    return Variant(directory, gps, bom, Design(stock, steps, offsets, shift, seat), plates, inactive,
+    bottom_y = raw.get("bottom_plate_shift_y_mm", 0)
+    if type(bottom_y) not in (int, float) or not math.isfinite(bottom_y):
+        raise ValueError("bottom_plate_shift_y_mm must be finite")
+    design = Design(stock=stock, steps=steps, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
+                    seat_adapters=seat, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
+    return Variant(directory, gps, bom, design, plates, inactive,
                    beams, sketches, bores, repair, density, masses, vendor)
 
 
@@ -420,14 +436,14 @@ def create_sketches(directory, ids):
     from quiver.frame import extract, save_sketch
     variant = resolve(directory)
     items = variant.bom.by_id()
-    choices = FRAME_PLATES | FRAME_BEAMS
+    choices = FRAME_PLATES | FRAME_BEAMS | {"2111": SPACERS["2111"]}
     keys = list(choices) if ids == ["all"] else ids
     if len(set(keys)) != len(keys):
         raise ValueError("duplicate sketch IDs")
     folder = directory / "sketches"
     for key in keys:
-        if key not in choices or (directory / "local" / key).exists() or key in variant.sketches:
-            raise ValueError(f"{key}: expected a frame part without an existing copy")
+        if key not in choices or (directory / "local" / key).exists() or key in variant.sketches or key in variant.bores:
+            raise ValueError(f"{key}: expected a sketchable part without an existing copy or bore overrides")
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for key in keys:
             save_sketch(Path(tmp) / f"{key}.json", extract(key, REPO_ROOT / items[key].design_ref))
@@ -440,16 +456,19 @@ def build_models(variant, output, *, drawings=False):
     """The review files and assembly must use the same local STEP files."""
     steps = dict(variant.design.steps)
     resized = {}
-    if variant.plates or variant.beams:
-        from quiver.frame import export_model, extract, face_drawings
+    spacers = variant.design.spacer_depth_mm
+    if variant.plates or variant.beams or spacers:
+        from quiver.frame import bottom_spacer, export_model, extract, face_drawings
         from quiver.part_review import resize_plate
         originals = load_bom().by_id()
         (output / "models").mkdir()
-        for key, thickness in (variant.plates | variant.beams).items():
+        for key, thickness in (variant.plates | variant.beams | spacers).items():
             original = REPO_ROOT / originals[key].design_ref
             source = steps.get(original, original)
             target = output / "models" / source.name
-            if key in variant.sketches or key in variant.beams:
+            if key == "2131":
+                bottom_spacer(source, thickness, target)
+            elif key in variant.sketches or key in variant.beams or key == "2111":
                 if key in variant.sketches:
                     data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
                 else:
@@ -527,7 +546,7 @@ def write_review(output, name, status):
         lines += ["```text", audit.read_text(encoding="utf-8").rstrip(), "```",
                   "", "[Source findings](boards/findings.csv) · [Projected courtyards](boards/courtyards.json) "
                   "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv) "
-                  "· [Pin comparison](boards/harness-pins.csv)"]
+                  "· [Pin comparison](boards/harness-pins.csv) · [Device roles](boards/endpoints.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]
@@ -547,6 +566,11 @@ def write_review(output, name, status):
                 hits = sum(r["site"] == site and r["status"] == "overlap" for r in mounts)
                 alignment = "review" if row["misaligned"] == "True" else "matched"
                 lines.append(f"| {site} | {row['max_hole_offset_mm']} | {alignment} | {hits} |")
+        if (output / "board-fit/spacers.csv").is_file():
+            stack = rows("board-fit/spacers.csv")
+            issues = [r["site"] for r in stack if r["misaligned"] == "True"]
+            lines += ["", "[Spacer bolt rims](board-fit/spacers.csv) compare both mating faces. "
+                      + ("Review " + ", ".join(issues) + "." if issues else "All three patterns align.")]
         lines += ["", "[Mount checks](board-fit/mounts.csv) cover the three populated 3331 models "
                   "against the plates and spacers only. Face contact can have zero overlap. "
                   "Clearance, tolerances and connector engagement remain unverified."]
@@ -555,6 +579,10 @@ def write_review(output, name, status):
     lines += ["", "## Assembly review", ""]
     if (output / "models/repairs.csv").is_file():
         lines += ["[Vendor model repairs](models/repairs.csv) apply to this review only.", ""]
+    if (output / "battery-fit").is_dir():
+        lines += ["[Battery overlaps](battery-fit/summary.csv) cover 2312, 2313 and 3320. "
+                  "See the [intersection solids](battery-fit/contacts.csv) for assembly coordinates. "
+                  "STEP files contain only the overlapping regions, in millimetres.", ""]
     if (output / "interference").is_dir():
         counts = json.loads((output / "interference/summary.json").read_text())
         lines += ["[Static interference](interference/review.html) covered {instances} placed "
@@ -576,7 +604,7 @@ def write_review(output, name, status):
 
 
 def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
-        mass=False, interference=False, cli="kicad-cli"):
+        mass=False, interference=False, battery_fit=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
     name = variant.directory.name
     parent = OUTPUT / name
@@ -597,6 +625,8 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "profile": name, "primary_gps": variant.gps, "stock": asdict(variant.design.stock),
             "plate_thickness_mm": variant.plates,
             "beam_wall_mm": variant.beams,
+            "spacer_depth_mm": design.spacer_depth_mm,
+            "bottom_plate_shift_y_mm": design.bottom_plate_shift_y_mm,
             "bore_diameters_mm": variant.bores,
             "attachment_offsets_mm": design.attachment_offsets_mm,
             "repair_cap": variant.repair_cap,
@@ -639,6 +669,10 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             fit_status = review(cli, output / "board-fit", variant.bom, design,
                                 compatibility()["board_models"], BOARD_MODELS)
             status = max(status, fit_status)
+        if battery_fit:
+            from quiver.battery_fit import review_battery
+            with use_design(design):
+                status = max(status, review_battery(output / "battery-fit"))
         if assembly or mass or interference:
             from quiver.assembly import export_model, make_assembly
             from quiver.interference import instances, render, scan
@@ -668,7 +702,7 @@ def editor(variant):
         raise ValueError("use the sketch command first or open the frame profile")
     settings = yaml.load((variant.directory / "profile.yaml").read_text(encoding="utf-8"),
                          Loader=ProfileLoader)
-    thickness = variant.plates | variant.beams
+    thickness = variant.plates | variant.beams | variant.design.spacer_depth_mm
     items = variant.bom.by_id()
     parts = {
         key: {"title": items[key].name, "thickness": thickness[key],
@@ -717,6 +751,7 @@ def main():
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
             sub.add_argument("--mass", action="store_true", help="estimate mass of covered CAD instances")
+            sub.add_argument("--battery-fit", action="store_true", help="locate 3410 contacts with 2312, 2313 and 3320")
             sub.add_argument("--interference", action="store_true", help="check static assembly overlaps")
             sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for board checks")
     args = parser.parse_args()
@@ -740,7 +775,7 @@ def main():
         else:
             status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
                                  board_fit=args.board_fit, assembly=args.assembly, mass=args.mass,
-                                 interference=args.interference, cli=args.cli)
+                                 interference=args.interference, battery_fit=args.battery_fit, cli=args.cli)
             print(f"Review files: {target}")
             return status
     except (OSError, ValueError, RuntimeError, TypeError, BomError, yaml.YAMLError, subprocess.CalledProcessError) as exc:

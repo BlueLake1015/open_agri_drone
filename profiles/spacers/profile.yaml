@@ -1,0 +1,14 @@
+# Review candidate only. Register the four 2 mm holes to each 2112 plate.
+primary_gps: holybro-f9p
+attachment_board_model: v1.4
+attachment_offsets_mm:
+  right: [-0.0023, 0.8821]  # Y, Z
+  left: [0.0023, 0.8821]    # Y, Z
+  bottom: [0, -0.0804]      # X, Y
+
+# Illustrative fit study. The mating plate and PCB move with the spacer end.
+spacer_depth_mm:
+  "2111": 32
+  "2131": 28
+# The plate and PCB move together. The in-plane board correction above stays relative to the plate.
+bottom_plate_shift_y_mm: 0.0804

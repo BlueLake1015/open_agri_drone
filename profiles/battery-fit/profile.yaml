@@ -1,0 +1,2 @@
+# Use the same repaired battery as fit-review without rebuilding the other sensors.
+vendor_repairs: ["3410"]

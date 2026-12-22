@@ -152,7 +152,8 @@ does not prove an equivalent land pattern. Seven schematic-only solder
 jumpers are absent from the order files.
 
 The audit recognizes manufacturer names on 200 references, part-number
-candidates on 218 and supplier codes on 209. The `mpn_field` column
+candidates on 218 and supplier codes on 196. Thirteen Mouser fields
+contained only the placeholder `N/A` and are excluded. The `mpn_field` column
 preserves the source field, including less specific `Part` entries.
 Of 34 populated historical LCSC fields, 23 match part-number text and
 11 match supplier-code text. The original strings are retained. The
@@ -172,15 +173,16 @@ sections share documentation flags. External contacts remain unverified.
 **19 harness IDs need review.** The previous count of 13 covered
 repeated numeric pins and missing tables. The new count includes guide
 holds, disagreements in signal labels and unmatched pin identifiers.
-Of the 127 source contacts, 78 have matching labels, eight are generic,
-seven are marked unused, 32 have different labels and two lack matching
+Of the 127 source contacts, 94 have matching labels, eight are generic,
+seven are marked unused, 16 have different labels and two lack matching
 numeric pad IDs. Differences can be aliases, including Ethernet pair
 names. Never infer wiring from these string comparisons.
 
 The [Main_PCB wire-data tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=2139598833)
 and [BC_PCB tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=1237259679)
 were consulted on 22 December. These are mutable references. The automated
-checks use the local guide and exported schematics only.
+checks use local records, the guide and exported schematics. They do
+not contact the spreadsheet or vendor sites.
 
 | Source rows | Review outcome |
 | --- | --- |
@@ -190,6 +192,27 @@ checks use the local guide and exported schematics only.
 | Main 81–90 and 107–126 | Separated the side and bottom board channel labels. Check shared contacts and Ethernet signal naming. |
 | Main 127–154 | The ESC guide repeats destination pin 1. Check both device connections and channel numbering. |
 | Battery 2–15 | Verify pushbutton nets, different CAN bus numbers in the sheet, and SSR signal aliases against the installed revision. |
+
+### Device references and conflicting drawings
+
+The [endpoint comparison](endpoints.csv) covers 43 rows in nine harnesses.
+It compares the published contact roles against the board nets at the
+numbers in the draft guide. A role match cannot verify a cable. Retain
+the hold when a drawing, device selection or connector view is disputed.
+
+- The original HAR-021 and HAR-022 drawings reverse the order of the four
+  J7 and J9 board labels. The corrected tables use KiCad labels.
+  [Holybro's NEO-F9P CAN 1 table](https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout)
+  matches J7 for the selected SKU. Here4 or another device selection
+  cannot inherit this evidence. [Mateksys](https://www.mateksys.com/?portfolio=m9n-g4-3100)
+  marks the backup receiver end of life. Its contact numbering remains open.
+- [CubePilot's CubeNode ETH definitions](https://github.com/CubePilot/cubepilot-docs/blob/master/cubenode/cubenode-eth/specifications.md)
+  match J35 CAN roles. J36 Ethernet pair assignment is unconfirmed.
+  The proposed J41 contact numbering pairs four identical serial roles.
+  Confirm the actual port directions and cable mapping before use.
+- [Phoenix Contact's 1814948 mating list](https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948)
+  confirms plug 1704858 on the main board. The ESC drawing duplicates
+  destination contact 1. Device-side contacts have no verified assignments.
 
 No harness is cleared for fabrication. Verify connector views, mating
 contacts, splices, wire ratings, lengths and continuity independently.
@@ -259,6 +282,23 @@ The thicknesses are those of the exported solid. For example, 3331 has
 a 1.2 mm nominal stack and a 1.11 mm substrate in the KiCad export.
 The checks exclude via drilling, copper, mask, graphics and component
 placement from the substrate comparison.
+
+### Spacer stack
+
+The [reference check](spacers/reference.csv) compares four corner bore
+centers at both ends of each spacer with the mating frame and plate.
+A one-to-one assignment minimizes the largest 3D separation. All three
+frame ends align. The bottom 2112 plate is 0.0804276 mm off at the
+2131 spacer even after the V1.4 board is aligned to the plate.
+
+In the separate [spacer trial](../profiles/spacers/profile.yaml), the
+bottom plate and PCB move together by +0.0804 mm in Y. The trial also
+uses 32 mm side and 28 mm bottom depths to exercise the coupled poses.
+The [three stacks](spacers/trial.csv) have maximum rim error 0.0000363 mm
+and [all 18 PCB/support checks](spacers/mounts.csv) pass. This uses the
+existing 0.0001 mm numerical tolerance. The assessment does not establish
+a fastener clearance, thread engagement, joint strength, or assembly-wide
+clearance for the changed depths. The reference assembly remains unchanged.
 
 ### Attachment interface
 
@@ -411,6 +451,26 @@ model and stack-up review before changing the actual enclosure or board.
 The static scan still returns 1 for the 23 outstanding findings. Neither
 the reference nor the repaired model is cleared for production.
 
+### Battery contact regions
+
+The [focused scan](battery-fit/summary.csv) reproduced the full scan's
+three largest pair totals to seven decimal places. They consist of 23
+[intersection regions](battery-fit/contacts.csv). This count is independent
+of the 23 open instance pairs across the entire aircraft. Indices refer to
+the imported solids in this revision after repair and filtering.
+
+| Component | Regions | Location in the pack model |
+| --- | ---: | --- |
+| 2312 mount | 1 | Solid 18, at the central connector area |
+| 2313 cover | 3 | Two on main body 17 and one on solid 18 |
+| 3320 assembly | 19 | Includes two regions on substrate solid 82 and others on component solids |
+
+The independent STEP readback found 23 valid solids. Transfer changed the
+largest per-file volume total by approximately 0.011 mm³. Use the in-memory
+CSV measurements for comparison. The solids localize the issue without
+assuming which part should change. Verify the actual pack, connector
+revision and mating dimensions before changing the mount or cover.
+
 ### Mass and inertia study
 
 The [mass study](../profiles/mass-study/profile.yaml) adds the upstream
@@ -531,10 +591,11 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 405 cases. Both reference assembly partitions passed
+The suite collected 418 cases. Both reference assembly partitions passed
 97 cases each and skipped two placement records each for the alternate
-configuration. The 207 remaining cases passed with the optional FEA
-dependencies present. The combined result was **401 passed, 4 skipped,
-0 failed**. The interference scan, KiCad checks and compiler rebuild
-ran separately. The earlier ngspice and plate fixture studies are
+configuration. The 220 remaining cases passed with the optional FEA
+dependencies present. The combined result was **414 passed, 4 skipped,
+0 failed**. The focused battery check and KiCad checks ran separately.
+The full assembly scan and compiler comparison are retained from the
+previous batch. The spacer profile has no full assembly scan. The earlier ngspice and plate fixture studies are
 independent of this test count.
