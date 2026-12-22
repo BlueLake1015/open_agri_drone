@@ -1,0 +1,49 @@
+id,batch,topic,work,evidence,remaining
+P26,A,Battery interference,Measured all 23 regions,native.csv,Confirm pack and connector revision and repeat mating check
+P27,A,Clearance stack,Added 11 fit budgets,margin.csv,Assign supplier and process limits including installation error
+P28,A,Battery board holes,Compared eight finish and drill cases,drill-options.csv,Confirm guide and mating pair plus finish and termination
+P29,A,Main board candidate,Mapped 12 affected references,main-board.csv,Validate models and placements before adopting candidate
+P30,A,R8 value,Separated R8 from 89 candidate sites,qualification.csv,Designer decision on 10k or 100k and jumper population
+P31,A,Harness conflicts,Reconciled 28 cable records,cables.csv,Confirm both connector views and actual terminal specifications
+P32,A,Fasteners,Checked 36 BOM lines,hardware.csv,Check kits and bearing area plus insert depth and seal stock
+P33,A,Device revisions,Recorded revision conflicts,suppliers.csv,Verify LiDAR identity and radar protocol and GNSS sourcing
+P34,B,Parametric geometry,Added planar profile features,bosses.csv,Imported base shapes still lack native construction histories
+P35,B,Contour editing,Added pattern translation and pockets,pockets.csv,Partial bores and molded cable passage retain source geometry
+P36,B,Assembly constraints,Checked placement constraints and gaps,margin.csv,Review mating and attachment tolerances
+P37,B,Regression comparison,Rescanned 3240 pairs,comparison.json,Repeat on each proposed assembly
+P38,B,Persistent profiles,Tested local and portable settings,index.html,Keep a file copy outside browser storage
+P39,B,Local regeneration,Rebuilt desktop ZIP with local CAD,desk_build.py,Full CAD environment required
+P40,B,Dimensioned schedules,Generated 24 dimension sheets,features.csv,Assign acceptance tolerances against documented processes
+P41,B,Revision comparison,Compared two assemblies,comparison.json,Review geometry changes independently
+P42,C,Unassigned masses,Ran 216 synthetic mass cases,density-trials.csv,Obtain measured data for 16 instances
+P43,C,Embedded and missing items,Mapped 142 BOM entries and mount internals,mass-ledger.csv,Identify nested hardware and cable mass without duplicate entries
+P44,C,Mass and inertia sensitivity,Computed conditional centers and inertia,density-trials.csv,Installed centers and moments required
+P45,C,Coupled structural fixture,Built a three-coordinate fixture,stack.csv,Assembly loads and boundary data required
+P46,C,Joint sensitivity,Swept two joint stiffness ratios,stack.csv,Obtain connection stiffness and preload data
+P47,C,Thermal and modal study,Checked 144 coupled cases,stack.csv,Obtain thermal contacts and damping data
+P48,C,Fatigue assessment,Validated input and accumulation code,fatigue.py,Supply matched material S-N curve and stress spectrum
+P49,C,Environmental protection,Mapped environmental evidence,hazards.csv,Obtain verified sealing and compatibility records
+P50,D,Circuit model inventory,Classified 324 references,models.csv,Source active models and verify exclusions
+P51,D,Connected circuit studies,Solved passive networks on three boards,ports.csv,Include actual parasitics and active loads
+P52,D,Electrical faults and loss,Ran 204 nominal and fault cases,ports.csv,Verify protection and thermal behavior
+P53,D,Firmware decisions,Rechecked four unresolved decisions,firmware.csv,Resolve four source and documentation questions with maintainer
+P54,D,Simulator visibility,Retrieved all 280 names twice,encoding.csv,All 280 names observed in combined disarmed simulator
+P55,D,Offline storage compatibility,Checked eight overlay combinations,encoding.csv,Full target behavior remains untested
+P56,D,Linker and reproducibility,Compared linker outputs and simulator runs,linker.json,Validate startup before adopting read-only section
+P57,D,CI regression checks,Added CI evidence checks,handover.py,Hosted run pending
+P58,E,Quotes and pricing,Compared 11 alternate packs,pack-options.csv,Obtain firm offers for 91 unpriced lines
+P59,E,Alternative PCB components,Screened 89 candidate sites,qualification.csv,Review operating conditions and land patterns
+P60,E,Supplier qualification,Created qualification records,qualification.csv,Vendor and part approvals require qualified reviewer
+P61,E,Inspection requirements,Added 289 feature records,features.csv,Enter supported limits and calibrated observations
+P62,E,Assembly reconciliation,Checked 22 assembly steps,assembly.csv,Verify kits and resolve assembly holds
+P63,E,Controlled review archive,Built checksum-verified review ZIP,SHA256SUMS,Withhold fabrication outputs until approved
+P64,E,Service traceability,Tested service record workflow,events.csv,Physical serials and maintenance intervals required
+P65,E,Redistribution review,Mapped 167 rights reviews,rights.csv,Obtain asset permissions and native library notices
+P66,E,Rebuild environment,Tested fresh Python installation,reproduce.sh,Recheck after dependency changes
+P67,F,Application definition,Recorded open application inputs,application.csv,Location operator equipment and product unspecified
+P68,F,Equipment interfaces,Mapped compatibility questions,hazards.csv,Supplier compatibility statements required
+P69,F,Independent risk review,Prepared independent review register,hazards.csv,Independent review and verification required
+P70,F,Jurisdiction,Recorded jurisdiction questions,application.csv,Local applicability and written decisions required
+P71,F,Maintenance and acceptance,Mapped maintenance and acceptance records,hazards.csv,Obtain approved procedures and review intervals
+P72,F,Release dashboard,Tested dashboard and summary import,index.html,Refresh after review decisions
+P73,F,Prototype handover,Prepared handover and verification records,HANDOVER.md,Review package only

@@ -1,0 +1,12 @@
+{
+  "revision": "20622a390035d439268cb40583b8fb62c033ed50",
+  "host_binary_sha256": [
+    "dc41351b85d9f62d6803e7554acb7565a46a1e1d19fafe9fd5f770b3d7842737",
+    "e3a0e9d905fd41c767c167cabe2b92e1a19ce82a647476492862db10d0e1a729"
+  ],
+  "samples_sha256": [
+    "32ae46260d38d3d686bef0669c67cf9bca462d3cec46093252e13ee041422491",
+    "32ae46260d38d3d686bef0669c67cf9bca462d3cec46093252e13ee041422491"
+  ],
+  "scope": "Two host rebuilds gave identical disarmed inventories. Executables differ. No embedded image change."
+}

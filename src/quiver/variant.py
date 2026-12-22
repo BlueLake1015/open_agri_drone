@@ -296,7 +296,7 @@ class Variant:
     inactive: list[str]
     beams: dict[str, float]
     sketches: dict[str, Path]
-    bores: dict[str, dict[str, float]]
+    bores: dict[str, dict[str, float | dict]]
     repair_cap: bool
     density: dict[str, float]
     masses: dict[str, float]
@@ -373,10 +373,10 @@ def resolve(directory: Path) -> Variant:
             raise ValueError(f"{key}: choose spacer geometry or bore groups")
         if not isinstance(changes, dict) or not changes:
             raise ValueError(f"{key}: expected one or more bore groups")
-        for group, diameter in changes.items():
+        from quiver.bores import settings as bore_settings
+        for group, value in changes.items():
             text(group, "bore group")
-            if type(diameter) not in (int, float) or not math.isfinite(diameter) or diameter <= 0:
-                raise ValueError(f"{key}: expected a positive diameter")
+            bore_settings(value)
         items[key].unit_cost_usd = None
         changes_text = ", ".join(f"{group} to {d} mm" for group, d in changes.items())
         items[key].notes = " ".join(filter(None, [items[key].notes, "Bore review " + changes_text]))

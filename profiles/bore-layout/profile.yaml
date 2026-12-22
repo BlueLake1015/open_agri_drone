@@ -1,0 +1,9 @@
+# CAD regression only. Hardware and mating patterns retain their original positions.
+primary_gps: holybro-f9p
+bore_diameters_mm:
+  "2311":
+    "Z/4/5": {diameter: 4, offset: [0.1, 0]}
+  "2312":
+    "Z/4/5": {diameter: 4, offset: [0.1, 0]}
+  "2331":
+    "Z/3.2/5": {diameter: 3.2, offset: [0, 0.1]}

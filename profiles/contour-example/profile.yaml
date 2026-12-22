@@ -1,0 +1,144 @@
+# Independent small contour tests on original and repaired bodies.
+primary_gps: holybro-f9p
+repair_cap: true
+surface_pads_mm:
+  '2211':
+    sample:
+      axis: +X
+      center:
+      - 9
+      - 5
+      - 0
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: boss
+  '2312':
+    sample:
+      axis: +Y
+      center:
+      - 0
+      - -56
+      - 1
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: boss
+  '2313':
+    sample:
+      axis: +Z
+      center:
+      - 0
+      - -147
+      - 22
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: pocket
+  '2321':
+    sample:
+      axis: -Y
+      center:
+      - -0.1
+      - 150.15
+      - -98.1
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: boss
+  '2331':
+    sample:
+      axis: +Z
+      center:
+      - 0
+      - 0
+      - 81.6
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: boss
+  '2411':
+    sample:
+      axis: +Y
+      center:
+      - 0
+      - 153.3
+      - 13
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: pocket
+  '2412':
+    sample:
+      axis: +Z
+      center:
+      - 8
+      - 0
+      - 100.55
+      depth: 0.25
+      profile:
+      - - -0.8
+        - -0.4
+      - - 0.4
+        - -0.4
+      - - 0.8
+        - 0
+      - - 0.4
+        - 0.4
+      - - -0.8
+        - 0.4
+      operation: boss

@@ -1,0 +1,14 @@
+id,scope,concern,required_evidence,review_role,question
+H01,Mechanical,Battery retention and mating,Controlled supplier drawings and as-built mating review,Mechanical lead,APP-04
+H02,Electrical,Incorrect conductor or unintended powered contact,Endpoint drawings and independent electrical inspection,Electrical lead,APP-05
+H03,Electrical,Overheating or common supply failure,Protection ratings and thermal fault test records,Electrical lead,APP-05
+H04,Structure,Joint movement and material degradation,Fastener basis and structural assessment under service conditions,Mechanical lead,APP-04
+H05,Environment,Ingress and corrosion,Sealing and exposure evidence for complete configuration,Equipment supplier,APP-03
+H06,Materials,Incompatible product or cleaning agent,Material declarations and compatibility review for each exposed part,Materials specialist,APP-06
+H07,Containment,Unintended release,Independent hazard assessment and verified shutdown evidence,Independent reviewer,APP-07
+H08,Control,Uncommanded behavior or communication loss,Target firmware record and independent loss-of-control review,Independent reviewer,APP-07
+H09,Exposure,Non-target or operator exposure,Site-specific assessment and applicable restrictions,Responsible operator,APP-08
+H10,Maintenance,Residual contamination,Approved cleaning storage disposal and inspection records,Service lead,APP-09
+H11,Maintenance,Untraceable substitutions,Installed serials and intervals and approved change records,Service lead,APP-09
+H12,Authorization,Use outside authorization,Applicable permissions tied to operator site equipment and product,Responsible operator,APP-10
+H13,Acceptance,Configuration differs from evidence,Configuration match and approved criteria with anomaly closure,Independent reviewer,APP-15

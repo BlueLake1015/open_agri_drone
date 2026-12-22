@@ -1,5 +1,11 @@
 # Quiver PT3 workspace
 
+**[Design handover](verification/HANDOVER.md)** · The independent margin study retains all
+three battery conflicts. The disarmed simulator returned all 280 archived
+names after selected groups loaded. The desk includes named drafts,
+24 additional dimension sheets and the P26–P73 review records.
+Manufacturing and operation remain on hold.
+
 **[Offline engineering desk](verification/DESK.md)** · Open the generated `index.html`
 to configure profiles and review the 3D assembly, 31 nominal sheets, 108
 partial mass cases, purchasing, service records and application questions.

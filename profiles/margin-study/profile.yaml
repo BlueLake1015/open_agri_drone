@@ -1,0 +1,61 @@
+# Expand each guide and socket relief by 0.20 mm on every face in this comparison.
+# Review candidate only. Register the four 2 mm holes to each 2112 plate.
+primary_gps: holybro-f9p
+attachment_board_model: v1.4
+attachment_offsets_mm:
+  right: [-0.0023, 0.8821]  # Y, Z
+  left: [0.0023, 0.8821]    # Y, Z
+  bottom: [0, -0.0804]      # X, Y
+
+# Rebuild the cap from its original, revision-checked source.
+repair_cap: true
+# Optional material and unit mass overrides. Leave unknown values out.
+density_g_cm3: {"EPP foam": 0.04}  # illustrative, unverified grade
+
+# Individual static review models only. Original supplier files stay in place.
+vendor_repairs: ["3210", "3220", "3410"]
+# Align the 2331 feet with the top of the main substrate, retaining receiver seating.
+f9p_mount_shift_mm: -5.09
+seat_adapters: true
+
+# Component estimates from docs/Engineering-Reports/Dev-Kit-Engineering-Report.md,
+# "Subsystem Breakdown" and the 30 Ah row. No battery accessories added separately.
+# These values assume the exact modules in the default BOM, including the F9P.
+unit_mass_g:
+  "3201": 7
+  "3202": 4
+  "3220": 81
+  "3250": 60
+  "3270": 95
+  "3280": 74
+  "3290": 92
+  "3410": 11400
+  "2420": 19  # GN 237-ZD-30-30-A-SW, verification/SEATING.md
+  "1330": 44.8  # Conditional 30 mm RJX variant, see verification/INTERFACES.md
+  "2112": 45.1347  # mixed assembly as aluminum, 16.71656 cm³ at 2.7 g per cm³
+  "2430": 21.9295  # mixed assembly as steel, 2.77588 cm³ at 7.9 g per cm³
+
+# Independent plate correction at original spacer depths. Board follows plate.
+bottom_plate_shift_y_mm: 0.0804
+# Hypothetical clearance trial only. Do not use this value as a work instruction.
+converter_tail_mm: 0.5
+
+# Compare planar seating at the hinges, hubs and radar with rounded poses.
+register_faces: true
+
+# Nominal CAD comparison only. No tooling or carbon layup approval.
+arm_edge_mm: 0.35
+# 2341 keeps the two inclined mounting tabs. Heights are relative to the deck.
+post_height_mm: {"2341": 6}
+
+# Nominal envelopes only. The master hardware list remains unchanged.
+lower_head_envelope_mm: [5.7, 1.65]
+# Two corners or a tilted box defined by origin, lengths and Y rotation.
+reliefs_mm:
+  "2312":
+    right_guide: [39.7, -153.3, -11.55, 42.2, -151.5, -10.8]
+    left_guide: [-36.8, -153.3, -11.55, -33.9, -151.5, -10.8]
+  "2313":
+    right_socket: [121.4, -152.0, -20.4, 127.2, -149.7, -17.1]
+    left_socket: [-127.2, -152.0, -20.4, -121.4, -149.7, -17.1]
+    lid_edge: [94.7, -151.65, 22.1, 21, 1.75, 1, 22]

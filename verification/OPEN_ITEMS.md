@@ -1,5 +1,11 @@
 # PT3 design review queue
 
+**[Design handover](HANDOVER.md)** · The independent margin study retains all
+three battery conflicts. The disarmed simulator returned all 280 archived
+names after selected groups loaded. The desk includes named drafts,
+24 additional dimension sheets and the P26–P73 review records.
+Manufacturing and operation remain on hold.
+
 This queue covers the [clearance study](CLEARANCE.md), [interface study](INTERFACES.md), [seating review](SEATING.md) and [earlier combined review](DIGITAL_REVIEW.md).
 The [verification record](README.md) contains the evidence and scope of each check.
 
@@ -28,9 +34,9 @@ and native-library terms for version-specific review.
 ## Other digital work
 
 - **Mass and mechanics.** The [clearance budget](clearance-study/budget.json) leaves 29 CAD instances without mass. The [tensor scenarios](clearance-study/distribution.json) include 13 estimated prints, leaving 16 uncovered. Confirm the nine assumed sleeve, latch and plate masses. Obtain centers and distributions for the nine grouped instances as well as mass properties of the remaining and unmodeled items. Resolve nested purchased assemblies and obtain process-specific data for printed parts. Add joint behavior, actual load cases and boundary conditions before assembly-level structural, thermal, modal and fatigue analysis.
-- **Design editing.** Extend native sketches to remaining vendor-neutral mounts, covers and joints. The [sketch editor](../profiles/frame/README.md) handles ten parts, with the original molded cable passage retained for 2131. The [3D viewer](../profiles/README.md#combined-review-and-offline-3d-editor) edits mass inputs. The clearance profile adds subtractive geometry and the surface example adds planar pads for eight printed designs. Interactive geometric regeneration still requires the CAD tools.
+- **Design editing.** Extend native sketches to remaining vendor-neutral mounts, covers and joints. The [sketch editor](../profiles/frame/README.md) handles ten parts, with the original molded cable passage retained for 2131. The [3D viewer](../profiles/README.md#combined-review-and-offline-3d-editor) edits mass inputs. The clearance profile adds subtractive geometry and the surface example adds planar pads for eight printed designs. The contour and bore layout examples extend imported bodies. The desktop ZIP can regenerate an independent model through local CAD tools. Full native body histories remain incomplete.
 - **Electronics.** Collect supplier models and operating limits for board-level power, thermal, fault, signal-integrity and circuit studies. The [isolated indicator checks](interface-study/indicators.csv) use fixed drop assumptions. The [RC transient checks](clearance-study/pulls.csv) use isolated pull-ups. Full board behavior remains untested.
-- **Firmware.** The [source rebuild](firmware-build/README.md) matches the archived image. The read-only trial removes the linker warning and the native test suite passes. The [source comparison](DETAIL_REVIEW.md#firmware-documentation) explains ten of the 14 differences. Resolve both voltage ranges, the missing PWM enum entry, the avoidance bit and linker adoption separately. The [expanded disarmed run](clearance-study/sitl.json) checks 66 readbacks. The [host probe](clearance-study/branches.json) finds inconsistent PWM classification for the archived value. Embedded runtime and whole-system simulation remain open.
+- **Firmware.** The [source rebuild](firmware-build/README.md) matches the archived image. The read-only trial removes the linker warning and the native test suite passes. The [source comparison](DETAIL_REVIEW.md#firmware-documentation) explains ten of the 14 differences. Resolve both voltage ranges, the missing PWM enum entry, the avoidance bit and linker adoption separately. The [expanded disarmed run](clearance-study/sitl.json) checks 66 readbacks. The [host probe](clearance-study/branches.json) finds inconsistent PWM classification for the archived value. The [group inventory](handover/groups.json) retrieves the 11 previously unanswered names. Embedded runtime and whole-system simulation remain open.
 
 ## Physical work
 

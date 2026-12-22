@@ -20,9 +20,11 @@ mass cases always describe the recorded clearance profile.
 | Purchasing | Search all BOM fields, missing prices, supplier records and tier comparisons. Export filtered CSVs. |
 | Records | Download revision-bound worksheets and browse the 22 assembly steps and wiring reviews. |
 | Evidence | Inspect the disarmed simulator inventory, plate and circuit studies, CAD data and licenses. |
+| Handover | Review all 48 follow-up items, the group selector tests and the independent clearance trial. |
 
-Keep edits and evidence outside the original package. The browser does not
-persist changes on reload. Extract each exported profile into a **new**
+Keep edits and evidence outside the original package. Use Save locally to store a named draft. Browser availability varies for local files.
+Use Download settings for a portable copy. Unstored edits disappear on reload.
+The [handover](HANDOVER.md) covers the new local regeneration command. Extract each exported profile into a **new**
 `profiles/NAME` directory. Run `python -m quiver.variant build NAME --parts
 --interference --jobs 4` from the checkout. The profile includes its beacon
 sketch and group inputs. Keep the independent sketch workbench in a separate
@@ -124,7 +126,7 @@ unhides groups. The 11 unanswered requests cover five CAN parameters,
 four avoidance fields and two receive IDs. No conclusion about target
 availability follows from a missing response. The [16 comparisons](desk/configurations.csv)
 check storage types for all eight combinations of archive fragments against
-both inventories. Full combinations were never loaded. Neither the type
+both inventories. The [follow-up inventory](HANDOVER.md) retrieves all 280 names with selected groups. Full combinations were never loaded. Neither the type
 screen nor the standby readbacks resolve the four firmware decisions in
 the [clearance study](CLEARANCE.md).
 

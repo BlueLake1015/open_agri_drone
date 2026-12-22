@@ -49,6 +49,12 @@ jobs:
       - name: Install quiver package
         run: pip install -e "./src[dev]" -c src/constraints.txt
 
+      - name: Check reviewed CAD, PCB, firmware and simulation records
+        run: |
+          python -m pip check
+          python -m quiver.bom validate
+          python -m quiver.handover
+
       - name: Run tests
         run: python -m pytest src/tests/ labs/ -q
 
@@ -60,6 +66,9 @@ jobs:
           for profile in profiles/*/profile.yaml; do
             python -m quiver.variant build "$(basename "$(dirname "$profile")")" || exit 1
           done
+
+      - name: Exercise printed contour changes
+        run: python -m quiver.variant build contour-example --parts
 
       - name: Export full assembly (smoke test)
         run: python -m quiver.assembly -o /tmp/quiver_assembly.step

@@ -12,6 +12,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import yaml
 
 from quiver.bom import REPO_ROOT
+from quiver import fit_budget
+from quiver.handover import EVIDENCE, materialize
 from quiver.desk_records import DESK, fingerprint, setup
 from quiver.desk_cost import samples, unpriced
 from quiver.desk_interfaces import parameter_matrix
@@ -73,6 +75,18 @@ def produce(run, drawings, out):
     out.mkdir(parents=True)
     records = out/"records"
     setup(run,records)
+    materialize(run,records)
+    fit_budget.registers(fit_budget.dimensions(),out/"dimensions")
+    shutil.copyfile(EVIDENCE/"supplement.csv",records/"supplement.csv")
+    (records/"curve.csv").write_text("condition,range_mpa,cycles_to_failure,source\n")
+    (records/"spectrum.csv").write_text("condition,range_mpa,cycles,source\n")
+    shutil.copytree(EVIDENCE,out/"handover")
+    shutil.copyfile(DESK.parent/"firmware-build/linker.json",out/"handover/linker.json")
+    for name in ("reproduce.sh","HANDOVER.md"):
+        shutil.copyfile(DESK.parent/name,out/name)
+    for name in ("desk_build.py","handover.py","fatigue.py"):
+        shutil.copyfile(REPO_ROOT/"src/quiver"/name,out/"handover"/name)
+    shutil.copyfile(REPO_ROOT/"bom/fastener-comparisons.csv",out/"handover/fastener-comparisons.csv")
     write(records/"measurements.csv", template(run/"geometry"))
     write(records/"missing-mass.csv",[dict(instance=k,mass_g="",source="") for k in
                                       json.loads((DESK/"mass-grid.json").read_text())["missing"]])
@@ -104,11 +118,18 @@ def produce(run, drawings, out):
                 viewer=encoded(out/"reference/assembly.html"), editor=encoded(out/"sketches.html"),
                 padExample=yaml.safe_load((profile_path("surface-example")/"profile.yaml").read_text()),
                 fea=[json.loads((DESK/f"{k}.json").read_text()) for k in ("1111","1112","1113")])
+    for folder in (EVIDENCE,records):
+        for file in sorted(folder.glob("*.csv")):
+            if file.stem not in data["tables"]:
+                data["tables"][file.stem]=read(file)
+    for key in ("groups","comparison"):
+        data[key]=json.loads((EVIDENCE/f"{key}.json").read_text())
+    data["drawings"].update({p.stem:encoded(p) for p in sorted((out/"dimensions").glob("*.svg"))})
     html = (REPO_ROOT/"profiles/desk.html.in").read_text()
     raw = json.dumps(data,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     (out/"index.html").write_text(html.replace("__DESK_DATA__",raw))
     (out/"README.md").write_text("# Quiver PT3 engineering desk\n\nOpen [index.html](index.html) locally. "
-        "See [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
+        "See [HANDOVER.md](HANDOVER.md) and [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
         "The 3D assembly uses the fixed clearance study. This package is on hold for manufacturing and operation.\n")
     files = sorted(p for p in out.rglob("*") if p.is_file())
     (out/"SHA256SUMS").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n"

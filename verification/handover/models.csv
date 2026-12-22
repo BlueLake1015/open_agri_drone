@@ -1,0 +1,325 @@
+board,ref,value,model,ohm_or_f,a,b,pin_count,mpn,candidate,review
+attach_pcb,J1,2077601281,excluded,,,,12,,2077601281,candidate
+attach_pcb,U1,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U10,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U11,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U12,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U13,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U14,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U15,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U16,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U17,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U18,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U19,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U2,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U20,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,board feature
+attach_pcb,U3,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U4,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U5,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U6,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U7,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U8,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+attach_pcb,U9,~,excluded,,,,1,BWCD-L4.5W2.0H2.3,,source field
+battery_pcb,C1,100nF,C,1.0000000000000001e-07,+3V3,GND,2,,CC0805KRX7R9BB104,candidate
+battery_pcb,C3,100nF,C,1.0000000000000001e-07,+5V,GND,2,,CC0805KRX7R9BB104,candidate
+battery_pcb,C4,1uf,C,1e-06,+5V,GND,2,,GCG21BR71H105MA01K,candidate
+battery_pcb,C5,100nf,C,1.0000000000000001e-07,+3V3,GND,2,,CC0805KRX7R9BB104,candidate
+battery_pcb,C6,1uf,C,1e-06,+3V3,GND,2,,GCG21BR71H105MA01K,candidate
+battery_pcb,D1,SMBJ13CA,excluded,,/BAT_-,Net-(Q1-G),2,SMBJ13CA,,source field
+battery_pcb,D10,ES3D,excluded,,/BAT_+,Net-(D10-Pad2),2,ES3D,,source field
+battery_pcb,D11,ES3D,excluded,,/BAT_+,/PW_-,2,ES3D,,source field
+battery_pcb,D2,SMBJ64CA,excluded,,/BAT_-,/PW_-,2,SMBJ64CA,,source field
+battery_pcb,D3,~,excluded,,/BAT_-,/PW_-,2,SMCJ75CA/TR13,,source field
+battery_pcb,D4,SMBJ13CA,excluded,,/BAT_-,Net-(Q3-G),2,SMBJ13CA,,source field
+battery_pcb,D5,SMBJ13CA,excluded,,/BAT_-,Net-(Q4-G),2,SMBJ13CA,,source field
+battery_pcb,D6,SMBJ13CA,excluded,,/BAT_-,Net-(Q5-G),2,SMBJ13CA,,source field
+battery_pcb,D7,SMBJ13CA,excluded,,/BAT_-,Net-(Q6-G),2,SMBJ13CA,,source field
+battery_pcb,D8,SMBJ13CA,excluded,,/BAT_-,Net-(Q7-G),2,SMBJ13CA,,source field
+battery_pcb,D9,SMBJ13CA,excluded,,/BAT_-,Net-(Q9-G),2,SMBJ13CA,,source field
+battery_pcb,F1,0154002.DR,fuse proxy,0.01,/BAT_-,Net-(F1-Pad2),2,0154002.DR,,source field
+battery_pcb,F2,0154005.DR,fuse proxy,0.01,Net-(F2-Pad1),Net-(F2-Pad2),2,0154005.DR,,source field
+battery_pcb,F4,3425L200_60MR,fuse proxy,0.01,Net-(F2-Pad2),/BAT_-,2,3425L200/60MR,,source field
+battery_pcb,IC1,TSYS01,excluded,,,,17,TSYS01,,source field
+battery_pcb,J1,1778719,excluded,,,,4,1778719,,source field
+battery_pcb,J10,464379206,excluded,,,,6,,464379206,candidate
+battery_pcb,J11,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+battery_pcb,J2,1778719,excluded,,,,4,1778719,,source field
+battery_pcb,J3,1778735,excluded,,,,6,1778735,,source field
+battery_pcb,J4,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+battery_pcb,J5,61300211121,excluded,,/CAN_H,Net-(J5-Pad2),2,61300211121,,source field
+battery_pcb,J7,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+battery_pcb,J8,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+battery_pcb,J9,464379206,excluded,,,,6,,464379206,candidate
+battery_pcb,JP3,SolderJumper_2_Bridged,link,0.01,Net-(JP3-A),+3V3,2,,,board feature
+battery_pcb,JP4,SolderJumper_2_Open,open,,Net-(JP4-A),GND,2,,,board feature
+battery_pcb,JP7,SolderJumper_2_Open,open,,GND,Net-(JP7-B),2,,,board feature
+battery_pcb,LED1,APT2012LZGCK,excluded,,GND,Net-(LED1-A),2,APT2012LZGCK,,source field
+battery_pcb,LED2,APT2012LZGCK,excluded,,GND,Net-(LED2-A),2,APT2012LZGCK,,source field
+battery_pcb,LED5,APT2012LZGCK,excluded,,/BAT_-,Net-(LED5-A),2,APT2012LZGCK,,source field
+battery_pcb,LED6,APT2012LZGCK,excluded,,GND,Net-(LED6-A),2,APT2012LZGCK,,source field
+battery_pcb,PS1,SPAN02C-12,excluded,,,,7,SPAN02C-12,,source field
+battery_pcb,PS2,XC6206P332MR-G,excluded,,,,3,XC6206P332MR-G,,source field
+battery_pcb,Q1,SIR570DP-T1-RE3,excluded,,,,8,SIR570DP-T1-RE3,,source field
+battery_pcb,Q3,S400N08TL,excluded,,,,12,IPT017N12NM6ATMA1,,source field
+battery_pcb,Q4,S400N08TL,excluded,,,,12,IPT017N12NM6ATMA1,,source field
+battery_pcb,Q5,S400N08TL,excluded,,,,12,IPT017N12NM6ATMA1,,source field
+battery_pcb,Q6,S400N08TL,excluded,,,,12,IPT017N12NM6ATMA1,,source field
+battery_pcb,Q7,S400N08TL,excluded,,,,12,IPT017N12NM6ATMA1,,source field
+battery_pcb,Q8,CPC1019N,excluded,,,,4,CPC1019N,,source field
+battery_pcb,Q9,SIR570DP-T1-RE3,excluded,,,,8,SIR570DP-T1-RE3,,source field
+battery_pcb,R1,100k,R,100000.0,+3V3,Net-(IC1-PS),2,,RC0805FR-07100KL,candidate
+battery_pcb,R10,100k,R,100000.0,Net-(JP7-B),Net-(IC1-SDO),2,,RC0805FR-07100KL,candidate
+battery_pcb,R12,10k,R,10000.0,+3V3,/I2C_SCL,2,,RC0805FR-0710KL,candidate
+battery_pcb,R13,10k,R,10000.0,+3V3,/I2C_SDA,2,,RC0805FR-0710KL,candidate
+battery_pcb,R14,1K5,R,1500.0,/BYP_S,Net-(Q8-+CONTROL),2,,RC0805FR-071K5L,candidate
+battery_pcb,R15,PWR163S-25-33R0F,R,33.0,Net-(D10-Pad2),/PW_-,2,,PWR163S-25-33R0F,candidate
+battery_pcb,R16,PWR163S-25-33R0F,R,33.0,Net-(D10-Pad2),/PW_-,2,,PWR163S-25-33R0F,candidate
+battery_pcb,R18,10R,R,10.0,/PRE12,Net-(Q1-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R19,10R,R,10.0,/G_S,Net-(Q3-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R2,0R,link,0.01,/SSR_S,/SSR_S2,2,,RC0805FR-070RL,candidate
+battery_pcb,R20,10R,R,10.0,/G_S,Net-(Q4-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R21,10R,R,10.0,/G_S,Net-(Q5-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R22,10R,R,10.0,/G_S,Net-(Q6-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R23,10R,R,10.0,/G_S,Net-(Q7-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R24,10K,R,10000.0,Net-(Q1-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R27,10K,R,10000.0,Net-(Q3-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R28,10K,R,10000.0,Net-(Q4-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R29,10K,R,10000.0,Net-(Q5-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R3,100k,R,100000.0,Net-(IC1-CSB),Net-(JP3-A),2,,RC0805FR-07100KL,candidate
+battery_pcb,R30,10K,R,10000.0,Net-(Q6-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R31,10K,R,10000.0,Net-(Q7-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R32,330,R,330.0,Net-(LED6-A),+3V3,2,,RC0805FR-07330RL,candidate
+battery_pcb,R33,4K7,R,4700.0,/G_S,Net-(LED5-A),2,,RC0805FR-074K7L,candidate
+battery_pcb,R34,1K2,R,1200.0,Net-(LED1-A),+5V,2,,RC0805FR-071K2L,candidate
+battery_pcb,R35,4K7,R,4700.0,Net-(LED2-A),+12V,2,,RC0805FR-074K7L,candidate
+battery_pcb,R36,2K2,R,2200.0,/SSR_S,Net-(U3-+CONTROL),2,,RC0805FR-072K2L,candidate
+battery_pcb,R37,10R,R,10.0,Net-(Q8-LOAD_1),Net-(Q9-G),2,,RC0805FR-0710RL,candidate
+battery_pcb,R38,10K,R,10000.0,Net-(Q9-G),/BAT_-,2,,RC0805FR-0710KL,candidate
+battery_pcb,R4,100k,R,100000.0,Net-(IC1-CSB),Net-(JP4-A),2,,RC0805FR-07100KL,candidate
+battery_pcb,R7,270k,R,270000.0,/BAT_+,Net-(PS1-R.C.),2,,RC0805FR-07270KL,candidate
+battery_pcb,R8,68k,R,68000.0,Net-(PS1-R.C.),/BAT_-,2,,RC0805FR-0768KL,candidate
+battery_pcb,R9,120R,R,120.0,Net-(J5-Pad2),/CAN_L,2,,RC0805FR-07120RL,candidate
+battery_pcb,TP1,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,TP2,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,TP3,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,TP4,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,TP5,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,TP6,TestPoint,excluded,,,,1,,,board feature
+battery_pcb,U2,TSR_0.6-48120WI,excluded,,,,3,TSR 0.6-48120WI,,source field
+battery_pcb,U3,CPC1019N,excluded,,,,4,CPC1019N,,source field
+fc_pcb,C1,10uF,C,9.999999999999999e-06,/VDD_3V3_SPEKTRUM,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C10,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_TEL2,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C11,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_GPS2,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C12,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_TEL3,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C13,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_CAN2,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C14,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_I2C,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C2,"10uF, 10V, 0805",C,9.999999999999999e-06,GND,/VDD_5V_PPM_SBUS,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C3,47uF,C,4.7e-05,/VDD_5V_PERIPH,GND,2,,GRM21BR61A476ME15K,candidate
+fc_pcb,C4,47uF,C,4.7e-05,GND,/VDD_5V_HIPOWER,2,,GRM21BR61A476ME15K,candidate
+fc_pcb,C5,47uF,C,4.7e-05,GND,/VDD5V_BRICK1,2,,GRM21BR61A476ME15K,candidate
+fc_pcb,C6,47uF,C,4.7e-05,GND,/VDD5V_BRICK2,2,,GRM21BR61A476ME15K,candidate
+fc_pcb,C7,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_CAN1,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C8,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_GPS1,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,C9,"10uF, 10V, 0805",C,9.999999999999999e-06,/VDD_5V_TEL1,GND,2,,CC0805KKX5R6BB106,candidate
+fc_pcb,D1,SMDJ5.0CA,excluded,,GND,/VDD_5V_HIPOWER,2,SMDJ5.0CA,,source field
+fc_pcb,D2,SMDJ5.0CA,excluded,,GND,/VDD_5V_PERIPH,2,SMDJ5.0CA,,source field
+fc_pcb,D3,DFLS240L-7,excluded,,Net-(D3-K),/VDD_5V_PERIPH,2,DFLS240L-7,,source field
+fc_pcb,F1,NANOSMDC035F-2,fuse proxy,0.01,Net-(F1-Pad1),/IO_VDD_3V3,2,NANOSMDC035F-2,,source field
+fc_pcb,F2,NANOSMDC035F-2,fuse proxy,0.01,Net-(D3-K),/BUZZER+,2,NANOSMDC035F-2,,source field
+fc_pcb,F3,NANOSMDC035F-2,fuse proxy,0.01,Net-(JP1-B),/VDD_5V_PERIPH,2,NANOSMDC035F-2,,source field
+fc_pcb,FL1,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL2,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL3,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL4,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL5,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL6,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL7,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,FL8,NFM21PC104R1E3D,excluded,,,,4,NFM21PC104R1E3D,,source field
+fc_pcb,J1,AXK5S00347YG,excluded,,,,100,AXK5S00347YG,,source field
+fc_pcb,J2,AXK5S00047YG,excluded,,,,100,AXK5S00047YG,,source field
+fc_pcb,J3,AXK5S00047YG,excluded,,,,100,AXK5S00047YG,,source field
+fc_pcb,JP1,SolderJumper_2_Open,open,,/VDD5V_BRICK1,Net-(JP1-B),2,,,board feature
+fc_pcb,LED1,APT2012LVBC_D,excluded,,GND,Net-(LED1-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED2,APT2012LVBC_D,excluded,,GND,Net-(LED2-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED3,APT2012LVBC_D,excluded,,GND,Net-(LED3-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED4,APT2012LVBC_D,excluded,,GND,Net-(LED4-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED5,APT2012LVBC_D,excluded,,GND,Net-(LED5-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED6,APT2012LVBC_D,excluded,,GND,Net-(LED6-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED7,APT2012LVBC_D,excluded,,GND,Net-(LED7-A),2,APT2012LVBC/D,,source field
+fc_pcb,LED8,APT2012LVBC_D,excluded,,GND,Net-(LED8-A),2,APT2012LVBC/D,,source field
+fc_pcb,R1,22R,R,22.0,/SBUS_OUT,/IO_RSSI_IN_AND_SBUS_OUT,2,,RC0805FR-0722RL,candidate
+fc_pcb,R10,1K2,R,1200.0,/VDD5V_BRICK2,Net-(LED6-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R11,330R,R,330.0,/VDD_3V3_SPEKTRUM,Net-(LED7-A),2,,RC0805FR-07330RL,candidate
+fc_pcb,R12,1K2,R,1200.0,/VDD5V_BRICK1,Net-(LED8-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R2,22R,R,22.0,/SBUS_INPUT,/IO_PPM_INPUT_AND_SBUS_INPUT,2,,RC0805FR-0722RL,candidate
+fc_pcb,R3,22R,R,22.0,/IO_PPM_INPUT,/IO_PPM_INPUT_AND_SBUS_INPUT,2,,RC0805FR-0722RL,candidate
+fc_pcb,R4,22R,R,22.0,/IO_RSSI_IN,/IO_RSSI_IN_AND_SBUS_OUT,2,,RC0805FR-0722RL,candidate
+fc_pcb,R5,1K2,R,1200.0,/VDD_5V_HIPOWER,Net-(LED1-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R6,1K2,R,1200.0,/VDD_5V_PERIPH,Net-(LED2-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R7,1K2,R,1200.0,/VDD_5V_PPM_SBUS,Net-(LED3-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R8,1K2,R,1200.0,/VDD_SERVO,Net-(LED4-A),2,,RC0805FR-071K2L,candidate
+fc_pcb,R9,330R,R,330.0,/IO_VDD_3V3,Net-(LED5-A),2,,RC0805FR-07330RL,candidate
+main_pcb,C1,100nF,C,1.0000000000000001e-07,/IO_VDD_3V3,GND,2,CC0805KRX7R9BB104,,source field
+main_pcb,C10,470uF,C,0.00047,Net-(PS2-+VOUT),GND,2,SPT1EM471F12OR,,source field
+main_pcb,C11,100uF,C,9.999999999999999e-05,HV+,HV-,2,1011001013R00,,source field
+main_pcb,C12,470uF,C,0.00047,Net-(U4-+VO),GND,2,SPT1EM471F12OR,,source field
+main_pcb,C13,1uF,C,1e-06,HV+,HV-,2,CL31B105KCHNNNE,,source field
+main_pcb,C14,1uF,C,1e-06,HV+,HV-,2,CL31B105KCHNNNE,,source field
+main_pcb,C15,1uF,C,1e-06,HV+,HV-,2,CL31B105KCHNNNE,,source field
+main_pcb,C16,1uF,C,1e-06,Net-(PS1-+VOUT),GND,2,CL31B105KCHNNNE,,source field
+main_pcb,C17,1uF,C,1e-06,Net-(PS2-+VOUT),GND,2,CL31B105KCHNNNE,,source field
+main_pcb,C18,1uF,C,1e-06,Net-(U4-+VO),GND,2,CL31B105KCHNNNE,,source field
+main_pcb,C19,22uF,C,2.2e-05,HV-,Net-(K3-LOAD_2),2,EEFCX1E220R,,source field
+main_pcb,C2,100uF,C,9.999999999999999e-05,HV+,HV-,2,1011001013R00,,source field
+main_pcb,C3,100nF,C,1.0000000000000001e-07,GND,+5V,2,CC0805KRX7R9BB104,,source field
+main_pcb,C4,100nF,C,1.0000000000000001e-07,+3.3V,GND,2,CC0805KRX7R9BB104,,source field
+main_pcb,C5,100nF,C,1.0000000000000001e-07,GND,+3.3V,2,CC0805KRX7R9BB104,,source field
+main_pcb,C6,8pF,C,8e-12,GND,Net-(U2-OSC2),2,CC0603JRNPO9BN8R0,,source field
+main_pcb,C7,8pF,C,8e-12,GND,Net-(U2-OSC1),2,CC0603JRNPO9BN8R0,,source field
+main_pcb,C8,100uF,C,9.999999999999999e-05,HV+,HV-,2,1011001013R00,,source field
+main_pcb,C9,470uF,C,0.00047,Net-(PS1-+VOUT),GND,2,SPT1EM471F12OR,,source field
+main_pcb,D1,PESD0603-240,excluded,,CAN1_H,GND,2,PESD0603-240,,source field
+main_pcb,D2,PESD0603-240,excluded,,CAN1_L,GND,2,PESD0603-240,,source field
+main_pcb,D3,SMBJ13CA,excluded,,+12V,Net-(Q1-G),2,SMBJ13CA,,source field
+main_pcb,D4,SMBJ13CA,excluded,,+12V,Net-(Q2-G),2,SMBJ13CA,,source field
+main_pcb,D5,SMBJ13CA,excluded,,HV-,Net-(Q3-G),2,SMBJ13CA,,source field
+main_pcb,D6,SS34,excluded,,+12V_PL,GND,2,SS34,,source field
+main_pcb,D7,SS34,excluded,,12VSW,GND,2,SS34,,source field
+main_pcb,D8,ES3D,excluded,,HV+,AC_HV-,2,ES3D,,source field
+main_pcb,F1,0154002.DR,fuse proxy,0.01,12VSW,Net-(F1-Pad2),2,0154002.DR,,source field
+main_pcb,F2,0154005.DR,fuse proxy,0.01,Net-(F2-Pad1),HV+,2,0154005.DR,,source field
+main_pcb,F3,0154005.DR,fuse proxy,0.01,Net-(PS1-+VOUT),+5V,2,0154005.DR,,source field
+main_pcb,F4,0154005.DR,fuse proxy,0.01,Net-(PS2-+VOUT),+12V,2,0154005.DR,,source field
+main_pcb,F5,0154001.DR,fuse proxy,0.01,Net-(U4-+VO),VDD5V_BRICK2,2,0154001.DR,,source field
+main_pcb,F7,0154002.DR,fuse proxy,0.01,+12V_PL,Net-(F7-Pad2),2,0154002.DR,,source field
+main_pcb,F8,1812L110_24DR,fuse proxy,0.01,Net-(F7-Pad2),Net-(F8-Pad2),2,1812L110/24DR,,source field
+main_pcb,IC1,TSYS01,excluded,,,,17,TSYS01,,source field
+main_pcb,J1,RPI_5_WITH_SSQ-120-01-F-D,excluded,,,,40,SSQ-120-01-F-D,,source field
+main_pcb,J10,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J11,M9N-G4-3100,excluded,,,,1,SSQ-104-01-L-D,,source field
+main_pcb,J12,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J13,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J14,XT30PW-F,excluded,,,,4,XT30PW-F,,source field
+main_pcb,J15,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J16,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J17,SM03B-GHS-TB(LF)(SN),excluded,,,,5,SM03B-GHS-TB(LF)(SN),,source field
+main_pcb,J18,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J19,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J2,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J20,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J21,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J22,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J23,1814948,excluded,,,,5,1814948,,source field
+main_pcb,J24,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J25,XT60PW-F,excluded,,,,4,XT60PW-F,,source field
+main_pcb,J26,1814919,excluded,,AC_HV-,Net-(F2-Pad1),2,1814919,,source field
+main_pcb,J27,1814948,excluded,,,,5,1814948,,source field
+main_pcb,J28,XT60PW-F,excluded,,,,4,XT60PW-F,,source field
+main_pcb,J29,1778735,excluded,,,,6,1778735,,source field
+main_pcb,J3,AXK6S00547YG,excluded,,,,100,AXK6S00547YG,,source field
+main_pcb,J30,1778735,excluded,,,,6,1778735,,source field
+main_pcb,J31,1814951,excluded,,,,6,1814951,,source field
+main_pcb,J32,1814948,excluded,,,,5,1814948,,source field
+main_pcb,J33,USB4216-03-A,excluded,,,,16,USB4216-03-A,,source field
+main_pcb,J34,XT60PW-F,excluded,,,,4,XT60PW-F,,source field
+main_pcb,J35,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J36,SM05B-GHS-TB_LF__SN_,excluded,,,,6,SM05B-GHS-TB(LF)(SN),,source field
+main_pcb,J37,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J38,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J39,1814935,excluded,,,,4,1814935,,source field
+main_pcb,J4,AXK6S00547YG,excluded,,,,100,AXK6S00547YG,,source field
+main_pcb,J40,1814948,excluded,,,,5,1814948,,source field
+main_pcb,J41,SM06B-GHS-TB_LF__SN_,excluded,,,,7,SM06B-GHS-TB(LF)(SN),,source field
+main_pcb,J42,XT60PW-F,excluded,,,,4,XT60PW-F,,source field
+main_pcb,J43,1814948,excluded,,,,5,1814948,,source field
+main_pcb,J44,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+main_pcb,J45,AMT0450003DB0000G,excluded,,,,1,AMT0450003DB0000G,,source field
+main_pcb,J46,1814951,excluded,,,,6,1814951,,source field
+main_pcb,J47,GIGABLOX_NANO_SWITCH_REVA_MODULE,excluded,,,,42,LSHM-120-02.5-L-DV-A-S-K-TR,,source field
+main_pcb,J48,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J49,1814935,excluded,,,,4,1814935,,source field
+main_pcb,J5,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J50,1814935,excluded,,,,4,1814935,,source field
+main_pcb,J51,GIGABLOX_NANO_SWITCH_REVA_MODULE,excluded,,,,42,LSHM-120-02.5-L-DV-A-S-K-TR,,source field
+main_pcb,J52,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J53,1814935,excluded,,,,4,1814935,,source field
+main_pcb,J54,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J6,1778719,excluded,,,,4,1778719,,source field
+main_pcb,J7,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,J8,1814935,excluded,,,,4,1814935,,source field
+main_pcb,J9,SM04B-GHS-TB_LF__SN_,excluded,,,,5,SM04B-GHS-TB(LF)(SN),,source field
+main_pcb,JP1,SolderJumper_2_Bridged,link,0.01,Net-(JP1-A),/IO_VDD_3V3,2,,,board feature
+main_pcb,JP2,SolderJumper_2_Open,open,,Net-(JP2-A),GND,2,,,board feature
+main_pcb,JP5,SolderJumper_2_Open,open,,GND,Net-(JP5-B),2,,,board feature
+main_pcb,K1,CPC1019N,excluded,,,,4,CPC1019N,,source field
+main_pcb,K2,CPC1019N,excluded,,,,4,CPC1019N,,source field
+main_pcb,K3,CPC1019N,excluded,,,,4,CPC1019N,,source field
+main_pcb,LED1,APT2012LVBC_D,excluded,,GND,Net-(LED1-A),2,APT2012LVBC/D,,source field
+main_pcb,LED2,APT2012LVBC_D,excluded,,GND,Net-(LED2-A),2,APT2012LVBC/D,,source field
+main_pcb,LED3,APT2012LVBC_D,excluded,,GND,Net-(LED3-A),2,APT2012LVBC/D,,source field
+main_pcb,LED4,APT2012LVBC_D,excluded,,GND,Net-(LED4-A),2,APT2012LVBC/D,,source field
+main_pcb,LED5,APT2012LVBC_D,excluded,,GND,Net-(LED5-A),2,APT2012LVBC/D,,source field
+main_pcb,LED6,APT2012LVBC_D,excluded,,AC_HV-,Net-(LED6-A),2,APT2012LVBC/D,,source field
+main_pcb,LS1,CMT-8530S-SMT-TR,excluded,,,,4,CMT-8530S-SMT-TR,,source field
+main_pcb,PS1,REC20K-4805SZ,excluded,,,,6,REC20K-4805SZ,,source field
+main_pcb,PS2,REC30K-4812SZ,excluded,,,,6,REC30K-4812SZ,,source field
+main_pcb,Q1,SIRA99DP-T1-GE3,excluded,,,,8,SIRA99DP-T1-GE3,,source field
+main_pcb,Q2,SIRA99DP-T1-GE3,excluded,,,,8,SIRA99DP-T1-GE3,,source field
+main_pcb,Q3,SIR570DP-T1-RE3,excluded,,,,8,SIR570DP-T1-RE3,,source field
+main_pcb,R1,1K5,R,1500.0,FMU_CH2,Net-(K1-+CONTROL),2,,RC0805FR-071K5L,candidate
+main_pcb,R10,10k,R,10000.0,/I2C1_SCL_GPS1_MAG_LED,/IO_VDD_3V3,2,RC0805FR-0710KL,,source field
+main_pcb,R11,10k,R,10000.0,/I2C1_SDA_GPS1_MAG_LED,/IO_VDD_3V3,2,RC0805FR-0710KL,,source field
+main_pcb,R12,5K1,R,5100.0,Net-(J33-CC2),GND,2,,RC0805FR-075K1L,candidate
+main_pcb,R13,5K1,R,5100.0,GND,Net-(J33-CC1),2,,RC0805FR-075K1L,candidate
+main_pcb,R14,120R,R,120.0,Net-(S2-NC_1),/CAN2_L,2,RC0805FR-07120RL,,source field
+main_pcb,R15,47K,R,47000.0,Net-(K3-LOAD_2),HV+,2,,RC0805FR-0747KL,candidate
+main_pcb,R16,0R,link,0.01,GND,Net-(U1-STB),2,RC0805FR-070RL,,source field
+main_pcb,R17,10K,R,10000.0,+3.3V,Net-(U1-STB),2,RC0805FR-0710KL,,source field
+main_pcb,R18,120R,R,120.0,Net-(S1-NC_1),CAN1_L,2,RC0805FR-07120RL,,source field
+main_pcb,R19,10K,R,10000.0,+3.3V,SPI_CE0,2,RC0805FR-0710KL,,source field
+main_pcb,R2,100k,R,100000.0,/IO_VDD_3V3,Net-(IC1-PS),2,,RC0805FR-07100KL,candidate
+main_pcb,R20,10K,R,10000.0,GPIO_26_CS,+3.3V,2,RC0805FR-0710KL,,source field
+main_pcb,R21,10K,R,10000.0,Net-(U2-~{RESET~{}}),+3.3V,2,RC0805FR-0710KL,,source field
+main_pcb,R22,100R,R,100.0,Net-(Q3-G),/Power_control/CS3,2,,RC0805FR-07100RL,candidate
+main_pcb,R23,1K2,R,1200.0,VDD5V_BRICK2,Net-(LED3-A),2,,RC0805FR-071K2L,candidate
+main_pcb,R24,1K2,R,1200.0,+5V,Net-(LED1-A),2,,RC0805FR-071K2L,candidate
+main_pcb,R25,4K7,R,4700.0,+12V,Net-(LED2-A),2,,RC0805FR-074K7L,candidate
+main_pcb,R26,100K,R,100000.0,Net-(Q3-G),HV-,2,,RC0805FR-07100KL,candidate
+main_pcb,R27,1K5,R,1500.0,FMU_CH4,Net-(K2-+CONTROL),2,,RC0805FR-071K5L,candidate
+main_pcb,R28,1K5,R,1500.0,IO_CH7,Net-(K3-+CONTROL),2,,RC0805FR-071K5L,candidate
+main_pcb,R29,4K7,R,4700.0,12VSW,Net-(LED4-A),2,,RC0805FR-074K7L,candidate
+main_pcb,R3,100R,R,100.0,Net-(Q1-G),/Power_control/CS1,2,,RC0805FR-07100RL,candidate
+main_pcb,R30,4K7,R,4700.0,+12V_PL,Net-(LED5-A),2,,RC0805FR-074K7L,candidate
+main_pcb,R31,15K,R,15000.0,Net-(LED6-A),Net-(R31-Pad2),2,,RC0805FR-0715KL,candidate
+main_pcb,R32,15K,R,15000.0,Net-(R31-Pad2),HV+,2,,RC0805FR-0715KL,candidate
+main_pcb,R33,0R,link,0.01,/IO_CH5_Backup,/IO_CH5,2,,RC0805FR-070RL,candidate
+main_pcb,R4,100k,R,100000.0,Net-(IC1-CSB),Net-(JP1-A),2,,RC0805FR-07100KL,candidate
+main_pcb,R5,100k,R,100000.0,Net-(IC1-CSB),Net-(JP2-A),2,,RC0805FR-07100KL,candidate
+main_pcb,R6,100R,R,100.0,Net-(Q2-G),/Power_control/CS2,2,,RC0805FR-07100RL,candidate
+main_pcb,R7,10K,R,10000.0,Net-(Q1-G),+12V,2,,RC0805FR-0710KL,candidate
+main_pcb,R8,100k,R,100000.0,Net-(JP5-B),Net-(IC1-SDO),2,RC0805FR-0710KL,RC0805FR-07100KL,hold
+main_pcb,R9,10K,R,10000.0,Net-(Q2-G),+12V,2,,RC0805FR-0710KL,candidate
+main_pcb,S1,SLW-913535-2A-SMT,excluded,,,,6,SLW-913535-2A-SMT,,source field
+main_pcb,S2,SLW-913535-2A-SMT,excluded,,,,6,SLW-913535-2A-SMT,,source field
+main_pcb,TP1,TestPoint_Small,excluded,,,,1,,,board feature
+main_pcb,TP2,TestPoint_Small,excluded,,,,1,,,board feature
+main_pcb,TP3,TestPoint_Small,excluded,,,,1,,,board feature
+main_pcb,TP4,TestPoint_Small,excluded,,,,1,,,board feature
+main_pcb,U1,TJA1049T/3J,excluded,,,,8,TJA1049T/3J,,source field
+main_pcb,U10,SMTSO25100CTJ,excluded,,,,1,SMTSO25100CTJ,,source field
+main_pcb,U11,SMTSO25100CTJ,excluded,,,,1,SMTSO25100CTJ,,source field
+main_pcb,U12,SMTSO25100CTJ,excluded,,,,1,SMTSO25100CTJ,,source field
+main_pcb,U13,SMTWEM245STR,excluded,,,,1,SMTWEM245STR,,source field
+main_pcb,U14,SMTWEM245STR,excluded,,,,1,SMTWEM245STR,,source field
+main_pcb,U15,SMTWEM245STR,excluded,,,,1,SMTWEM245STR,,source field
+main_pcb,U16,SMTWEM245STR,excluded,,,,1,SMTWEM245STR,,source field
+main_pcb,U2,MCP2515-I/SO,excluded,,,,18,MCP2515-I/SO,,source field
+main_pcb,U3,SMTSOM380BTR,excluded,,,,1,SMTSOM380BTR,,source field
+main_pcb,U4,URB4805S-6WR3,excluded,,,,7,URB4805S-6WR3,,source field
+main_pcb,U5,C7429635,excluded,,,,5,ZX-XH2.54-5PZZ,,source field
+main_pcb,U6,SMTSOM380BTR,excluded,,,,1,SMTSOM380BTR,,source field
+main_pcb,U7,SMTSOM380BTR,excluded,,,,1,SMTSOM380BTR,,source field
+main_pcb,U8,SMTSOM380BTR,excluded,,,,1,SMTSOM380BTR,,source field
+main_pcb,U9,SMTSO25100CTJ,excluded,,,,1,SMTSO25100CTJ,,source field
+main_pcb,X1,16MHz,excluded,,Net-(U2-OSC1),Net-(U2-OSC2),2,NX3225GB-16M-STD-CRA-2,,source field
+main_pcb,Z1,MMSZ5242B-E3-08,excluded,,Net-(K3-LOAD_2),HV-,2,MMSZ5242B-E3-08,,source field

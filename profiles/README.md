@@ -536,3 +536,26 @@ STEP or bore override on the same part is incompatible. The cap needs
 `repair_cap: true`. Feature changes on registered supports require
 `register_faces: false`. Use a Here4 profile for part 2333. Recheck
 mating geometry, mass, tolerances and support loads after each edit.
+
+## Contours, bore layouts and fit budgets
+
+The [contour example](contour-example/profile.yaml) uses the same pad centers and local
+axes. Replace `size` with `profile`, `operation` and `depth`. A profile contains
+three to 128 distinct local XY points in millimetres. Closure is automatic.
+Choose `boss` for an outward prism or `pocket` for an inward cut with a floor.
+The entire polygon must lie inside one planar face. The conservative disk
+test may reject corners near edges. The feature checks retain complete bore
+rims. They cannot establish minimum wall thickness or joint performance.
+
+The [bore layout](bore-layout/profile.yaml) lets a diameter entry take the
+form `{diameter: 4, offset: [0.1, 0]}`. The two offsets move the entire
+group on the transverse axes in alphabetical order, so an X bore uses
+Y and Z. A numeric diameter retains the original axis. The exporter
+fills each moved hole and cuts a new cylinder, checks volume and matches
+rims one to one after reimport. Other parts and the embedded hardware on
+2311 retain their original positions. Verify mating patterns separately.
+
+Use the [margin study](margin-study/profile.yaml) to reproduce an independent
+clearance comparison. The four enlarged pockets still leave three battery
+conflicts. The [handover](../verification/HANDOVER.md) explains the results,
+saved desk settings, local ZIP rebuild and tolerance forms.

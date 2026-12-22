@@ -1,0 +1,9 @@
+overlays,evidence,entries,unknown,storage_flags,float32_rounding
+none,sensors + bus,252,,,35
+params-ethernet.param,sensors + bus,255,,,35
+params-object-avoidance.param,combined,272,,,38
+params-remoteid.param,sensors + bus,257,,,35
+params-ethernet.param + params-object-avoidance.param,combined,275,,,38
+params-ethernet.param + params-remoteid.param,sensors + bus,260,,,35
+params-object-avoidance.param + params-remoteid.param,combined,277,,,38
+params-ethernet.param + params-object-avoidance.param + params-remoteid.param,combined,280,,,38

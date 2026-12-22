@@ -1,0 +1,5 @@
+field,archive,observation,needed
+MOT_BAT_VOLT_MAX,60.9,Outside metadata range and accepted by isolated guard under one nonzero case,Maintainer range and target applicability decision
+MOT_BAT_VOLT_MIN,46.2,Outside metadata range and no minimum adjustment in recorded nonzero case,Maintainer range and target applicability decision
+MOT_PWM_TYPE,10,No explicit enum case and neither normal nor digital predicate matches,Resolve classification across consumers
+OA_OPTIONS,1,Bit zero named but no named consumer in archived scan,Confirm intent and any indirect usage

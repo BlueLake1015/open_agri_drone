@@ -71,9 +71,41 @@ def run(folder, out):
     write_csv(out/"gaps.csv", list(gaps(parts)))
 
 
+def pocket_gaps(models):
+    """Measure changed interfaces using the same body order and native transforms."""
+    from build123d import import_brep
+    from quiver.airframe_structure.motor_arm import assembly
+    from quiver.equipment.pcb.assembly import battery_board
+    from quiver.network_review import read
+    from quiver.bom import REPO_ROOT
+
+    arms = assembly.make_assembly().children[::2]
+    board = battery_board().solids()
+    before = read(REPO_ROOT/"verification/desk/gaps.csv")
+    for key, ids, adjacent, prefix in [("2312",(147,148),board,"3320 guide "),
+                                        ("2313",(3,4),[None,*arms],"1411-")]:
+        model, = models.glob(key+"*.brep")
+        body = import_brep(model)
+        for i in ids:
+            label = prefix+str(i)
+            old, = {r["nominal_gap_mm"] for r in before if r["left"]==label and r["right"]==key}
+            distance = adjacent[i].distance_to(body)
+            if not isfinite(distance) or distance < 0:
+                raise ValueError("invalid distance")
+            yield dict(part=key,adjacent=label,before_mm=old,after_mm=round(distance,8),
+                       delta_mm=round(distance-float(old),8),equal_side_limit_mm=round(distance/2,8))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("run",type=Path)
     cli.add_argument("--output",type=Path,required=True)
+    cli.add_argument("--pockets",action="store_true")
     opt = cli.parse_args()
-    run(opt.run, opt.output)
+    if opt.pockets:
+        from quiver.review_package import read_run
+        if read_run(opt.run)[0] not in ("clearance-study","margin-study") or opt.output.exists():
+            cli.error("choose a reviewed pocket study and fresh CSV output")
+        write_csv(opt.output,list(pocket_gaps(opt.run/"models")))
+    else:
+        run(opt.run, opt.output)

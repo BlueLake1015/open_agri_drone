@@ -1,0 +1,205 @@
+board,a,b,hz,ref,fault,branches,impedance_ohm,loss_w_per_a2,status
+battery_pcb,+3V3,GND,1000,,nominal,5,132.62911578487623,0.014166666807308534,passive model only
+battery_pcb,+3V3,GND,1000,C1,open,4,144.68630777313686,0.016694214968639213,passive model only
+battery_pcb,+3V3,GND,1000,C1,short proxy,5,0.00999999989636915,0.009999999872484708,passive model only
+battery_pcb,+3V3,GND,1000,C5,open,4,144.68630777313686,0.016694214968639213,passive model only
+battery_pcb,+3V3,GND,1000,C5,short proxy,5,0.00999999989636915,0.009999999872484708,passive model only
+battery_pcb,+3V3,GND,1000,C6,open,4,795.774712380716,0.010000000000000002,passive model only
+battery_pcb,+3V3,GND,1000,C6,short proxy,5,0.009999999997631294,0.009999999996841724,passive model only
+battery_pcb,+3V3,GND,100000,,nominal,5,1.3259453758519875,0.014168073275994177,passive model only
+battery_pcb,+3V3,GND,100000,C1,open,4,1.4464502899033598,0.01669514103125053,passive model only
+battery_pcb,+3V3,GND,100000,C1,short proxy,5,0.009998963216904628,0.009998724339419873,passive model only
+battery_pcb,+3V3,GND,100000,C5,open,4,1.4464502899033598,0.01669514103125053,passive model only
+battery_pcb,+3V3,GND,100000,C5,short proxy,5,0.009998963216904628,0.009998724339419873,passive model only
+battery_pcb,+3V3,GND,100000,C6,open,4,7.957439278760296,0.010000000000000002,passive model only
+battery_pcb,+3V3,GND,100000,C6,short proxy,5,0.009999976311200658,0.009999968414971623,passive model only
+battery_pcb,+5V,GND,1000,,nominal,5,144.68630777313686,0.016694214968639213,passive model only
+battery_pcb,+5V,GND,1000,C3,open,4,159.15493806534715,0.019999999999999997,passive model only
+battery_pcb,+5V,GND,1000,C3,short proxy,5,0.009999999901303952,0.009999999881564746,passive model only
+battery_pcb,+5V,GND,1000,C4,open,4,1591.549424761432,0.020000000000000004,passive model only
+battery_pcb,+5V,GND,1000,C4,short proxy,5,0.00999999999901304,0.009999999998815644,passive model only
+battery_pcb,+5V,GND,100000,,nominal,5,1.4464502899033598,0.01669514103125053,passive model only
+battery_pcb,+5V,GND,100000,C3,open,4,1.5910468207575228,0.019999999999999997,passive model only
+battery_pcb,+5V,GND,100000,C3,short proxy,5,0.009999012562175967,0.009998815133113167,passive model only
+battery_pcb,+5V,GND,100000,C4,open,4,15.914878557520591,0.020000000000000004,passive model only
+battery_pcb,+5V,GND,100000,C4,short proxy,5,0.009999990129646481,0.009999988155581622,passive model only
+fc_pcb,/VDD5V_BRICK1,GND,1000,,nominal,1,3.3863281632850533,0.019999999999999997,passive model only
+fc_pcb,/VDD5V_BRICK1,GND,1000,C5,open,0,,,no modeled path
+fc_pcb,/VDD5V_BRICK1,GND,1000,C5,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD5V_BRICK1,GND,100000,,nominal,1,0.03878824165836388,0.02,passive model only
+fc_pcb,/VDD5V_BRICK1,GND,100000,C5,open,0,,,no modeled path
+fc_pcb,/VDD5V_BRICK1,GND,100000,C5,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD5V_BRICK2,GND,1000,,nominal,1,3.3863281632850533,0.019999999999999997,passive model only
+fc_pcb,/VDD5V_BRICK2,GND,1000,C6,open,0,,,no modeled path
+fc_pcb,/VDD5V_BRICK2,GND,1000,C6,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD5V_BRICK2,GND,100000,,nominal,1,0.03878824165836388,0.02,passive model only
+fc_pcb,/VDD5V_BRICK2,GND,100000,C6,open,0,,,no modeled path
+fc_pcb,/VDD5V_BRICK2,GND,100000,C6,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,1000,C1,open,0,,,no modeled path
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,1000,C1,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,100000,C1,open,0,,,no modeled path
+fc_pcb,/VDD_3V3_SPEKTRUM,GND,100000,C1,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_CAN1,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_CAN1,GND,1000,C7,open,0,,,no modeled path
+fc_pcb,/VDD_5V_CAN1,GND,1000,C7,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_CAN1,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_CAN1,GND,100000,C7,open,0,,,no modeled path
+fc_pcb,/VDD_5V_CAN1,GND,100000,C7,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_CAN2,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_CAN2,GND,1000,C13,open,0,,,no modeled path
+fc_pcb,/VDD_5V_CAN2,GND,1000,C13,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_CAN2,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_CAN2,GND,100000,C13,open,0,,,no modeled path
+fc_pcb,/VDD_5V_CAN2,GND,100000,C13,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_GPS1,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_GPS1,GND,1000,C8,open,0,,,no modeled path
+fc_pcb,/VDD_5V_GPS1,GND,1000,C8,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_GPS1,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_GPS1,GND,100000,C8,open,0,,,no modeled path
+fc_pcb,/VDD_5V_GPS1,GND,100000,C8,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_GPS2,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_GPS2,GND,1000,C11,open,0,,,no modeled path
+fc_pcb,/VDD_5V_GPS2,GND,1000,C11,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_GPS2,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_GPS2,GND,100000,C11,open,0,,,no modeled path
+fc_pcb,/VDD_5V_GPS2,GND,100000,C11,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_HIPOWER,GND,1000,,nominal,1,3.3863281632850533,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_HIPOWER,GND,1000,C4,open,0,,,no modeled path
+fc_pcb,/VDD_5V_HIPOWER,GND,1000,C4,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_HIPOWER,GND,100000,,nominal,1,0.03878824165836388,0.02,passive model only
+fc_pcb,/VDD_5V_HIPOWER,GND,100000,C4,open,0,,,no modeled path
+fc_pcb,/VDD_5V_HIPOWER,GND,100000,C4,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_I2C,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_I2C,GND,1000,C14,open,0,,,no modeled path
+fc_pcb,/VDD_5V_I2C,GND,1000,C14,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_I2C,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_I2C,GND,100000,C14,open,0,,,no modeled path
+fc_pcb,/VDD_5V_I2C,GND,100000,C14,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_PERIPH,GND,1000,,nominal,1,3.3863281632850533,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_PERIPH,GND,1000,C3,open,0,,,no modeled path
+fc_pcb,/VDD_5V_PERIPH,GND,1000,C3,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_PERIPH,GND,100000,,nominal,1,0.03878824165836388,0.02,passive model only
+fc_pcb,/VDD_5V_PERIPH,GND,100000,C3,open,0,,,no modeled path
+fc_pcb,/VDD_5V_PERIPH,GND,100000,C3,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_PPM_SBUS,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_PPM_SBUS,GND,1000,C2,open,0,,,no modeled path
+fc_pcb,/VDD_5V_PPM_SBUS,GND,1000,C2,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_PPM_SBUS,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_PPM_SBUS,GND,100000,C2,open,0,,,no modeled path
+fc_pcb,/VDD_5V_PPM_SBUS,GND,100000,C2,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL1,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_TEL1,GND,1000,C9,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL1,GND,1000,C9,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL1,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_TEL1,GND,100000,C9,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL1,GND,100000,C9,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL2,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_TEL2,GND,1000,C10,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL2,GND,1000,C10,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL2,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_TEL2,GND,100000,C10,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL2,GND,100000,C10,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL3,GND,1000,,nominal,1,15.915500592374846,0.020000000000000004,passive model only
+fc_pcb,/VDD_5V_TEL3,GND,1000,C12,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL3,GND,1000,C12,short proxy,1,0.01,0.01,passive model only
+fc_pcb,/VDD_5V_TEL3,GND,100000,,nominal,1,0.15978326162261333,0.019999999999999997,passive model only
+fc_pcb,/VDD_5V_TEL3,GND,100000,C12,open,0,,,no modeled path
+fc_pcb,/VDD_5V_TEL3,GND,100000,C12,short proxy,1,0.01,0.01,passive model only
+main_pcb,+3.3V,GND,1000,,nominal,12,793.2661821054365,62.93699769328111,passive model only
+main_pcb,+3.3V,GND,1000,C4,open,11,1571.7642218116737,247.0635356871069,passive model only
+main_pcb,+3.3V,GND,1000,C4,short proxy,12,0.009999989999033041,0.009999989998835649,passive model only
+main_pcb,+3.3V,GND,1000,C5,open,11,1571.7642218116737,247.0635356871069,passive model only
+main_pcb,+3.3V,GND,1000,C5,short proxy,12,0.009999989999033041,0.009999989998835649,passive model only
+main_pcb,+3.3V,GND,100000,,nominal,12,7.957428801996009,0.0163320346498406,passive model only
+main_pcb,+3.3V,GND,100000,C4,open,11,15.914826573220779,0.04532801450178722,passive model only
+main_pcb,+3.3V,GND,100000,C4,short proxy,12,0.009999980129688196,0.009999978155629259,passive model only
+main_pcb,+3.3V,GND,100000,C5,open,11,15.914826573220779,0.04532801450178722,passive model only
+main_pcb,+3.3V,GND,100000,C5,short proxy,12,0.009999980129688196,0.009999978155629259,passive model only
+main_pcb,+5V,GND,1000,,nominal,12,0.33915444568296094,0.029902557758944626,passive model only
+main_pcb,+5V,GND,1000,C3,open,11,0.33922645233318366,0.0299152555580843,passive model only
+main_pcb,+5V,GND,1000,C3,short proxy,12,0.009969795982431386,0.009965522796236755,passive model only
+main_pcb,+5V,GND,100000,,nominal,12,0.030069078312424943,0.02991318241278692,passive model only
+main_pcb,+5V,GND,100000,C3,open,11,0.03007487491315678,0.029924645198051204,passive model only
+main_pcb,+5V,GND,100000,C3,short proxy,12,0.007511700901819817,0.00750936561256779,passive model only
+main_pcb,/IO_VDD_3V3,GND,1000,,nominal,13,1591.549424761432,0.020000000000000004,passive model only
+main_pcb,/IO_VDD_3V3,GND,1000,C1,open,0,,,no modeled path
+main_pcb,/IO_VDD_3V3,GND,1000,C1,short proxy,13,0.01,0.01,passive model only
+main_pcb,/IO_VDD_3V3,GND,100000,,nominal,13,15.914878557520591,0.020000000000000004,passive model only
+main_pcb,/IO_VDD_3V3,GND,100000,C1,open,0,,,no modeled path
+main_pcb,/IO_VDD_3V3,GND,100000,C1,short proxy,13,0.01,0.01,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),1000,,nominal,12,0.33841933228344634,0.019906803104564785,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),1000,C16,open,11,0.3391392154391326,0.019991493584440852,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),1000,C16,short proxy,12,0.009978341743381067,0.009974036764083968,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),1000,C9,open,11,144.68630776617388,0.01677685959099769,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),1000,C9,short proxy,12,0.009999999895974367,0.009999999872089925,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),100000,,nominal,12,0.020145706919417045,0.019917052814680203,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),100000,C16,open,11,0.020185700839825453,0.01999299206024514,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),100000,C16,short proxy,12,0.006701361183840041,0.00669434002778535,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),100000,C9,open,11,1.446449593624671,0.016777728254338146,passive model only
+main_pcb,GND,Net-(PS1-+VOUT),100000,C9,short proxy,12,0.009998959269780965,0.009998720392664827,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),1000,,nominal,12,0.33849118282666685,0.019915255558084294,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),1000,C10,open,11,159.15493806534715,0.019999999999999997,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),1000,C10,short proxy,12,0.009999999901303952,0.009999999881564746,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),1000,C17,open,11,0.33921137148749125,0.020000000000000007,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),1000,C17,short proxy,12,0.009978343581837815,0.009974040438232237,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),100000,,nominal,12,0.0201495706425969,0.019924645198051195,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),100000,C10,open,11,1.5910468207575228,0.019999999999999997,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),100000,C10,short proxy,12,0.009999012562175967,0.009998815133113167,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),100000,C17,open,11,0.02018926264155571,0.020000000000000007,passive model only
+main_pcb,GND,Net-(PS2-+VOUT),100000,C17,short proxy,12,0.006701495042775107,0.00669460214850036,passive model only
+main_pcb,GND,Net-(U2-OSC1),1000,,nominal,13,19894367.886480637,0.02,passive model only
+main_pcb,GND,Net-(U2-OSC1),1000,C7,open,0,,,no modeled path
+main_pcb,GND,Net-(U2-OSC1),1000,C7,short proxy,13,0.01,0.01,passive model only
+main_pcb,GND,Net-(U2-OSC1),100000,,nominal,13,198943.67823655167,0.019999999999999997,passive model only
+main_pcb,GND,Net-(U2-OSC1),100000,C7,open,0,,,no modeled path
+main_pcb,GND,Net-(U2-OSC1),100000,C7,short proxy,13,0.01,0.01,passive model only
+main_pcb,GND,Net-(U2-OSC2),1000,,nominal,13,19894367.886480637,0.02,passive model only
+main_pcb,GND,Net-(U2-OSC2),1000,C6,open,0,,,no modeled path
+main_pcb,GND,Net-(U2-OSC2),1000,C6,short proxy,13,0.01,0.01,passive model only
+main_pcb,GND,Net-(U2-OSC2),100000,,nominal,13,198943.67823655167,0.019999999999999997,passive model only
+main_pcb,GND,Net-(U2-OSC2),100000,C6,open,0,,,no modeled path
+main_pcb,GND,Net-(U2-OSC2),100000,C6,short proxy,13,0.01,0.01,passive model only
+main_pcb,GND,Net-(U4-+VO),1000,,nominal,12,0.33849118282666685,0.019915255558084294,passive model only
+main_pcb,GND,Net-(U4-+VO),1000,C12,open,11,159.15493806534715,0.019999999999999997,passive model only
+main_pcb,GND,Net-(U4-+VO),1000,C12,short proxy,12,0.009999999901303952,0.009999999881564746,passive model only
+main_pcb,GND,Net-(U4-+VO),1000,C18,open,11,0.33921137148749125,0.020000000000000007,passive model only
+main_pcb,GND,Net-(U4-+VO),1000,C18,short proxy,12,0.009978343581837815,0.009974040438232237,passive model only
+main_pcb,GND,Net-(U4-+VO),100000,,nominal,12,0.0201495706425969,0.019924645198051195,passive model only
+main_pcb,GND,Net-(U4-+VO),100000,C12,open,11,1.5910468207575228,0.019999999999999997,passive model only
+main_pcb,GND,Net-(U4-+VO),100000,C12,short proxy,12,0.009999012562175967,0.009998815133113167,passive model only
+main_pcb,GND,Net-(U4-+VO),100000,C18,open,11,0.02018926264155571,0.020000000000000007,passive model only
+main_pcb,GND,Net-(U4-+VO),100000,C18,short proxy,12,0.006701495042775107,0.00669460214850036,passive model only
+main_pcb,HV+,HV-,1000,,nominal,8,0.5253031708503555,0.0065418301220317365,passive model only
+main_pcb,HV+,HV-,1000,C11,open,7,0.7840731537732818,0.009721150201293188,passive model only
+main_pcb,HV+,HV-,1000,C11,short proxy,8,0.009997606284030165,0.009996793648488909,passive model only
+main_pcb,HV+,HV-,1000,C13,open,7,0.5270425829939108,0.006585005848077252,passive model only
+main_pcb,HV+,HV-,1000,C13,short proxy,8,0.009995831946785478,0.009994034290396175,passive model only
+main_pcb,HV+,HV-,1000,C14,open,7,0.5270425829939108,0.006585005848077252,passive model only
+main_pcb,HV+,HV-,1000,C14,short proxy,8,0.009995831946785478,0.009994034290396175,passive model only
+main_pcb,HV+,HV-,1000,C15,open,7,0.5270425829939108,0.006585005848077252,passive model only
+main_pcb,HV+,HV-,1000,C15,short proxy,8,0.009995831946785478,0.009994034290396175,passive model only
+main_pcb,HV+,HV-,1000,C2,open,7,0.7840731537732818,0.009721150201293188,passive model only
+main_pcb,HV+,HV-,1000,C2,short proxy,8,0.009997606284030165,0.009996793648488909,passive model only
+main_pcb,HV+,HV-,1000,C8,open,7,0.7840731537732818,0.009721150201293188,passive model only
+main_pcb,HV+,HV-,1000,C8,short proxy,8,0.009997606284030165,0.009996793648488909,passive model only
+main_pcb,HV+,HV-,100000,,nominal,8,0.008309334351282237,0.006538985292550974,passive model only
+main_pcb,HV+,HV-,100000,C11,open,7,0.01240286310457783,0.009713705304795713,passive model only
+main_pcb,HV+,HV-,100000,C11,short proxy,8,0.005859114666688076,0.005600651620277999,passive model only
+main_pcb,HV+,HV-,100000,C13,open,7,0.008336557750641646,0.00658135300894024,passive model only
+main_pcb,HV+,HV-,100000,C13,short proxy,8,0.004804112538973406,0.004493536255553209,passive model only
+main_pcb,HV+,HV-,100000,C14,open,7,0.008336557750641646,0.00658135300894024,passive model only
+main_pcb,HV+,HV-,100000,C14,short proxy,8,0.004804112538973406,0.004493536255553209,passive model only
+main_pcb,HV+,HV-,100000,C15,open,7,0.008336557750641646,0.00658135300894024,passive model only
+main_pcb,HV+,HV-,100000,C15,short proxy,8,0.004804112538973406,0.004493536255553209,passive model only
+main_pcb,HV+,HV-,100000,C2,open,7,0.01240286310457783,0.009713705304795713,passive model only
+main_pcb,HV+,HV-,100000,C2,short proxy,8,0.005859114666688076,0.005600651620277999,passive model only
+main_pcb,HV+,HV-,100000,C8,open,7,0.01240286310457783,0.009713705304795713,passive model only
+main_pcb,HV+,HV-,100000,C8,short proxy,8,0.005859114666688076,0.005600651620277999,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),1000,,nominal,8,7.234333781306237,0.021113505371729017,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),1000,C19,open,7,47000.006538895934,47000.00653596082,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),1000,C19,short proxy,8,0.009999997872341173,0.009999997872341173,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),100000,,nominal,8,0.07445141495448218,0.020000100915117825,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),100000,C19,open,7,47000.00653898591,47000.00653898562,passive model only
+main_pcb,HV-,Net-(K3-LOAD_2),100000,C19,short proxy,8,0.009999997872341173,0.009999997872341173,passive model only

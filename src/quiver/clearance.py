@@ -88,7 +88,11 @@ def export_trial(key, source: Path, settings, target: Path, pads=None):
             from quiver.surface_pads import add
             for name, spec in pads.items():
                 result, volume = add(result, spec)
-                rows.append(dict(feature=name, added_mm3=round(volume, 7)))
+                if volume < 0:
+                    rows.append(dict(feature=name, removed_mm3=round(-volume, 7),
+                                     complete_bores=len(expected_rims(groups(result), {}))))
+                else:
+                    rows.append(dict(feature=name, added_mm3=round(volume, 7)))
     if not export_brep(result, target):
         raise ValueError("failed BREP export")
     restored = import_brep(target)

@@ -54,22 +54,46 @@ def groups(body):
     return dict(result)
 
 
+def settings(value):
+    """Accept an original diameter override or a pattern translation in the two transverse axes."""
+    if isinstance(value, dict):
+        if set(value) != {"diameter", "offset"}:
+            raise ValueError("specify both diameter and offset")
+        diameter, offset = value["diameter"], value["offset"]
+        if (not isinstance(offset, list) or len(offset) != 2 or
+                any(type(x) not in (int, float) or not isfinite(x) for x in offset)):
+            raise ValueError("expected two finite transverse offsets")
+    else:
+        diameter, offset = value, [0, 0]
+    if type(diameter) not in (int, float) or not isfinite(diameter) or diameter <= 0:
+        raise ValueError("expected a positive diameter")
+    return diameter, offset
+
+
+def destination(bore, value):
+    diameter, offset = settings(value)
+    transverse = iter(offset)
+    delta = Vector(*(0 if axis == bore.axis else next(transverse) for axis in "XYZ"))
+    return Bore(bore.start + delta, bore.end + delta, bore.radius, bore.axis), diameter
+
+
 def resize(body, changes):
-    """Preserve each axis and both rim planes. Reject partial cuts or lost bores."""
+    """Preserve both rim planes and check every requested axis and diameter."""
     available = groups(body)
     original_volume = body.volume
     expected_delta = 0.0
-    requested = []
-    for key, diameter in changes.items():
+    fill, tools = [], []
+    for key, value in changes.items():
         if key not in available:
             raise ValueError(f"unknown bore group {key!r}. Available groups: {sorted(available)}")
-        if type(diameter) not in (int, float) or not isfinite(diameter) or diameter <= 0:
-            raise ValueError(f"{key}: diameter must be a positive finite number")
         for bore in available[key]:
-            requested.append((bore, diameter))
+            updated, diameter = destination(bore, value)
+            moved = (bore.start - updated.start).length > 1e-7
             expected_delta += pi * (bore.radius ** 2 - (diameter / 2) ** 2) * bore.length
-    fill = [b.cylinder(b.radius * 2) for b, d in requested if d < b.radius * 2 - 1e-7]
-    tools = [b.cylinder(d) for b, d in requested if abs(d - b.radius * 2) > 1e-7]
+            if moved or diameter < bore.radius * 2 - 1e-7:
+                fill.append(bore.cylinder(bore.radius * 2))
+            if moved or abs(diameter - bore.radius * 2) > 1e-7:
+                tools.append(updated.cylinder(diameter))
     if fill:
         body = single_body(body.fuse(*fill))
     if tools:
@@ -81,7 +105,7 @@ def resize(body, changes):
 
 
 def expected_rims(available, changes):
-    return [(bore, changes.get(key, 2 * bore.radius))
+    return [destination(bore, changes.get(key, 2 * bore.radius))
             for key, bores in available.items() for bore in bores]
 
 
@@ -90,8 +114,12 @@ def verify_rims(body, requested):
     if len(candidates) != len(requested):
         raise ValueError("number of complete bores changed")
     for old, diameter in requested:
-        if not any((old.start - new.start).length < 1e-5 and (old.end - new.end).length < 1e-5
-                   and abs(2 * new.radius - diameter) < 1e-5 for new in candidates):
+        for i, new in enumerate(candidates):
+            if ((old.start - new.start).length < 1e-5 and (old.end - new.end).length < 1e-5
+                    and abs(2 * new.radius - diameter) < 1e-5):
+                candidates.pop(i)
+                break
+        else:
             raise ValueError(f"{old.key}: changed or missing circular rim")
 
 

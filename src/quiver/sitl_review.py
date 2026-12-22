@@ -113,7 +113,7 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False, in
                         proc.wait()
 
 
-def study(output, python, jobs, *, expanded=False, catalog=False):
+def study(output, python, jobs, *, expanded=False, catalog=False, groups=False):
     firmware = json.loads((RECORDS / "firmware.json").read_text())
     verify(SOURCE, firmware, json.loads((RECORDS / "firmware-source.json").read_text()))
     if git(SOURCE, "status", "--porcelain", "--ignored") or git(
@@ -135,6 +135,9 @@ def study(output, python, jobs, *, expanded=False, catalog=False):
                             "--wire-protocol=2.0", "--output", dialect_path,
                             mav/"message_definitions/v1.0/ardupilotmega.xml"], env=env | {"PYTHONPATH": str(mav)},
                            cwd=host, check=True, stdout=log, stderr=subprocess.STDOUT)
+        if groups:
+            from quiver.group_inventory import run
+            run(host/"build/sitl/bin/arducopter",dialect_path,output/"groups")
         spec = importlib.util.spec_from_file_location("sitl_dialect", dialect_path)
         dialect = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(dialect)
@@ -162,8 +165,9 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--expanded", action="store_true", help="include archived ATC, AHRS and EK3 fields")
     cli.add_argument("--catalog", action="store_true", help="query all archived names in two fresh default instances")
+    cli.add_argument("--groups",action="store_true",help="also compare five sets of simulator groups")
     cli.add_argument("--jobs", type=int, default=4)
     args = cli.parse_args()
     if args.jobs < 1:
         cli.error("jobs must be positive")
-    raise SystemExit(study(args.output.absolute(), args.python, args.jobs, expanded=args.expanded, catalog=args.catalog))
+    raise SystemExit(study(args.output.absolute(), args.python, args.jobs, expanded=args.expanded, catalog=args.catalog, groups=args.groups))
