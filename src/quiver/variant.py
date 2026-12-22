@@ -305,7 +305,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "repair_cap", "register_faces", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
+                 "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -316,19 +316,32 @@ def resolve(directory: Path) -> Variant:
     plates = fields(raw.get("plate_thickness_mm", {}), SKETCH_PLATES, "plate_thickness_mm")
     beams = fields(raw.get("beam_wall_mm", {}), FRAME_BEAMS, "beam_wall_mm")
     spacers = fields(raw.get("spacer_depth_mm", {}), SPACERS, "spacer_depth_mm")
+    posts = fields(raw.get("post_height_mm", {}), {"2341"}, "post_height_mm")
+    edge = raw.get("arm_edge_mm", 0)
+    if type(edge) not in (int, float) or not 0 <= edge < stock.tube_wall_mm:
+        raise ValueError("arm_edge_mm must be nonnegative and below the tube wall")
+    if edge:
+        items["1412"].notes = (items["1412"].notes or "") + f" CAD-only outer end chamfer {edge:g} mm."
     sketches = {}
     for path in sorted((directory / "sketches").glob("*.json")):
         key = path.stem
-        if key not in SKETCH_PLATES and key not in FRAME_BEAMS and key not in SPACERS:
+        if key not in SKETCH_PLATES and key not in FRAME_BEAMS and key not in SPACERS and key != "2341":
             raise ValueError(f"{path}: unknown frame part")
         sketches[key] = path
         items[key].design_ref = repo_path(path)
-        if key in SPACERS:
+        if key == "2341":
+            posts.setdefault(key, 6)
+        elif key in SPACERS:
             spacers.setdefault(key, SPACERS[key])
         elif key in SKETCH_PLATES:
             plates.setdefault(key, SKETCH_PLATES[key])
         else:
             beams.setdefault(key, FRAME_BEAMS[key])
+    for key, height in posts.items():
+        if (key not in sketches or type(height) not in (float, int) or not math.isfinite(height) or height <= 2):
+            raise ValueError("2341: post_height_mm requires a sketch and height above 2 mm")
+        items[key].spec = f"{height:g} mm posts on reference deck"
+        items[key].unit_cost_usd = None
     for key, thickness in {**plates, **beams, **spacers}.items():
         if type(thickness) not in (int, float) or not math.isfinite(thickness) or thickness <= 0:
             raise ValueError(f"{key}: thickness must be a positive finite number")
@@ -349,6 +362,8 @@ def resolve(directory: Path) -> Variant:
         items[key].unit_cost_usd = None
     bores = fields(raw.get("bore_diameters_mm", {}), BORE_PARTS & items.keys(), "bore_diameters_mm")
     for key, changes in bores.items():
+        if key in posts:
+            raise ValueError("2341: edit bores in the post sketch")
         if key in spacers:
             raise ValueError(f"{key}: choose spacer geometry or bore groups")
         if not isinstance(changes, dict) or not changes:
@@ -448,7 +463,8 @@ def resolve(directory: Path) -> Variant:
         if (local / "3310").exists():
             raise ValueError("converter_tail_mm requires the reviewed main board")
         items["3310"].notes = (items["3310"].notes or "") + " Seven lead ends shortened for CAD review."
-    design = Design(stock=stock, steps=steps, converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
+    design = Design(stock=stock, steps=steps, arm_edge_mm=edge, post_height_mm=posts,
+                    converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
                     seat_adapters=seat, register_faces=register, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
                    beams, sketches, bores, repair, density, masses, vendor)
@@ -458,7 +474,7 @@ def create_sketches(directory, ids):
     from quiver.frame import extract, save_sketch
     variant = resolve(directory)
     items = variant.bom.by_id()
-    choices = SKETCH_PLATES | FRAME_BEAMS | SPACERS
+    choices = SKETCH_PLATES | FRAME_BEAMS | SPACERS | {"2341": 6}
     keys = list(choices) if ids == ["all"] else ids
     if len(set(keys)) != len(keys):
         raise ValueError("duplicate sketch IDs")
@@ -468,7 +484,13 @@ def create_sketches(directory, ids):
             raise ValueError(f"{key}: expected a sketchable part without an existing copy or bore overrides")
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         for key in keys:
-            save_sketch(Path(tmp) / f"{key}.json", extract(key, REPO_ROOT / items[key].design_ref))
+            source = REPO_ROOT / items[key].design_ref
+            if key == "2341":
+                from quiver.beacon_plate import reference
+                _, data = reference(source)
+            else:
+                data = extract(key, source)
+            save_sketch(Path(tmp) / f"{key}.json", data)
         folder.mkdir(exist_ok=True)
         for key in keys:
             (Path(tmp) / f"{key}.json").rename(folder / f"{key}.json")
@@ -479,12 +501,13 @@ def build_models(variant, output, *, drawings=False):
     steps = dict(variant.design.steps)
     resized = {}
     spacers = variant.design.spacer_depth_mm
-    if variant.plates or variant.beams or spacers:
+    posts = variant.design.post_height_mm
+    if variant.plates or variant.beams or spacers or posts:
         from quiver.frame import bottom_spacer, export_model, extract, face_drawings
         from quiver.part_review import resize_plate
         originals = load_bom().by_id()
         (output / "models").mkdir()
-        for key, thickness in (variant.plates | variant.beams | spacers).items():
+        for key, thickness in (variant.plates | variant.beams | spacers | posts).items():
             original = REPO_ROOT / originals[key].design_ref
             source = steps.get(original, original)
             target = output / "models" / source.name
@@ -493,7 +516,11 @@ def build_models(variant, output, *, drawings=False):
                 data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
                 if not isinstance(data, dict):
                     raise ValueError(f"{key}: expected a sketch object")
-            if key == "2131":
+            if key in posts:
+                from quiver.beacon_plate import rebuild
+                target = target.with_suffix(".brep")
+                rebuild(source, data, thickness, target)
+            elif key == "2131":
                 bottom_spacer(source, thickness, target, data)
             elif data is not None or key in variant.beams or key in {"2111", "3324"}:
                 if data is None:
@@ -611,7 +638,7 @@ def write_review(output, name, status):
     if (output / "printing.json").is_file():
         lines.append("[Print mass scenario](printing.json) excludes embedded hardware.")
     if (output / "hinges.csv").is_file():
-        lines.append("[Hinge axes](hinges.csv) and [four socket overlaps](arms.csv) use the reference interfaces.")
+        lines.append("[Hinge axes](hinges.csv) and [four socket comparisons](arms.csv) use the selected geometry.")
     if (output / "seating.csv").is_file():
         lines.append("[Registered contact planes](seating.csv) are nominal CAD datums only.")
     if (output / "models/repairs.csv").is_file():
@@ -636,6 +663,8 @@ def write_review(output, name, status):
                   "A pair can appear in both counts. Incomplete checks may miss overlaps."]
     else:
         lines.append("Assembly interference check skipped.")
+    if (output / "mass/distribution.json").is_file():
+        lines.append("[Partial tensor scenarios](mass/distribution.json) vary print fill and propeller mass share.")
     if (output / "mass/budget.json").is_file():
         lines.append("[Alternate grouped subtotal](mass/budget.json) excludes unassigned components.")
     if (output / "assembly.html").is_file():
@@ -652,8 +681,12 @@ def write_review(output, name, status):
 
 def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
         mass=False, interference=False, battery_fit=False, mount_fit=False, viewer=False, jobs=1,
-        print_budget=False, joints=False, cli="kicad-cli"):
+        print_budget=False, joints=False, distribution=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
+    if distribution:
+        if not (variant.directory / "mass-groups.yaml").is_file():
+            raise ValueError("distribution requires a documented mass-groups.yaml")
+        mass = print_budget = True
     parts = parts or print_budget
     name = variant.directory.name
     parent = OUTPUT / name
@@ -679,6 +712,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "bore_diameters_mm": variant.bores,
             "attachment_offsets_mm": design.attachment_offsets_mm,
             "converter_tail_mm": design.converter_tail_mm,
+            "arm_edge_mm": design.arm_edge_mm, "post_height_mm": design.post_height_mm,
             "repair_cap": variant.repair_cap,
             "vendor_repairs": variant.vendor_repairs,
             "f9p_mount_shift_mm": design.f9p_mount_shift_mm,
@@ -745,7 +779,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
                 from quiver.board_fit import write_csv
                 from quiver.seating import arm_sections, hinge_axes
                 write_csv(output / "hinges.csv", hinge_axes(placed))
-                sockets = arm_sections(placed)
+                sockets = arm_sections(placed, edge=design.arm_edge_mm)
                 write_csv(output / "arms.csv", sockets)
                 if any(row["overlap_mm3"] > 0 for row in sockets):
                     status = max(status, 1)
@@ -758,6 +792,9 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
                 if groups.is_file():
                     from quiver.mass import budget_file
                     budget_file(output / "mass", groups)
+            if distribution:
+                from quiver.distribution import study as distribution_study
+                distribution_study(placed, output)
             if interference:
                 status = max(status, scan(placed, output / "interference", jobs=jobs))
                 render(output / "interference", name)
@@ -773,13 +810,13 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
     return status, target
 
 
-def editor(variant):
+def editor(variant, *, destination=None):
     """Render a self-contained, offline editor. It never writes to the input profile."""
     if not variant.sketches:
         raise ValueError("use the sketch command first or open the frame profile")
     settings = yaml.load((variant.directory / "profile.yaml").read_text(encoding="utf-8"),
                          Loader=ProfileLoader)
-    thickness = variant.plates | variant.beams | variant.design.spacer_depth_mm
+    thickness = variant.plates | variant.beams | variant.design.spacer_depth_mm | variant.design.post_height_mm
     items = variant.bom.by_id()
     parts = {
         key: {"title": items[key].name, "thickness": thickness[key],
@@ -789,7 +826,7 @@ def editor(variant):
     data = json.dumps({"parts": parts, "profile": settings, "name": variant.directory.name},
                       allow_nan=False).replace("<", r"\u003c")
     template = (REPO_ROOT / "profiles/editor.html.in").read_text(encoding="utf-8")
-    target = OUTPUT / variant.directory.name / "editor.html"
+    target = destination or OUTPUT / variant.directory.name / "editor.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(template.replace("__PROFILE_DATA__", data), encoding="utf-8")
     return target
@@ -831,6 +868,7 @@ def main():
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
             sub.add_argument("--jobs", type=int, default=1, help="parallel processes for --interference")
+            sub.add_argument("--distribution", action="store_true", help="study partial mass tensor sensitivity")
             sub.add_argument("--print-budget", action="store_true", help="include part exports and print mass study")
             sub.add_argument("--joints", action="store_true", help="measure reference hinge bores and socket overlaps")
             sub.add_argument("--viewer", action="store_true", help="offline 3D assembly and editable mass profile")
@@ -862,7 +900,7 @@ def main():
                 parser.error("--jobs must be positive and requires --interference when above one")
             status, target = run(resolve(directory), jobs=args.jobs, parts=args.parts, boards=args.boards,
                                  board_fit=args.board_fit, assembly=args.assembly, mass=args.mass, viewer=args.viewer,
-                                 print_budget=args.print_budget, joints=args.joints,
+                                 print_budget=args.print_budget, joints=args.joints, distribution=args.distribution,
                                  interference=args.interference, battery_fit=args.battery_fit,
                                  mount_fit=args.mount_fit, cli=args.cli)
             print(f"Review files: {target}")

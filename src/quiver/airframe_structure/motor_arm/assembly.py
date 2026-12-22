@@ -29,8 +29,9 @@ Poses are full rigid transforms (see quiver.common.place) from the Fusion
 """
 
 from pathlib import Path
+from math import sqrt
 
-from build123d import Axis, Compound, Cylinder, Part
+from build123d import Axis, Compound, Cylinder, Part, GeomType
 
 from quiver.design import Stock, current
 from quiver.common import ALUMINUM, CARBON_FIBER, load_step, place
@@ -57,11 +58,25 @@ _ARM_POSITIONS = [
 
 def _make_arm_tube() -> Part:
     """Generate a carbon-fiber arm tube, running along +Y from its origin."""
-    outer = Cylinder(radius=_TUBE_OD / 2, height=_TUBE_LENGTH, align=None)
     design = current.get()
     wall = design.stock.tube_wall_mm if design else _TUBE_WALL
-    inner = Cylinder(radius=_TUBE_OD / 2 - wall, height=_TUBE_LENGTH, align=None)
+    edge = design.arm_edge_mm if design else 0
+    length = _TUBE_LENGTH
+    if edge:
+        # Keep the inner datum. Register the rounded outer end against the
+        # measured axial stop on the reference motor for this CAD study.
+        length = 588.08985991598 - sqrt(2)*_TUBE_OFFSET
+        if not 0 < edge < wall or abs(length-_TUBE_LENGTH) > 0.0001:
+            raise ValueError("check tube end datum and wall thickness")
+    outer = Cylinder(radius=_TUBE_OD / 2, height=length, align=None)
+    inner = Cylinder(radius=_TUBE_OD / 2 - wall, height=length, align=None)
     tube = outer - inner
+    if edge:
+        rim, = [e for e in tube.edges() if e.geom_type == GeomType.CIRCLE
+                and abs(e.radius-15) < 1e-6 and abs(e.arc_center.Z-length) < 1e-6]
+        tube = tube.chamfer(edge, None, [rim])
+        if not tube.is_valid or len(tube.solids()) != 1:
+            raise ValueError("invalid tube end")
     tube = tube.rotate(Axis.X, -90)
     tube.label = "1412-Arm"
     return tube

@@ -99,7 +99,7 @@ def hinge_axes(parts):
     return rows
 
 
-def arm_sections(parts):
+def arm_sections(parts, edge=0):
     """Measure each overlap in local axial coordinates, without changing either part."""
     from math import atan2, degrees
     from build123d import Axis
@@ -116,6 +116,16 @@ def arm_sections(parts):
         center = tube.center()
         angle = -degrees(atan2(center.Y, center.X))
         pieces = common_solids(tube.rotate(Axis.Z, angle), hub.rotate(Axis.Z, angle))
+        if edge:
+            stops = [f for f in hub.rotate(Axis.Z, angle).faces()
+                     if f.geom_type == GeomType.PLANE and abs(f.normal_at().X+1)<1e-7
+                     and abs(f.area-473.47538484481)<1e-5]
+            if len(stops) != 1 or abs(stops[0].center().X-tube.rotate(Axis.Z, angle).bounding_box().max.X)>1e-6:
+                raise ValueError("unexpected axial stop")
+            rows.append(dict(tube=name, motor=motor, edge_mm=edge,
+                             axial_stop_mm=round(stops[0].center().X, 8),
+                             overlap_mm3=round(sum((v.volume for v in pieces), 0.0), 9)))
+            continue
         if len(pieces) != 1:
             raise ValueError(f"{name}: expected one socket intersection")
         piece, = pieces

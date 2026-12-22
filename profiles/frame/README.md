@@ -37,8 +37,8 @@ python -m quiver.variant editor study
 python -m quiver.variant build study --parts
 ```
 
-The `all` option creates nine sketches. It includes the six frame parts,
-the 3324 heatsink and both [spacers](../spacers/profile.yaml). The 2131
+The `all` option creates ten sketches. It includes the six frame parts,
+the 3324 heatsink, both [spacers](../spacers/profile.yaml) and the four mounting posts on 2341. The 2131
 flat end is editable outside the protected wiring passage, whose molded
 shape comes from the original STEP. The sketch command accepts individual
 IDs as well. It refuses to overwrite a

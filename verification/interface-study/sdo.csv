@@ -1,0 +1,3 @@
+board,sensor,pin,resistor,value,jumper,connection,disposition
+main_pcb,TSYS01,5,R8,100k,JP5,ground through open jumper,check R8 part code
+battery_pcb,TSYS01,5,R10,100k,JP7,ground through open jumper,comparison only

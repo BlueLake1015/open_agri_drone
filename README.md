@@ -1,6 +1,6 @@
 # Quiver PT3 engineering workspace
 
-**[Start here](START_HERE.md)** · [Latest digital results](verification/DETAIL_REVIEW.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
+**[Start here](START_HERE.md)** · [Latest digital results](verification/INTERFACES.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
@@ -17,10 +17,16 @@ The [purchasing review](verification/README.md#purchasing-review) identifies
 89 part candidates and a value conflict at R8. Battery board fabrication
 is on hold pending the [J9/J10 drill review](verification/battery-drills.csv).
 
+The [interface study](verification/INTERFACES.md) has nine overlapping
+pairs in 30 regions. It includes a comparison of all seven component
+positions in the main board spacing trial, disarmed simulator checks,
+and a separate inspection package. [Fabrication and agricultural use](verification/VALIDATION.md)
+remain unverified.
+
 The [hardware and parameter review](verification/DETAIL_REVIEW.md)
 identifies two screw flange contacts, a Step 12 fastener count conflict
 and four unresolved firmware questions. The [sketch editor](profiles/frame/README.md)
-now supports nine parts and edits to contours, cutouts and holes.
+now supports ten parts and edits to contours, cutouts and holes.
 
 The [seating review](verification/SEATING.md) found 13 overlapping pairs
 after aligning nine nominal face contacts in a separate CAD profile.

@@ -1,0 +1,47 @@
+id,wire,source,destination,destination_pin,status
+HAR-0002,W1,/I2C_SDA,/I2C2_SDA,4,both ends recorded
+HAR-0002,W2,/I2C_SCL,/I2C2_SCL,3,both ends recorded
+HAR-0002,W3,/CAN_H,CAN1_H,2,both ends recorded
+HAR-0002,W4,/CAN_L,CAN1_L,1,both ends recorded
+HAR-0003,W1,/BYP_S,/IO_CH6,6,both ends recorded
+HAR-0003,W2,/SSR_S2,/IO_CH5_Backup,5,both ends recorded
+HAR-0003,W3,/SSR_S,/IO_CH5,4,both ends recorded
+HAR-0003,W4,+12V,+12V,3,both ends recorded
+HAR-0003,W5,+5V,+5V,2,both ends recorded
+HAR-0003,W6,GND,GND,1,both ends recorded
+HAR-0012,W1,GND,GND,6,both ends recorded
+HAR-0012,W2,GND,GND,8,both ends recorded
+HAR-0012,W3,+12V_PL,+12V,10,both ends recorded
+HAR-0012,W4,/CAN2_L,CAN1_N,9,both ends recorded
+HAR-0012,W5,/CAN2_H,CAN1_P,11,both ends recorded
+HAR-0012,W6,/FMU_CH7,FMU_CH1,12,both ends recorded
+HAR-0012,W7,unconnected-(J29-Pad6),12VSW,2,unused source reaches switched rail
+HAR-0012,W8,unconnected-(J29-Pad6),12VSW,4,unused source reaches switched rail
+HAR-0012,W9,ETH1_3B+,ETH_RX+,1,both ends recorded
+HAR-0012,W10,ETH1_3B-,ETH_RX-,3,both ends recorded
+HAR-0012,W11,ETH1_3A+,ETH_TX+,5,both ends recorded
+HAR-0012,W12,ETH1_3A-,ETH_TX-,7,both ends recorded
+HAR-0013,W1,GND,GND,6,both ends recorded
+HAR-0013,W2,GND,GND,8,both ends recorded
+HAR-0013,W3,+12V_PL,+12V,10,both ends recorded
+HAR-0013,W4,/CAN2_L,CAN1_N,9,both ends recorded
+HAR-0013,W5,/CAN2_H,CAN1_P,11,both ends recorded
+HAR-0013,W6,/FMU_CH8,FMU_CH1,12,both ends recorded
+HAR-0013,W7,unconnected-(J30-Pad6),12VSW,2,unused source reaches switched rail
+HAR-0013,W8,unconnected-(J30-Pad6),12VSW,4,unused source reaches switched rail
+HAR-0013,W9,ETH2_1B+,ETH_RX+,1,both ends recorded
+HAR-0013,W10,ETH2_1B-,ETH_RX-,3,both ends recorded
+HAR-0013,W11,ETH2_1A+,ETH_TX+,5,both ends recorded
+HAR-0013,W12,ETH2_1A-,ETH_TX-,7,both ends recorded
+HAR-0014,Black,GND,GND,6,both ends recorded
+HAR-0014,Black,GND,GND,8,both ends recorded
+HAR-0014,Orange,+12V_PL,+12V,10,both ends recorded
+HAR-0014,White,/CAN2_L,CAN1_N,9,both ends recorded
+HAR-0014,Gray,/CAN2_H,CAN1_P,11,both ends recorded
+HAR-0014,Blue,/FMU_CH1,FMU_CH1,12,both ends recorded
+HAR-0014,Red,12VSW,12VSW,2,both ends recorded
+HAR-0014,Red,12VSW,12VSW,4,both ends recorded
+HAR-0014,Yellow,ETH1_2B+,ETH_RX+,1,both ends recorded
+HAR-0014,Purple,ETH1_2B-,ETH_RX-,3,both ends recorded
+HAR-0014,Brown,ETH1_2A+,ETH_TX+,5,both ends recorded
+HAR-0014,Green,ETH1_2A-,ETH_TX-,7,both ends recorded

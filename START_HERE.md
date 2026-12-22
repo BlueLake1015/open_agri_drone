@@ -6,11 +6,17 @@ This is a development snapshot. The [verification report](verification/README.md
 records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
-## Latest mount and firmware review
+## Latest interface study
+
+See the [digital interface comparison](verification/INTERFACES.md) and
+[hardware and agricultural validation plan](verification/VALIDATION.md).
+The separate profile contains trial geometry. All PCB exports remain on hold.
+
+## Mount and firmware review
 
 Read the [hardware findings](verification/DETAIL_REVIEW.md) before relying
 on the Step 6 or Step 12 materials lists. Four firmware questions remain
-after comparing the source metadata. For a new [nine-part sketch editor](profiles/frame/README.md),
+after comparing the source metadata. For a new [ten-part sketch editor](profiles/frame/README.md),
 use an unused profile name and open the HTML file printed by the last command.
 
 ```sh

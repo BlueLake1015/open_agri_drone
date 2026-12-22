@@ -1,0 +1,145 @@
+"""Build the pinned desktop simulator and compare local, disarmed parameter readbacks."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import importlib.util
+import json
+from math import isclose
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+from tempfile import TemporaryDirectory
+import time
+
+from quiver.firmware_source import RECORDS, SOURCE, verify, git
+from quiver.parameter_review import PARAMS, BASE, fragment
+
+
+def selection():
+    """Only the previously reviewed fields. No IO, network or script configuration."""
+    original = json.loads((RECORDS / "seating-review/parameters.json").read_text())
+    firmware = json.loads((RECORDS / "firmware.json").read_text())
+    if original["revision"] != firmware["reported_revision"]:
+        raise ValueError("firmware revision has changed")
+    fields = {}
+    for filename, digest in original["file_sha256"].items():
+        path = PARAMS / filename
+        if sha256(path.read_bytes()).hexdigest() != digest or firmware["files"]["parameters/"+filename] != digest:
+            raise ValueError("parameter archive changed")
+        fields[filename] = fragment(path.read_text())
+    selected = {name: value for name, value in fields[BASE].items()
+                if name.startswith("ATC_RAT_") or name == "FRAME_CLASS"}
+    for row in original["review"]:
+        name = row["parameter"]
+        selected[name] = fields[row["file"]][name]
+    return {k: float(v) for k, v in sorted(selected.items())}
+
+
+def run_host(binary, dialect, values, directory, instance):
+    """Send only parameter read requests to the local child. Never arm or set parameters."""
+    directory.mkdir()
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        sock.settimeout(0.5)
+        argv = [binary, "-I", str(instance), "--model", "quad", "--speedup", "3",
+                "--serial0", f"udpclient:127.0.0.1:{sock.getsockname()[1]}",
+                "--serial1", "none", "--serial2", "none", "--unhide-groups"]
+        if values:
+            (directory / "trial.parm").write_text("".join(f"{k} {v:g}\n" if v.is_integer()
+                                                         else f"{k} {v}\n" for k, v in values.items()))
+            argv += ["--defaults", "trial.parm"]
+        parser = dialect.MAVLink(None, srcSystem=255, srcComponent=190)
+        parser.robust_parsing = True  # SITL emits a text preamble.
+        seen, states = {}, set()
+        keys = selection()
+        standby = 0
+        with (directory / "host.log").open("w") as log:
+            proc = subprocess.Popen(argv, cwd=directory, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                until = time.monotonic() + 40
+                while time.monotonic() < until and proc.poll() is None:
+                    try:
+                        packet, peer = sock.recvfrom(65535)
+                    except TimeoutError:
+                        continue
+                    if peer[0] != "127.0.0.1":
+                        raise ValueError("unexpected simulator endpoint")
+                    for msg in parser.parse_buffer(packet) or []:
+                        if msg.get_srcComponent() != 1:
+                            continue
+                        if msg.get_type() == "HEARTBEAT":
+                            if msg.base_mode & dialect.MAV_MODE_FLAG_SAFETY_ARMED:
+                                raise ValueError("unexpected armed simulator")
+                            states.add(msg.system_status)
+                            if msg.system_status == dialect.MAV_STATE_STANDBY:
+                                standby += 1
+                                for key in sorted(keys.keys()-seen.keys())[:10]:
+                                    request = parser.param_request_read_encode(msg.get_srcSystem(), 1, key.encode(), -1)
+                                    sock.sendto(request.pack(parser), peer)
+                                    parser.seq = (parser.seq+1) % 256
+                        elif msg.get_type() == "PARAM_VALUE" and msg.param_id in keys and standby:
+                            seen[msg.param_id] = msg.param_value
+                    if standby >= 5 and seen.keys() == keys.keys():
+                        return dict(states=sorted(states), standby_confirmed=True, armed=False,
+                                    received=dict(sorted(seen.items())))
+                raise ValueError(f"SITL incomplete, states {states}, missing {sorted(keys.keys()-seen.keys())}")
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait()
+
+
+def study(output, python, jobs):
+    firmware = json.loads((RECORDS / "firmware.json").read_text())
+    verify(SOURCE, firmware, json.loads((RECORDS / "firmware-source.json").read_text()))
+    if git(SOURCE, "status", "--porcelain", "--ignored") or git(
+            SOURCE, "submodule", "foreach", "--quiet", "--recursive", "git status --porcelain --ignored"):
+        raise ValueError("unexpected build products in verified checkout")
+    output.mkdir(parents=True)
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    env["PATH"] = str(python.absolute().parent) + os.pathsep + env["PATH"]
+    with TemporaryDirectory(dir=SOURCE.parent) as tmp:
+        host = shutil.copytree(SOURCE, Path(tmp)/"source")
+        mav = host / "modules/mavlink"
+        dialect_path = Path(tmp)/"dialect.py"
+        with (output / "build.log").open("w") as log:
+            for command in (["./waf", "configure", "--board", "sitl", "--no-submodule-update"],
+                            ["./waf", "copter", f"-j{jobs}"]):
+                subprocess.run(command, cwd=host, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
+            subprocess.run([python.absolute(), "-B", mav/"pymavlink/tools/mavgen.py", "--lang", "Python3",
+                            "--wire-protocol=2.0", "--output", dialect_path,
+                            mav/"message_definitions/v1.0/ardupilotmega.xml"], env=env | {"PYTHONPATH": str(mav)},
+                           cwd=host, check=True, stdout=log, stderr=subprocess.STDOUT)
+        spec = importlib.util.spec_from_file_location("sitl_dialect", dialect_path)
+        dialect = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(dialect)
+        binary = host / "build/sitl/bin/arducopter"
+        values = selection()
+        baseline = run_host(binary, dialect, {}, output/"baseline", 121)
+        trial = run_host(binary, dialect, values, output/"selected", 122)
+        result = dict(revision=firmware["reported_revision"], model="SITL quad, disarmed, unhidden groups",
+                      scope="Storage and standby only. No target IO or full PT3 parameter load.",
+                      requested=values, baseline=baseline, trial=trial,
+                      mismatched=[k for k, v in values.items()
+                                  if not isclose(v, trial["received"][k], rel_tol=1e-6, abs_tol=1e-9)])
+        (output / "sitl.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+        return int(bool(result["mismatched"]))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--python", type=Path, required=True, help="Python in the pinned Waf environment")
+    cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--jobs", type=int, default=4)
+    args = cli.parse_args()
+    if args.jobs < 1:
+        cli.error("jobs must be positive")
+    raise SystemExit(study(args.output.absolute(), args.python, args.jobs))

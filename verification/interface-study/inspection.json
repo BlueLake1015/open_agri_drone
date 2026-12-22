@@ -1,0 +1,42 @@
+[
+  {
+    "id": "3310",
+    "copper": 6,
+    "plots": 13,
+    "plated": 892,
+    "unplated": 32,
+    "status": "HOLD",
+    "positions": 157,
+    "layout_sha256": "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57"
+  },
+  {
+    "id": "3320",
+    "copper": 4,
+    "plots": 11,
+    "plated": 632,
+    "unplated": 6,
+    "status": "HOLD",
+    "positions": 78,
+    "layout_sha256": "a3026c5b48a0ef1f7c7f6f6bc192a93d47a81547533a23c5ce570d9f8bc02cee"
+  },
+  {
+    "id": "3330",
+    "copper": 4,
+    "plots": 11,
+    "plated": 127,
+    "unplated": 0,
+    "status": "HOLD",
+    "positions": 51,
+    "layout_sha256": "533673399c2ef747ba87bf1be4a90e343c660e1a20f8e8f8d13a7ccbbc12108b"
+  },
+  {
+    "id": "3331",
+    "copper": 2,
+    "plots": 9,
+    "plated": 17,
+    "unplated": 10,
+    "status": "HOLD",
+    "positions": 11,
+    "layout_sha256": "f71641ac1f32a0bf74ed3009d1b5bfd1c8115a4d16cb8afee743ef4881e250be"
+  }
+]

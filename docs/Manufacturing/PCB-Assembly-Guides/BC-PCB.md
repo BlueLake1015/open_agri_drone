@@ -47,6 +47,12 @@ It is essential to use a PCB stencil to place the solder paste in the right plac
 
 The December 2025 guide describes two 46437-9206 modules and left and right guides from a donor identified as `464379-301`. [Molex 464379301](https://www.molex.com/en-us/products/part-detail/464379301) is a one-circuit plug with side guides. Compatibility of the removed guides with the proposed assembly and the suggested manual soldering process are unverified. Keep these steps on hold until the connector review is complete.
 
+The 3320 STEP identifies both modified guide bodies under product
+`0464379306`. [Molex 464379306](https://www.molex.com/en-us/products/part-detail/464379306)
+has a different identifier from the donor above. This identifies the CAD
+source only. Confirm the guide dimensions and revision with the supplier.
+The two modified guide bodies intersect both the mount and battery models.
+
 **2. Installation of the heatsink:**
 
 The heatsink must be attached to the PCB for the PCB to function properly. The heat sink is in direct contact with the frame of the drone and ensures that the power MOSFETs are well cooled.

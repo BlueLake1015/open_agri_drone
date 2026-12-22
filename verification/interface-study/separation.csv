@@ -1,0 +1,15 @@
+layout,ref,first,count,nearest,gap_mm,overlap_mm3,basis
+source,C19,154,1,88,0.995815,0.0,assembly occurrence
+source,D6,1617,1,308,0.351905,0.0,"C266556, assumed Z"
+source,F5,1607,10,22,1.218351,0.0,translated F4 package
+source,F7,308,10,1617,0.351905,0.0,assembly occurrence
+source,J53,393,1,156,1.004696,0.0,shared header datum
+source,LED3,329,4,107,0.789571,0.0,assembly occurrence
+source,Z1,88,3,154,0.995815,0.0,assembly occurrence
+spacing,C19,154,1,88,1.294673,0.0,assembly occurrence
+spacing,D6,1617,1,308,0.790311,0.0,"C266556, assumed Z"
+spacing,F5,1607,10,22,1.218351,0.0,translated F4 package
+spacing,F7,308,10,371,0.679991,0.0,assembly occurrence
+spacing,J53,393,1,156,1.640733,0.0,shared header datum
+spacing,LED3,329,4,107,0.895637,0.0,assembly occurrence
+spacing,Z1,88,3,404,1.25,0.0,assembly occurrence

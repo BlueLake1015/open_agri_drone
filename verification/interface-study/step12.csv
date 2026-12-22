@@ -1,0 +1,9 @@
+group,board,site,x_mm,y_mm,opening_mm
+switch posts,3310,U13,175.3,117.0,
+switch posts,3310,U14,196.7,117.0,
+switch posts,3310,U15,203.3,117.0,
+switch posts,3310,U16,224.7,117.0,
+controller pattern,3330,Edge.Cuts,131.25,118.75,2.6
+controller pattern,3330,Edge.Cuts,168.75,81.25,2.6
+controller pattern,3330,Edge.Cuts,168.75,118.75,2.6
+controller pattern,3330,Edge.Cuts,131.25,81.25,2.6

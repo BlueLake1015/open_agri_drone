@@ -597,7 +597,9 @@ Due to the lack of the landing gear tee joint geometry, this image depicts the o
 
 > **Quantity review hold.** The parts list and FAST-015 in the BOM allocate four M2×5 screws.
 > The Ethernet switches and flight controller each have a separate instruction calling for four.
-> Confirm the two mounting arrangements and part numbers before ordering or using this step.
+> The main PCB has four switch posts, U13 through U16. The carrier has four
+> separate openings on a 37.5 mm square. Confirm dimensions and any included
+> hardware at both locations before ordering or using this step.
 
 - Parts needed:
   - 2331 or 2333 (GNSS Mount, Holybro NEO-F9P or Here4)

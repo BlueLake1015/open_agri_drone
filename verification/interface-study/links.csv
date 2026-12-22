@@ -1,0 +1,5 @@
+battery_R2,main_R33,distinct_ideal_paths,parallel_loop,source_nets,peer_nets
+False,False,2,False,/SSR_S2 | /SSR_S,/IO_CH5_Backup | /IO_CH5
+False,True,1,False,/SSR_S2 | /SSR_S,/IO_CH5_Backup | /IO_CH5
+True,False,1,False,/SSR_S2 | /SSR_S,/IO_CH5_Backup | /IO_CH5
+True,True,1,True,/SSR_S2 | /SSR_S,/IO_CH5_Backup | /IO_CH5

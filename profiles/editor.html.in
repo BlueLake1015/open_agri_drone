@@ -74,7 +74,8 @@ const currentNodes=()=>nodes(wires()[Number(feature.value)]);
 const historyByPart={}, dirty=new Set();
 const historyFor=()=>historyByPart[part.value]??=[];
 const notice=()=>$("notice").textContent=dirty.size?"Edited files · "+[...dirty].join(", "):"";
-function section(){return ["2111","2131"].includes(part.value)?"spacer_depth_mm":(part.value.startsWith("11")||part.value==="3324")?"plate_thickness_mm":"beam_wall_mm"}
+const isPost=()=>part.value==="2341";
+function section(){return isPost()?"post_height_mm":["2111","2131"].includes(part.value)?"spacer_depth_mm":(part.value.startsWith("11")||part.value==="3324")?"plate_thickness_mm":"beam_wall_mm"}
 function file(){return part.value+".json"}
 function options(select,values){select.replaceChildren(...values.map(([k,label])=>new Option(label,k)))}
 function path(segments){
@@ -127,6 +128,14 @@ function draw(){
     };
     view.append(circle);
   }
+  if(isPost())f.holes.forEach(([x,y])=>{
+    for(const r of [5,3]){
+      const ring=document.createElementNS(ns,"circle");
+      for(const [key,value] of Object.entries({cx:x,cy:y,r}))ring.setAttribute(key,value);
+      ring.style.cssText="fill:#98c8c3;stroke:#397874;stroke-width:1;pointer-events:none";
+      view.append(ring);
+    }
+  });
   f.holes.forEach(([x,y,d],i)=>mark(x,y,d,i,false));
   if(onWire())currentNodes().forEach(({point},i)=>mark(...point,Math.max(width,height)*.017,i,true));
   $("undo").disabled=!historyFor().length;notice();
@@ -137,7 +146,7 @@ function selectPoint(){
   const adding=!onWire()&&!values;
   fields.forEach((f,i)=>{f.value=values?.[i]??""});
   $("diaLabel").hidden=onWire();
-  $("remove").hidden=onWire()||adding;
+  $("remove").hidden=isPost()||onWire()||adding;
   $("apply").textContent=adding?"Add hole":"Apply";
   draw();
 }
@@ -145,14 +154,14 @@ function showFeature(index=0){
   $("pick").textContent=onWire()?"Choose a point":"Choose a hole";
   const choices=onWire()?currentNodes().map((n,i)=>[i,(n.mid?"Arc point ":"Endpoint ")+(i+1)]):
     [...face().holes.map((h,i)=>[i,"Hole "+(i+1)+"  ·  Ø "+h[2]]),["new","+ New hole"]];
-  options(hole,choices);
+  options(hole,isPost()?choices.slice(0,-1):choices);
   hole.selectedIndex=Math.min(index,choices.length-1);
   selectPoint();
 }
 function showFace(index=0,mode="holes"){
   const axes=side.value.endsWith("X")?"YZ":"XY";
   $("axis1").textContent=axes[0]+" (mm)";$("axis2").textContent=axes[1]+" (mm)";
-  options(feature,[["holes","Circular holes"],[0,"Outer outline"],...face().cutouts.map((_,i)=>[i+1,"Cutout "+(i+1)])]);
+  options(feature,isPost()?[["holes","Mounting posts"]]:[["holes","Circular holes"],[0,"Outer outline"],...face().cutouts.map((_,i)=>[i+1,"Cutout "+(i+1)])]);
   feature.value=mode;
   showFeature(index);
 }
@@ -160,8 +169,8 @@ function showPart(){
   const current=parts[part.value];
   options(side,Object.keys(current.sketch).map(s=>[s,"Face "+s]));
   $("wall").value=profile[section()]?.[part.value]??current.thickness;
-  $("dimension").textContent=section()==="spacer_depth_mm"?"Spacer depth (mm)":"Thickness (mm)";
-  $("tip").textContent=part.value==="2131"?"Flat end shown. The amber area marks the protected cable passage. The original STEP supplies its 3D shape.":"";
+  $("dimension").textContent=isPost()?"Post height (mm)":section()==="spacer_depth_mm"?"Spacer depth (mm)":"Thickness (mm)";
+  $("tip").textContent=isPost()?"Each bore moves with its post. Rings show the 6 mm post and 10 mm base. Slots and inclined tabs stay fixed.":part.value==="2131"?"Flat end shown. The amber area marks the protected cable passage. The original STEP supplies its 3D shape.":"";
   $("save").textContent="Download "+file();showFace();
 }
 function change(remove){
@@ -171,6 +180,8 @@ function change(remove){
    $("notice").textContent="Enter finite coordinates and a positive hole diameter.";return
  }
  try{
+   if(isPost()&&(values[2]>=6||next.holes.some(([x,y],i)=>i!==index&&Math.hypot(x-values[0],y-values[1])<=10)))
+     throw Error("Keep the bore below 6 mm and separate the post bases.");
    if(onWire()){
      const loop=[next.outline,...next.cutouts][Number(feature.value)];
      const node=currentNodes()[index];
@@ -198,9 +209,9 @@ function download(filename,data){
 }
 $("wall").onchange=()=>{
  const n=$("wall").valueAsNumber;
- if(!Number.isFinite(n)||n<=0||(part.value==="2131"&&n<=9.3)){
+ if(!Number.isFinite(n)||n<=0||(isPost()&&n<=2)||(part.value==="2131"&&n<=9.3)){
    $("wall").value=profile[section()]?.[part.value]??parts[part.value].thickness;
-   $("notice").textContent=part.value==="2131"?"Depth must exceed 9.3 mm. Previous value restored.":"Invalid thickness. Previous value restored.";return
+   $("notice").textContent=isPost()?"Height must exceed 2 mm. Previous value restored.":part.value==="2131"?"Depth must exceed 9.3 mm. Previous value restored.":"Invalid thickness. Previous value restored.";return
  }
  (profile[section()]??={})[part.value]=n;dirty.add("profile.yaml");notice();
 };

@@ -8,6 +8,26 @@ For a graphical editor and independent beam and plate sketches, open the
 [frame profile](frame/README.md). Run `python -m quiver.variant editor frame`
 to generate a standalone editor with the current profile data.
 
+## Interface study
+
+The [interface study](interface-study/profile.yaml) adds a separate tube
+edge comparison, landing gear mass assumption and [beacon post sketch](interface-study/sketches/2341.json).
+It leaves both inclined tabs and the slot geometry unchanged. Edit the
+four post locations, bore diameters and shared height with
+`python -m quiver.variant editor interface-study`. Use
+`python -m quiver.variant sketch NAME 2341` to create the sketch in a
+different profile. Do this before adding `post_height_mm: {"2341": 6}`.
+A post edit does not move the beacon or other associated components.
+
+The `arm_edge_mm` option applies a 45-degree outer edge to the motor end
+and registers the length to the modeled stop. The study has no machining
+or structural approval. Use `--joints` and `--interference` to recheck geometry.
+
+The optional `--distribution` flag includes mass, printed geometry and
+the grid study. It requires the four motor sets and S2L group definitions.
+Its tensor cases are stored in `mass/distribution.json`. Changes to the
+viewer are independent of these saved scenarios. See the [complete checks](../verification/INTERFACES.md).
+
 ## Seating and print study
 
 The [seating profile](seating-review/profile.yaml) adds the two catalog hinge

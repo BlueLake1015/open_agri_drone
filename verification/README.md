@@ -5,6 +5,11 @@ Local review on 21–22 December 2026 against Arrow commit
 This is a development snapshot. No aircraft, physical board, radio or farm
 trial was used. The upstream main, battery and carrier Gerbers predate these edits.
 
+The [interface study](INTERFACES.md) adds a controlled mechanical comparison,
+seven PCB component checks, a reduced plate model, circuit sweeps, disarmed
+desktop simulation and an inspection package. [Validation](VALIDATION.md)
+requires further hardware and application evidence.
+
 The [mount and parameter review](DETAIL_REVIEW.md) identifies the beam
 contacts, reconciles the assembly fastener counts and checks multicopter
 metadata. It includes the bottom spacer sketch results.

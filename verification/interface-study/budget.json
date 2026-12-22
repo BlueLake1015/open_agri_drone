@@ -1,0 +1,71 @@
+{
+  "scope": "subtotal only, no additional inertia or center estimates",
+  "groups": [
+    {
+      "label": "XRotor X6 Plus G2 sets with cables and propellers",
+      "members": {
+        "3111": 4,
+        "3112": 2,
+        "3122": 2
+      },
+      "sets": 4,
+      "per_set_g": 748,
+      "tolerance_g": 10,
+      "source": "https://www.hobbywing.com/en/uploads/file/20250908/30e4cda2632c2286f9cadaf70812d6f2.pdf#page=1",
+      "group_g": 2992
+    },
+    {
+      "label": "S2L as listed in BOM",
+      "members": {
+        "3210": 1
+      },
+      "sets": 1,
+      "per_set_g": 190,
+      "source": "https://www.dfrobot.com/product-2617.html",
+      "group_g": 190
+    }
+  ],
+  "original_g": 14283.1453,
+  "included": 43,
+  "subtotal_g": 17465.1453,
+  "missing": [
+    "1340_tube_joint-1",
+    "1340_tube_joint-2",
+    "1340_tube_joint-3",
+    "1340_tube_joint-4",
+    "1350-Foam-1",
+    "1350-Foam-2",
+    "1350-Foam-3",
+    "1350-Foam-4",
+    "1411_arm_connector-1",
+    "1411_arm_connector-2",
+    "1411_arm_connector-3",
+    "1411_arm_connector-4",
+    "2111_attach_spacer-1",
+    "2111_attach_spacer-2",
+    "2112_attach_plate-1",
+    "2112_attach_plate-2",
+    "2112_attach_plate-3",
+    "2131_attach_spacer_bottom-1",
+    "2211_battery_slider-1",
+    "2211_battery_slider-2",
+    "2311_main_pcb_mount-1",
+    "2312_bc_pcb_mount-1",
+    "2313_bc_pcb_cover-1",
+    "2321_altitude_sensor_mount-1",
+    "2331_gnss_mount_base-1",
+    "2341_ppp_beacon_mount-1",
+    "2411_main_enclosure-1",
+    "2412_enclosure_top_cap-1",
+    "2430_latch-1",
+    "2430_latch-2",
+    "3230_front_telemetry-1",
+    "3240_rear_telemetry-1",
+    "3260_power_switch-1",
+    "3310_main_pcb-1",
+    "3320_bc_pcb-1",
+    "3331_attach_pcb-1",
+    "3331_attach_pcb-2",
+    "3331_attach_pcb-3"
+  ]
+}
