@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiver PT3 · Engineering desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e36;background:#f2f4f3;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid #c8d3d4;background:white;padding:9px 13px;border-radius:7px;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:600}button:hover{background:#e2eeea}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d88a32}
+.active,.primary,.primary:hover{color:white;background:#096b5e;border-color:#096b5e}
+aside{background:#122c36;height:100dvh;width:208px;position:fixed;display:flex;flex-direction:column;color:#d4e5e9;padding:26px 15px;overflow:auto}
+.logo{display:flex;align-items:center;gap:12px;padding:0 10px 24px;color:white;font-size:18px;white-space:nowrap;font-weight:700;letter-spacing:-.7px}
+.logo svg{width:31px;height:31px}nav{display:grid;gap:5px}nav button{background:transparent;color:inherit;border:0;text-align:left;padding:12px}
+nav button.active{background:#214952;color:#a6f2d8}nav button:hover{background:#22414a}nav button span{font:12px monospace;opacity:.65;margin-right:13px}
+aside footer{font:12px/1.8 monospace;color:#93acb6;margin-top:auto;padding:28px 10px 0}
+main{margin-left:208px;padding:28px clamp(18px,3vw,48px) 48px;max-width:1800px}
+header,.row,.spread{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.spread{justify-content:space-between}
+header{margin-bottom:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:-1.1px;line-height:1.28}
+h2{font-size:19px;letter-spacing:-.4px;margin-bottom:10px}h3{font-size:15px;margin-bottom:6px}
+p{margin:6px 0 16px;color:#51676e}small,.hint{color:#51676e;font-size:13px}.eyebrow{font:600 11px/2 monospace;letter-spacing:1.6px;color:#507178;text-transform:uppercase}
+.hold{font:600 12px monospace;border-radius:6px;color:#883e0a;background:#ffe5c7;padding:9px 11px;letter-spacing:.5px}
+.cards,.two,.three,.overview{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.overview{grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr)}
+.card,article{background:white;border:1px solid #d7dfdf;border-radius:12px;min-width:0;padding:20px}
+.card{padding:16px 19px}.big{font-size:28px;display:block;font-weight:650;line-height:1.45;letter-spacing:-1px}.lime{color:#0e7065}
+.alert{padding:13px 15px;background:#fff2df;color:#803d0e;font-size:14px;border:1px solid #f5d2ac;border-radius:8px;margin:12px 0}
+.line{padding:14px 0;border-bottom:1px solid #e3e9e9}.line:last-child{border:0}.line b{display:block}
+meter{width:100%;height:13px;accent-color:#19796e}a{color:#096b5e}
+#preview{width:100%;height:100%;min-height:396px;border:0;border-radius:12px;background:#152d40;display:block}
+#preview.full{height:calc(100dvh - 138px);min-height:630px}
+label{display:flex;flex-direction:column;font-size:13px;gap:5px;font-weight:600}label input,label select{font-weight:400;font-size:15px;width:100%}
+input[type=range]{accent-color:#097866;padding:0;margin:12px 0}
+.frame{max-height:64vh;overflow:auto;border:1px solid #dde4e3;border-radius:8px;margin-top:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e3e9e9;white-space:normal;min-width:80px;max-width:350px;overflow-wrap:anywhere;vertical-align:top}
+th{background:#edf3f1;color:#40575e;position:sticky;top:0;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f4faf8}
+#sheet{width:100%;display:block;max-height:70vh}#work article+article{margin-top:16px}#work .two article,#work .overview article{margin-top:0}
+code,pre{font:13px/1.6 monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:14px;background:#f1f5f5;border-radius:8px}
+[hidden]{display:none!important}.record{display:flex;flex-direction:column;align-items:stretch}.record button{margin-top:auto}
+@media(max-width:1120px){.cards,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:1fr}}
+@media(max-width:850px){aside{position:static;width:auto;height:auto;padding:12px}.logo{padding:2px 6px 12px}.logo svg{width:25px;height:25px}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}nav button{font-size:12px;padding:10px 2px;text-align:center}nav button span,aside footer{display:none}main{margin:0;padding:17px}article{padding:15px}.two,.three{grid-template-columns:1fr}.cards{gap:9px}.card{padding:12px}.big{font-size:23px}#preview{min-height:350px}#preview.full{height:1100px}}
+@media(max-width:365px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{aside,header,button,.controls,footer{display:none}main{margin:0;padding:0}article{border:0}.frame{max-height:none;overflow:visible}#sheet{max-height:94vh}}
+</style></head>
+<body><aside><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#90eed3" stroke-width="2.5"><path d="M5 5L35 35M5 35L35 5"/><circle cx="20" cy="20" r="9" fill="#122c36"/><circle cx="6" cy="6" r="4"/><circle cx="6" cy="34" r="4"/><circle cx="34" cy="6" r="4"/><circle cx="34" cy="34" r="4"/></svg>Quiver PT3</div><nav id="nav"></nav><footer id="revision"></footer></aside>
+<main><header><div><div class="eyebrow">Engineering desk &nbsp; / &nbsp; Clearance study</div><h1 id="title"></h1></div><div class="hold">● &nbsp; RELEASE ON HOLD</div></header>
+<div id="work"></div><footer class="hint" id="notice">Offline review · F9P comparison · No hardware qualification</footer></main>
+<script id="data" type="application/json">__DESK_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("data").textContent), T=D.tables;
+$("data").remove();
+const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const decode=async s=>new Response(new Blob([bytes(s)]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+const blob=(data,type)=>URL.createObjectURL(new Blob([data],{type}));
+function save(data,name,type="text/plain"){
+ const u=blob(data,type),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+function options(pairs){return pairs.map(([v,label])=>'<option value="'+esc(v)+'">'+esc(label)+'</option>').join("")}
+function cards(rows){return '<div class="cards">'+rows.map(([t,v,d])=>'<div class="card"><small>'+esc(t)+'</small><strong class="big">'+esc(v)+'</strong><small>'+esc(d)+'</small></div>').join("")+'</div>'}
+function table(rows,fields){
+ if(!rows.length)return "<p>No matching rows.</p>";
+ const keys=fields||Object.keys(rows[0]);
+ return '<div class="frame"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k.replaceAll('_',' ').replace(/^./, c=>c.toUpperCase()))+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>{
+ const val=r[k];return '<td>'+(/^https:\/\//.test(val)?'<a target="_blank" rel="noopener" href="'+esc(val)+'">Source ↗</a>':esc(val||"—"))+'</td>';
+ }).join("")+'</tr>').join("")+'</tbody></table></div>'
+}
+function csv(rows){
+ const field=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+ return [Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(r=>r.map(field).join(",")).join("\r\n")+"\r\n"
+}
+const views=["Overview","Configure","Assembly","Drawings","Mass study","Purchasing","Records","Evidence"];
+const work=$("work"); let generation=0;
+$("revision").innerHTML="OFFLINE &nbsp; / &nbsp; F9P<br>"+D.revision.slice(0,14)+"<br>22 DEC 2026";
+$("nav").innerHTML=views.map((v,i)=>'<button data-view="'+i+'"><span>0'+(i+1)+'</span>'+v+'</button>').join("");
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.view)};
+function go(i){
+ generation++; $("title").textContent=views[i]; document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("active",i===j));
+ work.innerHTML=""; [overview,configure,assembly,drawings,mass,purchasing,records,evidence][i]();window.scrollTo(0,0)
+}
+let viewer;
+async function preview(full){
+ const host=$("preview"), rev=generation;
+ if(!viewer)viewer=decode(D.viewer);
+ const source=await viewer;if(generation!==rev)return;
+ const compact='<style>header,aside{display:none}main{display:block;min-height:100vh}.view{height:100vh;min-height:0}nav{top:12px;left:12px}footer{bottom:12px;left:12px}nav button{font-size:12px;padding:5px 8px}</style>';
+ const fitted=source.replace("shown=list;zoom=1;", "shown=list;zoom=innerWidth<530 && list.length===parts.length ? .8 : 1;");
+ host.srcdoc=full?fitted:fitted.replace("</head>",compact+"</head>");
+}
+function overview(){
+ work.innerHTML=cards([["CAD instances","81","3,240 pairs checked"],["Open contacts","3 pairs","23 battery regions"],["Partial mass","18.913 kg","65 of 81 instances"],["SITL inventory","269 / 280","Two default starts"]])+
+ '<div class="overview"><iframe id="preview" title="Rotatable reference assembly"></iframe><article><div class="eyebrow">Inspection queue</div><h2>Battery interfaces</h2>'+[["2312","Board mount"],["2313","Battery cover"],["3320","Battery board"]].map(([key,title])=>{
+ const hits=T.regions.filter(r=>r.left.startsWith(key));return '<div class="line"><b>'+key+' &nbsp; '+title+'</b><small>'+hits.length+' region'+(hits.length===1?"":"s")+' · '+hits.reduce((s,r)=>s+Number(r.volume_mm3),0).toFixed(2)+' mm³</small></div>'
+ }).join("")+'<p>Verify the pack, guide revision and mating datum before changing geometry.</p><button class="primary" id="open3d">Inspect assembly ↗</button></article></div>'+
+ '<article><div class="spread"><h2>Clearance sensitivity</h2><label>Assumed movement per side<select id="shift"><option>0.05</option><option>0.1</option><option>0.25</option></select></label></div><div id="gaps"></div><p>All dimensions in mm. A nonpositive residual needs review. This calculation assumes two adverse shifts.</p></article>';
+ $("open3d").onclick=()=>go(2);$("shift").onchange=()=>{$("gaps").innerHTML=table(T.gaps.filter(r=>r.assumed_each_mm===$("shift").value),["left","right","nominal_gap_mm","residual_mm","positive"])};$("shift").onchange();preview(false);
+}
+function assembly(){
+ work.innerHTML='<iframe class="full" id="preview" title="Assembly review and mass worksheet"></iframe><p>Fixed clearance snapshot. Viewer edits are separate from Configure.</p>';preview(true)
+}
+// Store-only ZIP with a central directory, for small profile and worksheet downloads.
+function zip(files){
+ const enc=new TextEncoder(),chunks=[],directory=[];let offset=0;
+ function u16(n){return [n&255,n>>>8&255]}function u32(n){return [...u16(n),...u16(n>>>16)]}
+ for(const [name,raw] of Object.entries(files)){
+  const file=enc.encode(name),data=enc.encode(raw);let crc=-1;
+  for(const x of data){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const base=[20,0,0,8,0,0,0,0,0x21,0,...u32(crc^-1),...u32(data.length),...u32(data.length),...u16(file.length),0,0];
+  const head=new Uint8Array([80,75,3,4,...base,...file]);chunks.push(head,data);
+  directory.push(new Uint8Array([80,75,1,2,20,0,...base,0,0,0,0,0,0,0,0,0,0,...u32(offset),...file]));offset+=head.length+data.length;
+ }
+ const n=directory.length, size=directory.reduce((a,v)=>a+v.length,0);
+ return new Blob([...chunks,...directory,new Uint8Array([80,75,5,6,0,0,0,0,...u16(n),...u16(n),...u32(size),...u32(offset),0,0])])
+}
+const initial={wall:1,diameter:40,length:66,edge:.35,head:5.7,height:1.65,posts:6,spacer:30,bottom:30,pad:0};
+let config={...initial};
+function configure(){
+ const controls=[["wall","Tube wall",0.01,14.99],["diameter","Sleeve diameter",30.01,200],["length","Sleeve length",.01,126.99],["edge","Arm edge",0,10],["head","Head envelope diameter",3.01,10],["height","Head envelope height",.01,6],["posts","Beacon post height",2.01,100],["spacer","Side spacer depth",1,100],["bottom","Bottom spacer depth",9.31,100],["pad","Example cover pad height",0,20]];
+ work.innerHTML='<div class="two"><article><h2>Design inputs</h2><p>Clearance profile · millimetres · F9P mount</p><form id="form"><div class="two">'+controls.map(([id,label,min,max])=>'<label>'+label+'<input type="number" step="any" id="'+id+'" min="'+min+'" max="'+max+'" required value="'+config[id]+'"></label>').join("")+'</div><div class="row"><button id="generate" class="primary">Export profile ZIP</button><button type="button" id="reset">Reset</button></div><p id="error" role="status"></p></form></article><article><h2>Change review</h2><div id="diff"></div><p>Extract into a new profile directory. Rebuild with the project CAD environment to regenerate geometry, fit and mass results. The fixed snapshots stay unchanged.</p><pre>python -m quiver.variant build NAME --parts --interference --jobs 4</pre><h3>Sketch workbench</h3><p>Open the independent ten-part contour editor. Its downloads belong to a separate profile.</p><button id="edit">Download sketch editor</button></article></div>';
+ const update=()=>{
+  const delta=[];for(const [id,title] of controls){config[id]=$(id).valueAsNumber;if(config[id]!==initial[id])delta.push({setting:title,original:String(initial[id]),edited:String(config[id])})}
+  $("diff").innerHTML=delta.length?table(delta):'<p>Using the reviewed dimensions.</p>';
+  $("error").textContent=config.edge>=config.wall?"The edge must be smaller than the tube wall.":config.pad>0?"Example pad on 2313. Check all surrounding clearances.":"";
+ };
+ $("form").oninput=update;update();
+ $("reset").onclick=()=>{config={...initial};configure()};
+ $("edit").onclick=async()=>save(await decode(D.editor),"Quiver-sketches.html","text/html");
+ $("form").onsubmit=e=>{
+  e.preventDefault();update();if(config.edge>=config.wall||!e.target.reportValidity())return;
+  const p=structuredClone(D.profile);
+  p.stock={tube_wall_mm:config.wall,sleeve_diameter_mm:config.diameter,sleeve_length_mm:config.length};
+  p.arm_edge_mm=config.edge;p.lower_head_envelope_mm=[config.head,config.height];p.post_height_mm["2341"]=config.posts;
+  if(config.spacer!==30||config.bottom!==30)p.spacer_depth_mm={"2111":config.spacer,"2131":config.bottom};
+  if(config.pad>0){p.surface_pads_mm={"2313":structuredClone(D.padExample.surface_pads_mm["2313"])};p.surface_pads_mm["2313"].circle.size[1]=config.pad}
+  save(zip({"profile.yaml":JSON.stringify(p,null,2)+"\n","sketches/2341.json":D.sketch,"mass-groups.yaml":D.groups}),"pt3-profile.zip","application/zip");
+ }
+}
+let drawing="2313", imgURL, drawID=0;
+function drawings(){
+ work.innerHTML='<article><div class="spread controls"><label>31 nominal sheets<select id="choose">'+options(Object.keys(D.drawings).map(k=>[k,k+"   "+(D.bom.find(x=>x.id===k.slice(0,4))?.name||"")]))+'</select></label><div class="row"><button id="export">Save SVG</button><button id="print">Print sheet</button></div></div><img id="sheet" alt="Selected nominal part views"></article><article class="controls"><div class="spread"><h2>Feature schedule</h2><button id="schedule">Download CSV</button></div><div id="features"></div></article>';
+ $("choose").value=drawing;
+ $("choose").onchange=async()=>{
+  const id=++drawID;drawing=$("choose").value;const svg=await decode(D.drawings[drawing]);if(id!==drawID||!$("sheet"))return;
+  if(imgURL)URL.revokeObjectURL(imgURL); imgURL=blob(svg,"image/svg+xml");$("sheet").src=imgURL;
+  $("export").onclick=()=>save(svg,drawing+".svg","image/svg+xml");
+  const rows=(drawing.includes("_")?T["beam-circles"]:drawing.startsWith("11")||drawing==="3324"?T["plate-circles"]:T.bores).filter(r=>(r.part||r.face||r.id)===drawing);
+  $("features").innerHTML=table(rows);$("schedule").disabled=!rows.length;$("schedule").onclick=()=>save(csv(rows),drawing+".csv","text/csv")
+ };
+ $("print").onclick=()=>window.print();$("choose").onchange()
+}
+const scenario={fill:.2,propeller_share:.2,motor_set_g:748,battery_g:11400};
+function mass(){
+ work.innerHTML='<div id="results"></div><article><h2>Sensitivity study</h2><p>108 precomputed cases. Each covers 65 of 81 instances. Embedded hardware and unmodeled items are excluded.</p><div class="cards">'+[["fill","Print core fill"],["propeller_share","Propeller share"],["motor_set_g","Motor set / g"],["battery_g","Battery / g"]].map(([key,title])=>{
+  const choices=[...new Set(D.mass.cases.map(v=>v[key]))];
+  return '<label>'+title+'<select id="'+key+'">'+options(choices.map(n=>[n,key.endsWith("_g")?n:Math.round(n*100)+"%"]))+'</select></label>'
+ }).join("")+'</div><div id="span"></div><p>Uniform density within each represented shape. The partial subtotal cannot establish payload capacity.</p></article><article><div class="spread"><h2>16 unassigned instances</h2><button id="missing">Export mass worksheet</button></div>'+table(T.units.filter(r=>D.mass.missing.includes(r.instance)),["instance","x_center_mm","y_center_mm","z_center_mm","assembly_solids"])+'</article>';
+ function refresh(){
+  const row=D.mass.cases.find(r=>Object.entries(scenario).every(([k,v])=>r[k]===v));
+  $("results").innerHTML=cards([["Partial mass",(row.subtotal_g/1000).toFixed(3)+" kg","Scenario subtotal"],...row.centroid_mm.map((v,i)=>["Center · "+"XYZ"[i],v.toFixed(2)+" mm","Partial geometric estimate"])]);
+  const b=D.mass.bounds.subtotal_g;
+  $("span").innerHTML='<div class="spread"><b>Grid range</b><span>'+(b.low/1000).toFixed(3)+' – '+(b.high/1000).toFixed(3)+' kg</span></div><meter aria-label="Partial mass within grid range" min="'+b.low+'" max="'+b.high+'" value="'+row.subtotal_g+'"></meter><p>Principal moments &nbsp; '+row.principal_kg_m2.map(n=>n.toFixed(4)).join(" &nbsp; / &nbsp; ")+' kg·m²</p>'
+ }
+ for(const k in scenario){$(k).value=scenario[k];$(k).onchange=()=>{scenario[k]=+$(k).value;refresh()}}
+ $("missing").onclick=()=>save(D.records["missing-mass.csv"],"missing-mass.csv","text/csv");refresh()
+}
+function grid(data,key,fields){
+ const rows=data[key], search=$("search").value.trim().toLowerCase();
+ const found=rows.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(search)));
+ $("list").innerHTML=table(found,fields?.[key]);$("count").textContent=found.length+" / "+rows.length+" rows";
+ $("extract").disabled=!found.length;$("extract").onclick=()=>save(csv(found),key+".csv","text/csv")
+}
+function register(data,head,keys,fields){
+ work.insertAdjacentHTML('beforeend','<article><h2>'+head+'</h2><div class="row"><select aria-label="Table" id="dataset">'+options(keys)+'</select><input id="search" type="search" aria-label="Search rows" placeholder="Search any field"><button id="extract">Export filtered CSV</button><small id="count"></small></div><div id="list"></div></article>');
+ const refresh=()=>grid(data,$("dataset").value,fields);$("dataset").onchange=()=>{$("search").value="";refresh()};$("search").oninput=refresh;refresh()
+}
+function purchasing(){
+ const orders=D.bom.filter(p=>p.qty_order!=="0"), priced=orders.filter(p=>p.order_cost_usd);
+ work.innerHTML=cards([["Order lines",orders.length,"Two included items excluded"],["Historic subtotal","$"+priced.reduce((a,b)=>a+Number(b.order_cost_usd),0).toFixed(2),priced.length+" lines with prices"],["Unpriced",orders.length-priced.length,"Quotes required"],["PCB candidates",T.candidates.length,"Unqualified codes"]])+
+ '<div class="alert">Historical BOM, sampled supplier listings and PCB candidate costs are separate. Verify all tiers, currencies and order quantities.</div>';
+ register({...T,bom:D.bom},"Parts and supplier comparisons",[["bom","Selected BOM"],["unpriced","Unpriced lines"],["pricing","Alternate listings"],["suppliers","Supplier findings"],["sourcing","PCB sourcing"],["candidates","Candidate price tiers"],["stock","Stock comparison"],["fasteners","Step 12 kit cases"]],{bom:["id","name","qty_vehicle","qty_order","supplier","supplier_part_number","order_cost_usd","supplier_url"]})
+}
+function records(){
+ const notes={"application.csv":"Operator, jurisdiction and equipment review","events.csv":"Serial, lot, service and retirement history","measurements.csv":"203 mechanical features and 120 finished holes","quotes.csv":"140 order lines with dated supplier evidence","missing-mass.csv":"One input per omitted instance","slots.csv":"81 fixed CAD locations","revision.json":"Configuration identity"};
+ work.innerHTML='<article><div class="spread"><h2>Traceability forms</h2><button id="forms" class="primary">Download records ZIP</button></div><p>Complete copies locally and validate them with the project tools. No data leaves this file. Keep each revision separate.</p><div class="three">'+Object.keys(notes).map(k=>'<div class="card record"><h3>'+k+'</h3><p>'+notes[k]+'</p><button data-file="'+k+'">Download</button></div>').join("")+'</div></article>';
+ $("forms").onclick=()=>save(zip(D.records),"pt3-records.zip","application/zip");
+ for(const b of work.querySelectorAll("[data-file]"))b.onclick=()=>save(D.records[b.dataset.file],b.dataset.file);
+ register(T,"Review registers",[["assembly-steps","Assembly steps"],["application","Application assessment"],["harnesses","Harnesses"],["contacts","Attachment contacts"],["harness-pins","Pin comparisons"],["harness-terminals","Terminal sizes"]])
+}
+function evidence(){
+ const f=D.tests;
+ work.innerHTML=cards([["SITL readbacks",Object.keys(f.requested).length,"Disarmed storage only"],["Unanswered",f.visible.missing.length,"Default name requests"],["Thermal & bending",D.fea.length+" plates","Three mesh sizes each"],["AC checks",T.ac.filter(x=>x.hz).length,"Isolated branches"]])+
+ '<article><h2>Default simulator inventory</h2><p>Missing from both default reads. No profile was loaded for this inventory.</p><code>'+f.visible.missing.map(esc).join(" · ")+'</code><div class="alert">Two voltage ranges, PWM classification and the avoidance option still need review.</div></article>';
+ const fea=D.fea.flatMap(p=>p.meshes.map(r=>({plate:p.part,nodes:r.nodes,compliance_mm_per_n:r.bending.average_mm_per_n.toPrecision(6),force_residual_n:r.bending.force_residual_n.toExponential(3),normalized_heat_mean:r.thermal.at(-1).means.at(-1).toFixed(5)})));
+ register({...T,fea},"Engineering records",[["gaps","Clearance margins"],["regions","Battery contacts"],["fea","Plate fixture"],["ac","AC sensitivity"],["configurations","Parameter overlays"],["units","Unit mass properties"],["packages","Python licenses"],["firmware-sources","Pinned firmware sources"],["assets","Design assets"]])
+}
+go(0)
+</script></body></html>

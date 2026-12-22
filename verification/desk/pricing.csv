@@ -1,0 +1,11 @@
+id,manufacturer_part,vendor,unit_usd,price_break,sampled,source,demand,sample_usd,historical_usd,status
+HSUP-003,1704853,DigiKey,0.89,1,2026-12-22,https://www.digikey.com/en/products/detail/phoenix-contact/1704853/4482510,1,0.89,,comparison only
+HSUP-004,1704857,DigiKey,1.57,1,2026-12-22,https://www.digikey.com/en/products/detail/phoenix-contact/1704857/4482512,18,28.26,,comparison only
+HSUP-005,1704858,DigiKey,1.94,1,2026-12-22,https://www.digikey.com/en/products/detail/phoenix-contact/1704858/4482513,5,9.70,,comparison only
+HSUP-006,1704859,DigiKey,2.33,1,2026-12-22,https://www.digikey.com/en/products/detail/phoenix-contact/1704859/4482514,5,11.65,,comparison only
+HSUP-008,207760-1281,DigiKey,1.98,1,2026-12-22,https://www.digikey.com/en/products/detail/molex/2077601281/12317099,6,11.88,9.06,comparison only
+HSUP-009,204523-1201,DigiKey,0.57,1,2026-12-22,https://www.digikey.com/en/products/detail/molex/2045231201/12317095,6,3.42,2.52,comparison only
+HSUP-010,813-22-010-30-000101,DigiKey,7.78,1,2026-12-22,https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/813-22-010-30-000101/682525,6,46.68,51.60,comparison only
+HSUP-011,419-10-210-30-054000,DigiKey,5.38,1,2026-12-22,https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/419-10-210-30-054000/6243904,6,32.28,21.78,comparison only
+HSUP-012,79758-1149,Mouser,0.897,100,2026-12-22,https://www.mouser.com/ProductDetail/Molex/79758-1149?qs=d0WKAl%252BL4KaXUNYkFf5WJA%3D%3D,50,,64.50,tier above demand
+3260,PVHC4F23SS344,Mouser,18.19,1,2026-12-22,https://www.mouser.com/en/ProductDetail/E-Switch/PVHC4F23SS344?qs=wT7LY0lnAe271BzANvJd0w%3D%3D,1,18.19,16.00,comparison only

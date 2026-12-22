@@ -512,3 +512,27 @@ When overriding a supplier-group member in the mass editor, keep the
 downloaded profile and its sketches in a separate folder without the
 overlapping group file. Build that copy with `--mass`. The nine-case
 `--distribution` comparison expects both original groups.
+
+## Offline engineering desk and additive features
+
+The [engineering desk](../verification/DESK.md) exports a profile ZIP
+containing the selected configuration, the 2341 sketch and the supplier
+sets. A download is an independent trial. The in-browser model stays on
+the fixed clearance snapshot until a separate CAD rebuild.
+
+Use `python -m quiver.variant build surface-example --parts` to reproduce
+the standalone [feature examples](surface-example/profile.yaml). The
+`surface_pads_mm` mapping accepts the eight relief-capable part IDs.
+Each named entry contains an outward axis such as `+Z`, a center point
+on a planar face in source coordinates, and a size list. Two dimensions
+specify diameter and height. Three specify width, length and height. Width
+runs along positive X, except on X faces where it runs along positive Y.
+Length follows the cross product of the outward normal and width direction.
+All dimensions are in mm.
+
+The full footprint must fit inside the face, including a conservative
+circumscribed circle for rectangular pads. Reliefs run first. A local
+STEP or bore override on the same part is incompatible. The cap needs
+`repair_cap: true`. Feature changes on registered supports require
+`register_faces: false`. Use a Here4 profile for part 2333. Recheck
+mating geometry, mass, tolerances and support loads after each edit.

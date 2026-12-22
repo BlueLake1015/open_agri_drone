@@ -232,14 +232,14 @@ def fork(directory, ids):
         ids = [key for key, item in items.items()
                if editable(item) not in {"stock", "purchased"} and not (root / key).exists()
                and key not in variant.sketches and key not in variant.design.spacer_depth_mm
-               and key not in variant.clearance]
+               and key not in variant.clearance and key not in variant.pads]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate IDs")
     for key in ids:
         if key not in items or editable(items[key]) in {"purchased", "stock"}:
             raise ValueError(f"{key} has no active editable file. See the parts catalog.")
         if ((root / key).exists() or key in variant.sketches or key in variant.design.spacer_depth_mm
-                or key in variant.clearance):
+                or key in variant.clearance or key in variant.pads):
             raise ValueError(f"{key} already has local sources")
     root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=directory) as temp:
@@ -302,6 +302,7 @@ class Variant:
     masses: dict[str, float]
     vendor_repairs: list[str]
     clearance: dict
+    pads: dict
 
 
 def resolve(directory: Path) -> Variant:
@@ -309,7 +310,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "reliefs_mm", "lower_head_envelope_mm", "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
+                 "surface_pads_mm", "reliefs_mm", "lower_head_envelope_mm", "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -419,6 +420,17 @@ def resolve(directory: Path) -> Variant:
             items["2311"].notes += " Lower screw heads are trial envelopes. FAST-014 remains unresolved."
         if any(key in bores or (local / key).exists() for key in clearance):
             raise ValueError("clearance trials require unmodified source parts")
+    pads = fields(raw.get("surface_pads_mm", {}), RELIEF_PARTS & items.keys(), "surface_pads_mm")
+    if pads:
+        from quiver.surface_pads import validate
+        for key, features in pads.items():
+            if (not isinstance(features, dict) or not features or key in bores or (local/key).exists()
+                    or features.keys() & clearance.get(key, {}).keys()):
+                raise ValueError(f"{key}: expected distinct named pads on a reviewed part")
+            for label, spec in features.items():
+                text(label, "pad label")
+                validate(spec)
+            items[key].notes = (items[key].notes or "") + " Added surface pads for CAD review."
     choice = raw.get("attachment_board_model", "reference")
     if choice not in ("reference", "v1.4"):
         raise ValueError("attachment_board_model must be reference or v1.4")
@@ -446,7 +458,7 @@ def resolve(directory: Path) -> Variant:
     repair = raw.get("repair_cap", False)
     if type(repair) is not bool or (repair and (local / "2412").exists()):
         raise ValueError("repair_cap requires a boolean and the original 2412 source")
-    if "2412" in clearance and not repair:
+    if "2412" in (clearance.keys() | pads.keys()) and not repair:
         raise ValueError("2412 reliefs require repair_cap on the reviewed original")
     if "2412" in bores and not repair:
         raise ValueError("2412 bore edits require repair_cap on the reviewed original")
@@ -476,7 +488,7 @@ def resolve(directory: Path) -> Variant:
     if register:
         from quiver.seating import SEATS, SUPPORTS
         locked = SEATS.keys() | SUPPORTS.keys()
-        if (not repair or locked & (bores.keys() | clearance.keys())
+        if (not repair or locked & (bores.keys() | clearance.keys() | pads.keys())
                 or any((local / key).exists() for key in locked)):
             raise ValueError("register_faces requires original interfaces with the 2412 repair")
     bottom_y = raw.get("bottom_plate_shift_y_mm", 0)
@@ -493,7 +505,7 @@ def resolve(directory: Path) -> Variant:
                     converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
                     seat_adapters=seat, register_faces=register, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
-                   beams, sketches, bores, repair, density, masses, vendor, clearance)
+                   beams, sketches, bores, repair, density, masses, vendor, clearance, pads)
 
 
 def create_sketches(directory, ids):
@@ -567,21 +579,26 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / original.with_suffix(".brep").name
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
-    if variant.clearance:
+    if variant.clearance or variant.pads:
         from quiver.clearance import export_trial
         from quiver.board_fit import write_csv
         (output / "models").mkdir(exist_ok=True)
         cuts = []
-        for key, settings in variant.clearance.items():
+        added = []
+        for key in dict.fromkeys([*variant.clearance, *variant.pads]):
+            settings = variant.clearance.get(key, {})
             source = REPO_ROOT / variant.bom.by_id()[key].design_ref
             target = output / "models" / source.with_suffix(".brep").name
-            cuts.extend(export_trial(key, source, settings, target))
+            for feature in export_trial(key, source, settings, target, variant.pads.get(key)):
+                (added if "added_mm3" in feature else cuts).append(feature)
             steps[source] = target
             if key != "2311":  # no change to the printable adapter
                 resized[key] = (target, None)
         if cuts:
             write_csv(output / "reliefs.csv", cuts)
-    if variant.repair_cap and "2412" not in variant.bores and "2412" not in variant.clearance:
+        if added:
+            write_csv(output / "surface-pads.csv", added)
+    if variant.repair_cap and "2412" not in (variant.bores.keys() | variant.clearance.keys() | variant.pads.keys()):
         from build123d import import_step
         from quiver.part_review import cap_candidate
         original = REPO_ROOT / variant.bom.by_id()["2412"].design_ref
@@ -703,6 +720,8 @@ def write_review(output, name, status):
                   "A pair can appear in both counts. Incomplete checks may miss overlaps."]
     else:
         lines.append("Assembly interference check skipped.")
+    if (output / "surface-pads.csv").is_file():
+        lines.append("[Added surface pads](surface-pads.csv) need independent fit and stress review.")
     if (output / "reliefs.csv").is_file():
         lines.append("[Relief cuts](reliefs.csv) are trial geometry. Verify remaining walls and seal interfaces.")
     if (output / "mass/distribution.json").is_file():
@@ -752,6 +771,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "spacer_depth_mm": design.spacer_depth_mm,
             "bottom_plate_shift_y_mm": design.bottom_plate_shift_y_mm,
             "bore_diameters_mm": variant.bores,
+            **({"surface_pads_mm": variant.pads} if variant.pads else {}),
             **({"clearance": variant.clearance} if variant.clearance else {}),
             "attachment_offsets_mm": design.attachment_offsets_mm,
             "converter_tail_mm": design.converter_tail_mm,

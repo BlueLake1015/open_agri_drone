@@ -1,0 +1,31 @@
+id,attachment_net,source,j1_count,terminal,target,finding
+HAR-0012,+12V,+12V_PL,1,U6,U16,review both ends
+HAR-0012,12VSW,unconnected-(J29-Pad6),2,U2,U12,unused source reaches named peer rail
+HAR-0012,CAN1_N,/CAN2_L,1,U10,U20,review both ends
+HAR-0012,CAN1_P,/CAN2_H,1,U9,U19,review both ends
+HAR-0012,ETH_RX+,ETH1_3B+,1,U1,U11,review both ends
+HAR-0012,ETH_RX-,ETH1_3B-,1,U3,U13,review both ends
+HAR-0012,ETH_TX+,ETH1_3A+,1,U5,U15,review both ends
+HAR-0012,ETH_TX-,ETH1_3A-,1,U7,U17,review both ends
+HAR-0012,FMU_CH1,/FMU_CH7,1,U8,U18,review both ends
+HAR-0012,GND,GND,2,U4,U14,"shared peer net, check termination"
+HAR-0013,+12V,+12V_PL,1,U6,U16,review both ends
+HAR-0013,12VSW,unconnected-(J30-Pad6),2,U2,U12,unused source reaches named peer rail
+HAR-0013,CAN1_N,/CAN2_L,1,U10,U20,review both ends
+HAR-0013,CAN1_P,/CAN2_H,1,U9,U19,review both ends
+HAR-0013,ETH_RX+,ETH2_1B+,1,U1,U11,review both ends
+HAR-0013,ETH_RX-,ETH2_1B-,1,U3,U13,review both ends
+HAR-0013,ETH_TX+,ETH2_1A+,1,U5,U15,review both ends
+HAR-0013,ETH_TX-,ETH2_1A-,1,U7,U17,review both ends
+HAR-0013,FMU_CH1,/FMU_CH8,1,U8,U18,review both ends
+HAR-0013,GND,GND,2,U4,U14,"shared peer net, check termination"
+HAR-0014,+12V,+12V_PL,1,U6,U16,review both ends
+HAR-0014,12VSW,12VSW,2,U2,U12,"shared peer net, check termination"
+HAR-0014,CAN1_N,/CAN2_L,1,U10,U20,review both ends
+HAR-0014,CAN1_P,/CAN2_H,1,U9,U19,review both ends
+HAR-0014,ETH_RX+,ETH1_2B+,1,U1,U11,review both ends
+HAR-0014,ETH_RX-,ETH1_2B-,1,U3,U13,review both ends
+HAR-0014,ETH_TX+,ETH1_2A+,1,U5,U15,review both ends
+HAR-0014,ETH_TX-,ETH1_2A-,1,U7,U17,review both ends
+HAR-0014,FMU_CH1,/FMU_CH1,1,U8,U18,review both ends
+HAR-0014,GND,GND,2,U4,U14,"shared peer net, check termination"

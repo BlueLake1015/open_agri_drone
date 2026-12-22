@@ -1,0 +1,1890 @@
+{
+  "scope": "Sensitivity grid for partial CAD inventory. No complete mass or payload inference.",
+  "cases": [
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18706.5918,
+      "centroid_mm": [
+        -0.61827,
+        -12.30678,
+        -54.46656
+      ],
+      "principal_kg_m2": [
+        0.833043004,
+        0.859639195,
+        1.476859456
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18806.5918,
+      "centroid_mm": [
+        -0.615,
+        -12.37312,
+        -54.54774
+      ],
+      "principal_kg_m2": [
+        0.833594909,
+        0.860591245,
+        1.478162106
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18906.5918,
+      "centroid_mm": [
+        -0.61176,
+        -12.43875,
+        -54.62806
+      ],
+      "principal_kg_m2": [
+        0.834146568,
+        0.861542886,
+        1.479464592
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19106.5918,
+      "centroid_mm": [
+        -0.60539,
+        -12.56797,
+        -54.78618
+      ],
+      "principal_kg_m2": [
+        0.835249162,
+        0.863444968,
+        1.482069085
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18746.5918,
+      "centroid_mm": [
+        -0.61695,
+        -12.28052,
+        -54.30844
+      ],
+      "principal_kg_m2": [
+        0.841315427,
+        0.867925203,
+        1.492945505
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18846.5918,
+      "centroid_mm": [
+        -0.61369,
+        -12.34686,
+        -54.39028
+      ],
+      "principal_kg_m2": [
+        0.841867816,
+        0.868877802,
+        1.49424822
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 18946.5918,
+      "centroid_mm": [
+        -0.61047,
+        -12.41249,
+        -54.47126
+      ],
+      "principal_kg_m2": [
+        0.842419954,
+        0.869829986,
+        1.495550771
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19146.5918,
+      "centroid_mm": [
+        -0.60412,
+        -12.54171,
+        -54.63069
+      ],
+      "principal_kg_m2": [
+        0.843523492,
+        0.87173314,
+        1.498155391
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18786.5918,
+      "centroid_mm": [
+        -0.61564,
+        -12.25437,
+        -54.15099
+      ],
+      "principal_kg_m2": [
+        0.849586908,
+        0.876210247,
+        1.509031543
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18886.5918,
+      "centroid_mm": [
+        -0.61239,
+        -12.32071,
+        -54.23349
+      ],
+      "principal_kg_m2": [
+        0.850139783,
+        0.877163396,
+        1.510334323
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 18986.5918,
+      "centroid_mm": [
+        -0.60918,
+        -12.38634,
+        -54.31513
+      ],
+      "principal_kg_m2": [
+        0.850692403,
+        0.878116127,
+        1.511636938
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19186.5918,
+      "centroid_mm": [
+        -0.60286,
+        -12.51557,
+        -54.47585
+      ],
+      "principal_kg_m2": [
+        0.851796891,
+        0.880020358,
+        1.514241686
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18706.5918,
+      "centroid_mm": [
+        -0.61827,
+        -12.30678,
+        -53.82426
+      ],
+      "principal_kg_m2": [
+        0.837777171,
+        0.864925202,
+        1.482715791
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18806.5918,
+      "centroid_mm": [
+        -0.615,
+        -12.37312,
+        -53.90885
+      ],
+      "principal_kg_m2": [
+        0.83833107,
+        0.865879244,
+        1.484018439
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18906.5918,
+      "centroid_mm": [
+        -0.61176,
+        -12.43875,
+        -53.99255
+      ],
+      "principal_kg_m2": [
+        0.838884702,
+        0.866832855,
+        1.485320924
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19106.5918,
+      "centroid_mm": [
+        -0.60539,
+        -12.56797,
+        -54.15732
+      ],
+      "principal_kg_m2": [
+        0.839991179,
+        0.868738816,
+        1.487925414
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18746.5918,
+      "centroid_mm": [
+        -0.61695,
+        -12.28052,
+        -53.65882
+      ],
+      "principal_kg_m2": [
+        0.846109778,
+        0.873278895,
+        1.498881221
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18846.5918,
+      "centroid_mm": [
+        -0.61369,
+        -12.34686,
+        -53.74411
+      ],
+      "principal_kg_m2": [
+        0.846664204,
+        0.874233528,
+        1.500183934
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 18946.5918,
+      "centroid_mm": [
+        -0.61047,
+        -12.41249,
+        -53.8285
+      ],
+      "principal_kg_m2": [
+        0.847218357,
+        0.875187726,
+        1.501486484
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19146.5918,
+      "centroid_mm": [
+        -0.60412,
+        -12.54171,
+        -53.99464
+      ],
+      "principal_kg_m2": [
+        0.848325863,
+        0.877094844,
+        1.504091102
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18786.5918,
+      "centroid_mm": [
+        -0.61564,
+        -12.25437,
+        -53.49409
+      ],
+      "principal_kg_m2": [
+        0.854441354,
+        0.881631534,
+        1.515046639
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18886.5918,
+      "centroid_mm": [
+        -0.61239,
+        -12.32071,
+        -53.58007
+      ],
+      "principal_kg_m2": [
+        0.85499631,
+        0.882586763,
+        1.516349418
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 18986.5918,
+      "centroid_mm": [
+        -0.60918,
+        -12.38634,
+        -53.66515
+      ],
+      "principal_kg_m2": [
+        0.855550988,
+        0.88354155,
+        1.517652032
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19186.5918,
+      "centroid_mm": [
+        -0.60286,
+        -12.51557,
+        -53.83264
+      ],
+      "principal_kg_m2": [
+        0.856659529,
+        0.885449831,
+        1.520256778
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18706.5918,
+      "centroid_mm": [
+        -0.61827,
+        -12.30678,
+        -53.18196
+      ],
+      "principal_kg_m2": [
+        0.842495835,
+        0.870195775,
+        1.488572194
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18806.5918,
+      "centroid_mm": [
+        -0.615,
+        -12.37312,
+        -53.26997
+      ],
+      "principal_kg_m2": [
+        0.843051809,
+        0.87115189,
+        1.489874842
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18906.5918,
+      "centroid_mm": [
+        -0.61176,
+        -12.43875,
+        -53.35704
+      ],
+      "principal_kg_m2": [
+        0.843607493,
+        0.872107553,
+        1.491177327
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19106.5918,
+      "centroid_mm": [
+        -0.60538,
+        -12.56797,
+        -53.52847
+      ],
+      "principal_kg_m2": [
+        0.844718012,
+        0.874017552,
+        1.493781815
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18746.5918,
+      "centroid_mm": [
+        -0.61695,
+        -12.28052,
+        -53.0092
+      ],
+      "principal_kg_m2": [
+        0.850888236,
+        0.878616765,
+        1.504817006
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18846.5918,
+      "centroid_mm": [
+        -0.61369,
+        -12.34685,
+        -53.09794
+      ],
+      "principal_kg_m2": [
+        0.851444782,
+        0.879573517,
+        1.506119719
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 18946.5918,
+      "centroid_mm": [
+        -0.61047,
+        -12.41249,
+        -53.18575
+      ],
+      "principal_kg_m2": [
+        0.852001033,
+        0.880529812,
+        1.507422268
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19146.5918,
+      "centroid_mm": [
+        -0.60412,
+        -12.54171,
+        -53.3586
+      ],
+      "principal_kg_m2": [
+        0.85311267,
+        0.882441057,
+        1.510026885
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18786.5918,
+      "centroid_mm": [
+        -0.61564,
+        -12.25437,
+        -52.83719
+      ],
+      "principal_kg_m2": [
+        0.859279515,
+        0.887036609,
+        1.521061806
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18886.5918,
+      "centroid_mm": [
+        -0.61239,
+        -12.32071,
+        -52.92665
+      ],
+      "principal_kg_m2": [
+        0.859836636,
+        0.887994002,
+        1.522364585
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 18986.5918,
+      "centroid_mm": [
+        -0.60918,
+        -12.38634,
+        -53.01517
+      ],
+      "principal_kg_m2": [
+        0.860393458,
+        0.888950931,
+        1.523667199
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19186.5918,
+      "centroid_mm": [
+        -0.60286,
+        -12.51556,
+        -53.18944
+      ],
+      "principal_kg_m2": [
+        0.861506218,
+        0.890863429,
+        1.526271944
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18773.2013,
+      "centroid_mm": [
+        -0.62031,
+        -12.25164,
+        -54.44571
+      ],
+      "principal_kg_m2": [
+        0.834244351,
+        0.860376348,
+        1.478198716
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18873.2013,
+      "centroid_mm": [
+        -0.61704,
+        -12.31804,
+        -54.52671
+      ],
+      "principal_kg_m2": [
+        0.834796321,
+        0.8613286,
+        1.479501503
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18973.2013,
+      "centroid_mm": [
+        -0.6138,
+        -12.38373,
+        -54.60686
+      ],
+      "principal_kg_m2": [
+        0.835348045,
+        0.862280442,
+        1.480804125
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19173.2013,
+      "centroid_mm": [
+        -0.60743,
+        -12.51307,
+        -54.76465
+      ],
+      "principal_kg_m2": [
+        0.836450768,
+        0.864182924,
+        1.483408887
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18813.2013,
+      "centroid_mm": [
+        -0.61899,
+        -12.22559,
+        -54.28819
+      ],
+      "principal_kg_m2": [
+        0.842516663,
+        0.868662181,
+        1.494284701
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18913.2013,
+      "centroid_mm": [
+        -0.61573,
+        -12.29198,
+        -54.36985
+      ],
+      "principal_kg_m2": [
+        0.843069115,
+        0.86961498,
+        1.495587553
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19013.2013,
+      "centroid_mm": [
+        -0.61251,
+        -12.35768,
+        -54.45066
+      ],
+      "principal_kg_m2": [
+        0.843621316,
+        0.870567364,
+        1.496890239
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19213.2013,
+      "centroid_mm": [
+        -0.60616,
+        -12.48702,
+        -54.60974
+      ],
+      "principal_kg_m2": [
+        0.844724982,
+        0.872470915,
+        1.499495129
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18853.2013,
+      "centroid_mm": [
+        -0.61768,
+        -12.19965,
+        -54.13134
+      ],
+      "principal_kg_m2": [
+        0.850788036,
+        0.876947053,
+        1.510370676
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18953.2013,
+      "centroid_mm": [
+        -0.61443,
+        -12.26604,
+        -54.21365
+      ],
+      "principal_kg_m2": [
+        0.851340973,
+        0.877900402,
+        1.511673592
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19053.2013,
+      "centroid_mm": [
+        -0.61122,
+        -12.33174,
+        -54.29511
+      ],
+      "principal_kg_m2": [
+        0.851893655,
+        0.87885333,
+        1.512976342
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19253.2013,
+      "centroid_mm": [
+        -0.6049,
+        -12.46108,
+        -54.45548
+      ],
+      "principal_kg_m2": [
+        0.852998268,
+        0.880757956,
+        1.515581359
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18773.2013,
+      "centroid_mm": [
+        -0.62031,
+        -12.25164,
+        -53.80568
+      ],
+      "principal_kg_m2": [
+        0.838978073,
+        0.865661883,
+        1.484055022
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18873.2013,
+      "centroid_mm": [
+        -0.61704,
+        -12.31803,
+        -53.89008
+      ],
+      "principal_kg_m2": [
+        0.839532032,
+        0.866616121,
+        1.485357807
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18973.2013,
+      "centroid_mm": [
+        -0.6138,
+        -12.38373,
+        -53.97358
+      ],
+      "principal_kg_m2": [
+        0.840085724,
+        0.86756993,
+        1.486660428
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19173.2013,
+      "centroid_mm": [
+        -0.60743,
+        -12.51307,
+        -54.13798
+      ],
+      "principal_kg_m2": [
+        0.841192322,
+        0.869476282,
+        1.489265187
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18813.2013,
+      "centroid_mm": [
+        -0.61899,
+        -12.22559,
+        -53.64087
+      ],
+      "principal_kg_m2": [
+        0.847310576,
+        0.874015409,
+        1.500220388
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18913.2013,
+      "centroid_mm": [
+        -0.61573,
+        -12.29198,
+        -53.72596
+      ],
+      "principal_kg_m2": [
+        0.847865061,
+        0.874970238,
+        1.501523238
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19013.2013,
+      "centroid_mm": [
+        -0.61251,
+        -12.35768,
+        -53.81015
+      ],
+      "principal_kg_m2": [
+        0.848419273,
+        0.875924631,
+        1.502825923
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19213.2013,
+      "centroid_mm": [
+        -0.60616,
+        -12.48702,
+        -53.9759
+      ],
+      "principal_kg_m2": [
+        0.849526898,
+        0.877832137,
+        1.50543081
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18853.2013,
+      "centroid_mm": [
+        -0.61768,
+        -12.19965,
+        -53.47676
+      ],
+      "principal_kg_m2": [
+        0.855642053,
+        0.882367885,
+        1.516385743
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18953.2013,
+      "centroid_mm": [
+        -0.61443,
+        -12.26604,
+        -53.56253
+      ],
+      "principal_kg_m2": [
+        0.856197066,
+        0.883323308,
+        1.517688658
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19053.2013,
+      "centroid_mm": [
+        -0.61122,
+        -12.33174,
+        -53.6474
+      ],
+      "principal_kg_m2": [
+        0.856751802,
+        0.884278289,
+        1.518991407
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19253.2013,
+      "centroid_mm": [
+        -0.6049,
+        -12.46108,
+        -53.8145
+      ],
+      "principal_kg_m2": [
+        0.85786046,
+        0.886186955,
+        1.521596422
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 18773.2013,
+      "centroid_mm": [
+        -0.62031,
+        -12.25164,
+        -53.16566
+      ],
+      "principal_kg_m2": [
+        0.843696346,
+        0.870932037,
+        1.489911396
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 18873.2013,
+      "centroid_mm": [
+        -0.61704,
+        -12.31803,
+        -53.25344
+      ],
+      "principal_kg_m2": [
+        0.844252375,
+        0.871888344,
+        1.491214181
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 18973.2013,
+      "centroid_mm": [
+        -0.6138,
+        -12.38373,
+        -53.3403
+      ],
+      "principal_kg_m2": [
+        0.844808115,
+        0.872844199,
+        1.492516801
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19173.2013,
+      "centroid_mm": [
+        -0.60743,
+        -12.51307,
+        -53.51131
+      ],
+      "principal_kg_m2": [
+        0.845918745,
+        0.87475458,
+        1.495121558
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 18813.2013,
+      "centroid_mm": [
+        -0.61899,
+        -12.22559,
+        -52.99355
+      ],
+      "principal_kg_m2": [
+        0.852088654,
+        0.87935287,
+        1.506156144
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 18913.2013,
+      "centroid_mm": [
+        -0.61573,
+        -12.29198,
+        -53.08206
+      ],
+      "principal_kg_m2": [
+        0.852645253,
+        0.880309813,
+        1.507458993
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19013.2013,
+      "centroid_mm": [
+        -0.61251,
+        -12.35768,
+        -53.16964
+      ],
+      "principal_kg_m2": [
+        0.853201559,
+        0.881266297,
+        1.508761678
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19213.2013,
+      "centroid_mm": [
+        -0.60616,
+        -12.48702,
+        -53.34206
+      ],
+      "principal_kg_m2": [
+        0.854313304,
+        0.883177921,
+        1.511366563
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 18853.2013,
+      "centroid_mm": [
+        -0.61768,
+        -12.19965,
+        -52.82218
+      ],
+      "principal_kg_m2": [
+        0.860479844,
+        0.887772562,
+        1.52240088
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 18953.2013,
+      "centroid_mm": [
+        -0.61443,
+        -12.26604,
+        -52.9114
+      ],
+      "principal_kg_m2": [
+        0.861037017,
+        0.888730143,
+        1.523703795
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19053.2013,
+      "centroid_mm": [
+        -0.61122,
+        -12.33174,
+        -52.99969
+      ],
+      "principal_kg_m2": [
+        0.861593891,
+        0.889687261,
+        1.525006544
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19253.2013,
+      "centroid_mm": [
+        -0.6049,
+        -12.46108,
+        -53.17352
+      ],
+      "principal_kg_m2": [
+        0.862706758,
+        0.891600133,
+        1.527611558
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 19039.639,
+      "centroid_mm": [
+        -0.62832,
+        -12.03494,
+        -54.36375
+      ],
+      "principal_kg_m2": [
+        0.839049398,
+        0.863323721,
+        1.483554773
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 19139.639,
+      "centroid_mm": [
+        -0.62505,
+        -12.10154,
+        -54.44405
+      ],
+      "principal_kg_m2": [
+        0.839601623,
+        0.864276773,
+        1.484858103
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 19239.639,
+      "centroid_mm": [
+        -0.62182,
+        -12.16746,
+        -54.52352
+      ],
+      "principal_kg_m2": [
+        0.840153602,
+        0.865229412,
+        1.486161265
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19439.639,
+      "centroid_mm": [
+        -0.61545,
+        -12.29725,
+        -54.68
+      ],
+      "principal_kg_m2": [
+        0.841256839,
+        0.867133479,
+        1.488767096
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 19079.639,
+      "centroid_mm": [
+        -0.62701,
+        -12.00971,
+        -54.2086
+      ],
+      "principal_kg_m2": [
+        0.847321273,
+        0.871608867,
+        1.499640507
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 19179.639,
+      "centroid_mm": [
+        -0.62375,
+        -12.07631,
+        -54.28954
+      ],
+      "principal_kg_m2": [
+        0.847873976,
+        0.87256246,
+        1.5009439
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19279.639,
+      "centroid_mm": [
+        -0.62053,
+        -12.14221,
+        -54.36965
+      ],
+      "principal_kg_m2": [
+        0.848426428,
+        0.873515635,
+        1.502247125
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19479.639,
+      "centroid_mm": [
+        -0.61419,
+        -12.272,
+        -54.52739
+      ],
+      "principal_kg_m2": [
+        0.849530598,
+        0.875420761,
+        1.504853083
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 19119.639,
+      "centroid_mm": [
+        -0.62569,
+        -11.98458,
+        -54.0541
+      ],
+      "principal_kg_m2": [
+        0.855592224,
+        0.879893069,
+        1.515726232
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 19219.639,
+      "centroid_mm": [
+        -0.62245,
+        -12.05117,
+        -54.13568
+      ],
+      "principal_kg_m2": [
+        0.856145407,
+        0.880847205,
+        1.517029689
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19319.639,
+      "centroid_mm": [
+        -0.61925,
+        -12.11707,
+        -54.21642
+      ],
+      "principal_kg_m2": [
+        0.856698335,
+        0.881800919,
+        1.518332977
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19519.639,
+      "centroid_mm": [
+        -0.61293,
+        -12.24685,
+        -54.3754
+      ],
+      "principal_kg_m2": [
+        0.857803444,
+        0.883707109,
+        1.52093906
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 19039.639,
+      "centroid_mm": [
+        -0.62832,
+        -12.03494,
+        -53.73268
+      ],
+      "principal_kg_m2": [
+        0.843781368,
+        0.868607397,
+        1.489410966
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 19139.639,
+      "centroid_mm": [
+        -0.62505,
+        -12.10154,
+        -53.81628
+      ],
+      "principal_kg_m2": [
+        0.844335564,
+        0.869562417,
+        1.490714293
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 19239.639,
+      "centroid_mm": [
+        -0.62182,
+        -12.16746,
+        -53.89901
+      ],
+      "principal_kg_m2": [
+        0.844889495,
+        0.870517005,
+        1.492017454
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19439.639,
+      "centroid_mm": [
+        -0.61545,
+        -12.29725,
+        -54.06192
+      ],
+      "principal_kg_m2": [
+        0.845996574,
+        0.872424908,
+        1.494623282
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 19079.639,
+      "centroid_mm": [
+        -0.627,
+        -12.00971,
+        -53.57032
+      ],
+      "principal_kg_m2": [
+        0.852113469,
+        0.87696027,
+        1.50557608
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 19179.639,
+      "centroid_mm": [
+        -0.62375,
+        -12.0763,
+        -53.65459
+      ],
+      "principal_kg_m2": [
+        0.852668185,
+        0.877915873,
+        1.506879471
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19279.639,
+      "centroid_mm": [
+        -0.62053,
+        -12.14221,
+        -53.73799
+      ],
+      "principal_kg_m2": [
+        0.853222631,
+        0.87887104,
+        1.508182695
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19479.639,
+      "centroid_mm": [
+        -0.61419,
+        -12.272,
+        -53.90222
+      ],
+      "principal_kg_m2": [
+        0.854330726,
+        0.880780085,
+        1.510788649
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 19119.639,
+      "centroid_mm": [
+        -0.62569,
+        -11.98458,
+        -53.40864
+      ],
+      "principal_kg_m2": [
+        0.860444558,
+        0.88531211,
+        1.521741185
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 19219.639,
+      "centroid_mm": [
+        -0.62245,
+        -12.05117,
+        -53.49358
+      ],
+      "principal_kg_m2": [
+        0.860999798,
+        0.886268301,
+        1.523044641
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19319.639,
+      "centroid_mm": [
+        -0.61925,
+        -12.11707,
+        -53.57764
+      ],
+      "principal_kg_m2": [
+        0.861554762,
+        0.887224048,
+        1.524347928
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19519.639,
+      "centroid_mm": [
+        -0.61293,
+        -12.24685,
+        -53.74317
+      ],
+      "principal_kg_m2": [
+        0.862663879,
+        0.889134242,
+        1.526954008
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11300,
+      "subtotal_g": 19039.639,
+      "centroid_mm": [
+        -0.62832,
+        -12.03494,
+        -53.10161
+      ],
+      "principal_kg_m2": [
+        0.848498106,
+        0.873875908,
+        1.495267225
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11400,
+      "subtotal_g": 19139.639,
+      "centroid_mm": [
+        -0.62505,
+        -12.10154,
+        -53.18851
+      ],
+      "principal_kg_m2": [
+        0.849054353,
+        0.874832976,
+        1.496570552
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11500,
+      "subtotal_g": 19239.639,
+      "centroid_mm": [
+        -0.62182,
+        -12.16746,
+        -53.27451
+      ],
+      "principal_kg_m2": [
+        0.849610312,
+        0.875789591,
+        1.497873711
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 738,
+      "battery_g": 11700,
+      "subtotal_g": 19439.639,
+      "centroid_mm": [
+        -0.61545,
+        -12.29725,
+        -53.44384
+      ],
+      "principal_kg_m2": [
+        0.850721386,
+        0.877701485,
+        1.500479537
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11300,
+      "subtotal_g": 19079.639,
+      "centroid_mm": [
+        -0.627,
+        -12.00971,
+        -52.93204
+      ],
+      "principal_kg_m2": [
+        0.856890051,
+        0.882296126,
+        1.51151172
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11400,
+      "subtotal_g": 19179.639,
+      "centroid_mm": [
+        -0.62375,
+        -12.0763,
+        -53.01964
+      ],
+      "principal_kg_m2": [
+        0.857446862,
+        0.883253822,
+        1.512815111
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11500,
+      "subtotal_g": 19279.639,
+      "centroid_mm": [
+        -0.62053,
+        -12.14221,
+        -53.10634
+      ],
+      "principal_kg_m2": [
+        0.85800338,
+        0.884211059,
+        1.514118334
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 748,
+      "battery_g": 11700,
+      "subtotal_g": 19479.639,
+      "centroid_mm": [
+        -0.61419,
+        -12.272,
+        -53.27705
+      ],
+      "principal_kg_m2": [
+        0.859115558,
+        0.886124183,
+        1.516724286
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11300,
+      "subtotal_g": 19119.639,
+      "centroid_mm": [
+        -0.62569,
+        -11.98458,
+        -52.76319
+      ],
+      "principal_kg_m2": [
+        0.865280893,
+        0.89071522,
+        1.527756207
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11400,
+      "subtotal_g": 19219.639,
+      "centroid_mm": [
+        -0.62245,
+        -12.05117,
+        -52.85148
+      ],
+      "principal_kg_m2": [
+        0.865838272,
+        0.891673548,
+        1.529059661
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11500,
+      "subtotal_g": 19319.639,
+      "centroid_mm": [
+        -0.61924,
+        -12.11707,
+        -52.93886
+      ],
+      "principal_kg_m2": [
+        0.866395353,
+        0.892631411,
+        1.530362948
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "motor_set_g": 758,
+      "battery_g": 11700,
+      "subtotal_g": 19519.639,
+      "centroid_mm": [
+        -0.61293,
+        -12.24685,
+        -53.11094
+      ],
+      "principal_kg_m2": [
+        0.86750864,
+        0.89454577,
+        1.532969026
+      ]
+    }
+  ],
+  "included": 65,
+  "missing": [
+    "1340_tube_joint-1",
+    "1340_tube_joint-2",
+    "1340_tube_joint-3",
+    "1340_tube_joint-4",
+    "1411_arm_connector-1",
+    "1411_arm_connector-2",
+    "1411_arm_connector-3",
+    "1411_arm_connector-4",
+    "3230_front_telemetry-1",
+    "3240_rear_telemetry-1",
+    "3260_power_switch-1",
+    "3310_main_pcb-1",
+    "3320_bc_pcb-1",
+    "3331_attach_pcb-1",
+    "3331_attach_pcb-2",
+    "3331_attach_pcb-3"
+  ],
+  "bounds": {
+    "subtotal_g": {
+      "low": 18706.5918,
+      "high": 19519.639
+    },
+    "centroid_mm": {
+      "low": [
+        -0.62832,
+        -12.56797,
+        -54.78618
+      ],
+      "high": [
+        -0.60286,
+        -11.98458,
+        -52.76319
+      ]
+    },
+    "principal_kg_m2": {
+      "low": [
+        0.833043004,
+        0.859639195,
+        1.476859456
+      ],
+      "high": [
+        0.86750864,
+        0.89454577,
+        1.532969026
+      ]
+    }
+  }
+}

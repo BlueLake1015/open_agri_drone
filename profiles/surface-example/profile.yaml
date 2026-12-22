@@ -1,0 +1,18 @@
+# Independent CAD exercises only. The features do not represent approved additions.
+primary_gps: holybro-f9p
+repair_cap: true
+surface_pads_mm:
+  "2211":
+    circle: {axis: +X, center: [9, 5, 0], size: [3, 0.6]}
+  "2312":
+    rectangle: {axis: +Y, center: [0, -56, 1], size: [4, 2, 0.8]}
+  "2313":
+    circle: {axis: +Z, center: [0, -147, 22], size: [3, 0.6]}
+  "2321":
+    rectangle: {axis: -Y, center: [-0.1, 150.15, -98.1], size: [2, 1, 0.5]}
+  "2331":
+    circle: {axis: +Z, center: [0, 0, 81.6], size: [3, 0.6]}
+  "2411":
+    rectangle: {axis: +Y, center: [0, 153.3, 13], size: [4, 2, 0.8]}
+  "2412":
+    circle: {axis: +Z, center: [8, 0, 100.55], size: [3, 0.6]}

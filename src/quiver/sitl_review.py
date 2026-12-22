@@ -41,7 +41,7 @@ def selection(*, expanded=False):
     return {k: float(v) for k, v in sorted(selected.items())}
 
 
-def run_host(binary, dialect, values, directory, instance, *, expanded=False):
+def run_host(binary, dialect, values, directory, instance, *, expanded=False, inventory=False, visible=False):
     """Send only parameter read requests to the local child. Never arm or set parameters."""
     directory.mkdir()
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
@@ -50,6 +50,8 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False):
         argv = [binary, "-I", str(instance), "--model", "quad", "--speedup", "3",
                 "--serial0", f"udpclient:127.0.0.1:{sock.getsockname()[1]}",
                 "--serial1", "none", "--serial2", "none", "--unhide-groups"]
+        if visible:
+            argv.remove("--unhide-groups")
         if values:
             (directory / "trial.parm").write_text("".join(f"{k} {v:g}\n" if v.is_integer()
                                                          else f"{k} {v}\n" for k, v in values.items()))
@@ -58,11 +60,15 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False):
         parser.robust_parsing = True  # SITL emits a text preamble.
         seen, states = {}, set()
         keys = selection(expanded=expanded)
+        if inventory:
+            keys = {k: None for p in PARAMS.glob("*.param") for k in fragment(p.read_text())}
+        attempts = dict.fromkeys(keys, 0)
+        types = {}
         standby = 0
         with (directory / "host.log").open("w") as log:
             proc = subprocess.Popen(argv, cwd=directory, stdout=log, stderr=subprocess.STDOUT)
             try:
-                until = time.monotonic() + 40
+                until = time.monotonic() + (90 if inventory else 40)
                 while time.monotonic() < until and proc.poll() is None:
                     try:
                         packet, peer = sock.recvfrom(65535)
@@ -79,13 +85,21 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False):
                             states.add(msg.system_status)
                             if msg.system_status == dialect.MAV_STATE_STANDBY:
                                 standby += 1
-                                for key in sorted(keys.keys()-seen.keys())[:10]:
+                                pending = sorted(keys.keys()-seen.keys(), key=lambda k: (attempts[k], k))
+                                if inventory and standby >= 5 and all(attempts[k] >= 3 for k in pending):
+                                    if len(seen) < len(keys)//2:
+                                        raise ValueError("insufficient inventory responses")
+                                    return dict(armed=False, standby_confirmed=True, received=dict(sorted(seen.items())),
+                                                types=dict(sorted(types.items())), missing=sorted(pending))
+                                for key in pending[:10]:
+                                    attempts[key] += 1
                                     request = parser.param_request_read_encode(msg.get_srcSystem(), 1, key.encode(), -1)
                                     sock.sendto(request.pack(parser), peer)
                                     parser.seq = (parser.seq+1) % 256
                         elif msg.get_type() == "PARAM_VALUE" and msg.param_id in keys and standby:
                             seen[msg.param_id] = msg.param_value
-                    if standby >= 5 and seen.keys() == keys.keys():
+                            types[msg.param_id] = msg.param_type
+                    if not inventory and standby >= 5 and seen.keys() == keys.keys():
                         return dict(states=sorted(states), standby_confirmed=True, armed=False,
                                     received=dict(sorted(seen.items())))
                 raise ValueError(f"SITL incomplete, states {states}, missing {sorted(keys.keys()-seen.keys())}")
@@ -99,7 +113,7 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False):
                         proc.wait()
 
 
-def study(output, python, jobs, *, expanded=False):
+def study(output, python, jobs, *, expanded=False, catalog=False):
     firmware = json.loads((RECORDS / "firmware.json").read_text())
     verify(SOURCE, firmware, json.loads((RECORDS / "firmware-source.json").read_text()))
     if git(SOURCE, "status", "--porcelain", "--ignored") or git(
@@ -133,6 +147,11 @@ def study(output, python, jobs, *, expanded=False):
                       requested=values, baseline=baseline, trial=trial,
                       mismatched=[k for k, v in values.items()
                                   if not isclose(v, trial["received"][k], rel_tol=1e-6, abs_tol=1e-9)])
+        if catalog:
+            for label, visible, instance in [("visible", True, 123), ("unhidden", False, 124)]:
+                result[label] = run_host(binary, dialect, {}, output/label, instance,
+                                         inventory=True, visible=visible)
+            result["scope"] += " Inventory requests use fresh default storage only."
         (output / "sitl.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
         return int(bool(result["mismatched"]))
 
@@ -142,8 +161,9 @@ if __name__ == "__main__":
     cli.add_argument("--python", type=Path, required=True, help="Python in the pinned Waf environment")
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--expanded", action="store_true", help="include archived ATC, AHRS and EK3 fields")
+    cli.add_argument("--catalog", action="store_true", help="query all archived names in two fresh default instances")
     cli.add_argument("--jobs", type=int, default=4)
     args = cli.parse_args()
     if args.jobs < 1:
         cli.error("jobs must be positive")
-    raise SystemExit(study(args.output.absolute(), args.python, args.jobs, expanded=args.expanded))
+    raise SystemExit(study(args.output.absolute(), args.python, args.jobs, expanded=args.expanded, catalog=args.catalog))

@@ -1,0 +1,16 @@
+id,scope,question,needed,reference
+APP-01,Identity,Where would the activity occur,Country and regional authority plus site and operator of record,
+APP-02,Intended use,What exact use is being assessed,Equipment model and revision plus product identity and authorized label,
+APP-03,Equipment,Does the equipment supplier accept the interface,Written compatibility statement with mass properties and environmental limits,
+APP-04,Structure,Has the installed configuration been assessed,Independent load and joint assessment plus verified as-built measurements,
+APP-05,Electrical,Has electrical compatibility been assessed,Approved ratings and independent fault and environmental test evidence,
+APP-06,Materials,Can all exposed materials tolerate the product and cleaning process,Supplier compatibility statements and safety data sheets tied to each material,
+APP-07,Containment,Is loss of containment covered,Independent hazard analysis plus containment and shutdown verification,
+APP-08,Exposure,Have non-target exposure and local restrictions been assessed,Site-specific professional assessment and authority restrictions,https://www.fao.org/pesticide-registration-toolkit/registration-tools/risk-mitigation/inventory-of-risk-mitigation-measures/mitigation-measures/do-not-authorize-aerial-applications/en/
+APP-09,Maintenance,Who maintains the integrated system,Approved service and disposal procedures plus traceable inspection records,
+APP-10,Authorization,Has the correct jurisdiction approved the intended use,Applicable aviation and agricultural permissions with issuer scope and expiry,
+APP-11,US example,Does 14 CFR Part 137 apply to the proposed operation,FAA applicability determination and applicable certificate conditions,https://www.faa.gov/uas/advanced_operations/dispensing_chemicals
+APP-12,US example,Does the product label permit the intended use,Current registered labeling and applicable state review,https://www.epa.gov/pesticide-labels/introduction-pesticide-labels
+APP-13,EU example,Has the aviation category been determined,Competent authority decision. Dropping material falls outside the open category,https://www.easa.europa.eu/en/faq/116450
+APP-14,EU example,Do national aerial application restrictions preclude the use,Applicable national implementation and authority decision under Article 9,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A02009L0128-20190726
+APP-15,Field evidence,Has this exact configuration been independently assessed,Authorized evidence and sign-off for the specific use,

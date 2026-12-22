@@ -1,0 +1,10 @@
+id,harness,evidence,open_question,reference
+3202,HAR-0026,db201 lists two DroneCAN interfaces and 5 g vs 4 g in the upstream mass record,Confirm module version and physical cable view,https://dronescout.co/dronebeacon-mavlink-remote-id-transponder/
+3210,HAR-0016,S2L data sheet lists serial TX and RX plus NC. Arrow Dev-Kit report identifies S2M1-R2,Confirm S2L vs S2 and the meaning of the fifth lead before accepting the drawing,https://wiki.slamtec.com/download/attachments/83066883/SLAMTEC_rplidar_datasheet_S2L_v2.0_en.pdf?api=v2#page=12
+3220,HAR-0015,NRA15 product family identified. Guide has no gauge,Obtain cable version and numbered peer view,https://www.nanoradar.com/Products_UAV-Altimeter-Radar-NRA15.html
+3250,HAR-0021,12072 identifies the DroneCAN four-pin version,Verify orientation and cable revision. No inference for Here4,https://holybro.com/products/h-rtk-neo-f9p-rover-rm3100-compass
+3251,HAR-0022,Mateksys lists M9N-G4-3100 as discontinued,Requalify any replacement including mounting and interfaces,https://www.mateksys.com/?page_id=2853
+3290,HAR-0017,MR82 lists CAN and UART. Controller FAQ describes UART-only support for specific firmware,Confirm exact device firmware protocol and connector against the CAN drawing,https://www.nanoradar.com/Products_UAV-Radar-MR82.html
+3410,,TA430K14S35MHV identifies the listed Molex variant,Obtain signed mating and case drawing for the installed revision,https://gensace.de/products/tattu-4-0-30000mah-53-2v-35c-14s1p-lipo-battery-pack-with-molex-plug
+HSUP-009,HAR-0012,204523-1201 uses terminals in a different gauge range from the Phoenix plugs,Resolve side harness architecture and shared contacts,https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/204/204523/2045231201_sd.pdf#page=3
+HSUP-012,HAR-0013,79758-1149 is a double-ended 26 AWG lead,Confirm termination and kit quantity for both sides,https://www.molex.com/en-us/products/part-detail/0797581149

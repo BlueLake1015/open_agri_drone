@@ -75,7 +75,7 @@ def envelopes(shape, head):
     return Compound(solids)
 
 
-def export_trial(key, source: Path, settings, target: Path):
+def export_trial(key, source: Path, settings, target: Path, pads=None):
     if sha256(source.read_bytes()).hexdigest() != source_digest(key):
         raise ValueError(f"{key}: clearance trial requires reviewed geometry")
     shape = import_step(source)
@@ -84,6 +84,11 @@ def export_trial(key, source: Path, settings, target: Path):
     else:
         body = printable_body(key, shape, source_digest(key), target.parent)
         result, rows = relief(body, settings)
+        if pads:
+            from quiver.surface_pads import add
+            for name, spec in pads.items():
+                result, volume = add(result, spec)
+                rows.append(dict(feature=name, added_mm3=round(volume, 7)))
     if not export_brep(result, target):
         raise ValueError("failed BREP export")
     restored = import_brep(target)

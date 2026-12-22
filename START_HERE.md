@@ -1,5 +1,11 @@
 # Quiver PT3 workspace
 
+**[Offline engineering desk](verification/DESK.md)** · Open the generated `index.html`
+to configure profiles and review the 3D assembly, 31 nominal sheets, 108
+partial mass cases, purchasing, service records and application questions.
+The clearance snapshot still has three battery conflicts. The two arm and
+two guide gaps are below 0.05 mm. The enclosure contacts the cover.
+
 **[Clearance study](verification/CLEARANCE.md) · HOLD for manufacture and operation.**
 The separate trial has three remaining overlapping pairs, all involving
 the battery. Its mass scenario covers 65 of 81 instances. The native PCB

@@ -42,7 +42,7 @@ def study(placed, data):
                           for i, a in enumerate("xyz") for j, b in enumerate("xyz") if i <= j})
 
 
-def replay(run):
+def placed_study(run):
     name, _ = read_run(run)
     variant = resolve(profile_path(name))
     if (name != "clearance-study" or (run/"profile.yaml").read_bytes() != (variant.directory/"profile.yaml").read_bytes()
@@ -58,7 +58,11 @@ def replay(run):
             raise ValueError("changed reference model")
     with use_design(replace(variant.design, steps=steps)):
         model = make_assembly(primary_gps=variant.gps)
-    return list(study(instances(model, variant.bom), json.loads((run/"mass/distribution.json").read_text())))
+    return instances(model, variant.bom)
+
+
+def replay(run):
+    return list(study(placed_study(run), json.loads((run/"mass/distribution.json").read_text())))
 
 
 if __name__ == "__main__":

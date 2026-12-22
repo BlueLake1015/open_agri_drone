@@ -3,6 +3,14 @@
 This queue covers the [clearance study](CLEARANCE.md), [interface study](INTERFACES.md), [seating review](SEATING.md) and [earlier combined review](DIGITAL_REVIEW.md).
 The [verification record](README.md) contains the evidence and scope of each check.
 
+The [offline engineering desk](DESK.md) covers the subsequent P12–P25
+review. Its [gap measurements](desk/gaps.csv) show four gaps below
+0.05 mm, two alternative head gaps near 0.297 mm and one face contact.
+The [supplier register](desk/suppliers.csv) flags the S2L versus S2M1-R2
+revision question and MR82 protocol ambiguity. Confirm these before
+releasing any harness. The license inventory leaves vendor permissions
+and native-library terms for version-specific review.
+
 ## Before releasing drawings or fabrication data
 
 | Item | Evidence | What would close it |
@@ -20,7 +28,7 @@ The [verification record](README.md) contains the evidence and scope of each che
 ## Other digital work
 
 - **Mass and mechanics.** The [clearance budget](clearance-study/budget.json) leaves 29 CAD instances without mass. The [tensor scenarios](clearance-study/distribution.json) include 13 estimated prints, leaving 16 uncovered. Confirm the nine assumed sleeve, latch and plate masses. Obtain centers and distributions for the nine grouped instances as well as mass properties of the remaining and unmodeled items. Resolve nested purchased assemblies and obtain process-specific data for printed parts. Add joint behavior, actual load cases and boundary conditions before assembly-level structural, thermal, modal and fatigue analysis.
-- **Design editing.** Extend native sketches to remaining vendor-neutral mounts, covers and joints. The [sketch editor](../profiles/frame/README.md) handles ten parts, with the original molded cable passage retained for 2131. The [3D viewer](../profiles/README.md#combined-review-and-offline-3d-editor) edits mass inputs. The clearance profile adds subtractive geometry for eight printed parts. Interactive geometric regeneration still requires the CAD tools.
+- **Design editing.** Extend native sketches to remaining vendor-neutral mounts, covers and joints. The [sketch editor](../profiles/frame/README.md) handles ten parts, with the original molded cable passage retained for 2131. The [3D viewer](../profiles/README.md#combined-review-and-offline-3d-editor) edits mass inputs. The clearance profile adds subtractive geometry and the surface example adds planar pads for eight printed designs. Interactive geometric regeneration still requires the CAD tools.
 - **Electronics.** Collect supplier models and operating limits for board-level power, thermal, fault, signal-integrity and circuit studies. The [isolated indicator checks](interface-study/indicators.csv) use fixed drop assumptions. The [RC transient checks](clearance-study/pulls.csv) use isolated pull-ups. Full board behavior remains untested.
 - **Firmware.** The [source rebuild](firmware-build/README.md) matches the archived image. The read-only trial removes the linker warning and the native test suite passes. The [source comparison](DETAIL_REVIEW.md#firmware-documentation) explains ten of the 14 differences. Resolve both voltage ranges, the missing PWM enum entry, the avoidance bit and linker adoption separately. The [expanded disarmed run](clearance-study/sitl.json) checks 66 readbacks. The [host probe](clearance-study/branches.json) finds inconsistent PWM classification for the archived value. Embedded runtime and whole-system simulation remain open.
 
