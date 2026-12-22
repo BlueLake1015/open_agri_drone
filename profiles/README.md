@@ -230,6 +230,28 @@ volumes for inspection, never replacement parts. The
 [contact record](../verification/README.md#battery-contact-regions)
 explains how to interpret the zero-based indices.
 
+## Converter lead trial
+
+```sh
+python -m quiver.variant build devkit --mount-fit
+python -m quiver.variant build lead-fit --mount-fit
+```
+
+The first command reports the reference 2311–3310 overlap and exits 1.
+The second uses [the lead profile](lead-fit/profile.yaml). The optional
+`converter_tail_mm` setting gives the modeled protrusion below the substrate
+for the seven observed contacts near PS2 and U4. The example uses 0.5 mm
+to test a geometric hypothesis. It supplies no installation dimension.
+Only positive values below the shortest original protrusion (2.405 mm)
+are accepted. The tool requires the reference 3310 board, STEP revision
+and measured contact axes. Remove the setting to use original geometry.
+
+The setting also applies to the placed board for assembly export, mass
+and full interference checks. `--board-fit` compares the unchanged substrate.
+The local `mount-fit/` report covers one pair only. Open `leads.csv` for
+individual distances and `mount-and-ends.step` for the installed mount
+and exposed lead fragments. There is no solder or vibration model.
+
 ## Assembly interference and partial mass
 
 The [mechanical-review profile](mechanical-review/profile.yaml) combines

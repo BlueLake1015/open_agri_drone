@@ -17,9 +17,9 @@ from quiver.footprint_review import library_path
 
 SOURCE = REPO_ROOT / "src/pcb/main_pcb"
 LAYOUT = "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57"
-# Candidate offsets in KiCad board coordinates, millimetres. C12 and J53 move holes.
-MOVES = {"C19": (0.15, 0), "Z1": (-0.15, 0), "LED3": (-0.20, -0.35),
-         "C12": (0.28, 0.28), "D6": (-0.04, -0.04), "F7": (0.27, 0.27),
+# Candidate offsets in KiCad board coordinates, millimetres. Only surface-mount parts may move.
+MOVES = {"C19": (0.15, 0), "Z1": (-0.15, 0), "LED3": (-0.50, -0.65),
+         "F5": (-0.32, -0.32), "D6": (-0.04, -0.04), "F7": (0.27, 0.27),
          "J53": (0.45, -0.45)}
 ZONES = re.compile(r'^\t\(zone\n.*?^\t\)$', re.M | re.S)
 
@@ -42,7 +42,7 @@ def place_trial(source, library):
             block = block[:at.start(1)] + f"{target[0]} {target[1]}" + block[at.end(2):]
         if ref == "LED3":
             # Keep reference lettering at its old board location, in local axes.
-            block = block.replace("(at 0.919239 2.05061 135)", "(at 0.53033 1.944544 135)")
+            block = block.replace("(at 0.919239 2.05061 135)", "(at 0.106066 1.944544 135)")
         if ref in added:
             block = re.sub(r'\(layer "User\.[23]"\)', '(layer "F.Fab")', block)
             name = block.split('"')[1].split(':')[1]
@@ -57,7 +57,45 @@ def place_trial(source, library):
     text = re.sub(r'^\t\(footprint .*?^\t\)$', move, text, flags=re.M | re.S)
     if positions.keys() != MOVES.keys():
         raise ValueError("incomplete placement trial")
-    return text, positions, added
+    return route_led(text), positions, added
+
+
+def route_led(text):
+    """Keep R23 fixed. Translate the tangent bend and land at the relocated LED3 anode."""
+    # The first straight is at 45 degrees. Moving both ends of the arc by
+    # (-0.5, -0.5) preserves the vertical second segment and both tangents.
+    for old, new, count in [
+        ("292.489181 133.589181", "291.989181 133.089181", 2),
+        ("292.666117 133.853984", "292.166117 133.353984", 1),
+        ("292.728249 134.166341", "292.228249 133.666341", 2),
+        ("292.728249 136.128249", "292.228249 135.478249", 1),
+    ]:
+        pattern = r'(\((?:start|mid|end) )' + re.escape(old) + r'\)'
+        text, changes = re.subn(pattern, lambda m: m[1] + new + ")", text)
+        if changes != count:
+            raise ValueError(f"unexpected LED3 route at {old}")
+    return text
+
+
+def drilled_pads(board):
+    """Capture installed plated and non-plated footprint holes in KiCad native units."""
+    result = {}
+    for footprint in board.GetFootprints():
+        holes = []
+        for pad in footprint.Pads():
+            drill = pad.GetDrillSize()
+            if drill.x or drill.y:
+                pt = pad.GetPosition()
+                holes.append((pad.GetNumber(), pt.x, pt.y, drill.x, drill.y,
+                              pad.GetDrillShape(), pad.GetAttribute(), pad.GetOrientationDegrees()))
+        if holes:
+            ref = footprint.GetReference()
+            if ref in result:
+                raise ValueError(f"duplicate drilled reference {ref}")
+            result[ref] = sorted(holes)
+    if not result:
+        raise ValueError("no main-board through holes")
+    return result
 
 
 def merge_zones(original, refilled):
@@ -138,18 +176,24 @@ def generate(cli, output):
         counts = count_findings(result, "drc")
         if Path(result["source"]).name != layout.name or not result["kicad_version"].startswith("9."):
             raise ValueError("unexpected DRC source or version")
+        before = drilled_pads(pcbnew.LoadBoard(str(layout)))
+        after = drilled_pads(pcbnew.LoadBoard(str(path)))
+        changed = sorted(ref for ref in before.keys() | after.keys() if before.get(ref) != after.get(ref))
         report = dict(source_sha256=LAYOUT, kicad_version=result["kicad_version"],
                       original_vs_candidate=substrate_change(cli, layout, path, output),
                       offsets_mm=MOVES, positions_mm=positions, restored_courtyards=added,
-                      changed_holes=["C12", "J53"], errors=counts["error"], warnings=counts["warning"],
+                      drilled_pads=sum(map(len, before.values())), changed_holes=changed,
+                      rerouted=["R23 to LED3"], errors=counts["error"], warnings=counts["warning"],
                       findings=sorted([row["type"], item["description"]] for row in result["violations"]
                                       for item in row["items"]),
                       unconnected=len(result["unconnected_items"]), parity=len(result["schematic_parity"]))
         (output / "spacing.json").write_text(json.dumps(report, indent=2) + "\n")
+        if changed or report["original_vs_candidate"]["status"] != "match":
+            raise ValueError("spacing candidate changed holes or board geometry")
         if counts["error"] or result["unconnected_items"] or result["schematic_parity"]:
             raise ValueError(f"review incomplete, inspect {drc}")
         (folder / "REVIEW_ONLY.md").write_text(
-            "# Spacing trial only\n\nC12 and J53 holes moved. Check drill alignment, connector fit, "
+            "# Spacing trial only\n\nCheck the seven moved parts, connector fit, "
             "trace entry and package margins before any release. See ../spacing.json.\n")
         path.with_suffix(".kicad_prl").unlink(missing_ok=True)
         folder.rename(output / "main_pcb")

@@ -135,7 +135,7 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         inventory(Path(temp))
         archives = {Path(b.design_ref).name: REPO_ROOT / b.production_bom if b.production_bom else None
                     for b in boards}
-        write_inventory(Path(temp), archives)
+        resistor_flags = write_inventory(Path(temp), archives)
         battery, = [p for p in projects if p.parent.name == "battery_pcb"]
         board_counts = {Path(b.design_ref).name: b.qty for b in boards}
         sourcing, drill_flags = write_sourcing(Path(temp), battery.with_suffix(".kicad_pcb"), board_counts)
@@ -150,7 +150,8 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         "Connectivity changes vs 0369b57: " + (", ".join(changed) or "none"),
         f"Source boards: {total['error']} errors, {total['warning']} warnings",
         f"Separate main-board courtyard projection: {projected} errors",
-        f"Battery connectors with drill discrepancies: {drill_flags}",
+        f"Battery connectors requiring drill review: {drill_flags}",
+        f"Resistor value conflicts with legacy fields: {resistor_flags}",
         f"PCB sourcing: {sourcing['candidate']} candidates, {sourcing['board feature']} board features, "
         f"{sourcing['hold']} on hold, {sourcing['unresolved']} unresolved",
         f"Harness IDs with documentation flags: {harness}",
@@ -158,7 +159,7 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
     text = "\n".join(result) + "\n"
     (output / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
-    return 1 if total["error"] or changed or projected or harness or drill_flags or sourcing["hold"] else 0
+    return int(any((total["error"], changed, projected, harness, drill_flags, resistor_flags, sourcing["hold"])))
 
 
 def main() -> int:

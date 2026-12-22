@@ -1,0 +1,4 @@
+# Local CAD experiment only. No physical trim length is specified by the guide.
+# Applies to seven modeled ends near PS2 and U4 on the reference 3310.
+primary_gps: holybro-f9p
+converter_tail_mm: 0.5

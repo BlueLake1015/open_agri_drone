@@ -90,8 +90,8 @@ HAR-0017,W1,main_pcb,J49,1,GND,GND,same label,Front Radar,4,,external
 HAR-0017,W2,main_pcb,J49,2,CAN2_L,/CAN2_L,same label,Front Radar,3,,external
 HAR-0017,W3,main_pcb,J49,3,CAN2_H,/CAN2_H,same label,Front Radar,2,,external
 HAR-0017,W4,main_pcb,J49,4,12V,+12V,same label,Front Radar,1,,external
-HAR-0018,W1,main_pcb,J14,1,12V,,missing pin,HM30 PWR,1,,external
-HAR-0018,W2,main_pcb,J14,2,GND,,missing pin,HM30 PWR,2,,external
+HAR-0018,W1,main_pcb,J14,P,12V,+12V,same label,HM30 PWR,Unverified,,external
+HAR-0018,W2,main_pcb,J14,N,GND,GND,same label,HM30 PWR,Unverified,,external
 HAR-0019,W1,main_pcb,J15,1,TX,/UART7_TX_TEL1,generic label,HM30 UART,1,,external
 HAR-0019,W2,main_pcb,J15,2,RX,/UART7_RX_TEL1,generic label,HM30 UART,2,,external
 HAR-0019,W3,main_pcb,J15,3,GND,GND,same label,HM30 UART,3,,external

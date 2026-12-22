@@ -16,9 +16,9 @@ HAR-0014,"Main_PCB J31, J39",ATT_INT J1 (bottom),references present,"guide hold,
 HAR-0015,Main_PCB J8,NRA15,references present,manual pin verification needed
 HAR-0016,Main_PCB U5,S2l,references present,manual pin verification needed
 HAR-0017,Main_PCB J49,Front Radar,references present,guide hold
-HAR-0018,Main_PCB J14,HM30 PWR,references present,"guide hold, source missing pin (2)"
-HAR-0019,Main_PCB J15,HM30 UART,references present,manual pin verification needed
-HAR-0020,Main_PCB J17,HM30 SBUS,references present,manual pin verification needed
+HAR-0018,Main_PCB J14,HM30 PWR,references present,"guide hold, power cable unverified"
+HAR-0019,Main_PCB J15,HM30 UART,references present,"guide hold, connector view unresolved"
+HAR-0020,Main_PCB J17,HM30 SBUS,references present,"guide hold, connector view unresolved"
 HAR-0021,Main_PCB J7,F9P,references present,guide hold
 HAR-0022,Main_PCB J9,Mateksys,references present,"guide hold, unverified"
 HAR-0023,Main_PCB J35,PPP2ETH,references present,guide hold

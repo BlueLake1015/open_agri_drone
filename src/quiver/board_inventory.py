@@ -95,6 +95,27 @@ def components(netlist, archive):
                footprint_review(footprint, old.get("Footprint", ""))]
 
 
+def resistor_values(netlist):
+    """Compare explicit resistor values with retained Altium text on the same symbol."""
+    xml = ElementTree.parse(netlist)
+    nets = {(node.get("ref"), node.get("pin")): net.get("name")
+            for net in xml.findall("./nets/net") for node in net.findall("node")}
+
+    def nominal(text):
+        # Only normalize k/K and a trailing ohm marker on integral values.
+        return re.sub(r"^(\d+)R$", r"\1", text.strip().replace("k", "K"))
+
+    for part in xml.findall("./components/comp"):
+        ref = part.attrib["ref"]
+        prior = part.findtext('fields/field[@name="ALTIUM_VALUE"]')
+        if not prior or not re.fullmatch(r"R\d+", ref):
+            continue
+        value = part.findtext("value", "")
+        yield [netlist.stem, ref, value, prior, part.findtext('fields/field[@name="MPN"]', ""),
+               nets.get((ref, "1"), ""), nets.get((ref, "2"), ""),
+               "same nominal text" if nominal(value) == nominal(prior) else "review"]
+
+
 def write_inventory(directory, archives):
     with (directory / "components.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -103,6 +124,15 @@ def write_inventory(directory, archives):
                          "archive_value", "archive_footprint", "comparison", "footprint_review"])
         for board, archive in sorted(archives.items()):
             writer.writerows(components(directory / f"{board}.xml", archive))
+    flagged = 0
+    with (directory / "resistor-values.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["board", "ref", "value", "altium_value", "mpn", "pin1_net", "pin2_net", "comparison"])
+        for board in sorted(archives):
+            for row in resistor_values(directory / f"{board}.xml"):
+                writer.writerow(row)
+                flagged += int(row[-1] == "review")
+    return flagged
 
 
 def overlay(layout, library):

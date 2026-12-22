@@ -7,6 +7,10 @@ HOLYBRO = ("https://docs.holybro.com/gps-and-rtk-system/"
 CUBEPILOT = "https://github.com/CubePilot/cubepilot-docs/blob/master/cubenode/cubenode-eth/specifications.md"
 MATEKSYS = "https://www.mateksys.com/?portfolio=m9n-g4-3100"
 PHOENIX = "https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948"
+SIYI = "https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19"
+# These are drawing positions. They are intentionally separate from numbered device contacts.
+HM30_VIEWS = {19: ("J15", "UART", ("NC", "GND", "TX", "RX")),
+              20: ("J17", "S.Bus", ("NC", "GND", "S.Bus"))}
 CAN = ("5V", "CAN_H", "CAN_L", "GND")
 # Ordered by contact number, starting at 1. No assumption of cable orientation.
 PORTS = {
@@ -38,8 +42,41 @@ def role_review(net, peer):
     return "same role" if name == peer else "role differs"
 
 
+def compare_hm30(key, rows, item, headers):
+    """Report both interpretations of the unnumbered drawing without choosing an orientation."""
+    supported = any(s.name == "SIYI" and s.part_number == "HM30 Standard Combo" for s in item.suppliers)
+    issues = [] if supported else ["device outside reference"]
+    if key == 18:
+        if headers.get("J14") != "XT30PW-F" or sorted(r["pin"] for r in rows) != ["N", "P"]:
+            issues.append("J14 connector mismatch")
+        if any(r["contact"] != "Unverified" for r in rows):
+            issues.append("unsupported HM30 power contact assignment")
+        return [], issues + ["power cable unverified"]
+    ref, port, view = HM30_VIEWS[key]
+    expected = sorted(str(i + 1) for i in range(len(view)))
+    if (any(r["ref"] != ref or r["board"] != "main_pcb" for r in rows)
+            or any(sorted(r[k] for r in rows) != expected for k in ("contact", "pin"))):
+        return [], issues + ["incomplete or repeated port contacts"]
+    records = []
+    if supported:
+        for direction, labels in (("left to right", view), ("right to left", view[::-1])):
+            for row in rows:
+                role = labels[int(row["contact"]) - 1]
+                net = row["source_net"]
+                comparison = role_review(net, role)
+                if net.startswith("unconnected-") and role == "NC":
+                    comparison = "both unused"
+                if net == "/IO_PPM_INPUT_AND_SBUS_INPUT" and role == "S.Bus":
+                    comparison = "matching signal label"
+                records.append([row["id"], ref, row["pin"], net, f"HM30 {port} view {direction}",
+                                row["contact"], role, comparison, SIYI])
+    return records, issues + ["connector view unresolved"]
+
+
 def compare_endpoint(key, rows, items, headers, from_labels):
     """Attach supplier evidence only to the supported device and board revisions."""
+    if key == 18 or key in HM30_VIEWS:
+        return compare_hm30(key, rows, items["3280"], headers)
     if key not in PORTS and key not in ESC:
         return [], []
     issues = []

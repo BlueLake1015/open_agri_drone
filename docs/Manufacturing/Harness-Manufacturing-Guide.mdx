@@ -815,65 +815,18 @@ N/A
 </Steps>
 
 ## HAR-0018 HM30 Power
-| **FROM**    | **TO**  |
-| ------------| ------- |
-| Main_PCB J14|HM30 PWR |
+| **FROM** | **TO** |
+| -------- | ------ |
+| Main_PCB J14 | HM30 PWR |
 
-<Steps>
+> **Hold for review.** This is a board-side net inventory only. The original drawing used numeric contacts, mixed XT30-M and 1704857 references, listed different lengths and disagreed on the W2 color. The schematic uses P and N on an XT30PW-F. The wire IDs below identify rows only. Confirm the installed air unit, power cable, mating view and wire specification before preparing either end.
 
-  <Step title="Nailboard">
+| Wire ID | Color | From: J14 | To: HM30 PWR | Main-board net |
+| ------- | ----- | --------- | ------------ | -------------- |
+| W1 | Unconfirmed | P | Unverified | 12V |
+| W2 | Unconfirmed | N | Unverified | GND |
 
-
-![HAR-018 Nail Board](Assembly-Guides/assets/images/Harnessing/HAR-018.png)
-
-  </Step>
-
-  <Step title="Bill of Materials (Kitting)">
-
-*Gather these parts before starting the build.*
-
-| Item Type | Part Number | Description / Spec | Qty Needed |
-| :--- | :--- | :--- | :--- |
-| **Connector A** | XT30-M| 2-Pos XT-30| 1 |
-| **Terminals A** | Wire | Solder | 2|
-| **Wire** | 16 AWG | Silicon | 170mm |
-| **Sleeving** | Optional| Mesh|  xx mm|
-
-  </Step>
-
-  <Step title="Wire Prep (Cut &amp; Strip)">
-
-*Prepare all wires before assembly.*
-
-| Wire ID | Color | Gauge | Cut Length | Strip A  | Strip B  |
-|:------- |:----- |:--------- |:--------------- |:------------ |
-| **W1**  | Red   | **Pin 1** | 185             | 10           |
-| **W2**  | Black | **Pin 2** | 185             | 10           |
-
-  </Step>
-
-  <Step title="Termination &amp; Pinout Map">
-
-> **Hold for review.** J14 uses P and N in the schematic. The numeric cable contacts below have no verified correspondence to those pad identifiers. Kitting specifies XT30-M while the table names 1704857. The wire preparation and termination tables also disagree on the W2 color. Resolve these conflicts before assembly.
-
-*Connect End A to End B following this chart.*
-
-| Wire ID | Color | From: 1704857  | To: Spade | Function / Signal |
-| :--- | :--- | :--- | :--- | :--- |
-| **W1** | Red | **Pin 1** | 1 | 12V |
-| **W2** | Red | **Pin 2** | 2 | GND |
-
-
-  </Step>
-
-  <Step title="Assembly Instructions">
-
-1.  **Prep:** Cut wires to length and strip insulation per Section 3.
-3.  **Solder Side A:** Solder cables into housing.
-
-  </Step>
-
-</Steps>
+The [inherited diagram](Assembly-Guides/assets/images/Harnessing/HAR-018.png) is retained for identification only. Do not assign cable contacts from its numbers or colors.
 
 ## HAR-0019 -> HAR-0020 HM30 Signal
 | **FROM**    | **TO**  |
@@ -920,7 +873,7 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 
   <Step title="Termination &amp; Pinout Map">
 
-*Connect End A to End B following this chart.*
+> **Hold for review.** The [SIYI HM30 manual, air unit diagram](https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19) shows positions in a connector view. Physical contact numbering and premade cable orientation are unconfirmed. Keep the two inherited tables below as comparison data only.
 
 | Wire ID | Color | From: J15| To: HM30 UART| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |

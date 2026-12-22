@@ -63,7 +63,7 @@ def test_drill_review_distinguishes_diameter_and_population():
     source = layout.read_text()
     rows = sorted(pcb_sourcing.battery_drills(source), key=lambda r: r["ref"])
     assert [{k: str(v) for k, v in r.items()} for r in rows] == read(RECORDS / "battery-drills.csv")
-    assert all(r["nominal_outside"] == 60 and r["ten_per_contact"] for r in rows)
+    assert all(r["nominal_outside_tin"] == 60 and r["ten_per_contact"] for r in rows)
     assert all(r["nominal_grid_match"] and r["max_grid_error_mm"] < 0.00001 for r in rows)
     # Duplicate a hole at another valid grid position. Counts alone would pass.
     duplicate = source.replace("(at -0.000006 -12.2 90)", "(at -0.000006 -9.7 90)")
@@ -71,7 +71,7 @@ def test_drill_review_distinguishes_diameter_and_population():
                for r in pcb_sourcing.battery_drills(duplicate))
     trial = source.replace("(drill 1.2)", "(drill 1.07)").replace('(pad "P1" thru_hole circle',
                                                                   '(pad "P2" thru_hole circle')
-    assert all(not r["nominal_outside"] and not r["ten_per_contact"]
+    assert all(not r["nominal_outside_tin"] and not r["ten_per_contact"]
                for r in pcb_sourcing.battery_drills(trial))
     with pytest.raises(ValueError):
         list(pcb_sourcing.battery_drills(source.replace("464379206", "other")))

@@ -16,8 +16,10 @@ Gerbers predate the local edits.** Keep the editable design and
 historical fabrication files distinct. The [verification record](../../verification/README.md)
 covers the corrected sources and remaining warnings.
 The [separate spacing trial](../../verification/README.md#main-board-spacing-trial)
-changes seven placements on a private copy of 3310. Its drill geometry
-differs from the reference CAD model.
+changes seven placements on a private copy of 3310. Its drill pattern
+and substrate match the reference board. The populated model still needs
+revision. The [battery drill history](../../verification/README.md#battery-drill-history)
+compares both archived revisions with a temporary export.
 
 Each project's `recovered/` directory holds native KiCad libraries reconstructed
 from its own embedded definitions. Keep them project-local. The

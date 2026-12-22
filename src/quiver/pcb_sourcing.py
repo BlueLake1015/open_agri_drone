@@ -106,8 +106,8 @@ def pattern_error(points):
     return max(distances)
 
 
-def battery_drills(layout):
-    """Compare KiCad 9 nominal drill entries with the Molex SD-46437-9000 PTH range."""
+def connector_pads(layout):
+    """Read both reviewed Molex footprints in the KiCad 9 layout."""
     found = set()
     for block in re.findall(r'^\t\(footprint .*?^\t\)$', layout, re.M | re.S):
         if not block.startswith('\t(footprint "Snapeda:CONN_SD-46437-9000_06_MOL"'):
@@ -129,17 +129,25 @@ def battery_drills(layout):
             diameters.append(Decimal(drill))
         if not diameters or len(diameters) != block.count("(drill "):
             raise ValueError(f"{ref}: incomplete drill extraction")
-        outside = sum(not Decimal("0.97") <= d <= Decimal("1.07") for d in diameters)
+        yield ref, block, points, diameters
+    if found != {"J9", "J10"}:
+        raise ValueError("expected battery connectors J9 and J10")
+
+
+def battery_drills(layout):
+    """Keep KiCad drill entries separate from the finish-specific PS-46436-100 ranges."""
+    for ref, _, points, diameters in connector_pads(layout):
+        tin = sum(not Decimal("0.97") <= d <= Decimal("1.07") for d in diameters)
+        osp = sum(not Decimal("0.99") <= d <= Decimal("1.09") for d in diameters)
         delta = pattern_error(points)
         yield dict(ref=ref, mpn="464379206", holes=len(diameters),
                    ten_per_contact=delta is not None,
                    max_grid_error_mm=round(delta, 8) if delta is not None else "",
                    nominal_grid_match=delta is not None and delta <= 0.0001,
                    min_drill_mm=min(diameters), max_drill_mm=max(diameters),
-                   plated_min_mm="0.97", plated_max_mm="1.07", nominal_outside=outside,
-                   review="confirm finished holes and termination")
-    if found != {"J9", "J10"}:
-        raise ValueError("expected battery connectors J9 and J10")
+                   reference_drill_mm="1.15", tin_finished_min_mm="0.97", tin_finished_max_mm="1.07",
+                   nominal_outside_tin=tin, osp_finished_min_mm="0.99", osp_finished_max_mm="1.09",
+                   nominal_outside_osp=osp, review="confirm finish, finished holes and termination")
 
 
 def candidate_totals(reviews, board_counts):
@@ -177,4 +185,4 @@ def write_sourcing(directory, battery, board_counts):
             writer.writeheader()
             writer.writerows(rows)
     return (Counter(r["status"] for r in reviews),
-            sum(bool(r["nominal_outside"] or not r["nominal_grid_match"]) for r in drills))
+            sum(bool(r["nominal_outside_tin"] or r["nominal_outside_osp"] or not r["nominal_grid_match"]) for r in drills))

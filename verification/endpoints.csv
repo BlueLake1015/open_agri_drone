@@ -19,6 +19,20 @@ HAR-0011,J40,2,CAN1_L,"ESC lead, board plug only",3,,unverified,https://www.phoe
 HAR-0011,J40,3,CAN1_H,"ESC lead, board plug only",2,,unverified,https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948
 HAR-0011,J40,4,GND,"ESC lead, board plug only",1,,unverified,https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948
 HAR-0011,J40,5,/IO_CH3,"ESC lead, board plug only",1,,unverified,https://www.phoenixcontact.com/en-us/products/pcb-header-ptsm-05-5-hh0-25-smd-wh-r32-1814948
+HAR-0019,J15,1,/UART7_TX_TEL1,HM30 UART view left to right,1,NC,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,2,/UART7_RX_TEL1,HM30 UART view left to right,2,GND,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,3,GND,HM30 UART view left to right,3,TX,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,4,unconnected-(J15-Pad4),HM30 UART view left to right,4,RX,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,1,/UART7_TX_TEL1,HM30 UART view right to left,1,RX,complementary serial labels,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,2,/UART7_RX_TEL1,HM30 UART view right to left,2,TX,complementary serial labels,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,3,GND,HM30 UART view right to left,3,GND,same role,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0019,J15,4,unconnected-(J15-Pad4),HM30 UART view right to left,4,NC,both unused,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,1,/IO_PPM_INPUT_AND_SBUS_INPUT,HM30 S.Bus view left to right,1,NC,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,2,GND,HM30 S.Bus view left to right,2,GND,same role,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,3,unconnected-(J17-Pad3),HM30 S.Bus view left to right,3,S.Bus,role differs,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,1,/IO_PPM_INPUT_AND_SBUS_INPUT,HM30 S.Bus view right to left,1,S.Bus,matching signal label,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,2,GND,HM30 S.Bus view right to left,2,GND,same role,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
+HAR-0020,J17,3,unconnected-(J17-Pad3),HM30 S.Bus view right to left,3,NC,both unused,https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19
 HAR-0021,J7,1,+5V,NEO-F9P CAN 1,1,5V,same role,https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout
 HAR-0021,J7,2,CAN1_H,NEO-F9P CAN 1,2,CAN_H,same role,https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout
 HAR-0021,J7,3,CAN1_L,NEO-F9P CAN 1,3,CAN_L,same role,https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout

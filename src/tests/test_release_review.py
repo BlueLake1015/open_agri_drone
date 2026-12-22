@@ -56,8 +56,10 @@ def test_main_spacing_record():
     assert {k: list(v) for k, v in board_spacing.MOVES.items()} == result["offsets_mm"]
     assert result["errors"] == result["unconnected"] == result["parity"] == 0
     assert result["warnings"] == len(result["findings"]) == 3
-    assert result["original_vs_candidate"]["status"] == "mismatch"
-    assert result["changed_holes"] == ["C12", "J53"]
+    assert result["original_vs_candidate"]["status"] == "match"
+    assert result["changed_holes"] == [] and result["drilled_pads"] == 118
+    assert "C12" not in board_spacing.MOVES
+    assert result["rerouted"] == ["R23 to LED3"]
     with pytest.raises(ValueError, match="revision"):
         board_spacing.place_trial(b"unreviewed", None)
 

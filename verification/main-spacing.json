@@ -2,7 +2,7 @@
   "source_sha256": "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57",
   "kicad_version": "9.0.9",
   "original_vs_candidate": {
-    "status": "mismatch",
+    "status": "match",
     "layout_x_mm": 235.1,
     "layout_y_mm": 213.682728,
     "layout_z_mm": 1.51,
@@ -12,8 +12,8 @@
     "model_z_mm": 1.51,
     "model_openings": 129,
     "max_bound_delta_mm": 0.0,
-    "excess_mm3": 1.1638276,
-    "missing_mm3": 1.1638276
+    "excess_mm3": 0.0,
+    "missing_mm3": 0.0
   },
   "offsets_mm": {
     "C19": [
@@ -25,12 +25,12 @@
       0
     ],
     "LED3": [
-      -0.2,
-      -0.35
+      -0.5,
+      -0.65
     ],
-    "C12": [
-      0.28,
-      0.28
+    "F5": [
+      -0.32,
+      -0.32
     ],
     "D6": [
       -0.04,
@@ -50,17 +50,17 @@
       159.45,
       96.9
     ],
-    "C12": [
-      300.38,
-      137.98
-    ],
     "F7": [
       260.47,
       118.57
     ],
+    "F5": [
+      285.28,
+      132.48
+    ],
     "LED3": [
-      293.2,
-      136.45
+      292.9,
+      136.15
     ],
     "C19": [
       163.65,
@@ -82,9 +82,10 @@
     "J17",
     "U4"
   ],
-  "changed_holes": [
-    "C12",
-    "J53"
+  "drilled_pads": 118,
+  "changed_holes": [],
+  "rerouted": [
+    "R23 to LED3"
   ],
   "errors": 0,
   "warnings": 3,

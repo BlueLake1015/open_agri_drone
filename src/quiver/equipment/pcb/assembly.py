@@ -78,10 +78,8 @@ def battery_board():
     return bc_pcb
 
 
-def make_assembly() -> Compound | None:
-    """Build the PCB subassembly from imported STEP files."""
-    children = []
-
+def main_board():
+    """Place the filtered 3310 assembly and return any trial offcuts separately."""
     # --- Main PCB — Z offset only ---
     # extract_solids with min_solid_volume drops tiny SMD components
     # that overwhelm the viewer (1607 → ~206 solids).
@@ -92,6 +90,20 @@ def make_assembly() -> Compound | None:
     )
     if main_pcb:
         place(main_pcb, (0, 0, _MAIN_PCB_DZ))
+        design = current.get()
+        if design and design.converter_tail_mm is not None:
+            from quiver.lead_fit import trial
+            source = _DIR / "steps/vendor/3310_main_pcb.step"
+            return trial(main_pcb, design.converter_tail_mm, design.steps.get(source, source))
+    return main_pcb, []
+
+
+def make_assembly() -> Compound | None:
+    """Build the PCB subassembly from imported STEP files."""
+    children = []
+
+    main_pcb, _ = main_board()
+    if main_pcb:
         children.append(main_pcb)
 
     # --- BC PCB — Z offset only ---

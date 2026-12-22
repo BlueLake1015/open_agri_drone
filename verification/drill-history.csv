@@ -1,0 +1,5 @@
+version,ref,active_holes,same_position,missing_positions,changed_diameters,archived_mm,active_mm,all_pth_match,archive_sha256,current_pth_count,archived_pth_count
+V1.2,J9,60,60,0,60,1.100,1.200,False,a6c2a07cda723af9fe7c22744cde1df876b136183508517e0feda9c093fc3d2b,632,635
+V1.2,J10,60,60,0,60,1.100,1.200,False,a6c2a07cda723af9fe7c22744cde1df876b136183508517e0feda9c093fc3d2b,632,635
+V1.3,J9,60,60,0,0,1.200,1.200,True,d1ad60a713e3004efd70f5de65e570c17b5e1745dd0d89034fc5b7560af3aab9,632,632
+V1.3,J10,60,60,0,0,1.200,1.200,True,d1ad60a713e3004efd70f5de65e570c17b5e1745dd0d89034fc5b7560af3aab9,632,632

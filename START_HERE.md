@@ -61,15 +61,17 @@ and limits of the checks.
 The combined board review currently exits 1. Check the [sourcing review](verification/sourcing.csv)
 for main-board R8 and the [drill report](verification/battery-drills.csv)
 before ordering the battery board. Five component courtyard
-conflicts and 19 harness IDs requiring review are documented in the report.
+conflicts and 21 harness IDs requiring review are documented in the report.
 The [device comparison](verification/endpoints.csv) checks the selected
-F9P and CubeNode ETH ports. The inherited J7/J9 diagrams disagree with
+F9P, HM30 and CubeNode ETH ports. The inherited J7/J9 diagrams disagree with
 the corrected board labels. Both cables remain on hold.
 The [spacer trial](profiles/README.md#attachment-spacers) tests a
 separate correction to the bottom plate placement.
 The [separate main-board trial](verification/README.md#main-board-spacing-trial)
-clears all five projected conflicts and moves two drilled footprints.
-It requires a corresponding CAD revision before adoption.
+clears all five projected conflicts with no change to the drill pattern.
+Its seven surface-mount placements need populated CAD review.
+Run `python -m quiver.drill_history` to compare battery J9 and J10 against the
+two archived drill files. See the [finish review](verification/README.md#battery-drill-history).
 
 ## Review the placed assembly
 
@@ -81,6 +83,11 @@ The [offline report](profiles/README.md#assembly-interference-and-partial-mass)
 lists overlaps and incomplete CAD checks. Select an interface to inspect
 each region's volume, solid indices and bounds. See the [location review](verification/README.md#locating-all-23-overlaps). Expect exit code 1 on this
 profile. The mass report covers a subset of the placed parts.
+
+To compare the seven converter lead contacts at the main PCB mount, run
+`python -m quiver.variant build devkit --mount-fit` (expected exit 1), then
+`python -m quiver.variant build lead-fit --mount-fit`. The [trial](profiles/README.md#converter-lead-trial)
+uses an assumed length for digital comparison only.
 
 To inspect the battery contacts or edit a side spacer, run the following.
 

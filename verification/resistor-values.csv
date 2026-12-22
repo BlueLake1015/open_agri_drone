@@ -1,0 +1,11 @@
+board,ref,value,altium_value,mpn,pin1_net,pin2_net,comparison
+main_pcb,R8,100k,10K,RC0805FR-0710KL,Net-(JP5-B),Net-(IC1-SDO),review
+main_pcb,R10,10k,10K,RC0805FR-0710KL,/I2C1_SCL_GPS1_MAG_LED,/IO_VDD_3V3,same nominal text
+main_pcb,R11,10k,10K,RC0805FR-0710KL,/I2C1_SDA_GPS1_MAG_LED,/IO_VDD_3V3,same nominal text
+main_pcb,R14,120R,120,RC0805FR-07120RL,Net-(S2-NC_1),/CAN2_L,same nominal text
+main_pcb,R16,0R,0R,RC0805FR-070RL,GND,Net-(U1-STB),same nominal text
+main_pcb,R17,10K,10K,RC0805FR-0710KL,+3.3V,Net-(U1-STB),same nominal text
+main_pcb,R18,120R,120,RC0805FR-07120RL,Net-(S1-NC_1),CAN1_L,same nominal text
+main_pcb,R19,10K,10K,RC0805FR-0710KL,+3.3V,SPI_CE0,same nominal text
+main_pcb,R20,10K,10K,RC0805FR-0710KL,GPIO_26_CS,+3.3V,same nominal text
+main_pcb,R21,10K,10K,RC0805FR-0710KL,Net-(U2-~{RESET~{}}),+3.3V,same nominal text

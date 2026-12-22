@@ -117,8 +117,9 @@ front-side EasyEDA courtyards only.
 
 The [trial](main-spacing.json) is a separate editable KiCad project.
 It restores all five missing front courtyards, adds fabrication graphics,
-moves C19, Z1, LED3, C12, D6, F7 and J53, and adjusts the LED3 reference
-position. It keeps existing tracks and pad definitions, refills zones
+moves C19, Z1, LED3, F5, D6, F7 and J53, and preserves the LED3 reference
+position. It adjusts the R23–LED3 track and its tangent arc, preserves
+the pad definitions, refills zones
 and rechecks schematic connectivity and parity. KiCad 9.0.9 found **zero
 errors**, no unconnected items or parity differences, and three library
 warnings on C9, C10 and C12. No rule was relaxed.
@@ -134,12 +135,18 @@ python -m quiver.board_spacing --output build/main-spacing
 
 Open the project under `main_pcb/`. Compare `original.step` and
 `candidate.step` alongside `drc.json` and `spacing.json`.
-Both board-only models have 129 openings and identical bounds. Moving C12
-and J53 changed the drills. The substrate comparison found 1.16383 mm³
-of material in each direction outside the common solid. **The trial
-does not match the reference 3310 assembly.** Review pad entry, component
-body clearance, connector alignment and the populated CAD model before
-adopting it. The original board and manufacturing files are unchanged.
+The board-only models have 129 openings, identical bounds and zero measured
+volume difference in either direction. The generator compares 118 drilled
+footprint pads, including non-plated holes, before accepting the trial.
+A separate KiCad 9.0.9 export using the plot datum produced identical
+plated and non-plated Excellon commands after removing comment lines.
+The files contained 892 plated and 32 non-plated coordinate records.
+These counts include operations outside the footprint pad comparison.
+The previous report incorrectly classified J53 as drilled. Its footprint
+has six surface-mount pads. The previous trial moved C12's two holes.
+This trial leaves C12 fixed and moves F5 to make room for LED3. The active
+board is unchanged. Check the revised trace, connector engagement, populated
+component models and package margins before considering adoption.
 
 ### Component codes
 
@@ -189,6 +196,13 @@ identifies a 10 kΩ part. Six other main-board resistors use that code at 10 kΩ
 The report shows a [100 kΩ candidate](https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/730491)
 for comparison. The intended value is unresolved. The original codes remain intact.
 
+The [legacy field check](resistor-values.csv) compares the ten resistors
+that carry an `ALTIUM_VALUE` field. R8 is the only conflict. Its retained
+field reads 10K, while the visible value reads 100k. Both appear in the
+[earlier schematic](https://github.com/Arrow-air/project-quiver/blob/d5cd969781d033a170f840f4c2a3a73bd9699e74/src/pcb/main_pcb/Quiver_PT3_Main_PCB.kicad_sch).
+In the active netlist R8 links JP5-B to IC1-SDO. JP5 is shown open.
+The historical data cannot resolve which value was fitted or intended.
+
 **Battery J9 and J10.** The [Molex 46437 series](https://www.molex.com/en-us/products/series-chart/46437)
 identifies 46437-9206 as a six-circuit press-fit plug.
 [Drawing SD-46437-9000](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/464/46437/464379210_sd.pdf)
@@ -204,6 +218,27 @@ is 1.60 mm against a 1.58 mm minimum. Confirm finished board and hole tolerances
 and review the guide hardware, plating process and manual soldering proposal
 with the supplier and fabricator. The [assembly guide](../docs/Manufacturing/PCB-Assembly-Guides/BC-PCB.md)
 now holds fabrication and assembly. No drill or copper changes were made.
+
+### Battery drill history
+
+`python -m quiver.drill_history --cli build/kicad-toolchain/cli` compares a
+temporary metric plated drill export against both archived revisions at
+the active plot datum. Omit the CLI override on a system installation.
+The [four comparisons](drill-history.csv) use coordinates, independently
+of tool numbering. All 120 J9/J10 positions are shared. V1.2 specifies
+1.10 mm, V1.3 and the current export specify 1.20 mm. All 632 plated
+drill locations and diameters in V1.3 match the fresh export. This does
+not validate any other artwork or establish a finished diameter.
+
+[Molex PS-46436-100 section 7.1](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/464/46436/PS-46436-100-001.pdf#page=17)
+lists a 1.15 mm reference drill and separate finished sizes for tin over
+copper (1.02 ± 0.05 mm) and OSP (1.04 ± 0.05 mm). The KiCad stack-up
+lists the finish as `None`. The [drill report](battery-drills.csv) compares
+nominal entries to both ranges as a screening step. No production process
+or plating allowance is assumed. The proposed guide donor resolves to
+[Molex 464379301](https://www.molex.com/en-us/products/part-detail/464379301),
+a one-circuit plug with guides. The proposed custom combination still
+needs mechanical review.
 
 ### Metadata and library corrections
 
@@ -239,13 +274,12 @@ table names that net. Confirm the intended site-specific use and orientation.
 The remaining differences include supply names, CAN and FMU channels. Grouped
 sections share documentation flags. External contacts remain unverified.
 
-**19 harness IDs need review.** The previous count of 13 covered
-repeated numeric pins and missing tables. The new count includes guide
-holds, disagreements in signal labels and unmatched pin identifiers.
-Of the 127 source contacts, 94 have matching labels, eight are generic,
-seven are marked unused, 16 have different labels and two lack matching
-numeric pad IDs. Differences can be aliases, including Ethernet pair
-names. Never infer wiring from these string comparisons.
+**21 harness IDs need review.** Adding two HM30 signal connector holds
+increased the count from 19. Of 127 source contacts, 96 have matching
+labels, eight are generic, seven are marked unused and 16 have different
+labels. Both J14 rows now record schematic P/N names without asserting
+a mapping to the old numeric cable contacts. Cable color, length, connector
+identity and orientation remain unverified.
 
 The [Main_PCB wire-data tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=2139598833)
 and [BC_PCB tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=1237259679)
@@ -257,18 +291,23 @@ not contact the spreadsheet or vendor sites.
 | --- | --- |
 | Main 2–20 | Corrected the J20 board labels and J36/J41 headings. Confirm J20 device contacts, J35 CAN bus and polarity, and J41 transmit/receive direction. |
 | Main 21–28 | J7 and J9 have reversed supply and ground order between wire data and schematic. Both navigation cables remain on hold. |
-| Main 57–74 | Corrected repeated HM30 UART and SBUS entries, the U5 LiDAR heading and J49 CAN labels. J14 uses P/N instead of the guide's numeric contacts. Radar destination numbering is unconfirmed. |
+| Main 57–74 | Corrected repeated HM30 UART and SBUS entries, the U5 LiDAR heading and J49 CAN labels. J14 now uses P/N in the board-side inventory. Radar destination numbering is unconfirmed. |
 | Main 81–90 and 107–126 | Separated the side and bottom board channel labels. Check shared contacts and Ethernet signal naming. |
 | Main 127–154 | The ESC guide repeats destination pin 1. Check both device connections and channel numbering. |
 | Battery 2–15 | Verify pushbutton nets, different CAN bus numbers in the sheet, and SSR signal aliases against the installed revision. |
 
 ### Device references and conflicting drawings
 
-The [endpoint comparison](endpoints.csv) covers 43 rows in nine harnesses.
+The [endpoint comparison](endpoints.csv) covers 57 rows in eleven harnesses.
 It compares the published contact roles against the board nets at the
 numbers in the draft guide. A role match cannot verify a cable. Retain
 the hold when a drawing, device selection or connector view is disputed.
 
+- [SIYI HM30 manual, air unit diagram](https://res.siyi.biz/oss/other/2026/11/17/HM30_User_Manual_v1_8_f2c6af06.pdf#page=19).
+  For J15 and J17, 14 rows compare both possible reading orders of the
+  seven diagram positions. The right-to-left interpretation agrees with
+  the draft roles. Neither interpretation establishes contact numbering,
+  cable continuity or the installed device view. Both harnesses stay on hold.
 - The original HAR-021 and HAR-022 drawings reverse the order of the four
   J7 and J9 board labels. The corrected tables use KiCad labels.
   [Holybro's NEO-F9P CAN 1 table](https://docs.holybro.com/gps-and-rtk-system/h-rtk-neo-f9p-series-rm3100-compass/neo-f9p-module-pinout)
@@ -321,7 +360,7 @@ installed. In this workspace use the private installation with
 `python -m quiver.board_review --cli build/kicad-toolchain/cli`.
 The command writes eight rule reports, four XML netlists, CSV inventories
 and a summary in `build/board-audit/`. Exit 1 indicates source or projected errors,
-changed connectivity, harness flags, battery drill discrepancies or sourcing conflicts. Exit 2 indicates an incomplete run. Inspect console
+changed connectivity, harness flags, battery drill flags, legacy resistor conflicts or sourcing conflicts. Exit 2 indicates an incomplete run. Inspect console
 messages for library and font problems. Failed runs can leave earlier reports
 on disk. The [Python source tests](../src/tests/test_pcb_sources.py) also
 check component quantities, designators, placement exceptions and recovered
@@ -553,6 +592,25 @@ from this profile with KiCad 9 bindings by adding
 `--regions verification/fit-review/regions.csv` to the pad comparison command.
 The tool uses the 3310 datum in `bom/compatibility.yaml` and the base layout.
 
+### Converter lead trial
+
+The [assembly guide](../docs/Manufacturing/Manufacturing-Guide.md) and
+[engineering report](../docs/Engineering-Reports/Dev-Kit-Engineering-Report.md#pcb-vibration-isolation-mount)
+describe trimmed converter leads. The reference model contains long tails.
+The [lead profile](../profiles/README.md#converter-lead-trial) uses an
+assumed 0.5 mm protrusion for only the seven overlapping leads. Each cut
+must remove one solid and match the original cross-section and expected
+removed volume. The 2311 body and all its hardware stay unchanged.
+
+Across 52 candidate solid pairs the overlap decreased from
+[3.2204794 mm³](lead-fit/reference.csv) to [zero](lead-fit/trial.csv)
+with no incomplete comparisons. The seven [local distances](lead-fit/leads.csv)
+range from 0.5 to 1.5 mm. The exported STEP reopened as 41 valid solids,
+34 for the mount assembly and seven exposed ends. All distances agreed
+within 0.00001 mm after reimport. The 23-pair full scan remains the
+baseline. No complete scan of the lead trial was performed. The physical
+solder, usable tail length, tolerances and isolation under load are unknown.
+
 ### Battery contact regions
 
 The Fusion pose record identifies the imported pack as Tattu 4.0 30Ah v2.
@@ -701,15 +759,13 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 426 cases. The Here4 and Holybro F9P assemblies
+The suite collected 445 distinct cases. The Here4 and Holybro F9P assemblies
 each passed 97 cases and skipped two pose records for the alternate
-configuration. Both runs stopped after 72 tests. The remaining cases
-ran separately with one overlapping test per configuration. The counts
-include each test once. The other 228 cases passed with the optional
-FEA dependencies available. The combined result was **422 passed,
-4 skipped, 0 failed**.
+configuration. Another 246 cases passed with the optional FEA dependencies
+available. The final resistor regression passed in a separate focused run.
+The combined result was **441 passed, 4 skipped, 0 failed**.
 
-KiCad and the recheck of all 23 overlapping pairs ran separately.
+KiCad, the two 2311–3310 fit checks and the STEP readback ran separately.
 The original 3,240-pair scan, firmware comparison and fixture studies
-are retained from earlier batches. The spacer profile still needs a
-full assembly scan.
+are retained from earlier batches. The spacer and converter lead profiles
+still need full assembly scans.

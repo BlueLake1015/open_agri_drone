@@ -100,7 +100,7 @@ def test_endpoint_scope_and_missing_supplier_code():
     assert "device outside reference" in issues
     assert all(not row[-1] and row[-2] == "unverified" for row in records)
     actual = rows(folder / "endpoints.csv")
-    assert len(actual) == 43
+    assert len(actual) == 57
     assert Counter(row["comparison"] for row in actual)["same serial role"] == 4
     assert endpoint_review.role_review("CAN1_H", "CAN_L") == "role differs"
     assert endpoint_review.role_review("/UART5_RX_TEL2", "RX") == "same serial role"

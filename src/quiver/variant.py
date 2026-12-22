@@ -304,7 +304,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "repair_cap", "density_g_cm3", "unit_mass_g"}, "profile")
+                 "repair_cap", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -426,7 +426,14 @@ def resolve(directory: Path) -> Variant:
     bottom_y = raw.get("bottom_plate_shift_y_mm", 0)
     if type(bottom_y) not in (int, float) or not math.isfinite(bottom_y):
         raise ValueError("bottom_plate_shift_y_mm must be finite")
-    design = Design(stock=stock, steps=steps, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
+    tail = raw.get("converter_tail_mm")
+    if "converter_tail_mm" in raw:
+        from quiver.lead_fit import check_length
+        check_length(tail)
+        if (local / "3310").exists():
+            raise ValueError("converter_tail_mm requires the reviewed main board")
+        items["3310"].notes = (items["3310"].notes or "") + " Seven lead ends shortened for CAD review."
+    design = Design(stock=stock, steps=steps, converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
                     seat_adapters=seat, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
                    beams, sketches, bores, repair, density, masses, vendor)
@@ -546,7 +553,9 @@ def write_review(output, name, status):
         lines += ["```text", audit.read_text(encoding="utf-8").rstrip(), "```",
                   "", "[Source findings](boards/findings.csv) · [Projected courtyards](boards/courtyards.json) "
                   "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv) "
-                  "· [Pin comparison](boards/harness-pins.csv) · [Device roles](boards/endpoints.csv)"]
+                  "· [Pin comparison](boards/harness-pins.csv) · [Device roles](boards/endpoints.csv) "
+                  "· [Resistor fields](boards/resistor-values.csv) · [Drill review](boards/battery-drills.csv) "
+                  "· [Sourcing](boards/sourcing.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]
@@ -579,6 +588,12 @@ def write_review(output, name, status):
     lines += ["", "## Assembly review", ""]
     if (output / "models/repairs.csv").is_file():
         lines += ["[Vendor model repairs](models/repairs.csv) apply to this review only.", ""]
+    if (output / "mount-fit").is_dir():
+        lines += ["[Mount and board comparison](mount-fit/pairs.csv) covers 2311 against 3310.", ""]
+        if (output / "mount-fit/leads.csv").is_file():
+            lines += ["[Seven modeled lead ends](mount-fit/leads.csv) use an assumed protrusion. "
+                      "The [local STEP](mount-fit/mount-and-ends.step) contains the mount and those ends only. "
+                      "Solder geometry, tolerances and vibration are excluded.", ""]
     if (output / "battery-fit").is_dir():
         lines += ["[Battery overlaps](battery-fit/summary.csv) cover 2312, 2313 and 3320. "
                   "See the [intersection solids](battery-fit/contacts.csv) for assembly coordinates. "
@@ -604,7 +619,7 @@ def write_review(output, name, status):
 
 
 def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
-        mass=False, interference=False, battery_fit=False, cli="kicad-cli"):
+        mass=False, interference=False, battery_fit=False, mount_fit=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
     name = variant.directory.name
     parent = OUTPUT / name
@@ -629,6 +644,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "bottom_plate_shift_y_mm": design.bottom_plate_shift_y_mm,
             "bore_diameters_mm": variant.bores,
             "attachment_offsets_mm": design.attachment_offsets_mm,
+            "converter_tail_mm": design.converter_tail_mm,
             "repair_cap": variant.repair_cap,
             "vendor_repairs": variant.vendor_repairs,
             "f9p_mount_shift_mm": design.f9p_mount_shift_mm,
@@ -669,6 +685,10 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             fit_status = review(cli, output / "board-fit", variant.bom, design,
                                 compatibility()["board_models"], BOARD_MODELS)
             status = max(status, fit_status)
+        if mount_fit:
+            from quiver.lead_fit import review as review_mount
+            with use_design(design):
+                status = max(status, review_mount(output / "mount-fit"))
         if battery_fit:
             from quiver.battery_fit import review_battery
             with use_design(design):
@@ -751,6 +771,7 @@ def main():
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
             sub.add_argument("--mass", action="store_true", help="estimate mass of covered CAD instances")
+            sub.add_argument("--mount-fit", action="store_true", help="check 2311 against the placed main PCB")
             sub.add_argument("--battery-fit", action="store_true", help="locate 3410 contacts with 2312, 2313 and 3320")
             sub.add_argument("--interference", action="store_true", help="check static assembly overlaps")
             sub.add_argument("--cli", default="kicad-cli", help="KiCad CLI path for board checks")
@@ -775,7 +796,8 @@ def main():
         else:
             status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
                                  board_fit=args.board_fit, assembly=args.assembly, mass=args.mass,
-                                 interference=args.interference, battery_fit=args.battery_fit, cli=args.cli)
+                                 interference=args.interference, battery_fit=args.battery_fit,
+                                 mount_fit=args.mount_fit, cli=args.cli)
             print(f"Review files: {target}")
             return status
     except (OSError, ValueError, RuntimeError, TypeError, BomError, yaml.YAMLError, subprocess.CalledProcessError) as exc:
