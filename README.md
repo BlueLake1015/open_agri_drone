@@ -3,16 +3,22 @@
 **[Start here](START_HERE.md)** · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
-is archived separately. The four layouts have nine footprint warnings.
-Restoring omitted library courtyards on a scratch copy revealed five
-spacing conflicts. The combined board review flags those and harness
-documentation issues. The [open items](verification/OPEN_ITEMS.md)
-include 29 overlaps in the repaired assembly. Explore the [engineering studies](profiles/README.md#additional-engineering-studies)
-and the [interactive frame editor](profiles/frame/README.md). The
-[mechanical review files](src/manufacturing/README.md)
-include a candidate repair for the enclosure cap. Upstream Gerbers predate
-local main, battery and carrier artwork edits. This snapshot has no physical
-validation. The specifications below describe Arrow's design.
+is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
+reproduces the archived image from the pinned ArduPilot sources.
+
+The four source boards have nine footprint warnings. The
+[spacing trial](verification/README.md#main-board-spacing-trial) clears
+five projected conflicts on a separate main-board copy. Two drilled
+footprints move, so the trial requires a CAD revision. The
+[harness review](verification/README.md#harness-checks) flags 19 harness
+IDs, including conflicting J7 and J9 power labels. Upstream Gerbers
+predate local main, battery and carrier artwork edits.
+
+The [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
+See the [open items](verification/OPEN_ITEMS.md), [engineering studies](profiles/README.md#additional-engineering-studies),
+[interactive frame editor](profiles/frame/README.md) and
+[mechanical review files](src/manufacturing/README.md).
+This snapshot has no physical validation. The specifications below describe Arrow's design.
 
 ## Upstream project
 

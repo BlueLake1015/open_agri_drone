@@ -74,7 +74,7 @@ def main():
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     print(f"Verified {firmware['reported_revision']} and {len(lock['submodules']) + len(lock['nested'])} submodule checkouts.")
-    print("Both driver files match the recorded PR revision. Custom binary reproduction remains unverified.")
+    print("Both driver files match the recorded PR revision. Use verification/firmware-build/rebuild.sh for a separate binary comparison.")
 
 
 if __name__ == "__main__":

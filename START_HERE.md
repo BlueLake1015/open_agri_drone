@@ -59,7 +59,12 @@ record](verification/README.md#board-fit) gives the reference comparison
 and limits of the checks.
 
 The combined board review currently exits 1. Five component courtyard
-conflicts and unresolved harness pin tables are documented in the report.
+conflicts and 19 harness IDs requiring review are documented in the report.
+The [pin comparison](verification/harness-pins.csv) shows conflicting
+J7/J9 supply and ground labels. Leave these connections on hold.
+The [separate main-board trial](verification/README.md#main-board-spacing-trial)
+clears all five projected conflicts and moves two drilled footprints.
+It requires a corresponding CAD revision before adoption.
 
 ## Review the placed assembly
 
@@ -77,8 +82,9 @@ Run `python -m quiver.variant editor frame` and open the resulting HTML.
 The [frame guide](profiles/frame/README.md) explains how to keep edits and
 generate checked models, beam views and an assembly. Run
 `python -m quiver.firmware_source` to verify the cached upstream sources.
-See [firmware evidence](verification/README.md#firmware-evidence) for the
-initial fetch and remaining limits.
+The [firmware rebuild](verification/firmware-build/README.md) compares a
+clean compilation to both archived files. It needs a Linux x86-64 host
+and takes a few minutes. The command performs no flashing.
 
 ## Mechanical review
 
@@ -110,7 +116,7 @@ With a system KiCad 9 installation omit the `--cli` option. Results appear in
 | Mechanical | [Model guide](src/quiver/README.md) | Python CAD and STEP references, assembly structure and placement tests |
 | Electronics | [Board index](src/pcb/README.md) | Four active KiCad projects. The flight-controller PCB carries a purchased controller. |
 | Parts data | [BOM guide](bom/README.md) | YAML source and generated parts lists |
-| Firmware | [Artifact inventory](verification/firmware.json) | Identity and consistency of the two supplied packages |
+| Firmware | [Artifact inventory](verification/firmware.json) | Identity, source rebuild and comparison of both packages |
 | Learning | [Offline labs](labs/README.md) | Synthetic position estimation and telemetry checks, separate from the aircraft model |
 | Historical evidence | [Flight archive](flight-test/README.md) | Arrow's earlier reports, distinct from local checks |
 

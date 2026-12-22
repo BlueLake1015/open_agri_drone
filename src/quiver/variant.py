@@ -410,8 +410,8 @@ def resolve(directory: Path) -> Variant:
         raise ValueError("f9p_mount_shift_mm requires a finite offset and active F9P mount")
     seat = raw.get("seat_adapters", False)
     if type(seat) is not bool or (seat and ("1113" in plates or any(
-            (local / key).exists() for key in ["1113", "1330"]))):
-        raise ValueError("seat_adapters requires a boolean and reference plate and adapters")
+            (local / key).exists() for key in ["1113", "1330", "1340"]))):
+        raise ValueError("seat_adapters requires a boolean and reference plate, adapters and joints")
     return Variant(directory, gps, bom, Design(stock, steps, offsets, shift, seat), plates, inactive,
                    beams, sketches, bores, repair, density, masses, vendor)
 
@@ -526,7 +526,8 @@ def write_review(output, name, status):
     if audit.exists():
         lines += ["```text", audit.read_text(encoding="utf-8").rstrip(), "```",
                   "", "[Source findings](boards/findings.csv) · [Projected courtyards](boards/courtyards.json) "
-                  "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv)"]
+                  "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv) "
+                  "· [Pin comparison](boards/harness-pins.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]

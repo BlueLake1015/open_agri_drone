@@ -267,7 +267,7 @@ before considering any downstream use.
 | --- | --- |
 | `vendor_repairs` | List quoted IDs from `3210`, `3220` and `3410`. Rebuilds only the known source revisions and uses the resulting binary BREP files in the placed model. |
 | `f9p_mount_shift_mm` | Finite vertical translation of the Holybro mount and receiver together. A nonzero value requires the F9P choice. |
-| `seat_adapters` | If true, aligns the top of each 1330 with the reference lower plate. Limited to unmodified parts within 0.0001 mm of the nominal plane. |
+| `seat_adapters` | Aligns each 1330 to the lower plate and derives tube, joint and sleeve positions from the same tilted axis. Requires reference 1113, 1330 and 1340 geometry. Rejects pose corrections above 0.0001 mm. |
 
 The binary BREP files are native Open CASCADE shapes. Use
 `quiver.common.read_binary(path)` with a `pathlib.Path` to open them.

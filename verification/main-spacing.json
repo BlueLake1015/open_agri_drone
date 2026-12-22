@@ -1,0 +1,115 @@
+{
+  "source_sha256": "c220c2c143e1f9cd78727351d09be3e1c4e300849d6404e393bda6036f0cdb82",
+  "kicad_version": "9.0.9",
+  "original_vs_candidate": {
+    "status": "mismatch",
+    "layout_x_mm": 235.1,
+    "layout_y_mm": 213.682728,
+    "layout_z_mm": 1.51,
+    "layout_openings": 129,
+    "model_x_mm": 235.1,
+    "model_y_mm": 213.682728,
+    "model_z_mm": 1.51,
+    "model_openings": 129,
+    "max_bound_delta_mm": 0.0,
+    "excess_mm3": 1.1638276,
+    "missing_mm3": 1.1638276
+  },
+  "offsets_mm": {
+    "C19": [
+      0.15,
+      0
+    ],
+    "Z1": [
+      -0.15,
+      0
+    ],
+    "LED3": [
+      -0.2,
+      -0.35
+    ],
+    "C12": [
+      0.28,
+      0.28
+    ],
+    "D6": [
+      -0.04,
+      -0.04
+    ],
+    "F7": [
+      0.27,
+      0.27
+    ],
+    "J53": [
+      0.45,
+      -0.45
+    ]
+  },
+  "positions_mm": {
+    "Z1": [
+      159.45,
+      96.9
+    ],
+    "C12": [
+      300.38,
+      137.98
+    ],
+    "F7": [
+      260.47,
+      118.57
+    ],
+    "LED3": [
+      293.2,
+      136.45
+    ],
+    "C19": [
+      163.65,
+      99.4
+    ],
+    "J53": [
+      316.928159,
+      166.728159
+    ],
+    "D6": [
+      255.36,
+      116.46
+    ]
+  },
+  "restored_courtyards": [
+    "C12",
+    "C19",
+    "D6",
+    "J17",
+    "U4"
+  ],
+  "changed_holes": [
+    "C12",
+    "J53"
+  ],
+  "errors": 0,
+  "warnings": 5,
+  "findings": [
+    [
+      "lib_footprint_mismatch",
+      "Footprint C10"
+    ],
+    [
+      "lib_footprint_mismatch",
+      "Footprint C12"
+    ],
+    [
+      "lib_footprint_mismatch",
+      "Footprint C9"
+    ],
+    [
+      "lib_footprint_mismatch",
+      "Footprint D5"
+    ],
+    [
+      "lib_footprint_mismatch",
+      "Footprint J9"
+    ]
+  ],
+  "unconnected": 0,
+  "parity": 0
+}

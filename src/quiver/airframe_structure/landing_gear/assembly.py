@@ -57,6 +57,7 @@ Poses are full rigid transforms (see quiver.common.place) from the Fusion
 360 v148 master; one pose pattern, signed per corner, places every leg.
 """
 
+from math import cos, dist, radians, sin
 from pathlib import Path
 
 from build123d import Compound, Cylinder, Part
@@ -111,6 +112,31 @@ def _make_tube(length: float, label: str) -> Part:
 def make_assembly() -> Compound | None:
     """Build the landing gear subassembly from imported STEP files."""
     children = []
+    vertical = (_VERT_TUBE_X, _VERT_TUBE_Z)
+    joint_center = (_JOINT_X, _JOINT_Z)
+    horizontal = (_HORIZ_TUBE_X, _HORIZ_TUBE_Z)
+    design = current.get()
+    if design and design.seat_adapters:
+        from quiver.airframe_structure.plates.assembly import LOWER_PLATE_Z
+
+        # Use a common datum for all four legs. Independently rounded Fusion
+        # poses leave a nominally concentric 30 mm tube inside the clamp.
+        datum = load_step(_DIR, "1330_main_adapter", vendor=True)
+        if datum is None:
+            raise ValueError("missing reference adapter")
+        place(datum, (_ADAPTER_X, _LEG_Y, _ADAPTER_Z), (0, -_TILT_ANGLE, 90))
+        dz = LOWER_PLATE_Z - datum.bounding_box().max.Z
+        angle = radians(_TILT_ANGLE)
+
+        def along_leg(length):
+            return _ADAPTER_X + length * sin(angle), _ADAPTER_Z + dz - length * cos(angle)
+
+        vertical = along_leg(_VERT_TUBE_LENGTH / 2)
+        # Cross-tube axis is 20 mm beyond the end of the vertical tube.
+        joint_center = horizontal = along_leg(_VERT_TUBE_LENGTH + 20)
+        if max(abs(dz), dist(vertical, (_VERT_TUBE_X, _VERT_TUBE_Z)),
+               dist(joint_center, (_JOINT_X, _JOINT_Z))) > 0.0001:
+            raise ValueError("landing gear outside the reference seating precision")
 
     for sx, sy in _CORNERS:
         # Each STEP stands along its own Z axis; rotZ turns it to face the
@@ -122,38 +148,32 @@ def make_assembly() -> Compound | None:
         if adapter:
             adapter.color = ALUMINUM
             place(adapter, (sx * _ADAPTER_X, sy * _LEG_Y, _ADAPTER_Z), leg_rot)
-            design = current.get()
             if design and design.seat_adapters:
-                from quiver.airframe_structure.plates.assembly import LOWER_PLATE_Z
-                dz = LOWER_PLATE_Z - adapter.bounding_box().max.Z
-                if abs(dz) > 0.0001:
-                    raise ValueError("adapter outside the reference seating precision")
                 place(adapter, (0, 0, dz))
             children.append(adapter)
 
         # --- Vertical tube (generated, angled outward) ---
         v_tube = _make_tube(_VERT_TUBE_LENGTH, "1310-VerticalTube")
         v_tube.color = CARBON_FIBER
-        place(v_tube, (sx * _VERT_TUBE_X, sy * _LEG_Y, _VERT_TUBE_Z), (0, -sx * _TILT_ANGLE, 0))
+        place(v_tube, (sx * vertical[0], sy * _LEG_Y, vertical[1]), (0, -sx * _TILT_ANGLE, 0))
         children.append(v_tube)
 
         # --- Tube joint (connects vertical to horizontal tube) ---
         joint = load_step(_DIR, "1340_tube_joint")
         if joint:
             joint.color = PETG
-            place(joint, (sx * _JOINT_X, sy * _LEG_Y, _JOINT_Z), leg_rot)
+            place(joint, (sx * joint_center[0], sy * _LEG_Y, joint_center[1]), leg_rot)
             children.append(joint)
 
     # --- Horizontal cross-tubes (generated, running front-to-back) ---
     for sx in [1, -1]:
         h_tube = _make_tube(_HORIZ_TUBE_LENGTH, "1320-HorizontalTube")
         h_tube.color = CARBON_FIBER
-        place(h_tube, (sx * _HORIZ_TUBE_X, 0, _HORIZ_TUBE_Z), (90, 0, 0))  # along Y
+        place(h_tube, (sx * horizontal[0], 0, horizontal[1]), (90, 0, 0))  # along Y
         children.append(h_tube)
 
     # --- Foam sleeves (generated, cushioning at landing points) ---
     # Cylindrical sleeves that wrap around the horizontal tubes near each leg.
-    design = current.get()
     stock = design.stock if design else Stock()
     length = stock.sleeve_length_mm
     centre = (_HORIZ_TUBE_LENGTH - length) / 2
@@ -161,7 +181,7 @@ def make_assembly() -> Compound | None:
         foam_outer = Cylinder(radius=stock.sleeve_diameter_mm / 2, height=length)
         foam_inner = Cylinder(radius=_TUBE_OD / 2, height=length)
         foam = foam_outer - foam_inner
-        place(foam, (sx * _HORIZ_TUBE_X, sy * centre, _HORIZ_TUBE_Z), (90, 0, 0))  # along Y
+        place(foam, (sx * horizontal[0], sy * centre, horizontal[1]), (90, 0, 0))  # along Y
         foam.label = "1350-Foam"
         foam.color = FOAM
         children.append(foam)

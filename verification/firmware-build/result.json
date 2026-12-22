@@ -1,0 +1,33 @@
+{
+  "platform": "Linux x86_64",
+  "python": "3.12.3",
+  "zlib": "1.3",
+  "compiler": "Arm GNU Toolchain 14.3.Rel1 (GCC 14.3.1)",
+  "upstream_pr": "https://github.com/Arrow-air/project-quiver/pull/230",
+  "recipe_sha256": {
+    "rebuild.sh": "2e876a7932cd911a50d3489b9050b92cc85613b14d1d921adce67e4cbfe87caf",
+    "archives.sha256": "26e8e7a3b0fa74ad9ee3cdd5fd639cde6ff468940bb69fa3bf0bc30e187317a7",
+    "requirements.txt": "28d876d708170fc311c7ad5d0e71fbcdb1cd8803f1efe505250b971ba593768a",
+    "quiver.hwdef": "b7d86fa10fd27f7efc71fdf03f406e15b19187df620bbb581d5b1dd32c67c80b"
+  },
+  "target_library_sha256": {
+    "libm.a": "24e8c3f990da724aec5c52fffb7ec39194b73d261c378bbdadcc8f3e3971a463",
+    "libc_nano.a": "61ea8016bafc8af6e304db66a142edc285ab584f7f74d9a1a19543d0dccb7f03"
+  },
+  "baseline_image_size": 1579508,
+  "linux_libraries_image_size": 1644156,
+  "raw_apj": {
+    "reference": "arducopter-pixhawk6c.apj",
+    "candidate": "arducopter.apj",
+    "exact_package": false,
+    "same_image": true,
+    "same_external_image": true,
+    "package_sha256": "9aa0312bb1e59790205e3d72798e849bbaaa905e8a192b3e4f8cd890f97ac055",
+    "image_sha256": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff",
+    "image_size": 1644188,
+    "metadata_differences": []
+  },
+  "apj_with_final_lf_sha256": "59d6e7abfdb9498f9df5f9895273d711add6ff507f779ba2848195fd84484e7e",
+  "abin_sha256": "267ba645e503ac6dc2c61f8c35099e0cb0f63d71cbbf5b3551d24a8e24eac0cf",
+  "bin_sha256": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff"
+}

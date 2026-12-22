@@ -1,0 +1,6 @@
+# Arrow-air/project-quiver PR 230, applied to the locked Pixhawk6C target
+define AP_NETWORKING_BACKEND_PPP 1
+define AP_NETWORKING_ENABLED 1
+define AP_TEMPERATURE_SENSOR_ENABLED 1
+define AP_OPENDRONEID_ENABLED 1
+define AP_BOOTLOADER_FLASHING_ENABLED 0

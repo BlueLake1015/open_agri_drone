@@ -15,6 +15,9 @@ The `production/` folders preserve upstream files. **Main, battery and carrier
 Gerbers predate the local edits.** Keep the editable design and
 historical fabrication files distinct. The [verification record](../../verification/README.md)
 covers the corrected sources and remaining warnings.
+The [separate spacing trial](../../verification/README.md#main-board-spacing-trial)
+changes seven placements on a private copy of 3310. Its drill geometry
+differs from the reference CAD model.
 
 Each project's `recovered/` directory holds native KiCad libraries reconstructed
 from its own embedded definitions. Keep them project-local. The

@@ -17,6 +17,7 @@ on:
       - "docs/Operations/firmware/**"
       - "bom/**"
       - "docs/Manufacturing/BOM.md"
+      - "docs/Manufacturing/Harness-Manufacturing-Guide.mdx"
       - "docs/Manufacturing/quiver-bom.csv"
       - ".github/workflows/cad_checks.yml"
   pull_request:
@@ -28,6 +29,7 @@ on:
       - "docs/Operations/firmware/**"
       - "bom/**"
       - "docs/Manufacturing/BOM.md"
+      - "docs/Manufacturing/Harness-Manufacturing-Guide.mdx"
       - "docs/Manufacturing/quiver-bom.csv"
       - ".github/workflows/cad_checks.yml"
 

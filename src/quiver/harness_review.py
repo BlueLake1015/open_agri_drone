@@ -1,4 +1,4 @@
-"""Audit the local harness guide for conflicting references and repeated pin labels."""
+"""Compare harness routing, pin tables and signal labels with KiCad XML exports."""
 from __future__ import annotations
 
 import csv
@@ -42,24 +42,105 @@ def refs(cells):
     return result
 
 
+def pin_tables(section):
+    """Normalize both guide formats, retaining split contacts as one wire."""
+    for header, rows in tables(section):
+        if not any(cell.lower().startswith("from") for cell in header):
+            continue
+        if header[0].lower() == "cable color":
+            rows = [[row[0], *row] for row in rows]
+            header = ["Wire ID", *header]
+        if header[0].lower() != "wire id":
+            continue
+        if len(header) != 5 or any(len(row) != 5 for row in rows):
+            raise ValueError("unexpected pin table column count")
+        yield header[2].partition(":")[2].strip(), rows
+
+
+def numbers(cell):
+    return re.split(r"\s+(?:and|&)\s+", re.sub(r"^pin\s*", "", cell, flags=re.I))
+
+
 def pins(section):
     problems = []
     count = 0
-    for header, rows in tables(section):
-        if not (header[0].lower() == "wire id" and any("from" in s.lower() for s in header)):
-            continue
-        count += 1
-        if len(header) != 5 or any(len(row) != 5 for row in rows):
-            problems.append(f"table {count} column count")
-            continue
-        for column, side in [(2, "from"), (3, "to")]:
-            values = [re.sub(r"^pin\s*", "", row[column], flags=re.I) for row in rows]
+    for count, (_, rows) in enumerate(pin_tables(section), 1):
+        for column, side in [(0, "wire"), (2, "from"), (3, "to")]:
+            values = [value for row in rows for value in numbers(row[column])]
             for value, n in Counter(values).items():
-                if value.isdigit() and n > 1:
+                if n > 1 and column == 0:
+                    problems.append(f"table {count} repeats wire {value}")
+                elif value.isdigit() and n > 1:
                     problems.append(f"table {count} repeats {side} pin {value}")
     if not count:
         problems.append("no recognized pin table")
     return problems
+
+
+def signal_review(label, net):
+    if not net:
+        return "missing pin"
+    if net.startswith("unconnected-"):
+        return "marked unused" if label.upper() == "X" else "label differs"
+    actual = net.removeprefix("/").removeprefix("+")
+    if actual == label:
+        return "same label"
+    # Generic names omit the peripheral or channel. Keep them separate
+    # from exact matches. Never infer polarity from connector orientation.
+    if ((label in ("TX", "RX") and re.fullmatch(r"US?ART\d+_" + label + r"_TEL\d+", actual))
+            or (label == "PWM" and re.fullmatch(r"IO_CH\d+", actual))):
+        return "generic label"
+    return "label differs"
+
+
+def destination_review(label, net):
+    # The guide uses unnumbered names for the links between the two PCBs.
+    actual = net.removeprefix("/")
+    if re.fullmatch(r"(CAN|I2C)\d+_(H|L|SDA|SCL)", actual):
+        if re.sub(r"\d+(?=_)", "", actual, count=1) == label:
+            return "generic label"
+    return signal_review(label, net)
+
+
+def compare_route(section, route, ids, key, nets):
+    """Bind shared tables by source reference. Never infer external pin assignments."""
+    source, destination = route
+    source_refs = refs([source])
+    dest_refs = refs([destination])
+    if not source_refs:
+        return
+    board, = {name for name, _ in source_refs}
+    ordered = re.findall(r"\b[JU]\d+\b", source)
+    pinouts = list(pin_tables(section))
+    if not pinouts:
+        return
+    if len(ordered) == 1 and len(pinouts) > 1:
+        # Navigation tables appear in the reverse order of the routing summary.
+        pinouts = [p for p in pinouts if p[0] == ordered[0]]
+    if len(pinouts) != len(ordered):
+        raise ValueError(f"HAR-{key:04}: ambiguous pin table assignment")
+    for ref, (header, rows) in zip(ordered, pinouts):
+        if re.fullmatch("[JU][0-9]+", header) and header != ref:
+            raise ValueError(f"HAR-{key:04}: {header} differs from {ref}")
+        for wire, _, start, end, label in rows:
+            variants = label.split(" / ")
+            if len(variants) > 1:
+                if len(variants) != len(ids):
+                    raise ValueError(f"HAR-{key:04}: ambiguous signal label")
+                label = variants[key - ids.start]
+            pin, = numbers(start)
+            net = nets.get((board, ref, pin), "")
+            for contact in numbers(end):
+                result = signal_review(label, net)
+                dest_net = ""
+                dest_result = "external"
+                if dest_refs:
+                    target, = dest_refs
+                    dest_net = nets.get((*target, contact), "")
+                    dest_result = destination_review(label, dest_net)
+                yield dict(id=f"HAR-{key:04}", wire=wire, board=board, ref=ref, pin=pin,
+                           guide_signal=label, source_net=net, review=result, destination=destination,
+                           contact=contact, destination_net=dest_net, destination_review=dest_result)
 
 
 def audit_harness(directory, bom):
@@ -70,8 +151,15 @@ def audit_harness(directory, bom):
             for row in rows:
                 for key in re.findall(r"HAR-(\d+)", row[0]):
                     quick[int(key)] = refs(row[1:3])
-    catalog = {name: {node.attrib["ref"] for node in ElementTree.parse(directory / f"{name}.xml")
-                         .findall("./components/comp")} for name in ("battery_pcb", "main_pcb")}
+    catalog = {}
+    nets = {}
+    pin_rows = []
+    for board in ("battery_pcb", "main_pcb"):
+        xml = ElementTree.parse(directory / f"{board}.xml")
+        catalog[board] = {node.attrib["ref"] for node in xml.findall("./components/comp")}
+        for net in xml.findall("./nets/net"):
+            for node in net.findall("node"):
+                nets[board, node.attrib["ref"], node.attrib["pin"]] = net.attrib["name"]
     records = {GUIDE: sections(guide)}
     flagged = 0
     with (directory / "harness.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -102,8 +190,30 @@ def audit_harness(directory, bom):
                     raise ValueError(f"{item.id}: ambiguous shared routes")
                 routes = [routes[key - ids.start]]
             issues = pins(section)
+            premade = (key == 28 and not all_refs and issues == ["no recognized pin table"]
+                       and "Pre made cables with SMA connector" in section
+                       and re.search(r'Termination &amp; Pinout Map">\s+N/A\s+</Step>', section))
+            if premade:
+                issues = []
+            if "**Hold for review.**" in section:
+                issues.append("guide hold")
+            if all_refs:
+                route, = routes
+                rows = list(compare_route(section, route, ids, key, nets))
+                pin_rows.extend(rows)
+                for field, side in (("review", "source"), ("destination_review", "destination")):
+                    for issue, count in Counter(row[field] for row in rows).items():
+                        if issue not in ("same label", "marked unused", "generic label", "external"):
+                            issues.append(f"{side} {issue} ({count})")
             flagged += int(bool(notes or issues))
+            pending = "premade SMA, verify cable" if premade else "manual pin verification needed"
             writer.writerow([item.id, " / ".join(a for a, _ in routes), " / ".join(b for _, b in routes),
                              ", ".join(notes) or ("references present" if all_refs else "external only"),
-                             ", ".join(issues) or "manual pin verification needed"])
+                             ", ".join(issues) or pending])
+    with (directory / "harness-pins.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=[
+            "id", "wire", "board", "ref", "pin", "guide_signal", "source_net", "review",
+            "destination", "contact", "destination_net", "destination_review"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(pin_rows)
     return flagged

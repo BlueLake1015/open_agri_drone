@@ -5,7 +5,7 @@
   "target": "Pixhawk6C",
   "image_size": 1644188,
   "image_sha256": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff",
-  "reproduced_from_source": false,
+  "reproduced_from_source": true,
   "controller_bom_id": "3332",
   "controller": "Holybro Pix32 v6",
   "target_reference": "https://docs.holybro.com/autopilot/pix32-v6/supported-firmware",

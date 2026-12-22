@@ -1,6 +1,6 @@
 # PT3 verification record
 
-Local review on 21 December 2026 against Arrow commit
+Local review on 21–22 December 2026 against Arrow commit
 [`0369b57`](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
 This is a development snapshot. No aircraft, physical board, radio or farm
 trial was used. The upstream main, battery and carrier Gerbers predate these edits.
@@ -113,25 +113,86 @@ was reduced. Treat these pairs as unresolved until the actual packages
 and the surrounding layout are reviewed. The overlay checks rectangular
 front-side EasyEDA courtyards only.
 
-The [component inventory](components.csv) joins 324 XML references to
-the historical grouped production BOMs without rewriting either input.
-217 rows have matching value and footprint text, 87 have differing
-footprint text and 13 differ in both fields. The 13 value differences
-are capitalization changes. Seven schematic-only solder jumpers are
-absent from the order files. Text comparisons can flag ordinary aliases.
-A matching row does not verify a package or manufacturer.
+### Main-board spacing trial
 
-The [harness inventory](harness.csv) covers all 28 IDs, including shared
-sections. The two guide summaries and detailed connector references were
-reconciled against the main and battery schematic identifiers. The audit
-checks references in the detailed sections, compares them with the
-routing summary, and flags repeated numeric pin identifiers within each
-table. Thirteen IDs need review for repeated pins or missing recognized
-pin tables. Flags apply to each member of a shared section. Intentional
-splices and external connections need separate review. This does not
-verify end-to-end pin mapping, gauge, color, current capacity or wiring
-continuity. No harness or board is cleared for fabrication.
+The [trial](main-spacing.json) is a separate editable KiCad project.
+It restores all five missing front courtyards, adds fabrication graphics,
+moves C19, Z1, LED3, C12, D6, F7 and J53, and adjusts the LED3 reference
+position. It keeps existing tracks and pad definitions, refills zones
+and rechecks schematic connectivity and parity. KiCad 9.0.9 found **zero
+errors**, no unconnected items or parity differences, and five library
+warnings on J9, D5, C9, C10 and C12. No rule was relaxed.
 
+Run the following with KiCad 9 Python bindings and the project dependencies
+in the same environment. Choose a new output directory. In this workspace
+use `build/review/pcbpy` in place of `python` and append
+`--cli build/kicad-toolchain/cli`.
+
+```sh
+python -m quiver.board_spacing --output build/main-spacing
+```
+
+Open the project under `main_pcb/`. Compare `original.step` and
+`candidate.step` alongside `drc.json` and `spacing.json`.
+Both board-only models have 129 openings and identical bounds. Moving C12
+and J53 changed the drills. The substrate comparison found 1.16383 mm³
+of material in each direction outside the common solid. **The trial
+does not match the reference 3310 assembly.** Review pad entry, component
+body clearance, connector alignment and the populated CAD model before
+adopting it. The original board and manufacturing files are unchanged.
+
+### Component codes
+
+The [inventory](components.csv) joins 324 schematic references to the
+historical production lists. Of these, 217 have matching value and
+footprint text, 87 differ in footprint text and 13 differ in both
+fields. The 13 value differences are capitalization changes. All 100
+footprint differences share the nominal 0603 or 0805 case code. This
+does not prove an equivalent land pattern. Seven schematic-only solder
+jumpers are absent from the order files.
+
+The audit recognizes manufacturer names on 200 references, part-number
+candidates on 218 and supplier codes on 209. The `mpn_field` column
+preserves the source field, including less specific `Part` entries.
+Of 34 populated historical LCSC fields, 23 match part-number text and
+11 match supplier-code text. The original strings are retained. The
+106 rows without part-number candidates and any aliases need review
+before ordering.
+
+### Harness checks
+
+The [harness inventory](harness.csv) covers all 28 IDs. A second
+[pin comparison](harness-pins.csv) records 127 contact rows for
+HAR-0001 through HAR-0026. HAR-0027 is external and HAR-0028 uses
+premade SMA leads. The audit binds shared tables by reference, expands
+split destinations, and compares source labels and both ends of the
+ten battery-to-main contact rows against the KiCad XML exports. Grouped
+sections share documentation flags. External contacts remain unverified.
+
+**19 harness IDs need review.** The previous count of 13 covered
+repeated numeric pins and missing tables. The new count includes guide
+holds, disagreements in signal labels and unmatched pin identifiers.
+Of the 127 source contacts, 78 have matching labels, eight are generic,
+seven are marked unused, 32 have different labels and two lack matching
+numeric pad IDs. Differences can be aliases, including Ethernet pair
+names. Never infer wiring from these string comparisons.
+
+The [Main_PCB wire-data tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=2139598833)
+and [BC_PCB tab](https://docs.google.com/spreadsheets/d/1U9Jd1zW-IGLvGdLw63Ius3nsfnPE6wN_-VjMNnLCjd8/edit#gid=1237259679)
+were consulted on 22 December. These are mutable references. The automated
+checks use the local guide and exported schematics only.
+
+| Source rows | Review outcome |
+| --- | --- |
+| Main 2–20 | Corrected the J20 board labels and J36/J41 headings. Confirm J20 device contacts, J35 CAN bus and polarity, and J41 transmit/receive direction. |
+| Main 21–28 | J7 and J9 have reversed supply and ground order between wire data and schematic. Both navigation cables remain on hold. |
+| Main 57–74 | Corrected repeated HM30 UART and SBUS entries, the U5 LiDAR heading and J49 CAN labels. J14 uses P/N instead of the guide's numeric contacts. Radar destination numbering is unconfirmed. |
+| Main 81–90 and 107–126 | Separated the side and bottom board channel labels. Check shared contacts and Ethernet signal naming. |
+| Main 127–154 | The ESC guide repeats destination pin 1. Check both device connections and channel numbering. |
+| Battery 2–15 | Verify pushbutton nets, different CAN bus numbers in the sheet, and SSR signal aliases against the installed revision. |
+
+No harness is cleared for fabrication. Verify connector views, mating
+contacts, splices, wire ratings, lengths and continuity independently.
 
 ### Remaining warnings
 
@@ -321,16 +382,22 @@ the mount on the 28.11 mm upper surface of the main substrate instead of
 inside the carrier. The receiver follows it. A nominal 0.19 mm remains
 between the foot tops and carrier underside. The four lower-plate
 adapters are seated to the Z = −125 mm plane, a correction of about
-0.000014 mm. Clamp engagement and fastener stack-up are unverified.
+0.000014 mm. The review now also derives tube centers 200 mm along
+the adapter axes and joint centers 420 mm along those axes. The
+cross-tubes and sleeves follow the joint centers. The largest adjustment
+from the independently rounded tube and joint coordinates is under
+0.00004 mm. This cleared six numerical intersections without changing
+any part dimensions or the 0.001 mm³ threshold. Clamp engagement and
+fastener stack-up are unverified.
 
 The [repaired scan](fit-review/summary.json) evaluated all 3,240 instance
 pairs with **zero incomplete comparisons**. The box filter separated
-3,042 pairs. Of the [198 candidates](fit-review/pairs.csv), 29 had
+3,042 pairs. Of the [198 candidates](fit-review/pairs.csv), 23 had
 measured overlap above the numerical threshold. The earlier GNSS mount
 intersection of 555.07 mm³ cleared. The cap-to-LiDAR and altimeter mount
 checks completed with zero measured overlap. The adapter-to-lower-plate
-checks completed without overlap, but some adapter-to-tube contacts
-remain sensitive to model precision.
+and tube-to-joint checks completed without overlap. Zero calculated
+overlap does not imply positive clearance.
 
 | Largest remaining pairs | Measured overlap sum in mm³ |
 | --- | ---: |
@@ -341,7 +408,7 @@ remain sensitive to model precision.
 The previous values for these battery pairs were partial. The additional
 volume became measurable after repair. These results call for a supplier
 model and stack-up review before changing the actual enclosure or board.
-The static scan still returns 1 for the 29 outstanding findings. Neither
+The static scan still returns 1 for the 23 outstanding findings. Neither
 the reference nor the repaired model is cleared for production.
 
 ### Mass and inertia study
@@ -406,9 +473,10 @@ confirm that the Pix32 v6 on BOM line 3332 uses the Pixhawk6C target.
 The archived payload reports `ArduCopter V4.8.0-dev (20622a39)`. The test
 also checks the board ID, image space and hashes for both packages, four
 parameter files and two scripts. The target name is consistent with the
-controller. Reproducing this particular development image still requires
-the exact source changes, configuration and compiler environment. No
-firmware was installed or run.
+controller. Two clean builds reproduced the archived image. The
+[build recipe](firmware-build/README.md) records the exact target libraries,
+the one-byte APJ formatting difference and the linker warning. No firmware
+was installed or run.
 
 ### Upstream source checkout
 
@@ -432,10 +500,9 @@ installs or executes the retrieved sources.
 Run `python -m quiver.firmware_compare path/to/candidate.apj` to distinguish
 an exact package match from agreement of the decompressed images. A
 nonidentical package returns 1, with differences reported separately for
-the internal image, external image and metadata. The self-check used
-the archived file, and tests changed metadata and image size independently.
-It cannot verify an independent build without a separately built artifact.
-The source tool rechecked the pinned checkout and all 21 submodules.
+the internal image, external image and metadata. The [independent comparison](firmware-build/result.json)
+records both the raw Waf package and the archived JSON formatting. The
+source tool rechecked the pinned checkout and all 21 submodules.
 
 ## Parts and learning checks
 
@@ -464,9 +531,10 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 395 cases. Both reference assembly partitions passed
+The suite collected 405 cases. Both reference assembly partitions passed
 97 cases each and skipped two placement records each for the alternate
-configuration. The 197 remaining cases passed with the optional FEA
-dependencies present. The combined result was **391 passed, 4 skipped,
-0 failed**. The full interference scan, KiCad checks, ngspice simulations
-and three two-mesh fixture studies ran separately.
+configuration. The 207 remaining cases passed with the optional FEA
+dependencies present. The combined result was **401 passed, 4 skipped,
+0 failed**. The interference scan, KiCad checks and compiler rebuild
+ran separately. The earlier ngspice and plate fixture studies are
+independent of this test count.

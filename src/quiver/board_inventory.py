@@ -14,6 +14,44 @@ from xml.etree import ElementTree
 from quiver.footprint_review import library_path
 
 
+def footprint_review(footprint, historical):
+    """Compare explicit package codes without equating different land patterns."""
+    name = footprint.split(":")[-1]
+    if not name or not historical:
+        return "missing"
+    if name == historical:
+        return "same text"
+    size = re.fullmatch(r"[CR]_(0805|0603)_\d{4}Metric_Pad[0-9.x]+mm_HandSolder", name)
+    if size and size[1] == historical:
+        return "same case code only"
+    return "different"
+
+
+def procurement(fields, archive_code):
+    """Keep distinct manufacturer, distributor and historical namespaces."""
+    data = {k: v.strip() for k, v in fields.items() if v and v.strip()}
+    maker = next((data[k] for k in ("Manufacturer", "Manufacturer_Name", "MFR",
+                                    "MANUFACTURER", "MF") if k in data), "")
+    key = next((k for k in ("MPN", "Manufacturer Part", "Manufacturer_Part_Number",
+                            "MANUFACTURER_PART_NUMBER", "MP", "Part") if k in data), "")
+    part = data.get(key, "")
+    distributor = data.get("Supplier") or data.get("SUPPLIER", "")
+    code = data.get("Supplier Part") or data.get("SUPPLIER PART NUMBER", "")
+    if not code and "LCSC" in data:
+        distributor, code = "LCSC", data["LCSC"]
+    if not code and "Mouser Part Number" in data:
+        distributor, code = "Mouser", data["Mouser Part Number"]
+    status = "empty"
+    if archive_code:
+        if archive_code == part:
+            status = "matches part text"
+        elif archive_code == code:
+            status = "matches supplier text"
+        else:
+            status = "unmatched"
+    return [maker, part, key, distributor, code, archive_code, status]
+
+
 def components(netlist, archive):
     """Expand historical grouped designators and join by reference, preserving raw fields."""
     historical = {}
@@ -34,14 +72,12 @@ def components(netlist, archive):
     for ref in sorted(schematic.keys() | historical.keys()):
         part = schematic.get(ref)
         old = historical.get(ref, {})
-        value = footprint = manufacturer = part_number = ""
+        value = footprint = ""
+        fields = {}
         if part is not None:
             value = part.findtext("value", "")
             footprint = part.findtext("footprint", "")
             fields = {f.get("name"): f.text for f in part.findall("fields/field") if f.text}
-            manufacturer = fields.get("Manufacturer") or fields.get("MFR", "")
-            part_number = next((fields[k] for k in ("MPN", "Manufacturer Part", "Manufacturer_Part_Number")
-                                if k in fields), "")
         status = []
         if not archive:
             status.append("no production BOM")
@@ -54,15 +90,17 @@ def components(netlist, archive):
                 status.append("value text")
             if footprint.split(":")[-1] != old["Footprint"]:
                 status.append("footprint text")
-        yield [netlist.stem, ref, value, footprint, manufacturer, part_number,
-               old.get("Value", ""), old.get("Footprint", ""), ", ".join(status) or "same text"]
+        yield [netlist.stem, ref, value, footprint, *procurement(fields, old.get("LCSC Part #", "")),
+               old.get("Value", ""), old.get("Footprint", ""), ", ".join(status) or "same text",
+               footprint_review(footprint, old.get("Footprint", ""))]
 
 
 def write_inventory(directory, archives):
     with (directory / "components.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["board", "ref", "value", "footprint", "manufacturer", "mpn",
-                         "archive_value", "archive_footprint", "comparison"])
+                         "mpn_field", "supplier", "supplier_code", "archive_lcsc", "archive_code_review",
+                         "archive_value", "archive_footprint", "comparison", "footprint_review"])
         for board, archive in sorted(archives.items()):
             writer.writerows(components(directory / f"{board}.xml", archive))
 

@@ -7,12 +7,12 @@ instance,material,density_g_cm3,method,mass_g,x_mm,y_mm,z_mm
 1212_ccw_back-2,Aluminum,2.7,uniform density,29.663293,58.329522,-58.329522,0.021565
 1221_battery_wall-1,Aluminum,2.7,uniform density,272.411861,-134.859751,1e-06,-71.806798
 1221_battery_wall-2,Aluminum,2.7,uniform density,272.411861,134.859751,-1e-06,-71.806798
-1310-VerticalTube-1,Carbon fiber 3K,1.537,uniform density,56.012084,194.5596,123.0,-322.5036
-1310-VerticalTube-2,Carbon fiber 3K,1.537,uniform density,56.012084,-194.5596,123.0,-322.5036
-1310-VerticalTube-3,Carbon fiber 3K,1.537,uniform density,56.012084,194.5596,-123.0,-322.5036
-1310-VerticalTube-4,Carbon fiber 3K,1.537,uniform density,56.012084,-194.5596,-123.0,-322.5036
-1320-HorizontalTube-1,Carbon fiber 3K,1.537,uniform density,70.015105,273.4005,0.0,-527.8913
-1320-HorizontalTube-2,Carbon fiber 3K,1.537,uniform density,70.015105,-273.4005,0.0,-527.8913
+1310-VerticalTube-1,Carbon fiber 3K,1.537,uniform density,56.012084,194.55959,123.0,-322.503599
+1310-VerticalTube-2,Carbon fiber 3K,1.537,uniform density,56.012084,-194.55959,123.0,-322.503599
+1310-VerticalTube-3,Carbon fiber 3K,1.537,uniform density,56.012084,194.55959,-123.0,-322.503599
+1310-VerticalTube-4,Carbon fiber 3K,1.537,uniform density,56.012084,-194.55959,-123.0,-322.503599
+1320-HorizontalTube-1,Carbon fiber 3K,1.537,uniform density,70.015105,273.400539,0.0,-527.891293
+1320-HorizontalTube-2,Carbon fiber 3K,1.537,uniform density,70.015105,-273.400539,0.0,-527.891293
 1330_main_adapter-1,,,missing mass or density,,,,
 1330_main_adapter-2,,,missing mass or density,,,,
 1330_main_adapter-3,,,missing mass or density,,,,

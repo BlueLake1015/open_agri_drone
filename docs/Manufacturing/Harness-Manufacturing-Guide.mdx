@@ -112,6 +112,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** Pushbutton labels differ from the battery schematic. Verify the switch and indicator connections against the exact board revision.
+
 *Connect End A to End B following this chart.*
 
 | Wire ID | Color | From: 1704857  | To: Spade | Function / Signal |
@@ -180,6 +182,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
   </Step>
 
   <Step title="Termination &amp; Pinout Map">
+
+> **Hold for review.** The battery wire-data sheet assigns different CAN bus numbers to the two wires. Confirm both endpoints against J2 and J43 before use.
 
 *Connect End A to End B following this chart.*
 
@@ -397,6 +401,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** The shared drawing lists both ground and PWM on destination pin 1. Each ESC cable needs an independently confirmed destination map.
+
 *Connect End A to End B following this chart.*
 
 | Wire ID | Color | From: 1704857  | To: 1704858 | Function / Signal |
@@ -481,6 +487,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** The signal column lists right and left main-board nets in that order. The shared source contacts on pins 1 and 6 require termination review.
+
 *Connect End A or B to End C following this chart.*
 
 | Wire ID | Color | From: 1704859| To: 204523-1201| Function / Signal |
@@ -490,7 +498,7 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 |  **W3**  | Black|  **Pin 2**  | 10 | 12V_PL|
 |  **W4**  | Black|  **Pin 3**  | 9| CAN2_L|
 |  **W5**  | Black|  **Pin 4**  | 11 | CAN2_H|
-|  **W6**  | Black|  **Pin 5**  | 12 | FMU_CH7|
+|  **W6**  | Black|  **Pin 5**  | 12 | FMU_CH7 / FMU_CH8|
 |  **W7**  | Black |  **Pin 6**  | 2 | X|
 |  **W8**  | Black |  **Pin 6**  | 4 | X|
 
@@ -589,7 +597,7 @@ Build HAR-0014 from the 10-conductor jacketed cable and short Molex-terminated l
 | Orange | **Pin 2** | 10 | 12V_PL |
 | White | **Pin 3** | 9 | CAN2_L |
 | Gray | **Pin 4** | 11 | CAN2_H |
-| Blue | **Pin 5** | 12 | FMU_CH7 |
+| Blue | **Pin 5** | 12 | FMU_CH1 |
 | Red | **Pin 6** | 2 and 4 | 12VSW |
 
 | Cable Color | From: 1704857 | To: 204523-1201 | Function / Signal |
@@ -718,13 +726,13 @@ Default cable that comes with 360° Lidar. No modification required
 
 *Connect End A to End B following this chart.*
 
-| Wire ID | Color | From: J5| To: NRA 15| Function / Signal |
+| Wire ID | Color | From: U5| To: S2L| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| 5V|
 | **W2** | Default| **Pin 2** | 2| RX|
 | **W3** | Default| **Pin 3** | 3| TX|
 | **W4** | Default| **Pin 4** | 4| GND|
-| **W4** | Default| **Pin 5** | 5| X|
+| **W5** | Default| **Pin 5** | 5| X|
 
 
   </Step>
@@ -781,13 +789,15 @@ N/A
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** The CAN labels describe J49. The wire-data sheet has no numbered radar endpoint for these rows.
+
 *Connect End A to End B following this chart.*
 
-| Wire ID | Color | From: 1704857  | To: NRA 15| Function / Signal |
+| Wire ID | Color | From: 1704857  | To: Front Radar| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 4 | GND|
-| **W2** | Default| **Pin 2** | 3 | CAN1_L|
-| **W3** | Default| **Pin 3** | 2| CAN1_H|
+| **W2** | Default| **Pin 2** | 3 | CAN2_L|
+| **W3** | Default| **Pin 3** | 2| CAN2_H|
 | **W4** | Default| **Pin 4** | 1 | 12V|
 
 
@@ -841,6 +851,8 @@ N/A
   </Step>
 
   <Step title="Termination &amp; Pinout Map">
+
+> **Hold for review.** J14 uses P and N in the schematic. The numeric cable contacts below have no verified correspondence to those pad identifiers.
 
 *Connect End A to End B following this chart.*
 
@@ -912,14 +924,14 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| TX|
 | **W2** | Default| **Pin 2** | 2| RX|
-| **W1** | Default| **Pin 1** | 3| GND|
-| **W2** | Default| **Pin 2** | 4| X|
+| **W3** | Default| **Pin 3** | 3| GND|
+| **W4** | Default| **Pin 4** | 4| X|
 
 | Wire ID | Color | From: J17| To: HM30 SBUS| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| IO_PPM_INPUT_AND_SBUS_INPUT|
 | **W2** | Default| **Pin 2** | 2| GND|
-| **W1** | Default| **Pin 1** | 3| x|
+| **W3** | Default| **Pin 3** | 3| X|
 
   </Step>
 
@@ -975,21 +987,23 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** J7 and J9 are numbered here as in the wire-data spreadsheet. Their signal order conflicts with the KiCad netlist, including supply and ground. Do not connect either cable.
+
 *Connect End A to End B following this chart.*
 
 | Wire ID | Color | From: J9| To: M9N| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| GND|
 | **W2** | Default| **Pin 2** | 2| CAN1_L|
-| **W3** | Default| **Pin 1** | 3| CAN1_H|
-| **W4** | Default| **Pin 2** | 4| 5V|
+| **W3** | Default| **Pin 3** | 3| CAN1_H|
+| **W4** | Default| **Pin 4** | 4| 5V|
 
 | Wire ID | Color | From: J7| To: F9P| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| GND|
 | **W2** | Default| **Pin 2** | 2| CAN1_L|
-| **W3** | Default| **Pin 1** | 3| CAN1_H|
-| **W4** | Default| **Pin 2** | 4| 5V|
+| **W3** | Default| **Pin 3** | 3| CAN1_H|
+| **W4** | Default| **Pin 4** | 4| 5V|
 
   </Step>
 
@@ -1051,6 +1065,8 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** J35 CAN bus and polarity labels and J41 transmit and receive labels conflict with KiCad. Confirm the board revision and connector view before assigning signals.
+
 *Connect End A to End B following this chart.*
 
 | Wire ID | Color | From: J35| To: PPP2ETH| Function / Signal |
@@ -1060,7 +1076,7 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 | **W3** | Default| **Pin 3** | 3| CAN2_H|
 | **W4** | Default| **Pin 4** | 4| GND|
 
-| Wire ID | Color | From: J7| To: PPP2ETH| Function / Signal |
+| Wire ID | Color | From: J36| To: PPP2ETH| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| ETH_RX+|
 | **W2** | Default| **Pin 2** | 2| ETH_RX-|
@@ -1068,7 +1084,7 @@ Pre-made JST-GH cables. No crimping required — source cables at the required l
 | **W4** | Default| **Pin 4** | 4| ETH_TX+|
 | **W5** | Default| **Pin 5** | 5| ETH_TX-|
 
-| Wire ID | Color | From: J7| To: PPP2ETH| Function / Signal |
+| Wire ID | Color | From: J41| To: PPP2ETH| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| 5V|
 | **W2** | Default| **Pin 2** | 2| UART5_RX_TEL2|
@@ -1129,13 +1145,15 @@ Pre-made JST-GH cable. No crimping required — source cable at the required len
 
   <Step title="Termination &amp; Pinout Map">
 
+> **Hold for review.** The board labels follow J20. The wire-data sheet has inconsistent destination names for the beacon. Verify the device end independently.
+
 *Connect End A to End B following this chart.*
 
 | Wire ID | Color | From: J20| To: RID| Function / Signal |
 | :--- | :--- | :--- | :--- | :--- |
 | **W1** | Default| **Pin 1** | 1| 5V|
-| **W2** | Default| **Pin 2** | 2| CAN1_L|
-| **W3** | Default| **Pin 3** | 3| CAN1_H|
+| **W2** | Default| **Pin 2** | 2| CAN1_H|
+| **W3** | Default| **Pin 3** | 3| CAN1_L|
 | **W4** | Default| **Pin 4** | 4| GND|
 
   </Step>
