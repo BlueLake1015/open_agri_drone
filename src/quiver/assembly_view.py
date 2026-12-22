@@ -33,6 +33,39 @@ def revolved_strip(face, vertices, triangles):
     return True
 
 
+def trimmed_patch(face, vertices, triangles):
+    """Approximate a tiny trimmed spline for display when native meshing failed."""
+    from build123d import GeomType
+    from OCP.BRepClass import BRepClass_FaceClassifier
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.TopAbs import TopAbs_IN, TopAbs_ON
+    from OCP.gp import gp_Pnt2d
+
+    if face.geom_type != GeomType.BSPLINE or not 0 < face.area <= 1 or face.inner_wires():
+        return False
+    surface = BRepAdaptor_Surface(face.wrapped)
+    n = 48
+    u = np.linspace(surface.FirstUParameter(), surface.LastUParameter(), n+1)
+    v = np.linspace(surface.FirstVParameter(), surface.LastVParameter(), n+1)
+    points = np.array([surface.Value(x, y).Coord() for x in u for y in v])
+    cells = []
+    for i, x in enumerate((u[1:]+u[:-1])/2):
+        for j, y in enumerate((v[1:]+v[:-1])/2):
+            if BRepClass_FaceClassifier(face.wrapped, gp_Pnt2d(x,y), 1e-8).State() in (TopAbs_IN, TopAbs_ON):
+                a = i*(n+1)+j
+                cells.extend([[a,a+n+1,a+1],[a+1,a+n+1,a+n+2]])
+    if not cells:
+        return False
+    used, remap = np.unique(cells, return_inverse=True)
+    a, b, c = points[cells].transpose(1,0,2)
+    area = np.linalg.norm(np.cross(b-a,c-a),axis=1).sum()/2
+    if not np.isclose(area, face.area, rtol=0.01):
+        return False
+    triangles.extend((remap.reshape(-1,3)+len(vertices)).tolist())
+    vertices.extend(points[used].tolist())
+    return True
+
+
 def mesh(part):
     """Emit indexed triangles with signed 0.05 mm display coordinates, in assembly axes."""
     from OCP.BRepMesh import BRepMesh_IncrementalMesh
@@ -46,7 +79,7 @@ def mesh(part):
     mesher = BRepMesh_IncrementalMesh(part.wrapped, 0.025 if fine else 0.16, False, 0.45, True)
     if not mesher.IsDone():
         raise ValueError("display tessellation failed")
-    vertices, triangles, missing = [], [], []
+    vertices, triangles, missing, patches = [], [], [], []
     for face in part.faces():
         loc = TopLoc_Location()
         poly = BRep_Tool.Triangulation_s(face.wrapped, loc)
@@ -58,7 +91,10 @@ def mesh(part):
             BRepMesh_IncrementalMesh(face.wrapped, 0.005, False, 0.15, False)
             poly = BRep_Tool.Triangulation_s(face.wrapped, loc)
             if poly is None:
-                missing.append(round(face.area, 5))
+                if trimmed_patch(face, vertices, triangles):
+                    patches.append(round(face.area, 5))
+                else:
+                    missing.append(round(face.area, 5))
                 continue
         transform = loc.Transformation()
         offset = len(vertices) - 1
@@ -77,7 +113,7 @@ def mesh(part):
     if not keep.any():
         raise ValueError("no visible triangles")
     payload = xyz.tobytes() + faces[keep].tobytes()
-    return dict(omitted_mm2=missing, vertices=len(xyz), triangles=int(keep.sum()), lo=xyz.min(axis=0).tolist(),
+    return dict(omitted_mm2=missing, patches_mm2=patches, vertices=len(xyz), triangles=int(keep.sum()), lo=xyz.min(axis=0).tolist(),
                 hi=xyz.max(axis=0).tolist(), data=base64.b64encode(gzip.compress(
                     payload, compresslevel=5, mtime=0)).decode("ascii"))
 
@@ -107,6 +143,10 @@ def render(directory, meshes, profile):
             raise ValueError("unknown contact pair")
     settings = yaml.safe_load(profile.read_text(encoding="utf-8"))
     payload = dict(name=profile.parent.name, profile=settings, parts=list(data.values()), pairs=pairs, scanned=scanned)
+    budget = directory / "mass/budget.json"
+    payload["groups"] = json.loads(budget.read_text())["groups"] if budget.is_file() else []
+    printing = directory / "printing.json"
+    payload["printing"] = json.loads(printing.read_text()) if printing.is_file() else None
     template = (REPO_ROOT / "profiles/assembly.html.in").read_text(encoding="utf-8")
     safe = json.dumps(payload, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     (directory / "assembly.html").write_text(template.replace("__PT3_DATA__", safe), encoding="utf-8")

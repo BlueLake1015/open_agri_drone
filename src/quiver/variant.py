@@ -305,7 +305,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "repair_cap", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
+                 "repair_cap", "register_faces", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -429,6 +429,15 @@ def resolve(directory: Path) -> Variant:
     if type(seat) is not bool or (seat and ("1113" in plates or any(
             (local / key).exists() for key in ["1113", "1330", "1340"]))):
         raise ValueError("seat_adapters requires a boolean and reference plate, adapters and joints")
+    register = raw.get("register_faces", False)
+    if type(register) is not bool:
+        raise ValueError("register_faces must be boolean")
+    if register:
+        from quiver.seating import SEATS, SUPPORTS
+        locked = SEATS.keys() | SUPPORTS.keys()
+        if (not repair or locked & bores.keys()
+                or any((local / key).exists() for key in locked)):
+            raise ValueError("register_faces requires original interfaces with the 2412 repair")
     bottom_y = raw.get("bottom_plate_shift_y_mm", 0)
     if type(bottom_y) not in (int, float) or not math.isfinite(bottom_y):
         raise ValueError("bottom_plate_shift_y_mm must be finite")
@@ -440,7 +449,7 @@ def resolve(directory: Path) -> Variant:
             raise ValueError("converter_tail_mm requires the reviewed main board")
         items["3310"].notes = (items["3310"].notes or "") + " Seven lead ends shortened for CAD review."
     design = Design(stock=stock, steps=steps, converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
-                    seat_adapters=seat, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
+                    seat_adapters=seat, register_faces=register, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
                    beams, sketches, bores, repair, density, masses, vendor)
 
@@ -564,7 +573,8 @@ def write_review(output, name, status):
                   "· [Pin comparison](boards/harness-pins.csv) · [Device roles](boards/endpoints.csv) "
                   "· [Resistor fields](boards/resistor-values.csv) · [Drill review](boards/battery-drills.csv) "
                   "· [Sourcing](boards/sourcing.csv) · [Circuit screens](boards/circuits.csv) "
-                  "· [Wire quantities](boards/harness-stock.csv) · [Possible ties](boards/harness-ties.csv)"]
+                  "· [Wire quantities](boards/harness-stock.csv) · [Terminal ranges](boards/harness-terminals.csv) "
+                  "· [Possible ties](boards/harness-ties.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]
@@ -595,6 +605,12 @@ def write_review(output, name, status):
     else:
         lines.append("PCB geometry checks skipped. The reference 3331 model has known fit issues.")
     lines += ["", "## Assembly review", ""]
+    if (output / "printing.json").is_file():
+        lines.append("[Print mass scenario](printing.json) excludes embedded hardware.")
+    if (output / "hinges.csv").is_file():
+        lines.append("[Hinge axes](hinges.csv) and [four socket overlaps](arms.csv) use the reference interfaces.")
+    if (output / "seating.csv").is_file():
+        lines.append("[Registered contact planes](seating.csv) are nominal CAD datums only.")
     if (output / "models/repairs.csv").is_file():
         lines += ["[Vendor model repairs](models/repairs.csv) apply to this review only.", ""]
     if (output / "mount-fit").is_dir():
@@ -632,8 +648,10 @@ def write_review(output, name, status):
 
 
 def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
-        mass=False, interference=False, battery_fit=False, mount_fit=False, viewer=False, cli="kicad-cli"):
+        mass=False, interference=False, battery_fit=False, mount_fit=False, viewer=False, jobs=1,
+        print_budget=False, joints=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
+    parts = parts or print_budget
     name = variant.directory.name
     parent = OUTPUT / name
     parent.mkdir(parents=True, exist_ok=True)
@@ -662,6 +680,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "vendor_repairs": variant.vendor_repairs,
             "f9p_mount_shift_mm": design.f9p_mount_shift_mm,
             "seat_adapters": design.seat_adapters,
+            "register_faces": design.register_faces,
             "density_g_cm3": variant.density,
             "unit_mass_g": variant.masses,
             "sketches": {key: sha256(path.read_bytes()).hexdigest()
@@ -690,6 +709,9 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             from quiver.part_review import generate
             (output / "geometry").mkdir()
             generate(output / "geometry", variant.bom, resized=resized)
+        if print_budget:
+            from quiver.print_budget import study
+            study(output / "geometry", output / "printing.json")
         if boards:
             from quiver.board_review import audit
             status = audit(cli, output / "boards", variant.bom)
@@ -706,12 +728,24 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             from quiver.battery_fit import review_battery
             with use_design(design):
                 status = max(status, review_battery(output / "battery-fit"))
-        if assembly or mass or interference or viewer:
+        if assembly or mass or interference or viewer or joints:
             from quiver.assembly import export_model, make_assembly
             from quiver.interference import instances, render, scan
             with use_design(design):
                 model = make_assembly(primary_gps=variant.gps)
             placed = instances(model, variant.bom)
+            if design.register_faces:
+                from quiver.board_fit import write_csv
+                from quiver.seating import verify
+                write_csv(output / "seating.csv", verify(placed))
+            if joints:
+                from quiver.board_fit import write_csv
+                from quiver.seating import arm_sections, hinge_axes
+                write_csv(output / "hinges.csv", hinge_axes(placed))
+                sockets = arm_sections(placed)
+                write_csv(output / "arms.csv", sockets)
+                if any(row["overlap_mm3"] > 0 for row in sockets):
+                    status = max(status, 1)
             if assembly:
                 export_model(model, output / "assembly.step")
             if mass or viewer:
@@ -722,7 +756,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
                     from quiver.mass import budget_file
                     budget_file(output / "mass", groups)
             if interference:
-                status = max(status, scan(placed, output / "interference"))
+                status = max(status, scan(placed, output / "interference", jobs=jobs))
                 render(output / "interference", name)
             if viewer:
                 from quiver.assembly_view import mesh, render as render_view
@@ -791,6 +825,9 @@ def main():
             sub.add_argument("--board-fit", action="store_true",
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
+            sub.add_argument("--jobs", type=int, default=1, help="parallel processes for --interference")
+            sub.add_argument("--print-budget", action="store_true", help="include part exports and print mass study")
+            sub.add_argument("--joints", action="store_true", help="measure reference hinge bores and socket overlaps")
             sub.add_argument("--viewer", action="store_true", help="offline 3D assembly and editable mass profile")
             sub.add_argument("--mass", action="store_true", help="estimate mass of covered CAD instances")
             sub.add_argument("--mount-fit", action="store_true", help="check 2311 against the placed main PCB")
@@ -816,8 +853,11 @@ def main():
             for item in resolve(directory).bom.items():
                 print(f"{item.id:10} {editable(item):18} {item.name}")
         else:
-            status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
+            if args.jobs < 1 or (args.jobs > 1 and not args.interference):
+                parser.error("--jobs must be positive and requires --interference when above one")
+            status, target = run(resolve(directory), jobs=args.jobs, parts=args.parts, boards=args.boards,
                                  board_fit=args.board_fit, assembly=args.assembly, mass=args.mass, viewer=args.viewer,
+                                 print_budget=args.print_budget, joints=args.joints,
                                  interference=args.interference, battery_fit=args.battery_fit,
                                  mount_fit=args.mount_fit, cli=args.cli)
             print(f"Review files: {target}")

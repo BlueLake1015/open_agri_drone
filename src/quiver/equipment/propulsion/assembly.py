@@ -39,6 +39,7 @@ from pathlib import Path
 
 from build123d import Compound
 
+from quiver.seating import register
 from quiver.common import load_step, place
 
 _DIR = Path(__file__).parent
@@ -67,7 +68,7 @@ def make_assembly() -> Compound | None:
 
         prop = load_step(_DIR, prop_file, vendor=True)
         if prop:
-            children.append(place(prop, *prop_pose))
+            children.append(register(place(prop, *prop_pose), prop_file[:4]))
 
     if not children:
         return None

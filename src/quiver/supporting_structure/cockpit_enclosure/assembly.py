@@ -43,6 +43,7 @@ from pathlib import Path
 
 from build123d import Compound, Plane
 
+from quiver.seating import register
 from quiver.common import PETG, load_step, place
 
 _DIR = Path(__file__).parent
@@ -76,7 +77,7 @@ def make_assembly() -> Compound | None:
     right_hinge = load_step(_DIR, "2420_hinge")
     if right_hinge:
         right_hinge.color = PETG
-        place(right_hinge, *_RIGHT_HINGE_POSE)
+        register(place(right_hinge, *_RIGHT_HINGE_POSE), "2420")
         children.append(right_hinge)
 
         # Left hinge — mirror the positioned right hinge across YZ plane.

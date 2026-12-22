@@ -1,0 +1,18 @@
+id,end,plug,kit_awg,cut_awg,published_awg,strip_text,published_strip_mm,review,source
+HAR-0001,A,1704857,18,18,20-24,6mm,6,outside published AWG range,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0002,A,1704857,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0002,B,1704858,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858
+HAR-0003,A,1704859,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859
+HAR-0003,B,1704859,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859
+HAR-0008,A,1704858,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858
+HAR-0009,A,1704858,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858
+HAR-0010,A,1704858,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858
+HAR-0011,A,1704858,20,20,20-24,6mm,6,nominal text matches only,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858
+HAR-0012,A,1704859,26,26,20-24,N/A,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859
+HAR-0012,B,1704857,26,26,20-24,N/A,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0013,A,1704859,26,26,20-24,N/A,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859
+HAR-0013,B,1704857,26,26,20-24,N/A,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0014,A,1704859,26,,20-24,,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859
+HAR-0014,B,1704857,26,,20-24,,6,"outside published AWG range, strip length requires review",https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0015,A,1704857,,,20-24,6mm,6,gauge unspecified,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857
+HAR-0017,A,1704857,,,20-24,6mm,6,gauge unspecified,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857

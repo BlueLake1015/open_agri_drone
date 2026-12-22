@@ -1,0 +1,254 @@
+{
+  "scope": "isolated printed bodies only, mesh axes, rectangular shell",
+  "wall_mm": 2.4,
+  "skin_mm": 0.8,
+  "core_fill": 0.2,
+  "assumed_density_g_cm3": 1.25,
+  "count": 13,
+  "subtotal_g": 1263.0451,
+  "solid_total_g": 1529.4868,
+  "prints": [
+    {
+      "id": "2111",
+      "qty": 2,
+      "sha256": "b61873c1e75d622a044831cc4f46bd1e05efa5b2937acc9c34620e87d33a363b",
+      "volume_mm3": 60863.4421,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.005609,
+          "core_fraction": 0.611011,
+          "mass_g": 38.8911
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.000403,
+          "core_fraction": 0.609753,
+          "mass_g": 38.9676
+        }
+      ],
+      "solid_g": 76.0793,
+      "relative_mass_change": 0.001963
+    },
+    {
+      "id": "2131",
+      "qty": 1,
+      "sha256": "cbb04285a408c20ca2306db2c04b196ddba85ae163297b727f89dd5e4294582c",
+      "volume_mm3": 60662.8137,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.004629,
+          "core_fraction": 0.564683,
+          "mass_g": 41.5733
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.000488,
+          "core_fraction": 0.562038,
+          "mass_g": 41.7337
+        }
+      ],
+      "solid_g": 75.8285,
+      "relative_mass_change": 0.003843
+    },
+    {
+      "id": "2211",
+      "qty": 2,
+      "sha256": "2d16edaa79622c8d661d84150711404647846380e8f8447bed43bfb08d465fe9",
+      "volume_mm3": 72375.3025,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.023856,
+          "core_fraction": 0.42664,
+          "mass_g": 59.5909
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.000369,
+          "core_fraction": 0.418007,
+          "mass_g": 60.2157
+        }
+      ],
+      "solid_g": 90.4691,
+      "relative_mass_change": 0.010376
+    },
+    {
+      "id": "2311",
+      "qty": 1,
+      "sha256": "e9c7bdc857765bbc8544656c513e7fef388796c7f6dbaa90c6666d9d1ddd45c0",
+      "volume_mm3": 27580.1119,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.068995,
+          "core_fraction": 0.186198,
+          "mass_g": 29.3398
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": -0.001042,
+          "core_fraction": 0.172441,
+          "mass_g": 29.7192
+        }
+      ],
+      "solid_g": 34.4751,
+      "relative_mass_change": 0.012766
+    },
+    {
+      "id": "2312",
+      "qty": 1,
+      "sha256": "3f22dc76cae7b739cd82e7252191cef38631ba9deaca1b4331004318e87182ef",
+      "volume_mm3": 57452.8345,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.003961,
+          "core_fraction": 0.095377,
+          "mass_g": 66.3364
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.008471,
+          "core_fraction": 0.093074,
+          "mass_g": 66.4687
+        }
+      ],
+      "solid_g": 71.816,
+      "relative_mass_change": 0.00199
+    },
+    {
+      "id": "2313",
+      "qty": 1,
+      "sha256": "7547a9e1657f0cb163320467e62c6187eb96a1f0f7a04d033348b1c0a6b1e0cf",
+      "volume_mm3": 64645.0094,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": -0.002935,
+          "core_fraction": 0.255593,
+          "mass_g": 64.2835
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": -0.0022,
+          "core_fraction": 0.256534,
+          "mass_g": 64.2226
+        }
+      ],
+      "solid_g": 80.8063,
+      "relative_mass_change": 0.000948
+    },
+    {
+      "id": "2321",
+      "qty": 1,
+      "sha256": "a8301f7a961e4ce44e96a00be55a9db5b6ba41ff1cba6ecd2d6707a35216c3ff",
+      "volume_mm3": 63332.1334,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.017172,
+          "core_fraction": 0.263116,
+          "mass_g": 62.5015
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": -0.005356,
+          "core_fraction": 0.255256,
+          "mass_g": 62.9992
+        }
+      ],
+      "solid_g": 79.1652,
+      "relative_mass_change": 0.0079
+    },
+    {
+      "id": "2331",
+      "qty": 1,
+      "sha256": "f3910ccb3177a075b45b4f6b551db33ae3da27b77b43c020ce7a2e9e226382d2",
+      "volume_mm3": 18921.825,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.03555,
+          "core_fraction": 0.313224,
+          "mass_g": 17.7255
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.011943,
+          "core_fraction": 0.305825,
+          "mass_g": 17.8655
+        }
+      ],
+      "solid_g": 23.6523,
+      "relative_mass_change": 0.007836
+    },
+    {
+      "id": "2341",
+      "qty": 1,
+      "sha256": "a866c16146c52ae5b185e82e74fda8ed70b1bf2bd0a54f3c005dfcf9ed83158c",
+      "volume_mm3": 10288.348,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": 0.001907,
+          "core_fraction": 0.145373,
+          "mass_g": 11.3648
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.001429,
+          "core_fraction": 0.145358,
+          "mass_g": 11.3649
+        }
+      ],
+      "solid_g": 12.8604,
+      "relative_mass_change": 9e-06
+    },
+    {
+      "id": "2411",
+      "qty": 1,
+      "sha256": "3eea88dc819dd7a13a343bc1bb038e075a5df48e5193cb3c20a299307aacfffd",
+      "volume_mm3": 310936.2453,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": -0.007253,
+          "core_fraction": 0.059286,
+          "mass_g": 370.2362
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.000128,
+          "core_fraction": 0.057917,
+          "mass_g": 370.6619
+        }
+      ],
+      "solid_g": 388.6703,
+      "relative_mass_change": 0.001148
+    },
+    {
+      "id": "2412",
+      "qty": 1,
+      "sha256": "751cb166a822f36be0afaa25ed645128666e94b4afeb94e588c3a6d67ccf4a2a",
+      "volume_mm3": 343292.7241,
+      "grids": [
+        {
+          "pitch_mm": 0.4,
+          "volume_error": -0.002136,
+          "core_fraction": 0.08527,
+          "mass_g": 399.8433
+        },
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.007522,
+          "core_fraction": 0.085854,
+          "mass_g": 399.6428
+        }
+      ],
+      "solid_g": 429.1159,
+      "relative_mass_change": 0.000502
+    }
+  ]
+}

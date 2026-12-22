@@ -1,6 +1,6 @@
 # Quiver PT3 engineering workspace
 
-**[Start here](START_HERE.md)** · [Latest digital results](verification/DIGITAL_REVIEW.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
+**[Start here](START_HERE.md)** · [Latest digital results](verification/SEATING.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
@@ -17,7 +17,12 @@ The [purchasing review](verification/README.md#purchasing-review) identifies
 89 part candidates and a value conflict at R8. Battery board fabrication
 is on hold pending the [J9/J10 drill review](verification/battery-drills.csv).
 
-The [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
+The [seating review](verification/SEATING.md) found 13 overlapping pairs
+after aligning nine nominal face contacts in a separate CAD profile.
+The [terminal check](verification/harness-terminals.csv) flags four harnesses
+with wire sizes outside the listed connector ranges and two with unspecified sizes.
+
+The earlier [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
 The [region review](verification/README.md#locating-all-23-overlaps)
 locates all 54 regions across those pairs. A [converter lead trial](verification/README.md#converter-lead-trial)
 clears one pair under an assumed protrusion. The [combined scan](verification/integrated-review/summary.json)

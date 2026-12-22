@@ -37,6 +37,7 @@ class Design:
     attachment_offsets_mm: dict[str, tuple[float, float]] = field(default_factory=dict)
     f9p_mount_shift_mm: float = 0.0
     seat_adapters: bool = False
+    register_faces: bool = False
     spacer_depth_mm: dict[str, float] = field(default_factory=dict)
     bottom_plate_shift_y_mm: float = 0
     converter_tail_mm: float | None = None

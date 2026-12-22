@@ -145,6 +145,9 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         circuit_flags, ties = circuit_audit(Path(temp), layouts)
         with (Path(temp) / "harness-stock.csv").open(newline="", encoding="utf-8") as stream:
             short = sum(r["review"] == "below longest cut" for r in csv.DictReader(stream))
+        with (Path(temp) / "harness-terminals.csv").open(newline="", encoding="utf-8") as stream:
+            terminal_flags = {r["id"] for r in csv.DictReader(stream)
+                              if r["review"] != "nominal text matches only"}
         main, = [p for p in projects if p.parent.name == "main_pcb"]
         projected = project_courtyards(cli, main, Path(temp))
         for path in Path(temp).iterdir():
@@ -161,6 +164,7 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         f"{sourcing['hold']} on hold, {sourcing['unresolved']} unresolved",
         f"Candidate pad or ratio exceptions: {circuit_flags}",
         f"Harness IDs with documentation flags: {harness}",
+        f"Harness IDs requiring conductor or strip review: {len(terminal_flags)}",
         f"Harness kit lengths shorter than a single cut: {short}",
         f"Possible zero-ohm links on both ends of a harness pair: {ties}",
     ]
@@ -168,7 +172,7 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
     (output / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
     return int(any((total["error"], changed, projected, harness, drill_flags, resistor_flags,
-                    circuit_flags, short, ties, sourcing["hold"])))
+                    circuit_flags, short, ties, terminal_flags, sourcing["hold"])))
 
 
 def main() -> int:

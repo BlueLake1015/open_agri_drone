@@ -8,6 +8,18 @@ For a graphical editor and independent beam and plate sketches, open the
 [frame profile](frame/README.md). Run `python -m quiver.variant editor frame`
 to generate a standalone editor with the current profile data.
 
+## Seating and print study
+
+The [seating profile](seating-review/profile.yaml) adds the two catalog hinge
+masses and aligns nominal hinge, radar and hub faces. Run the
+[seating checks](../verification/SEATING.md#repeat-the-checks) to generate
+assembly.html with an editable core fill scenario, 13 contact pairs and
+two joint reports. The `--print-budget` option implies `--parts`. It requires
+the selected printed material to be PETG-CF. With `--interference`, use
+`--jobs N` to spread the scan across N processes. One process is the default.
+The `--joints` diagnostic is specific to the four observed arm contacts and
+the pair of original hinge patterns. It stops on an unexpected topology.
+
 ## Combined review and offline 3D editor
 
 ```sh

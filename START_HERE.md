@@ -6,7 +6,20 @@ This is a development snapshot. The [verification report](verification/README.md
 records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
-## Latest combined review
+## Latest seating and wiring review
+
+Read the [seating results](verification/SEATING.md). The optional profile
+aligns nominal planes at the hinges, hubs and radar, leaving 13 overlapping
+pairs and 34 regions. The wiring review adds conductor range checks. Run
+the following with the project environment active for a rotatable model,
+mass worksheet and printed-part estimate. The command returns 1 for open
+contacts. Open `assembly.html` in the printed directory.
+
+```sh
+python -m quiver.variant build seating-review --interference --jobs 4 --viewer --print-budget --joints
+```
+
+## Previous combined review
 
 Read the [digital results](verification/DIGITAL_REVIEW.md) and
 [remaining work](verification/OPEN_ITEMS.md). The combined profile clears

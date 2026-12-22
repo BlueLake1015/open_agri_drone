@@ -1,0 +1,9 @@
+hinge,support,axis_x_mm,axis_z_mm,hinge_bore_mm,support_bore_mm,axis_error_mm
+2420_hinge-1,2412_enclosure_top_cap-1,87.348824,58.8792893,4.3,4.0,0.0
+2420_hinge-1,2411_main_enclosure-1,87.348824,40.8792893,4.3,4.0,0.0
+2420_hinge-1,2412_enclosure_top_cap-1,105.348824,58.8792893,4.3,4.0,0.0
+2420_hinge-1,2411_main_enclosure-1,105.348824,40.8792893,4.3,4.0,0.0
+2420_hinge-2,2411_main_enclosure-1,-105.348824,40.8792893,4.3,4.0,0.0
+2420_hinge-2,2412_enclosure_top_cap-1,-105.348824,58.8792893,4.3,4.0,0.0
+2420_hinge-2,2411_main_enclosure-1,-87.348824,40.8792893,4.3,4.0,0.0
+2420_hinge-2,2412_enclosure_top_cap-1,-87.348824,58.8792893,4.3,4.0,0.0

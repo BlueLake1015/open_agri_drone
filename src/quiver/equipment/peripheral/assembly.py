@@ -29,6 +29,7 @@ from pathlib import Path
 
 from build123d import Compound
 
+from quiver.seating import register
 from quiver.common import load_step, place
 from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_RECEIVER_POSITION, shifted_f9p_z, validate_primary_gps
 
@@ -96,7 +97,7 @@ def make_assembly(primary_gps: str = DEFAULT_PRIMARY_GPS) -> Compound | None:
     # the occurrence turns it 180 deg and cancels the tilt (face vertical).
     oa_radar = load_step(_DIR, "3290_oa_radar", vendor=True)
     if oa_radar:
-        children.append(place(oa_radar, *_OA_RADAR_POSE))
+        children.append(register(place(oa_radar, *_OA_RADAR_POSE), "3290"))
 
     radar_alt = load_step(_DIR, "3220_radar_altimeter", vendor=True)
     if radar_alt:

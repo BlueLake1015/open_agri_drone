@@ -19,7 +19,7 @@ nav button{background:#182f42dc;border-color:#567080;padding:7px 12px}nav button
 #subtotal{font-size:26px;font-weight:700;letter-spacing:-1px}small{color:#506976;display:block;line-height:1.45}
 hr{height:1px;background:#d2dde0;border:0;margin:20px 0}.line{justify-content:space-between}
 #detail{font-size:14px;margin-bottom:10px}#contact{color:#893a10}#warning{background:#ffefd8;color:#773400;padding:9px;font-size:13px;border-radius:6px;margin-top:12px}
-button:disabled{opacity:.5}#weight{width:44%}#edit{color:#006c61;font-size:13px}
+button:disabled{opacity:.5}#weight{width:44%}#scenario{margin-top:12px;padding:12px;border:1px solid #c4d6db;border-radius:8px}#scenario input[type=checkbox]{width:auto;margin-right:6px}#scenario label[hidden]{display:none}#scenario label{display:block;font-size:14px}#alternate{color:#006c61;font-size:19px}#edit{color:#006c61;font-size:13px}
 @media(max-width:780px){main{display:block}.view{height:52vh;min-height:360px}aside{max-height:none;padding:17px}header{padding:11px 14px;gap:8px}header b{font-size:17px}nav{top:12px;left:12px;right:12px}nav button{padding:6px 9px}footer{left:12px;bottom:10px;font-size:12px}}
 </style></head>
 <body><header><b>Quiver PT3</b><span id="profile"></span><span id="badge">DESIGN REVIEW</span></header>
@@ -41,6 +41,14 @@ button:disabled{opacity:.5}#weight{width:44%}#edit{color:#006c61;font-size:13px}
 <h2>Mass worksheet</h2>
 <div class="line"><strong id="subtotal"></strong><span id="coverage"></span></div>
 <small>Subtotal of covered instances. Unmodeled items are excluded. Values apply to each copy with the same part ID.</small>
+<div id="scenario" hidden>
+<strong id="alternate"></strong>
+<label id="groupChoice"><input id="groupMass" type="checkbox" checked>Include supplier sets</label>
+<label id="printChoice"><input id="printMass" type="checkbox" checked>Include print estimate</label>
+<div id="fillControls"><label for="fill">Core fill · <span id="percent"></span></label>
+<input id="fill" type="range" min="0" max="100" step="1"></div>
+<small id="estimateNote"></small>
+</div>
 <h2 id="editor"></h2>
 <label for="weight">Unit mass in grams</label>
 <div class="line"><input id="weight" type="number" step="any" min="0" placeholder="Unknown"><button id="apply">Apply</button><button id="reset">Reset</button></div>
@@ -52,7 +60,7 @@ button:disabled{opacity:.5}#weight{width:44%}#edit{color:#006c61;font-size:13px}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const {parts,pairs,scanned,profile,name:profileName}=JSON.parse($("payload").textContent);
+const {parts,pairs,scanned,groups,printing,profile,name:profileName}=JSON.parse($("payload").textContent);
 $("payload").remove();
 const canvas=$("scene"),gl=canvas.getContext("webgl2",{antialias:true});
 const id=p=>p.instance.slice(0,4), lookup=new Map(parts.map(p=>[p.instance,p]));
@@ -71,7 +79,42 @@ pairs.sort((a,b)=>b.overlap_sum_mm3-a.overlap_sum_mm3).forEach((p,i)=>{
  $("pair").add(new Option(short(p.left)+" × "+short(p.right)+"   ·   "+Number(p.overlap_sum_mm3).toPrecision(4)+" mm³",i));
 });
 $("pair").disabled=!pairs.length;
+$("scenario").hidden=!groups.length&&!printing;
+$("groupChoice").hidden=!groups.length;
+$("printChoice").hidden=!printing;
+$("fillControls").hidden=!printing;
+$("fill").value=printing?printing.core_fill*100:0;
+function estimate(){
+ const used=new Set();
+ let total=0,omitted=0;
+ for(const p of parts){
+  const grams=weights[id(p)]??Number(p.mass_g);
+  if(grams>0){used.add(id(p));total+=grams}
+ }
+ if($("groupMass").checked){
+  for(const g of groups){
+   const keys=Object.keys(g.members);
+   if(keys.some(k=>used.has(k))){omitted++;continue}
+   total+=g.group_g;
+   keys.forEach(k=>used.add(k));
+  }
+ }
+ const fill=Number($("fill").value)/100;
+ $("percent").textContent=$("fill").value+"%";
+ const prints=printing&&$("printMass").checked;
+ $("fill").disabled=!prints;
+ if(prints)for(const p of printing.prints){
+  if(used.has(p.id))continue;
+  const core=p.grids.at(-1).core_fraction;
+  total+=p.qty*p.volume_mm3*printing.assumed_density_g_cm3*(1-(1-fill)*core)/1000;
+ }
+ $("alternate").textContent=(total/1000).toFixed(3)+" kg · scenario";
+ $("estimateNote").textContent=(prints?"Assumed "+printing.assumed_density_g_cm3+" g/cm³. Mount hardware excluded. ":"")+
+  (omitted?omitted+" overlapping supplier group(s) omitted. ":"")+"Scenario settings stay in this preview.";
+}
+for(const key of ["groupMass","printMass","fill"])$(key).oninput=estimate;
 function refresh(){
+ estimate();
  const masses=parts.map(p=>weights[id(p)]??Number(p.mass_g)).filter(n=>n>0);
  $("coverage").textContent=masses.length+" / "+parts.length+" covered";
  $("subtotal").textContent=(masses.reduce((a,b)=>a+b,0)/1000).toFixed(3)+" kg";
@@ -102,7 +145,9 @@ function show(list){
  const a=bounds("lo",Math.min),b=bounds("hi",Math.max);
  origin=a.map((n,j)=>(n+b[j])/2);scale=1.66/Math.max(...b.map((n,j)=>n-a[j]));
  const gaps=list.filter(p=>p.omitted_mm2?.length);
+ const patches=list.filter(p=>p.patches_mm2?.length);
  $("warning").textContent="Approximate surfaces. Use the CAD report for clearances."+
+   (patches.length?" Small spline patches sampled for display on "+[...new Set(patches.map(id))].join(", ")+".":"")+
    (gaps.length?" Some faces could not be displayed on "+[...new Set(gaps.map(id))].join(", ")+".":"");
  draw();
 }

@@ -6,6 +6,7 @@ from collections import Counter
 import re
 from xml.etree import ElementTree
 
+from quiver import terminal_review
 from quiver.bom import REPO_ROOT
 from quiver.endpoint_review import compare_endpoint
 
@@ -186,6 +187,7 @@ def audit_harness(directory, bom):
     nets = {}
     pin_rows = []
     stock = []
+    terminals = []
     endpoints = []
     items = bom.by_id()
     for board in ("battery_pcb", "main_pcb", "attach_pcb"):
@@ -212,6 +214,7 @@ def audit_harness(directory, bom):
                 raise ValueError(f"{item.id}: missing endpoint section or routing reference")
             ids, section = records[path][key]
             stock.append([item.id, *stock_review(section)])
+            terminals.extend(terminal_review.review(item.id, list(tables(section))))
             routes, = [rows for header, rows in tables(section) if header == ["FROM", "TO"]]
             if any(len(row) != 2 for row in routes):
                 raise ValueError(f"{item.id}: expected two endpoint columns")
@@ -272,4 +275,8 @@ def audit_harness(directory, bom):
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["id", "cuts", "longest_mm", "sum_mm", "kit_mm", "review"])
         writer.writerows(stock)
+    with (directory / "harness-terminals.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(terminal_review.FIELDS)
+        writer.writerows(terminals)
     return flagged

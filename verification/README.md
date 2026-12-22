@@ -5,6 +5,9 @@ Local review on 21–22 December 2026 against Arrow commit
 This is a development snapshot. No aircraft, physical board, radio or farm
 trial was used. The upstream main, battery and carrier Gerbers predate these edits.
 
+The [seating and wiring review](SEATING.md) covers the latest CAD registration,
+print sensitivity, harness conductor checks and firmware documentation audit.
+
 See the [combined design review](DIGITAL_REVIEW.md) for the later assembly,
 component checks, firmware tests and isolated plate studies. The comparisons
 below retain the previous profile results for traceability.

@@ -72,6 +72,10 @@ def compare(left, right):
                   if overlaps(a.box, b.box)]
     if not candidates:
         return None
+    return check_candidates(left, right, candidates)
+
+
+def check_candidates(left, right, candidates):
     invalid = failed = 0
     regions = []
     volume = 0.0
@@ -100,7 +104,9 @@ def write_regions(output, regions):
         writer.writerows(regions)
 
 
-def scan(parts, output):
+def scan(parts, output, *, jobs=1):
+    if type(jobs) is not int or jobs < 1:
+        raise ValueError("jobs must be a positive integer")
     output.mkdir()
     shapes = {}
     regions = []
@@ -109,6 +115,9 @@ def scan(parts, output):
         if not solids:
             raise ValueError(f"{name}: no solid geometry")
         shapes[name] = [Body(s) for s in solids]
+    if jobs > 1:
+        from quiver.parallel_fit import evaluate
+        parallel = evaluate(parts, jobs)
     pairs = len(parts) * (len(parts) - 1) // 2
     summary = dict(instances=len(parts), instance_pairs=pairs, separated=0, candidates=0,
                    overlaps=0, incomplete=0)
@@ -118,7 +127,7 @@ def scan(parts, output):
                                 lineterminator="\n")
         writer.writeheader()
         for i, j in combinations(sorted(shapes), 2):
-            result = compare(shapes[i], shapes[j])
+            result = parallel.get((i, j)) if jobs > 1 else compare(shapes[i], shapes[j])
             if result is None:
                 summary["separated"] += 1
                 continue

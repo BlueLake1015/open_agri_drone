@@ -68,6 +68,9 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 
 
 ## HAR-0001 Pushbutton
+
+> **Hold for review.** The inherited 18 AWG entry is outside the 20–24 AWG range listed for Phoenix [1704857](https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857). Check the exact conductor and termination before kitting.
+
 | **FROM**    | **TO**  |
 | ------------| ------- |
 | BC_PCB J1|Pushbutton |
@@ -432,6 +435,9 @@ The destination numbers below document the unresolved drawing conflict. Do not t
 </Steps>
 
 ## HAR-0012 -> HAR-0013 Side Payloads
+
+> **Hold for review.** The [Molex 79758-1149 lead](https://www.molex.com/en-us/products/part-detail/0797581149) is a 26 AWG lead with two female contacts. Both Phoenix [1704857](https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857) and [1704859](https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859) list 20–24 AWG. Neither the plug termination nor the shared contacts have been qualified.
+
 | **FROM**    | **TO**  |
 | ------------| ------- |
 | Main_PCB J29, J37|ATT_INT J1 (right) |
@@ -528,6 +534,9 @@ The destination numbers below document the unresolved drawing conflict. Do not t
 </Steps>
 
 ## HAR-0014 Bottom Payload
+
+> **Hold for review.** The guide specifies a 26 AWG cable directly at Phoenix [1704857](https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857) and [1704859](https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859). Both plugs list 20–24 AWG. Resolve the mismatch before using the inherited instructions below.
+
 | **FROM**    | **TO**  |
 | -----------------| ------- |
 | Main_PCB J31, J39|ATT_INT J1 (bottom) |

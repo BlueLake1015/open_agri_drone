@@ -1,0 +1,184 @@
+{
+  "revision": "20622a390035d439268cb40583b8fb62c033ed50",
+  "metadata_sha256": "163f5909021a0320e546e3c3b13c007d6e3cbdf6d6f2a765bfe7632e0ab25f7a",
+  "documented_names": 5694,
+  "file_sha256": {
+    "params-ethernet.param": "135e91bab1f7c8fa66489d85c8925e0dfa460928987e9769d3d5a75a2eef8612",
+    "params-object-avoidance.param": "37f28c9457d1913c998f95e5f06f047e39890f27bc4857b295c29bfb5d99d60f",
+    "params-remoteid.param": "4db04c33e20b1471a1d75f06848ffc15f7a1d961405e2e898a6296b9d3aaed32",
+    "standard-params.param": "5bfc8e7ebe48ffbfa44ae34ec32bfc91cdfdfdf98f51e640cd4d38c1f62a052b"
+  },
+  "entries": {
+    "params-ethernet.param": 6,
+    "params-object-avoidance.param": 22,
+    "params-remoteid.param": 5,
+    "standard-params.param": 252
+  },
+  "combinations": [
+    {
+      "overlays": [],
+      "unique_names": 252,
+      "overrides": [],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "unique_names": 255,
+      "overrides": [
+        "NET_ENABLE",
+        "SERIAL2_BAUD",
+        "SERIAL2_PROTOCOL"
+      ],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "unique_names": 272,
+      "overrides": [
+        "AVOID_ENABLE",
+        "OA_TYPE"
+      ],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "unique_names": 257,
+      "overrides": [],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "unique_names": 275,
+      "overrides": [
+        "AVOID_ENABLE",
+        "NET_ENABLE",
+        "OA_TYPE",
+        "SERIAL2_BAUD",
+        "SERIAL2_PROTOCOL"
+      ],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "unique_names": 260,
+      "overrides": [
+        "NET_ENABLE",
+        "SERIAL2_BAUD",
+        "SERIAL2_PROTOCOL"
+      ],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "unique_names": 277,
+      "overrides": [
+        "AVOID_ENABLE",
+        "OA_TYPE"
+      ],
+      "conflicts": []
+    },
+    {
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "unique_names": 280,
+      "overrides": [
+        "AVOID_ENABLE",
+        "NET_ENABLE",
+        "OA_TYPE",
+        "SERIAL2_BAUD",
+        "SERIAL2_PROTOCOL"
+      ],
+      "conflicts": []
+    }
+  ],
+  "review": [
+    {
+      "file": "params-object-avoidance.param",
+      "parameter": "OA_OPTIONS",
+      "finding": "undocumented bit selection"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_ACC_P_MAX",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_ACC_R_MAX",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_ACC_Y_MAX",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_RAT_YAW_FLTE",
+      "finding": "outside documented range"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_RAT_YAW_P",
+      "finding": "outside documented range"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "ATC_RATE_Y_MAX",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "MOT_BAT_VOLT_MAX",
+      "finding": "outside documented range"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "MOT_BAT_VOLT_MIN",
+      "finding": "outside documented range"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "MOT_PWM_TYPE",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "MOT_SPIN_ARM",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "MOT_SPIN_MIN",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "SERIAL3_BAUD",
+      "finding": "not among listed examples or options"
+    },
+    {
+      "file": "standard-params.param",
+      "parameter": "SERIAL5_BAUD",
+      "finding": "not among listed examples or options"
+    }
+  ]
+}
