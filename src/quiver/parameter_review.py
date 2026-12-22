@@ -70,7 +70,7 @@ def overlay_report(fragments):
     return reports
 
 
-def audit(python):
+def audit(python, *, context=False):
     firmware = json.loads((RECORDS / "firmware.json").read_text())
     verify(SOURCE, firmware, json.loads((RECORDS / "firmware-source.json").read_text()))
     fragments = {p.name: fragment(p.read_text()) for p in sorted(PARAMS.glob("*.param"))}
@@ -95,10 +95,14 @@ def audit(python):
         for key, value in items.items():
             for note in compare(value, catalog.get(key)):
                 issues.append(dict(file=name, parameter=key, finding=note))
-    return dict(revision=firmware["reported_revision"], metadata_sha256=sha256(raw).hexdigest(),
-                documented_names=len(catalog), file_sha256=hashes,
-                entries={name: len(items) for name, items in fragments.items()},
-                combinations=overlay_report(fragments), review=issues)
+    result = dict(revision=firmware["reported_revision"], metadata_sha256=sha256(raw).hexdigest(),
+                  documented_names=len(catalog), file_sha256=hashes,
+                  entries={name: len(items) for name, items in fragments.items()},
+                  combinations=overlay_report(fragments), review=issues)
+    if context:
+        from quiver.parameter_context import review
+        result["source_context"] = review(SOURCE, catalog, fragments, issues, BASE)
+    return result
 
 
 if __name__ == "__main__":
@@ -106,10 +110,13 @@ if __name__ == "__main__":
     parser.add_argument("--python", type=Path, default=Path(sys.executable),
                         help="interpreter with the upstream parser dependencies")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--context", action="store_true", help="compare pinned multicopter ranges and definitions")
     args = parser.parse_args()
-    result = audit(args.python.absolute())
+    result = audit(args.python.absolute(), context=args.context)
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(result, file, indent=2)
         file.write("\n")
     print(f"{len(result['review'])} metadata differences, source comparison only")
+    if args.context:
+        print("Unresolved in pinned source review", ", ".join(result["source_context"]["unresolved"]))
     raise SystemExit(int(bool(result["review"] or any(r["conflicts"] for r in result["combinations"]))))

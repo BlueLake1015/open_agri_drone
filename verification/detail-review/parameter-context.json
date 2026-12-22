@@ -1,0 +1,472 @@
+{
+  "scope": "Static source annotations for FRAME_CLASS 1 only. Runtime behavior unverified.",
+  "controller_ranges": [
+    {
+      "parameter": "ATC_RAT_PIT_D",
+      "archive": "0.009356325",
+      "heli": {
+        "low": "0.0",
+        "high": "0.03"
+      },
+      "heli_line": 150,
+      "multi": {
+        "low": "0.0",
+        "high": "0.05"
+      },
+      "multi_line": 137,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_FLTD",
+      "archive": "10",
+      "heli": {
+        "low": "0",
+        "high": "50"
+      },
+      "heli_line": 181,
+      "multi": {
+        "low": "5",
+        "high": "100"
+      },
+      "multi_line": 168,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_FLTT",
+      "archive": "10",
+      "heli": {
+        "low": "5",
+        "high": "50"
+      },
+      "heli_line": 165,
+      "multi": {
+        "low": "5",
+        "high": "100"
+      },
+      "multi_line": 152,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_I",
+      "archive": "0.1453998",
+      "heli": {
+        "low": "0.0",
+        "high": "0.6"
+      },
+      "heli_line": 129,
+      "multi": {
+        "low": "0.01",
+        "high": "2.0"
+      },
+      "multi_line": 122,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_IMAX",
+      "archive": "0.5",
+      "heli": {
+        "low": "0",
+        "high": "1"
+      },
+      "heli_line": 136,
+      "multi": {
+        "low": "0",
+        "high": "1"
+      },
+      "multi_line": 129,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_P",
+      "archive": "0.1453998",
+      "heli": {
+        "low": "0.0",
+        "high": "0.35"
+      },
+      "heli_line": 121,
+      "multi": {
+        "low": "0.01",
+        "high": "0.50"
+      },
+      "multi_line": 114,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_PIT_SMAX",
+      "archive": "50",
+      "heli": {
+        "low": "0",
+        "high": "200"
+      },
+      "heli_line": 189,
+      "multi": {
+        "low": "0",
+        "high": "200"
+      },
+      "multi_line": 176,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_D",
+      "archive": "0.009198768",
+      "heli": {
+        "low": "0.0",
+        "high": "0.03"
+      },
+      "heli_line": 52,
+      "multi": {
+        "low": "0.0",
+        "high": "0.05"
+      },
+      "multi_line": 39,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_FLTD",
+      "archive": "10",
+      "heli": {
+        "low": "0",
+        "high": "50"
+      },
+      "heli_line": 83,
+      "multi": {
+        "low": "5",
+        "high": "100"
+      },
+      "multi_line": 70,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_FLTT",
+      "archive": "10",
+      "heli": {
+        "low": "5",
+        "high": "50"
+      },
+      "heli_line": 67,
+      "multi": {
+        "low": "5",
+        "high": "100"
+      },
+      "multi_line": 54,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_I",
+      "archive": "0.142759",
+      "heli": {
+        "low": "0.0",
+        "high": "0.6"
+      },
+      "heli_line": 31,
+      "multi": {
+        "low": "0.01",
+        "high": "2.0"
+      },
+      "multi_line": 24,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_IMAX",
+      "archive": "0.5",
+      "heli": {
+        "low": "0",
+        "high": "1"
+      },
+      "heli_line": 38,
+      "multi": {
+        "low": "0",
+        "high": "1"
+      },
+      "multi_line": 31,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_P",
+      "archive": "0.142759",
+      "heli": {
+        "low": "0.0",
+        "high": "0.35"
+      },
+      "heli_line": 23,
+      "multi": {
+        "low": "0.01",
+        "high": "0.5"
+      },
+      "multi_line": 16,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_RLL_SMAX",
+      "archive": "50",
+      "heli": {
+        "low": "0",
+        "high": "200"
+      },
+      "heli_line": 91,
+      "multi": {
+        "low": "0",
+        "high": "200"
+      },
+      "multi_line": 78,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_D",
+      "archive": "0.01000001",
+      "heli": {
+        "low": "0.000",
+        "high": "0.02"
+      },
+      "heli_line": 248,
+      "multi": {
+        "low": "0.000",
+        "high": "0.02"
+      },
+      "multi_line": 235,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_FLTD",
+      "archive": "10",
+      "heli": {
+        "low": "0",
+        "high": "50"
+      },
+      "heli_line": 279,
+      "multi": {
+        "low": "5",
+        "high": "50"
+      },
+      "multi_line": 266,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_FLTE",
+      "archive": "2",
+      "heli": {
+        "low": "5",
+        "high": "50"
+      },
+      "heli_line": 271,
+      "multi": {
+        "low": "0",
+        "high": "20"
+      },
+      "multi_line": 258,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_FLTT",
+      "archive": "10",
+      "heli": {
+        "low": "5",
+        "high": "50"
+      },
+      "heli_line": 263,
+      "multi": {
+        "low": "1",
+        "high": "50"
+      },
+      "multi_line": 250,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_I",
+      "archive": "0.16",
+      "heli": {
+        "low": "0.01",
+        "high": "0.2"
+      },
+      "heli_line": 227,
+      "multi": {
+        "low": "0.010",
+        "high": "1.0"
+      },
+      "multi_line": 220,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_IMAX",
+      "archive": "0.5",
+      "heli": {
+        "low": "0",
+        "high": "1"
+      },
+      "heli_line": 234,
+      "multi": {
+        "low": "0",
+        "high": "1"
+      },
+      "multi_line": 227,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_P",
+      "archive": "1.6",
+      "heli": {
+        "low": "0.180",
+        "high": "0.60"
+      },
+      "heli_line": 219,
+      "multi": {
+        "low": "0.10",
+        "high": "2.50"
+      },
+      "multi_line": 212,
+      "within_multi": true
+    },
+    {
+      "parameter": "ATC_RAT_YAW_SMAX",
+      "archive": "50",
+      "heli": {
+        "low": "0",
+        "high": "200"
+      },
+      "heli_line": 287,
+      "multi": {
+        "low": "0",
+        "high": "200"
+      },
+      "multi_line": 274,
+      "within_multi": true
+    }
+  ],
+  "findings": [
+    {
+      "parameter": "OA_OPTIONS",
+      "archive": "1",
+      "json_range": null,
+      "category": "bit declared, effect unconfirmed"
+    },
+    {
+      "parameter": "ATC_ACC_P_MAX",
+      "archive": "684.4315",
+      "json_range": {
+        "high": "1800",
+        "low": "0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "ATC_ACC_R_MAX",
+      "archive": "601.8469",
+      "json_range": {
+        "high": "1800",
+        "low": "0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "ATC_ACC_Y_MAX",
+      "archive": "90.49",
+      "json_range": {
+        "high": "720",
+        "low": "0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "ATC_RAT_YAW_FLTE",
+      "archive": "2",
+      "json_range": {
+        "high": "50",
+        "low": "5"
+      },
+      "category": "within multicopter range"
+    },
+    {
+      "parameter": "ATC_RAT_YAW_P",
+      "archive": "1.6",
+      "json_range": {
+        "high": "0.60",
+        "low": "0.180"
+      },
+      "category": "within multicopter range"
+    },
+    {
+      "parameter": "ATC_RATE_Y_MAX",
+      "archive": "30",
+      "json_range": {
+        "high": "1080",
+        "low": "0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "MOT_BAT_VOLT_MAX",
+      "archive": "60.9",
+      "json_range": {
+        "high": "53",
+        "low": "6"
+      },
+      "category": "outside voltage range"
+    },
+    {
+      "parameter": "MOT_BAT_VOLT_MIN",
+      "archive": "46.2",
+      "json_range": {
+        "high": "42",
+        "low": "6"
+      },
+      "category": "outside voltage range"
+    },
+    {
+      "parameter": "MOT_PWM_TYPE",
+      "archive": "10",
+      "json_range": null,
+      "category": "absent from PWM enum"
+    },
+    {
+      "parameter": "MOT_SPIN_ARM",
+      "archive": "0.07",
+      "json_range": {
+        "high": "0.2",
+        "low": "0.0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "MOT_SPIN_MIN",
+      "archive": "0.1",
+      "json_range": {
+        "high": "0.25",
+        "low": "0.0"
+      },
+      "category": "within range, differs from examples"
+    },
+    {
+      "parameter": "SERIAL3_BAUD",
+      "archive": "1000",
+      "json_range": {
+        "high": "20000000",
+        "low": "1"
+      },
+      "category": "covered by serial fallback"
+    },
+    {
+      "parameter": "SERIAL5_BAUD",
+      "archive": "1000",
+      "json_range": {
+        "high": "20000000",
+        "low": "1"
+      },
+      "category": "covered by serial fallback"
+    }
+  ],
+  "counts": {
+    "bit declared, effect unconfirmed": 1,
+    "within range, differs from examples": 6,
+    "within multicopter range": 2,
+    "outside voltage range": 2,
+    "absent from PWM enum": 1,
+    "covered by serial fallback": 2
+  },
+  "unresolved": [
+    "OA_OPTIONS",
+    "MOT_BAT_VOLT_MAX",
+    "MOT_BAT_VOLT_MIN",
+    "MOT_PWM_TYPE"
+  ],
+  "outside_multi": []
+}

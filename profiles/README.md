@@ -207,13 +207,18 @@ Open the editor HTML and use the [frame editor workflow](frame/README.md)
 with the `profiles/spacers/` directory. The 2111 side sketch uses Y and Z
 coordinates on X = −150 mm. Its outer contour, cable opening and four
 circular holes generate both side spacers. The editor saves the depth
-under `spacer_depth_mm`. Use `sketch NAME 2111` for another profile.
+under `spacer_depth_mm`. The [2131 bottom sketch](spacers/sketches/2131.json)
+uses the original flat end at Z = −155 mm. Its depth is measured from the
+fixed frame face at Z = −125 mm. Keep the underlying section unchanged
+where |X| ≤ 10 mm and Y ≥ 8 mm. This preserves the molded wiring passage.
+The preview shows the flat end and shades the protected area.
+Use `sketch NAME 2111 2131` for another profile.
 
 Set `spacer_depth_mm` for quoted IDs `2111` and `2131` in YAML. Both
 original depths are 30 mm. The bottom part 2131 keeps its molded wiring
 notch and extends or trims the straight end. Depths at or below 9.3 mm
 intersect the notch and are rejected. This is a geometric limit only.
-Do not combine a spacer depth or side sketch with a local STEP or bore
+Do not combine a spacer depth or spacer sketch with a local STEP or bore
 override for the same part. Separate bore-only studies are supported.
 
 The plate and its PCB follow the change in depth along the spacer normal.

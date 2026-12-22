@@ -397,6 +397,12 @@ If detachable landing gear is not favored, you may use 30 mm version of [this pr
 |<img src="Assembly-Guides/assets/images/structural/step5_1.png" alt="Alt Text" width="600">| <img src="Assembly-Guides/assets/images/structural/step5_2.png" alt="Alt Text" width="600"> |
 ---
 ### Step 6. Install the Main PCB Mount
+
+> **Design review hold.** The 2311 STEP shows two screw flanges intersecting the cockpit beams.
+> The parts list specifies a flanged button head, while the text below says flat head.
+> The modeled inserts also differ from FAST-024 in the BOM. Confirm the head profile,
+> insert and assembled clearance before using this step.
+
 - Parts needed:
   - 2311 (Main PCB Mount)
   - Screw 11 x5 (Flanged Button Head Hex-Drive Screw M3x6)
@@ -588,6 +594,11 @@ Due to the lack of the landing gear tee joint geometry, this image depicts the o
 |<img src="Assembly-Guides/assets/images/structural/step11_2.png" alt="Alt Text" width="600">|
 
 ### Step 12. Install PCBs & Onboard Components
+
+> **Quantity review hold.** The parts list and FAST-015 in the BOM allocate four M2×5 screws.
+> The Ethernet switches and flight controller each have a separate instruction calling for four.
+> Confirm the two mounting arrangements and part numbers before ordering or using this step.
+
 - Parts needed:
   - 2331 or 2333 (GNSS Mount, Holybro NEO-F9P or Here4)
   - 3310 (Main PCB)

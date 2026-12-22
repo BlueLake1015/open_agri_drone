@@ -22,6 +22,10 @@ def read_run(folder):
         raise ValueError(f"{folder}: BOM and profile IDs differ")
     if not (folder / "review.md").is_file() or not (folder / "profile.yaml").is_file():
         raise ValueError(f"{folder}: missing review or input profile")
+    sketches = {p.stem: sha256(p.read_bytes()).hexdigest()
+                for p in (folder / "sketches").glob("*.json")}
+    if sketches != manifest.get("sketches", {}):
+        raise ValueError(f"{folder}: input sketches changed since the build")
     for record in manifest["models"].values():
         if record["base"] == "review":
             source = (folder / record["path"]).resolve()

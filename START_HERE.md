@@ -6,7 +6,20 @@ This is a development snapshot. The [verification report](verification/README.md
 records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
-## Latest seating and wiring review
+## Latest mount and firmware review
+
+Read the [hardware findings](verification/DETAIL_REVIEW.md) before relying
+on the Step 6 or Step 12 materials lists. Four firmware questions remain
+after comparing the source metadata. For a new [nine-part sketch editor](profiles/frame/README.md),
+use an unused profile name and open the HTML file printed by the last command.
+
+```sh
+python -m quiver.variant create workbench
+python -m quiver.variant sketch workbench all
+python -m quiver.variant editor workbench
+```
+
+## Seating and wiring review
 
 Read the [seating results](verification/SEATING.md). The optional profile
 aligns nominal planes at the hinges, hubs and radar, leaving 13 overlapping

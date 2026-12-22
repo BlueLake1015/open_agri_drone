@@ -1,0 +1,66 @@
+step,id,label,description,listed_qty,explicit_uses,comparison
+1,FAST-001,Rivet 1,4mm Diameter for 1 mm - 2.5 mm thickness,13,,listed only
+2,FAST-002,Rivet 2,4mm Diameter for 2.5 mm - 4.5 mm thickness,10,,listed only
+3,FAST-008,Screw 5,Socket Head Screw M3x8,16,,listed only
+3,FAST-004,Screw 1,Socket Head Screw M3x10,8,,listed only
+3,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",24,,listed only
+4,FAST-003,Rivet 3,4mm Diameter for 4.5 mm - 6.4 mm thickness,10,,listed only
+5,FAST-001,Rivet 1,4mm Diameter for 1 mm - 2.5 mm thickness,13,,listed only
+5,FAST-008,Screw 5,Socket Head Screw M3x8,24,,listed only
+5,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",24,,listed only
+6,FAST-014,Screw 11,Flanged Button Head Hex-Drive Screw M3x6,5,5,same explicit count
+6,FAST-033,Vibration Mount,M3 Rubber Anti-Vibration Spacer,5,5,same explicit count
+6,FAST-024,Insert 4,M3 Threaded Inserts - 3.8 mm,16,16,same explicit count
+7,FAST-021,Insert 1,M3 Threaded Inserts - 5.7 mm,10,,listed only
+7,FAST-008,Screw 5,Socket Head Screw M3x8,3,3,same explicit count
+7,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",3,,listed only
+8,FAST-022,Insert 2,M4 Threaded Inserts,8,,listed only
+8,FAST-012,Screw 9,Socket Head Screw M4x8,8,8,same explicit count
+8,FAST-027,Washer 2,"M4 General Purpose Washer 4.3 mm ID, 9 mm OD",8,,listed only
+9,FAST-005,Screw 2,Flanged Button Head Screw M4x10,16,16,same explicit count
+9,FAST-008,Screw 5,Socket Head Screw M3x8,16,,listed only
+9,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",16,,listed only
+10,FAST-021,Insert 1,M3 Threaded Inserts - 5.7 mm,10,,listed only
+10,FAST-007,Screw 4,Socket Head Screw M3x12,4,,listed only
+10,FAST-008,Screw 5,Socket Head Screw M3x8,2,,listed only
+10,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",6,,listed only
+10,FAST-032,Nut 1,Nylon-Insert Locknut M3,4,,listed only
+11,FAST-034,Grommet 1,Circular Grommet OD: 20 mm,4,4,same explicit count
+11,FAST-035,Grommet 2,Oval Grommet 27x13 mm,12,12,same explicit count
+12,FAST-007,Screw 4,Socket Head Screw M3x12,4,4,same explicit count
+12,FAST-014,Screw 11,Flanged Button Head Hex-Drive Screw M3x6,14,14,same explicit count
+12,FAST-015,Screw 12,Socket Head Hex-Drive Screw M2x5,4,8,explicit uses exceed list
+12,FAST-016,Screw 13,Socket Head Hex-Drive Screw M2.5x8,4,4,same explicit count
+12,FAST-017,Screw 14,Socket Head Hex-Drive Screw M2x10,4,,listed only
+12,FAST-028,Washer 3,"M2 Nylon Washer 2.2 mm ID, 5 mm OD",12,8,partial explicit count
+12,FAST-029,Washer 4,"M2.5 Nylon Washer 2.7 mm ID, 5.6 mm OD",4,4,same explicit count
+12,FAST-030,Washer 5,"M3 Nylon Washer 3.2 mm ID, 6 mm OD",4,4,same explicit count
+13,FAST-018,Screw 15,Socket Head Hex-Drive Screw M5x8,4,4,same explicit count
+13,FAST-031,Washer 6,"M5 General Purpose Washer 5.3 mm ID, 10 mm OD",4,,listed only
+14,FAST-021,Insert 1,M3 Threaded Inserts - 5.7 mm,2,,listed only
+14,FAST-008,Screw 5,Socket Head Screw M3x8,4,,listed only
+14,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",4,,listed only
+15,FAST-009,Screw 6,Socket Head Screw M3x40,8,8,same explicit count
+15,FAST-019,Screw 16,Button Head Hex Drive Screw M3x40,4,4,same explicit count
+15,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",12,12,same explicit count
+16,FAST-008,Screw 5,Socket Head Screw M3x8,4,4,same explicit count
+16,FAST-014,Screw 11,Flanged Button Head Hex-Drive Screw M3x6,4,4,same explicit count
+17,FAST-010,Screw 7,Socket Head Screw M2.5x6,4,4,same explicit count
+17,FAST-029,Washer 4,"M2.5 Nylon Washer 2.7 mm ID, 5.6 mm OD",4,4,same explicit count
+17,FAST-025,Insert 5,M2.5 Threaded Inserts,4,4,same explicit count
+18,FAST-009,Screw 6,,8,,listed only
+18,FAST-026,Washer 1,,16,,listed only
+18,FAST-032,Nut 1,,8,,listed only
+19,FAST-006,Screw 3,Button Head Hex-Drive Screw M2x4,12,,listed only
+20,FAST-021,Insert 1,M3 Threaded Inserts - 5.7 mm,28,,listed only
+20,FAST-036,Silicone Foam Seal Strip,OD: 8 mm,,,quantity unspecified
+20,FAST-008,Screw 5,Socket Head Screw M3x8,4,,listed only
+20,FAST-011,Screw 8,Hex Drive Flat Head Screw M3x10,8,,listed only
+20,FAST-020,Screw 17,Socket Head Screw M3x6,8,,listed only
+20,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",4,,listed only
+21,FAST-008,Screw 5,Socket Head Screw M3x8,4,,listed only
+21,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",4,,listed only
+22,FAST-008,Screw 5,Socket Head Screw M3x8,2,,listed only
+22,FAST-013,Screw 10,Socket Head Screw M2x6,4,,listed only
+22,FAST-026,Washer 1,"M3 General Purpose Washer 3.2 mm ID, 6 mm OD",2,,listed only
+22,FAST-023,Insert 3,M2 Threaded Inserts,4,,listed only

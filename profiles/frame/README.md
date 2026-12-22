@@ -15,7 +15,12 @@ python -m quiver.variant editor frame
 
 Open the printed HTML file in a browser. Select a face and use the drawing or
 the list to choose an existing circular hole. Edit its coordinates or diameter
-and click **Apply**. **Undo** reverses hole edits on that part. Download each
+and click **Apply**. The hole menu also supports adding and removing holes.
+Choose **Outer outline** or a cutout to edit its points. Moving an endpoint
+moves both connected edges. Arc points control curvature. Rebuild to catch
+invalid wires, intersections and lost openings.
+
+**Undo** reverses sketch edits on that part. Download each
 changed sketch into `profiles/frame/sketches/` with its original filename.
 For thickness changes download `profile.yaml` into `profiles/frame/` as well.
 The downloaded settings use JSON syntax accepted by the YAML loader and
@@ -32,9 +37,11 @@ python -m quiver.variant editor study
 python -m quiver.variant build study --parts
 ```
 
-The `all` option includes the six frame parts and the 2111 side spacer.
-The [spacer profile](../spacers/profile.yaml) demonstrates that seventh
-sketch separately. The sketch command accepts individual IDs as well. It refuses to overwrite a
+The `all` option creates nine sketches. It includes the six frame parts,
+the 3324 heatsink and both [spacers](../spacers/profile.yaml). The 2131
+flat end is editable outside the protected wiring passage, whose molded
+shape comes from the original STEP. The sketch command accepts individual
+IDs as well. It refuses to overwrite a
 sketch or mix it with a forked STEP for the same part. `fork study all` skips
 already sketched parts. Keep the chosen sketches under version control.
 
@@ -49,7 +56,7 @@ the corresponding orthographic view.
   Three points describe a circular arc through the middle point.
 - `holes` contains centre coordinates followed by diameter.
 - `cutouts` contains additional closed wires using the same edge format.
-  Edit the JSON directly for outlines and complex openings.
+  Edit the JSON directly to add segments or entire cutouts.
 - `plate_thickness_mm` and `beam_wall_mm` in the YAML map quoted BOM IDs
   to dimensions. The first plate grows upward from its lower mating face.
   The other two grow downward. Each beam is the union of four inward

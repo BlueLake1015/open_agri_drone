@@ -319,11 +319,11 @@ def resolve(directory: Path) -> Variant:
     sketches = {}
     for path in sorted((directory / "sketches").glob("*.json")):
         key = path.stem
-        if key not in SKETCH_PLATES and key not in FRAME_BEAMS and key != "2111":
+        if key not in SKETCH_PLATES and key not in FRAME_BEAMS and key not in SPACERS:
             raise ValueError(f"{path}: unknown frame part")
         sketches[key] = path
         items[key].design_ref = repo_path(path)
-        if key == "2111":
+        if key in SPACERS:
             spacers.setdefault(key, SPACERS[key])
         elif key in SKETCH_PLATES:
             plates.setdefault(key, SKETCH_PLATES[key])
@@ -458,7 +458,7 @@ def create_sketches(directory, ids):
     from quiver.frame import extract, save_sketch
     variant = resolve(directory)
     items = variant.bom.by_id()
-    choices = SKETCH_PLATES | FRAME_BEAMS | {"2111": SPACERS["2111"]}
+    choices = SKETCH_PLATES | FRAME_BEAMS | SPACERS
     keys = list(choices) if ids == ["all"] else ids
     if len(set(keys)) != len(keys):
         raise ValueError("duplicate sketch IDs")
@@ -488,12 +488,15 @@ def build_models(variant, output, *, drawings=False):
             original = REPO_ROOT / originals[key].design_ref
             source = steps.get(original, original)
             target = output / "models" / source.name
+            data = None
+            if key in variant.sketches:
+                data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    raise ValueError(f"{key}: expected a sketch object")
             if key == "2131":
-                bottom_spacer(source, thickness, target)
-            elif key in variant.sketches or key in variant.beams or key in {"2111", "3324"}:
-                if key in variant.sketches:
-                    data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
-                else:
+                bottom_spacer(source, thickness, target, data)
+            elif data is not None or key in variant.beams or key in {"2111", "3324"}:
+                if data is None:
                     data = extract(key, source)
                 export_model(key, data, thickness, target)
                 if drawings and key in variant.beams:
@@ -800,6 +803,8 @@ def list_bores(variant, ids):
     for key in ids:
         if key not in BORE_PARTS or key not in items:
             raise ValueError(f"{key}: unsupported or inactive part for bore review")
+        if key in variant.sketches:
+            raise ValueError(f"{key}: edit the holes in sketches/{key}.json or use the offline editor")
         source = REPO_ROOT / items[key].design_ref
         with tempfile.TemporaryDirectory() as work:
             body = printable_body(key, import_step(source), sha256(source.read_bytes()).hexdigest(), Path(work))

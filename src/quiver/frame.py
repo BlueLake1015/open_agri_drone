@@ -59,6 +59,12 @@ def outline(body, side):
 
 def extract(key, source):
     body = single_body(import_step(source))
+    if key == "2131":
+        # The editable cross-section is the flat end of the original spacer.
+        profile = outline(body, "-Z")
+        if abs(profile["level"] + 155) > 1e-5:
+            raise ValueError("2131: unexpected end datum")
+        return {"-Z": dict(profile, level=-155)}
     return {side: outline(body, side) for side in EXTRUSIONS.get(key, SIDES)}
 
 
@@ -170,7 +176,32 @@ def face_drawings(directory, key, sketches):
         check_dxf(target, flat)
 
 
-def bottom_spacer(source, depth, target):
+def notched_profile(body, sketch, depth):
+    """Rebuild the prismatic stock and transplant the original molded cable passage."""
+    from quiver.board_fit import common_volume
+
+    if set(sketch) != {"-Z"} or number(sketch["-Z"]["level"]) != -155:
+        raise ValueError("2131: expected the original -Z sketch datum at -155 mm")
+    face = sketch_face("-Z", sketch["-Z"])
+    stock = Solid.extrude(face, (0, 0, depth)).translate((0, 0, 30-depth))
+    # Preserve the non-prismatic faces near the cable exit. Require the exact
+    # same underlying cross-section there, including the edge of the opening.
+    limit = max(33, stock.bounding_box().max.Y + 1)
+    window = Solid.make_box(20, limit-8, 10, Plane((-10, 8, -134.3)))
+    flat = body.faces().sort_by(Axis.Z)[0]
+    reference = Solid.extrude(flat, (0, 0, 30))
+    old = single_body(reference.intersect(window))
+    replacement = single_body(stock.intersect(window))
+    change = old.volume + replacement.volume - 2*common_volume(old, replacement)
+    if abs(change) > 0.00001:
+        raise ValueError("2131: sketch changes the protected wiring notch")
+    cap = single_body(body.intersect(window))
+    result = single_body(stock.cut(window).fuse(cap).clean())
+    expected = body.volume - flat.area*30 + face.area*depth
+    return result, expected, len(face.inner_wires())
+
+
+def bottom_spacer(source, depth, target, sketch=None):
     """Resize the straight end of 2131 while retaining the molded wiring notch."""
     if sha256(source.read_bytes()).hexdigest() != "b9404f3d3dad5b634efbe39b9164d19c0b86b1b7f99141b55dda81b8a465fd74":
         raise ValueError("2131: inspect the wiring notch on the changed source first")
@@ -179,7 +210,11 @@ def bottom_spacer(source, depth, target):
     body = single_body(import_step(source))
     face = body.faces().sort_by(Axis.Z)[0]
     offset = 30 - depth
-    if offset > 0:
+    expected = body.volume - face.area * offset
+    openings = 5
+    if sketch is not None:
+        result, expected, openings = notched_profile(body, sketch, depth)
+    elif offset > 0:
         result = single_body(body.split(Plane.XY.offset(-125 - depth), keep=Keep.TOP))
     elif offset < 0:
         result = single_body(body.fuse(Solid.extrude(face, (0, 0, offset))).clean())
@@ -191,6 +226,6 @@ def bottom_spacer(source, depth, target):
     for part in (result, reread):
         box = part.bounding_box()
         if (abs(box.max.Z + 125) > 1e-5 or abs(box.size.Z - depth) > 1e-5
-                or not isclose(part.volume, body.volume - face.area * offset, abs_tol=0.005)
-                or len(part.faces().sort_by(Axis.Z)[0].inner_wires()) != 5):
+                or not isclose(part.volume, expected, abs_tol=0.005)
+                or len(part.faces().sort_by(Axis.Z)[0].inner_wires()) != openings):
             raise ValueError("2131: unexpected change to notch, axial depth or openings")
