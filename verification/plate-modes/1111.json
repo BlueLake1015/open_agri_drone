@@ -1,0 +1,43 @@
+{
+  "source": "1111_upper_plate.step",
+  "sha256": "790fac8b249560b0269bbd8555c48a1cad72c697c8abc86de5b46a3f69d9ed6a",
+  "model": "isolated plate, in-plane clamp at X min, separate X edge conduction",
+  "assumed_young_mpa": 69000,
+  "assumed_poisson": 0.33,
+  "density_kg_m3": 2700,
+  "thickness_mm": 1.0,
+  "meshes": [
+    {
+      "size_mm": 12,
+      "circle_points": 12,
+      "nodes": 26788,
+      "triangles": 52778,
+      "conductance_over_k_m": 0.0006708152998178615,
+      "in_plane_hz": [
+        1394.2752159065794,
+        3005.4783965967345,
+        4220.237843974186
+      ],
+      "max_residual": 5.50068941600859e-11
+    },
+    {
+      "size_mm": 6,
+      "circle_points": 18,
+      "nodes": 61477,
+      "triangles": 121652,
+      "conductance_over_k_m": 0.0006682925261809082,
+      "in_plane_hz": [
+        1387.9090527359651,
+        2992.302444796048,
+        4203.097852498711
+      ],
+      "max_residual": 1.3221126423869877e-10
+    }
+  ],
+  "relative_frequency_change": [
+    0.004586873439628381,
+    0.004403282102583228,
+    0.004077942526435674
+  ],
+  "relative_conduction_change": 0.00377495413777873
+}

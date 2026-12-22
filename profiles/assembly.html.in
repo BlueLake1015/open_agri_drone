@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiver PT3 · Assembly review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#172d39;font:15px/1.5 system-ui,sans-serif}
+header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#102734;color:white;padding:15px 24px}header b{font-size:20px;letter-spacing:-.4px}
+#badge{margin-left:auto;color:#f8cc94;font:600 12px monospace;letter-spacing:1px}
+main{display:grid;grid-template-columns: minmax(0,1fr) 350px;min-height:calc(100vh - 60px)}
+.view{position:relative;min-height:510px;background:radial-gradient(ellipse at center,#324d5f,#152d40 85%);color:white}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav,footer{position:absolute;left:20px;right:20px}nav{top:18px;gap:6px}footer{bottom:18px;pointer-events:none;color:#c4d5df;font-size:13px}
+#state{color:#86e5ce;font-weight:600;display:block;margin-bottom:4px}aside{padding:21px;max-height:calc(100vh - 60px);overflow:auto}
+h2{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#44616d;margin:20px 0 8px}h2:first-child{margin-top:0}
+select,input,button{font:inherit;border:1px solid #bacbd1;border-radius:6px;background:white;color:inherit;padding:8px;max-width:100%}
+select,input{width:100%;margin:4px 0 8px}button{cursor:pointer;font-weight:550;font-size:14px}
+nav button{background:#182f42dc;border-color:#567080;padding:7px 12px}nav button:hover{background:#3e6074}
+#download{background:#006c61;color:white;border:0;width:100%;margin-top:10px;padding:12px}
+#subtotal{font-size:26px;font-weight:700;letter-spacing:-1px}small{color:#506976;display:block;line-height:1.45}
+hr{height:1px;background:#d2dde0;border:0;margin:20px 0}.line{justify-content:space-between}
+#detail{font-size:14px;margin-bottom:10px}#contact{color:#893a10}#warning{background:#ffefd8;color:#773400;padding:9px;font-size:13px;border-radius:6px;margin-top:12px}
+button:disabled{opacity:.5}#weight{width:44%}#edit{color:#006c61;font-size:13px}
+@media(max-width:780px){main{display:block}.view{height:52vh;min-height:360px}aside{max-height:none;padding:17px}header{padding:11px 14px;gap:8px}header b{font-size:17px}nav{top:12px;left:12px;right:12px}nav button{padding:6px 9px}footer{left:12px;bottom:10px;font-size:12px}}
+</style></head>
+<body><header><b>Quiver PT3</b><span id="profile"></span><span id="badge">DESIGN REVIEW</span></header>
+<main><section class="view">
+<canvas id="scene" aria-label="Rotatable assembly preview"></canvas>
+<nav><button id="all">Assembly</button><button id="top">Top</button><button id="front">Front</button>
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></nav>
+<footer><span id="state" role="status">Loading CAD…</span>Drag to rotate · Scroll or use + / − to zoom · Display mesh only</footer>
+</section>
+<aside>
+<h2>Inspect geometry</h2>
+<label for="pair" id="pairTitle">Overlap pairs</label>
+<select id="pair"></select><small id="contact"></small>
+<label for="part">Part instance</label><select id="part"></select>
+<div id="detail"></div>
+<div class="line"><button id="isolate">Isolate part</button><button id="group">Show part family</button></div>
+<div id="warning"></div>
+<hr>
+<h2>Mass worksheet</h2>
+<div class="line"><strong id="subtotal"></strong><span id="coverage"></span></div>
+<small>Subtotal of covered instances. Unmodeled items are excluded. Values apply to each copy with the same part ID.</small>
+<h2 id="editor"></h2>
+<label for="weight">Unit mass in grams</label>
+<div class="line"><input id="weight" type="number" step="any" min="0" placeholder="Unknown"><button id="apply">Apply</button><button id="reset">Reset</button></div>
+<span id="edit" role="status"></span>
+<button id="download">Download profile</button>
+<p><small>Save as profile.yaml alongside the original sketches and local files. Rebuild to validate the overrides and recompute inertia. Check embedded hardware for double counting. Keep any mass-groups.yaml separate if you override its members.</small></p>
+</aside></main>
+<script type="application/json" id="payload">__PT3_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {parts,pairs,scanned,profile,name:profileName}=JSON.parse($("payload").textContent);
+$("payload").remove();
+const canvas=$("scene"),gl=canvas.getContext("webgl2",{antialias:true});
+const id=p=>p.instance.slice(0,4), lookup=new Map(parts.map(p=>[p.instance,p]));
+const original={...profile.unit_mass_g};
+profile.unit_mass_g={...original};
+const weights=profile.unit_mass_g;
+let selected=parts[0],shown=parts,yaw=-.48,pitch=.51,zoom=1,ready=false,origin,scale;
+const mode=()=>parts.filter(p=>id(p)===id(selected));
+const label=p=>id(p)+" · "+p.title+" / "+p.instance.split("-").pop();
+$("profile").textContent=profileName;
+parts.forEach(p=>$("part").add(new Option(label(p),p.instance)));
+$("pairTitle").textContent=scanned?pairs.length+" measured overlap pairs":"Interference scan skipped";
+$("pair").add(new Option("Select a pair…",""));
+pairs.sort((a,b)=>b.overlap_sum_mm3-a.overlap_sum_mm3).forEach((p,i)=>{
+ const short=s=>s.slice(0,4)+"."+s.split("-").pop();
+ $("pair").add(new Option(short(p.left)+" × "+short(p.right)+"   ·   "+Number(p.overlap_sum_mm3).toPrecision(4)+" mm³",i));
+});
+$("pair").disabled=!pairs.length;
+function refresh(){
+ const masses=parts.map(p=>weights[id(p)]??Number(p.mass_g)).filter(n=>n>0);
+ $("coverage").textContent=masses.length+" / "+parts.length+" covered";
+ $("subtotal").textContent=(masses.reduce((a,b)=>a+b,0)/1000).toFixed(3)+" kg";
+ $("weight").value=weights[id(selected)]??"";
+ $("editor").textContent=id(selected)+" · "+mode().length+" instance"+(mode().length===1?"":"s");
+ $("detail").textContent=selected.instance.replaceAll("_"," ")+" · "+(selected.material||"material unspecified")+" · "+
+   (selected.mass_g?Number(selected.mass_g).toFixed(2)+" g in source study":"no mass in source study");
+}
+function edit(reset){
+ const value=$("weight").valueAsNumber,key=id(selected);
+ if(reset){
+   if(key in original)weights[key]=original[key];else delete weights[key];
+ }else{
+   if(!(value>0&&Number.isFinite(value*parts.length))){$("edit").textContent="Enter a positive mass.";return}
+   weights[key]=value;
+ }
+ refresh();$("edit").textContent=reset?"Original setting restored.":"Updated all copies of "+key+".";
+}
+$("apply").onclick=()=>edit(false);$("reset").onclick=()=>edit(true);
+$("download").onclick=()=>{
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)+"\n"],{type:"application/yaml"}));
+ link.download="profile.yaml";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+function show(list){
+ shown=list;zoom=1;
+ const bounds=(field,op)=>[0,1,2].map(j=>op(...list.map(p=>p[field][j]/20)));
+ const a=bounds("lo",Math.min),b=bounds("hi",Math.max);
+ origin=a.map((n,j)=>(n+b[j])/2);scale=1.66/Math.max(...b.map((n,j)=>n-a[j]));
+ const gaps=list.filter(p=>p.omitted_mm2?.length);
+ $("warning").textContent="Approximate surfaces. Use the CAD report for clearances."+
+   (gaps.length?" Some faces could not be displayed on "+[...new Set(gaps.map(id))].join(", ")+".":"");
+ draw();
+}
+function single(family){
+ $("pair").value="";$("contact").textContent="";$("edit").textContent="";
+ selected=lookup.get($("part").value);refresh();show(family?mode():[selected]);
+}
+$("part").onchange=()=>single(false);
+$("isolate").onclick=()=>single(false);$("group").onclick=()=>single(true);
+$("pair").onchange=()=>{
+ if($("pair").value===""){resetView();return}
+ const p=pairs[Number($("pair").value)],a=lookup.get(p.left),b=lookup.get(p.right);
+ $("contact").textContent=a.title+" × "+b.title+" · "+p.overlap_sum_mm3+" mm³";
+ selected=a;$("part").value=a.instance;$("edit").textContent="";refresh();show([a,b]);
+};
+function resetView(){
+ $("pair").value="";$("contact").textContent="";yaw=-.48;pitch=.51;show(parts);
+}
+$("all").onclick=resetView;
+$("top").onclick=()=>{yaw=0;pitch=Math.PI/2;draw()};
+$("front").onclick=()=>{yaw=0;pitch=0;draw()};
+function enlarge(f){zoom=Math.max(.2,Math.min(60,zoom*f));draw()}
+$("plus").onclick=()=>enlarge(1.3);$("minus").onclick=()=>enlarge(1/1.3);
+canvas.onwheel=e=>{e.preventDefault();enlarge(Math.exp(-e.deltaY*.0015))};
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onpointermove=e=>{
+ if(!drag)return;
+ yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;
+ drag=[e.clientX,e.clientY];draw();
+};
+let shader;
+function draw(){
+ if(!ready)return;
+ const w=canvas.width,h=canvas.height;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const uniform=k=>gl.getUniformLocation(shader,k);
+ gl.uniform3fv(uniform("origin"),origin);
+ gl.uniform2f(uniform("ratio"),scale*zoom*Math.min(1,h/w),scale*zoom*Math.min(1,w/h));
+ gl.uniform4f(uniform("angles"),Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));
+ shown.forEach((p,i)=>{
+   const color=shown.length===2?(i?"ffc080":"47cebd"):
+      ({"11":"bcd4df","12":"93aac2","13":"94b9d1","14":"abc4ce","21":"68c5bc","22":"86ded0",
+        "23":"6eccbf","24":"6ba5b5","31":"8da6b6","32":"ffb562","33":"46bb9e","34":"fbba72","40":"d89659"})[id(p).slice(0,2)]||"d1dadf";
+   gl.uniform3fv(uniform("color"),color.match(/../g).map(s=>parseInt(s,16)/255));
+   gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.triangles*3,gl.UNSIGNED_INT,0);
+ });
+ $("state").textContent=shown.length+" / "+parts.length+" visible   ·   "+zoom.toFixed(1)+"×";
+}
+function resize(){
+ const k=Math.min(devicePixelRatio,2);canvas.width=canvas.clientWidth*k;canvas.height=canvas.clientHeight*k;draw();
+}
+async function start(){
+ refresh();show(parts);resize();new ResizeObserver(resize).observe(canvas);
+ if(!gl)throw Error("Enable WebGL 2 for the 3D view.");
+ shader=gl.createProgram();
+ function attach(type,code){
+  const s=gl.createShader(type);gl.shaderSource(s,"#version 300 es\n"+code);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(shader,s);
+ }
+ attach(gl.VERTEX_SHADER,`
+ layout(location=0) in vec3 position;
+ uniform vec4 angles;uniform vec3 origin;uniform vec2 ratio;out vec3 view;
+ void main(){
+   vec3 p=position/20.0-origin;
+   float x=angles.x*p.x-angles.y*p.y,y=angles.y*p.x+angles.x*p.y;
+   view=vec3(x,y*angles.w+p.z*angles.z,y*angles.z-p.z*angles.w);
+   gl_Position=vec4(view.xy*ratio,view.z/3200.,1.);
+ }`);
+ attach(gl.FRAGMENT_SHADER,`
+ precision highp float;in vec3 view;uniform vec3 color;out vec4 fragColor;
+ void main(){
+   vec3 n=normalize(cross(dFdx(view),dFdy(view)));
+   vec3 light=normalize(vec3(-.6,.7,.85));
+   float diffuse=max(0.,dot(n,light));
+   fragColor=vec4(color*(.40+.62*diffuse)+.14*pow(diffuse,12.),1.);
+ }`);
+ gl.linkProgram(shader);
+ if(!gl.getProgramParameter(shader,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(shader));
+ gl.useProgram(shader);gl.enable(gl.DEPTH_TEST);
+ for(const p of parts){
+  const packed=Uint8Array.from(atob(p.data),c=>c.charCodeAt(0));
+  const raw=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  if(raw.byteLength!==p.vertices*6+p.triangles*12)throw Error("Invalid mesh "+p.instance);
+  delete p.data;
+  p.vao=gl.createVertexArray();gl.bindVertexArray(p.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Int16Array(raw,0,p.vertices*3),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(raw,p.vertices*6),gl.STATIC_DRAW);
+ }
+ ready=true;draw();
+}
+start().catch(e=>{$("state").textContent=e.message;console.error(e)});
+</script></body></html>

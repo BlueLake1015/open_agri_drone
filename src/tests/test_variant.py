@@ -45,7 +45,7 @@ def test_gps_selects_one_pair(workspace, gps, mount, unused, price):
     "primary_gps: invalid", "stock: {tube_wall_mm: -1}", "stock: {tube_wall_mm: true}",
     "stock: {tube_wall_mm: 15}", "stock: {sleeve_diameter_mm: 28}",
     "stock: {sleeve_length_mm: 127}", "stock: {sleeve_length_mm: .inf}",
-    "plate_thickness_mm: {'1112': 0}", "plate_thickness_mm: {'3324': 1}",
+    "plate_thickness_mm: {'1112': 0}", "plate_thickness_mm: {'3320': 1}",
     "materials: {cots: metal}", "parts: {1111: {}}", "parts: {'2333': {}}",
     "parts: {'1111': {qty: 3}}", "parts: {'1310': {material: example}}",
     "parts: {'3332': {material: example}}", "parts: {'1111': {unit_cost_usd: .nan}}",
@@ -161,7 +161,7 @@ def test_fork_all_preserves_existing_edits(workspace):
 def test_switch_gps_keeps_inactive_files(workspace):
     variant.fork(workspace, ["2331", "HAR-0007"])
     guide, = (workspace / "local/HAR-0007").glob("*.mdx")
-    assert "## HAR-0004 -> HAR-007" in guide.read_text()
+    assert "## HAR-0004 -> HAR-0007" in guide.read_text()
     assert "## HAR-0008" not in guide.read_text()
     profile = configure(workspace, primary_gps="here4")
     assert profile.inactive == ["2331"]

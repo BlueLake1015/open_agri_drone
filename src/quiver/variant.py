@@ -24,8 +24,9 @@ from quiver.gps import DEFAULT_PRIMARY_GPS, PRIMARY_GPS_OPTIONS, validate_primar
 
 PROFILES = REPO_ROOT / "profiles"
 OUTPUT = REPO_ROOT / "build/variants"
+SKETCH_PLATES = FRAME_PLATES | {"3324": 5}
 MATERIALS = {"laser-cut", "cut-to-length", "3d-print", "harness"}
-BORE_PARTS = {"2111", "2131", "2211", "2313", "2321", "2311", "2312", "2331", "2333", "2341", "2411"}
+BORE_PARTS = {"2111", "2131", "2211", "2313", "2321", "2311", "2312", "2331", "2333", "2341", "2411", "2412"}
 PARAMETRIC = {"1310", "1320", "1350", "1412"}
 MECHANICAL = {"1330", "1340", "1411", "2112", "2420", "2430"}
 BOARD_MODELS = REPO_ROOT / "src/quiver/equipment/pcb/steps/vendor"
@@ -184,7 +185,7 @@ def editable(item):
 
 
 def harness_section(item, source, destination):
-    """Extract the matching section, including upstream shared ranges like HAR-0004 -> HAR-007."""
+    """Extract the matching section, including upstream shared ranges like HAR-0004 -> HAR-0007."""
     guide = source.read_text(encoding="utf-8")
     headings = list(re.finditer(r"^## HAR-(\d+)(?: -> HAR-(\d+))?", guide, re.M))
     number = int(item.id.split("-")[1])
@@ -312,20 +313,20 @@ def resolve(directory: Path) -> Variant:
     items = bom.by_id()
     stock = Stock(**fields(raw.get("stock", {}), vars(Stock()), "stock"))
     apply_stock(items, stock)
-    plates = fields(raw.get("plate_thickness_mm", {}), FRAME_PLATES, "plate_thickness_mm")
+    plates = fields(raw.get("plate_thickness_mm", {}), SKETCH_PLATES, "plate_thickness_mm")
     beams = fields(raw.get("beam_wall_mm", {}), FRAME_BEAMS, "beam_wall_mm")
     spacers = fields(raw.get("spacer_depth_mm", {}), SPACERS, "spacer_depth_mm")
     sketches = {}
     for path in sorted((directory / "sketches").glob("*.json")):
         key = path.stem
-        if key not in FRAME_PLATES and key not in FRAME_BEAMS and key != "2111":
+        if key not in SKETCH_PLATES and key not in FRAME_BEAMS and key != "2111":
             raise ValueError(f"{path}: unknown frame part")
         sketches[key] = path
         items[key].design_ref = repo_path(path)
         if key == "2111":
             spacers.setdefault(key, SPACERS[key])
-        elif key in FRAME_PLATES:
-            plates.setdefault(key, FRAME_PLATES[key])
+        elif key in SKETCH_PLATES:
+            plates.setdefault(key, SKETCH_PLATES[key])
         else:
             beams.setdefault(key, FRAME_BEAMS[key])
     for key, thickness in {**plates, **beams, **spacers}.items():
@@ -339,6 +340,9 @@ def resolve(directory: Path) -> Variant:
             items[key].spec = f"{thickness:g} mm spacer"
         elif key in plates:
             items[key].spec = f"{thickness:g} mm sheet"
+            if key == "3324":
+                items[key].name = f"BC PCB Heatsink, {thickness:g} mm"
+                items[key].notes = "Separate review part. The populated battery board model stays unchanged."
         else:
             section = "100x30" if key == "1221" else "40x40"
             items[key].spec = f"{section}x{thickness:g} mm rectangular tube"
@@ -403,6 +407,8 @@ def resolve(directory: Path) -> Variant:
     repair = raw.get("repair_cap", False)
     if type(repair) is not bool or (repair and (local / "2412").exists()):
         raise ValueError("repair_cap requires a boolean and the original 2412 source")
+    if "2412" in bores and not repair:
+        raise ValueError("2412 bore edits require repair_cap on the reviewed original")
     if repair:
         items["2412"].unit_cost_usd = None
         items["2412"].notes = (items["2412"].notes or "") + " Repaired cap for digital review."
@@ -443,7 +449,7 @@ def create_sketches(directory, ids):
     from quiver.frame import extract, save_sketch
     variant = resolve(directory)
     items = variant.bom.by_id()
-    choices = FRAME_PLATES | FRAME_BEAMS | {"2111": SPACERS["2111"]}
+    choices = SKETCH_PLATES | FRAME_BEAMS | {"2111": SPACERS["2111"]}
     keys = list(choices) if ids == ["all"] else ids
     if len(set(keys)) != len(keys):
         raise ValueError("duplicate sketch IDs")
@@ -475,7 +481,7 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / source.name
             if key == "2131":
                 bottom_spacer(source, thickness, target)
-            elif key in variant.sketches or key in variant.beams or key == "2111":
+            elif key in variant.sketches or key in variant.beams or key in {"2111", "3324"}:
                 if key in variant.sketches:
                     data = json.loads(variant.sketches[key].read_text(encoding="utf-8"))
                 else:
@@ -496,7 +502,7 @@ def build_models(variant, output, *, drawings=False):
             target = output / "models" / original.with_suffix(".brep").name
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
-    if variant.repair_cap:
+    if variant.repair_cap and "2412" not in variant.bores:
         from build123d import import_step
         from quiver.part_review import cap_candidate
         original = REPO_ROOT / variant.bom.by_id()["2412"].design_ref
@@ -543,6 +549,8 @@ def write_review(output, name, status):
     if (output / "geometry/parts.csv").exists():
         count = len(rows("geometry/parts.csv"))
         lines.append(f"- [Geometry checks](geometry/parts.csv) covered {count} parts.")
+        if (output / "geometry/inspection.csv").is_file():
+            lines.append("- [Blank inspection worksheet](geometry/inspection.csv) requires separately reviewed tolerances.")
     else:
         lines.append("- Geometry export skipped.")
     lines.append("- [Assembly export](assembly.step)" if (output / "assembly.step").exists()
@@ -555,7 +563,8 @@ def write_review(output, name, status):
                   "· [Schematic components](boards/components.csv) · [Harness flags](boards/harness.csv) "
                   "· [Pin comparison](boards/harness-pins.csv) · [Device roles](boards/endpoints.csv) "
                   "· [Resistor fields](boards/resistor-values.csv) · [Drill review](boards/battery-drills.csv) "
-                  "· [Sourcing](boards/sourcing.csv)"]
+                  "· [Sourcing](boards/sourcing.csv) · [Circuit screens](boards/circuits.csv) "
+                  "· [Wire quantities](boards/harness-stock.csv) · [Possible ties](boards/harness-ties.csv)"]
     else:
         lines.append("KiCad rules and connectivity checks skipped.")
     lines += ["", "## PCB geometry", ""]
@@ -608,6 +617,10 @@ def write_review(output, name, status):
                   "A pair can appear in both counts. Incomplete checks may miss overlaps."]
     else:
         lines.append("Assembly interference check skipped.")
+    if (output / "mass/budget.json").is_file():
+        lines.append("[Alternate grouped subtotal](mass/budget.json) excludes unassigned components.")
+    if (output / "assembly.html").is_file():
+        lines += ["", "[Offline 3D assembly and mass editor](assembly.html)", ""]
     if (output / "mass").is_dir():
         info = json.loads((output / "mass/summary.json").read_text())
         lines += ["", "[Partial mass estimate](mass/instances.csv) covers {included} of {instances} "
@@ -619,7 +632,7 @@ def write_review(output, name, status):
 
 
 def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
-        mass=False, interference=False, battery_fit=False, mount_fit=False, cli="kicad-cli"):
+        mass=False, interference=False, battery_fit=False, mount_fit=False, viewer=False, cli="kicad-cli"):
     """Build reports together in a fresh directory, preserving older runs."""
     name = variant.directory.name
     parent = OUTPUT / name
@@ -693,7 +706,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             from quiver.battery_fit import review_battery
             with use_design(design):
                 status = max(status, review_battery(output / "battery-fit"))
-        if assembly or mass or interference:
+        if assembly or mass or interference or viewer:
             from quiver.assembly import export_model, make_assembly
             from quiver.interference import instances, render, scan
             with use_design(design):
@@ -701,12 +714,19 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             placed = instances(model, variant.bom)
             if assembly:
                 export_model(model, output / "assembly.step")
-            if mass:
+            if mass or viewer:
                 from quiver.mass import estimate
                 estimate(placed, variant, output / "mass")
+                groups = variant.directory / "mass-groups.yaml"
+                if groups.is_file():
+                    from quiver.mass import budget_file
+                    budget_file(output / "mass", groups)
             if interference:
                 status = max(status, scan(placed, output / "interference"))
                 render(output / "interference", name)
+            if viewer:
+                from quiver.assembly_view import mesh, render as render_view
+                render_view(output, {k: mesh(v) for k, v in placed.items()}, variant.directory / "profile.yaml")
         write_review(output, name, status)
         # Keep each run with its own inputs and reports. Never mix exports from
         # a previous configuration with results of a partial run.
@@ -747,7 +767,8 @@ def list_bores(variant, ids):
         if key not in BORE_PARTS or key not in items:
             raise ValueError(f"{key}: unsupported or inactive part for bore review")
         source = REPO_ROOT / items[key].design_ref
-        body = printable_body(key, import_step(source), sha256(source.read_bytes()).hexdigest(), source.parent)
+        with tempfile.TemporaryDirectory() as work:
+            body = printable_body(key, import_step(source), sha256(source.read_bytes()).hexdigest(), Path(work))
         for group, bores in sorted(groups(body).items()):
             print(f"{key}  {group:20}  {len(bores)} bores")
 
@@ -770,6 +791,7 @@ def main():
             sub.add_argument("--board-fit", action="store_true",
                              help="compare PCB bodies and check attachment board overlaps")
             sub.add_argument("--assembly", action="store_true", help="export the configured assembly STEP")
+            sub.add_argument("--viewer", action="store_true", help="offline 3D assembly and editable mass profile")
             sub.add_argument("--mass", action="store_true", help="estimate mass of covered CAD instances")
             sub.add_argument("--mount-fit", action="store_true", help="check 2311 against the placed main PCB")
             sub.add_argument("--battery-fit", action="store_true", help="locate 3410 contacts with 2312, 2313 and 3320")
@@ -795,7 +817,7 @@ def main():
                 print(f"{item.id:10} {editable(item):18} {item.name}")
         else:
             status, target = run(resolve(directory), parts=args.parts, boards=args.boards,
-                                 board_fit=args.board_fit, assembly=args.assembly, mass=args.mass,
+                                 board_fit=args.board_fit, assembly=args.assembly, mass=args.mass, viewer=args.viewer,
                                  interference=args.interference, battery_fit=args.battery_fit,
                                  mount_fit=args.mount_fit, cli=args.cli)
             print(f"Review files: {target}")

@@ -1,0 +1,29 @@
+id,cuts,longest_mm,sum_mm,kit_mm,review
+HAR-0001,4,235,940,940,covers listed sum only
+HAR-0002,4,56,224,240,covers listed sum only
+HAR-0003,6,56,336,50,below longest cut
+HAR-0004,2,490,980,490,"below sum, clarify quantity basis"
+HAR-0005,2,490,980,490,"below sum, clarify quantity basis"
+HAR-0006,2,490,980,490,"below sum, clarify quantity basis"
+HAR-0007,2,490,980,490,"below sum, clarify quantity basis"
+HAR-0008,5,56,280,240,"below sum, clarify quantity basis"
+HAR-0009,5,56,280,240,"below sum, clarify quantity basis"
+HAR-0010,5,56,280,240,"below sum, clarify quantity basis"
+HAR-0011,5,56,280,240,"below sum, clarify quantity basis"
+HAR-0012,12,235,2820,235,"below sum, clarify quantity basis"
+HAR-0013,12,235,2820,235,"below sum, clarify quantity basis"
+HAR-0014,,,,,no cut table
+HAR-0015,4,190,760,190,"below sum, clarify quantity basis"
+HAR-0016,,,,,no cut table
+HAR-0017,4,485,1940,190,below longest cut
+HAR-0018,,,,,no cut table
+HAR-0019,,,,,no cut table
+HAR-0020,,,,,no cut table
+HAR-0021,,,,,no cut table
+HAR-0022,,,,,no cut table
+HAR-0023,,,,,no cut table
+HAR-0024,,,,,no cut table
+HAR-0025,,,,,no cut table
+HAR-0026,,,,,no cut table
+HAR-0027,,,,,no cut table
+HAR-0028,,,,,no cut table

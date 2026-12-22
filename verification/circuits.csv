@@ -1,0 +1,91 @@
+board,ref,status,candidate_mpn,pad_count,pad_review,schematic_pins,scenario,nominal_v,ratio
+attach_pcb,J1,candidate,2077601281,14,"special footprint, review separately",1=ETH_RX+ | 10=+12V | 11=CAN1_P | 12=FMU_CH1 | 2=12VSW | 3=ETH_RX- | 4=12VSW | 5=ETH_TX+ | 6=GND | 7=ETH_TX- | 8=GND | 9=CAN1_N,connector,,
+battery_pcb,C1,candidate,CC0805KRX7R9BB104,2,0805 local size and spacing match,1=+3V3 | 2=GND,nominal voltage / catalogue rating,3.3,0.066
+battery_pcb,C3,candidate,CC0805KRX7R9BB104,2,0805 local size and spacing match,1=+5V | 2=GND,nominal voltage / catalogue rating,5,0.1
+battery_pcb,C4,candidate,GCG21BR71H105MA01K,2,0805 local size and spacing match,1=+5V | 2=GND,nominal voltage / catalogue rating,5,0.1
+battery_pcb,C5,candidate,CC0805KRX7R9BB104,2,0805 local size and spacing match,1=+3V3 | 2=GND,nominal voltage / catalogue rating,3.3,0.066
+battery_pcb,C6,candidate,GCG21BR71H105MA01K,2,0805 local size and spacing match,1=+3V3 | 2=GND,nominal voltage / catalogue rating,3.3,0.066
+battery_pcb,J10,candidate,464379206,72,"special footprint, review separately",P1=/CAN_H | P2=/BAT_+ | P3=/BAT_+ | P4=/BAT_+ | P5=/BAT_+ | P6=/BAT_+,connector,,
+battery_pcb,J9,candidate,464379206,72,"special footprint, review separately",P1=Net-(J8-Pad1) | P2=Net-(J8-Pad1) | P3=Net-(J8-Pad1) | P4=Net-(J8-Pad1) | P5=Net-(J8-Pad1) | P6=/CAN_L,connector,,
+battery_pcb,R1,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=+3V3 | 2=Net-(IC1-PS),operating conditions needed,,
+battery_pcb,R10,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(JP7-B) | 2=Net-(IC1-SDO),operating conditions needed,,
+battery_pcb,R12,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=+3V3 | 2=/I2C_SCL,operating conditions needed,,
+battery_pcb,R13,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=+3V3 | 2=/I2C_SDA,operating conditions needed,,
+battery_pcb,R14,candidate,RC0805FR-071K5L,2,0805 local size and spacing match,1=/BYP_S | 2=Net-(Q8-+CONTROL),operating conditions needed,,
+battery_pcb,R15,candidate,PWR163S-25-33R0F,3,"special footprint, review separately",1=Net-(D10-Pad2) | 2=/PW_-,operating conditions needed,,
+battery_pcb,R16,candidate,PWR163S-25-33R0F,3,"special footprint, review separately",1=Net-(D10-Pad2) | 2=/PW_-,operating conditions needed,,
+battery_pcb,R18,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/PRE12 | 2=Net-(Q1-G),operating conditions needed,,
+battery_pcb,R19,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/G_S | 2=Net-(Q3-G),operating conditions needed,,
+battery_pcb,R2,candidate,RC0805FR-070RL,2,0805 local size and spacing match,1=/SSR_S | 2=/SSR_S2,possible net tie if fitted,,
+battery_pcb,R20,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/G_S | 2=Net-(Q4-G),operating conditions needed,,
+battery_pcb,R21,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/G_S | 2=Net-(Q5-G),operating conditions needed,,
+battery_pcb,R22,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/G_S | 2=Net-(Q6-G),operating conditions needed,,
+battery_pcb,R23,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=/G_S | 2=Net-(Q7-G),operating conditions needed,,
+battery_pcb,R24,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q1-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R27,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q3-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R28,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q4-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R29,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q5-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R3,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(IC1-CSB) | 2=Net-(JP3-A),operating conditions needed,,
+battery_pcb,R30,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q6-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R31,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q7-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R32,candidate,RC0805FR-07330RL,2,0805 local size and spacing match,1=Net-(LED6-A) | 2=+3V3,grounded LED anode W / catalogue W,3.3,0.266667
+battery_pcb,R33,candidate,RC0805FR-074K7L,2,0805 local size and spacing match,1=/G_S | 2=Net-(LED5-A),operating conditions needed,,
+battery_pcb,R34,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=Net-(LED1-A) | 2=+5V,grounded LED anode W / catalogue W,5,0.16835
+battery_pcb,R35,candidate,RC0805FR-074K7L,2,0805 local size and spacing match,1=Net-(LED2-A) | 2=+12V,grounded LED anode W / catalogue W,12,0.247582
+battery_pcb,R36,candidate,RC0805FR-072K2L,2,0805 local size and spacing match,1=/SSR_S | 2=Net-(U3-+CONTROL),operating conditions needed,,
+battery_pcb,R37,candidate,RC0805FR-0710RL,2,0805 local size and spacing match,1=Net-(Q8-LOAD_1) | 2=Net-(Q9-G),operating conditions needed,,
+battery_pcb,R38,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q9-G) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R4,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(IC1-CSB) | 2=Net-(JP4-A),operating conditions needed,,
+battery_pcb,R7,candidate,RC0805FR-07270KL,2,0805 local size and spacing match,1=/BAT_+ | 2=Net-(PS1-R.C.),operating conditions needed,,
+battery_pcb,R8,candidate,RC0805FR-0768KL,2,0805 local size and spacing match,1=Net-(PS1-R.C.) | 2=/BAT_-,operating conditions needed,,
+battery_pcb,R9,candidate,RC0805FR-07120RL,2,0805 local size and spacing match,1=Net-(J5-Pad2) | 2=/CAN_L,operating conditions needed,,
+fc_pcb,C1,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_3V3_SPEKTRUM | 2=GND,nominal voltage / catalogue rating,3.3,0.33
+fc_pcb,C10,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_TEL2 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C11,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_GPS2 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C12,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_TEL3 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C13,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_CAN2 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C14,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_I2C | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C2,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=GND | 2=/VDD_5V_PPM_SBUS,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C3,candidate,GRM21BR61A476ME15K,2,0805 local size and spacing match,1=/VDD_5V_PERIPH | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C4,candidate,GRM21BR61A476ME15K,2,0805 local size and spacing match,1=GND | 2=/VDD_5V_HIPOWER,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C5,candidate,GRM21BR61A476ME15K,2,0805 local size and spacing match,1=GND | 2=/VDD5V_BRICK1,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C6,candidate,GRM21BR61A476ME15K,2,0805 local size and spacing match,1=GND | 2=/VDD5V_BRICK2,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C7,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_CAN1 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C8,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_GPS1 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,C9,candidate,CC0805KKX5R6BB106,2,0805 local size and spacing match,1=/VDD_5V_TEL1 | 2=GND,nominal voltage / catalogue rating,5,0.5
+fc_pcb,R1,candidate,RC0805FR-0722RL,2,0805 local size and spacing match,1=/SBUS_OUT | 2=/IO_RSSI_IN_AND_SBUS_OUT,operating conditions needed,,
+fc_pcb,R10,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD5V_BRICK2 | 2=Net-(LED6-A),grounded LED anode W / catalogue W,5,0.16835
+fc_pcb,R11,candidate,RC0805FR-07330RL,2,0805 local size and spacing match,1=/VDD_3V3_SPEKTRUM | 2=Net-(LED7-A),grounded LED anode W / catalogue W,3.3,0.266667
+fc_pcb,R12,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD5V_BRICK1 | 2=Net-(LED8-A),grounded LED anode W / catalogue W,5,0.16835
+fc_pcb,R2,candidate,RC0805FR-0722RL,2,0805 local size and spacing match,1=/SBUS_INPUT | 2=/IO_PPM_INPUT_AND_SBUS_INPUT,operating conditions needed,,
+fc_pcb,R3,candidate,RC0805FR-0722RL,2,0805 local size and spacing match,1=/IO_PPM_INPUT | 2=/IO_PPM_INPUT_AND_SBUS_INPUT,operating conditions needed,,
+fc_pcb,R4,candidate,RC0805FR-0722RL,2,0805 local size and spacing match,1=/IO_RSSI_IN | 2=/IO_RSSI_IN_AND_SBUS_OUT,operating conditions needed,,
+fc_pcb,R5,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD_5V_HIPOWER | 2=Net-(LED1-A),grounded LED anode W / catalogue W,5,0.16835
+fc_pcb,R6,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD_5V_PERIPH | 2=Net-(LED2-A),grounded LED anode W / catalogue W,5,0.16835
+fc_pcb,R7,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD_5V_PPM_SBUS | 2=Net-(LED3-A),grounded LED anode W / catalogue W,5,0.16835
+fc_pcb,R8,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=/VDD_SERVO | 2=Net-(LED4-A),operating conditions needed,,
+fc_pcb,R9,candidate,RC0805FR-07330RL,2,0805 local size and spacing match,1=/IO_VDD_3V3 | 2=Net-(LED5-A),grounded LED anode W / catalogue W,3.3,0.266667
+main_pcb,R1,candidate,RC0805FR-071K5L,2,0805 local size and spacing match,1=FMU_CH2 | 2=Net-(K1-+CONTROL),operating conditions needed,,
+main_pcb,R12,candidate,RC0805FR-075K1L,2,0805 local size and spacing match,1=Net-(J33-CC2) | 2=GND,operating conditions needed,,
+main_pcb,R13,candidate,RC0805FR-075K1L,2,0805 local size and spacing match,1=GND | 2=Net-(J33-CC1),operating conditions needed,,
+main_pcb,R15,candidate,RC0805FR-0747KL,2,0805 local size and spacing match,1=Net-(K3-LOAD_2) | 2=HV+,operating conditions needed,,
+main_pcb,R2,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=/IO_VDD_3V3 | 2=Net-(IC1-PS),operating conditions needed,,
+main_pcb,R22,candidate,RC0805FR-07100RL,2,0805 local size and spacing match,1=Net-(Q3-G) | 2=/Power_control/CS3,operating conditions needed,,
+main_pcb,R23,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=VDD5V_BRICK2 | 2=Net-(LED3-A),grounded LED anode W / catalogue W,5,0.16835
+main_pcb,R24,candidate,RC0805FR-071K2L,2,0805 local size and spacing match,1=+5V | 2=Net-(LED1-A),grounded LED anode W / catalogue W,5,0.16835
+main_pcb,R25,candidate,RC0805FR-074K7L,2,0805 local size and spacing match,1=+12V | 2=Net-(LED2-A),grounded LED anode W / catalogue W,12,0.247582
+main_pcb,R26,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(Q3-G) | 2=HV-,operating conditions needed,,
+main_pcb,R27,candidate,RC0805FR-071K5L,2,0805 local size and spacing match,1=FMU_CH4 | 2=Net-(K2-+CONTROL),operating conditions needed,,
+main_pcb,R28,candidate,RC0805FR-071K5L,2,0805 local size and spacing match,1=IO_CH7 | 2=Net-(K3-+CONTROL),operating conditions needed,,
+main_pcb,R29,candidate,RC0805FR-074K7L,2,0805 local size and spacing match,1=12VSW | 2=Net-(LED4-A),operating conditions needed,,
+main_pcb,R3,candidate,RC0805FR-07100RL,2,0805 local size and spacing match,1=Net-(Q1-G) | 2=/Power_control/CS1,operating conditions needed,,
+main_pcb,R30,candidate,RC0805FR-074K7L,2,0805 local size and spacing match,1=+12V_PL | 2=Net-(LED5-A),operating conditions needed,,
+main_pcb,R31,candidate,RC0805FR-0715KL,2,0805 local size and spacing match,1=Net-(LED6-A) | 2=Net-(R31-Pad2),operating conditions needed,,
+main_pcb,R32,candidate,RC0805FR-0715KL,2,0805 local size and spacing match,1=Net-(R31-Pad2) | 2=HV+,operating conditions needed,,
+main_pcb,R33,candidate,RC0805FR-070RL,2,0805 local size and spacing match,1=/IO_CH5_Backup | 2=/IO_CH5,possible net tie if fitted,,
+main_pcb,R4,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(IC1-CSB) | 2=Net-(JP1-A),operating conditions needed,,
+main_pcb,R5,candidate,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(IC1-CSB) | 2=Net-(JP2-A),operating conditions needed,,
+main_pcb,R6,candidate,RC0805FR-07100RL,2,0805 local size and spacing match,1=Net-(Q2-G) | 2=/Power_control/CS2,operating conditions needed,,
+main_pcb,R7,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q1-G) | 2=+12V,operating conditions needed,,
+main_pcb,R8,hold,RC0805FR-07100KL,2,0805 local size and spacing match,1=Net-(JP5-B) | 2=Net-(IC1-SDO),source conflict,,
+main_pcb,R9,candidate,RC0805FR-0710KL,2,0805 local size and spacing match,1=Net-(Q2-G) | 2=+12V,operating conditions needed,,

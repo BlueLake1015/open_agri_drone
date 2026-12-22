@@ -5,6 +5,10 @@ Local review on 21–22 December 2026 against Arrow commit
 This is a development snapshot. No aircraft, physical board, radio or farm
 trial was used. The upstream main, battery and carrier Gerbers predate these edits.
 
+See the [combined design review](DIGITAL_REVIEW.md) for the later assembly,
+component checks, firmware tests and isolated plate studies. The comparisons
+below retain the previous profile results for traceability.
+
 ## Board checks
 
 KiCad 9.0.9 found **zero errors and seven warnings** on the four source projects.
@@ -703,8 +707,8 @@ also checks the board ID, image space and hashes for both packages, four
 parameter files and two scripts. The target name is consistent with the
 controller. Two clean builds reproduced the archived image. The
 [build recipe](firmware-build/README.md) records the exact target libraries,
-the one-byte APJ formatting difference and the linker warning. No firmware
-was installed or run.
+the one-byte APJ formatting difference and the linker comparison. The native
+unit tests run on the host. No firmware was installed on a controller.
 
 ### Upstream source checkout
 

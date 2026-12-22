@@ -1,0 +1,9 @@
+model,ref,other_solid,gap_mm,overlap_mm3
+original,C19,88,0.995815,0.0
+original,Z1,154,0.995815,0.0
+original,F7,371,1.061829,0.0
+original,LED3,107,0.789571,0.0
+trial,C19,88,1.294673,0.0
+trial,Z1,404,1.25,0.0
+trial,F7,371,0.679991,0.0
+trial,LED3,107,0.895637,0.0

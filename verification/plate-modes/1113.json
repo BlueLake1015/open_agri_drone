@@ -1,0 +1,69 @@
+{
+  "source": "1113_lower_plate.step",
+  "sha256": "88a54b06c4555c75adc1fb26fde00b9eceb870721cd7b0fa194ec3eafbfd526b",
+  "model": "isolated plate, in-plane clamp at X min, separate X edge conduction",
+  "assumed_young_mpa": 69000,
+  "assumed_poisson": 0.33,
+  "density_kg_m3": 2700,
+  "thickness_mm": 4.0,
+  "meshes": [
+    {
+      "size_mm": 12,
+      "circle_points": 12,
+      "nodes": 11695,
+      "triangles": 22518,
+      "conductance_over_k_m": 0.0015271021945379246,
+      "in_plane_hz": [
+        1305.2211823213534,
+        2169.5785192802714,
+        2554.370593409407
+      ],
+      "max_residual": 3.4966129195077084e-11
+    },
+    {
+      "size_mm": 6,
+      "circle_points": 18,
+      "nodes": 23847,
+      "triangles": 46260,
+      "conductance_over_k_m": 0.0015203780592792314,
+      "in_plane_hz": [
+        1291.8830020241458,
+        2040.3100640272864,
+        2312.849552767393
+      ],
+      "max_residual": 7.476015011451329e-11
+    },
+    {
+      "size_mm": 3,
+      "circle_points": 24,
+      "nodes": 44485,
+      "triangles": 86822,
+      "conductance_over_k_m": 0.0015184338512675727,
+      "in_plane_hz": [
+        1287.1501306676485,
+        1996.4060914078134,
+        2246.5192052300017
+      ],
+      "max_residual": 1.7850425229848919e-10
+    },
+    {
+      "size_mm": 1.5,
+      "circle_points": 32,
+      "nodes": 104819,
+      "triangles": 206130,
+      "conductance_over_k_m": 0.0015165601496953027,
+      "in_plane_hz": [
+        1283.6166382880767,
+        1974.152152526823,
+        2215.530266054567
+      ],
+      "max_residual": 5.148313011420252e-10
+    }
+  ],
+  "relative_frequency_change": [
+    0.002752762993384339,
+    0.011272656392014246,
+    0.013987143236196875
+  ],
+  "relative_conduction_change": 0.0012354944000383394
+}

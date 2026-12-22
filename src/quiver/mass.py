@@ -112,3 +112,47 @@ def estimate(parts, variant, output):
                                          encoding="utf-8")
     print(f"Partial mass {total:.3f} g for {count}/{len(parts)} instances", flush=True)
     return summary
+
+
+def grouped_budget(rows, groups):
+    """Add catalog masses as indivisible groups, without inventing their internal distribution."""
+    from collections import Counter
+
+    if not rows or len({r["instance"] for r in rows}) != len(rows):
+        raise ValueError("empty or duplicate mass inventory")
+    counts = Counter(r["instance"][:4] for r in rows)
+    covered = [r for r in rows if r["mass_g"]]
+    amounts = [float(r["mass_g"]) for r in covered]
+    if not all(isfinite(x) and x > 0 for x in amounts):
+        raise ValueError("invalid instance mass")
+    used = {r["instance"][:4] for r in covered}
+    records = []
+    for group in groups:
+        members = group["members"]
+        if not members or not group["source"] or not group["label"]:
+            raise ValueError("expected documented group members")
+        for key, n in members.items():
+            if key in used or type(n) is not int or n <= 0 or counts[key] != n:
+                raise ValueError(f"{key}: grouped mass overlaps another input or differs from CAD quantity")
+        used.update(members)
+        n, mass = group["sets"], group["per_set_g"]
+        tolerance = group.get("tolerance_g", 0)
+        if (type(n) is not int or not 1 <= n <= sum(members.values())
+                or not all(type(v) in (float, int) and isfinite(v) for v in (mass, tolerance))
+                or not 0 <= tolerance < mass):
+            raise ValueError("invalid catalog set count, mass or tolerance")
+        records.append(dict(**group, group_g=n*mass))
+    missing = [r["instance"] for r in rows if not r["mass_g"] and r["instance"][:4] not in used]
+    return dict(scope="subtotal only, no additional inertia or center estimates", groups=records,
+                original_g=round(sum(amounts), 4), included=len(rows)-len(missing),
+                subtotal_g=round(sum(amounts)+sum(g["group_g"] for g in records), 4),
+                missing=missing)
+
+
+def budget_file(directory, source):
+    groups = yaml.load(source.read_text(encoding="utf-8"), Loader=ProfileLoader)
+    with (directory / "instances.csv").open(newline="", encoding="utf-8") as stream:
+        result = grouped_budget(list(csv.DictReader(stream)), groups)
+    (directory / "groups.yaml").write_bytes(source.read_bytes())
+    (directory / "budget.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+    return result

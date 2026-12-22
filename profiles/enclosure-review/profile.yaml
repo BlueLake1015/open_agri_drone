@@ -1,0 +1,8 @@
+# Independent customization trial. The heatsink is a separate drawing.
+primary_gps: holybro-f9p
+repair_cap: true
+bore_diameters_mm:
+  "2412":
+    "Z/3.3/4.65": 3.4
+plate_thickness_mm:
+  "3324": 5

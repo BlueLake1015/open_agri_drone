@@ -8,6 +8,42 @@ For a graphical editor and independent beam and plate sketches, open the
 [frame profile](frame/README.md). Run `python -m quiver.variant editor frame`
 to generate a standalone editor with the current profile data.
 
+## Combined review and offline 3D editor
+
+```sh
+python -m quiver.variant build integrated-review --viewer --interference --parts --board-fit --boards --cli kicad-cli
+python -m quiver.variant build enclosure-review --parts
+python -m quiver.variant editor enclosure-review
+```
+
+The combined command takes several minutes. Exit 1 indicates open findings.
+Open `assembly.html` in the printed review directory using a browser with
+WebGL 2 and gzip DecompressionStream support. No network connection is needed.
+Select a pair or part, rotate by dragging and zoom with the wheel. The display
+mesh uses a 0.05 mm coordinate grid. A notice identifies any faces that failed
+to tessellate. Use the independent solid scan for numerical comparisons.
+Omitting `--interference` disables the pair list. The viewer includes the mass
+worksheet even without `--mass`.
+
+Edit a unit mass to apply it to every instance of that part ID. Download
+`profile.yaml` and place it in a copy of the profile folder before rebuilding.
+The file uses JSON syntax accepted by the YAML loader. The browser only
+previews a subtotal. The rebuild checks geometry and calculates the covered
+subset's centroid and inertia. `mass-groups.yaml` adds a separate subtotal
+for indivisible sets using their documented counts. Remove the corresponding
+group before providing separate member masses. The calculator rejects overlap
+and quantity changes. These groups have no assigned center or inertia.
+
+The [enclosure example](enclosure-review/profile.yaml) edits the four
+3.3 mm bores of the repaired cap to 3.4 mm for a separate CAD experiment.
+It also includes a 3324 sketch. The heatsink drawing stays separate from
+the populated battery-board STEP. Use `sketch NAME 3324` to create the
+sketch elsewhere. These controls do not establish fit or thermal performance.
+The [combined profile](integrated-review/profile.yaml) retains the original
+cap diameters. Every parts export now includes `geometry/inspection.csv`.
+Dimensions use original model axes and DXF coordinates. Tolerance and inspection
+fields are blank and no row grants acceptance.
+
 ## First review
 
 Run these commands from the repository root with the [environment](../START_HERE.md)
@@ -44,7 +80,7 @@ mount is retained and ignored. Remove any YAML overrides for inactive IDs.
 | --- | --- |
 | `stock.tube_wall_mm` | Changes the common bore of the three tube designs, their stock descriptions and CAD. The outside diameter and cut lengths stay fixed. |
 | `stock.sleeve_length_mm` and `stock.sleeve_diameter_mm` | Rebuilds the four sleeves and keeps their outer ends aligned with the skids. |
-| `plate_thickness_mm` | Rebuilds plates 1111, 1112 and 1113 individually from their mating faces. The lower face of 1111 and upper faces of 1112 and 1113 stay fixed. Other parts keep their poses. |
+| `plate_thickness_mm` | Rebuilds plates 1111, 1112 and 1113 individually from their mating faces. The lower face of 1111 and upper faces of 1112 and 1113 stay fixed. Other parts keep their poses. The separate 3324 heatsink drawing supports the same field and keeps its lower face fixed. |
 | `beam_wall_mm` | Rebuilds the walls of 1211, 1212 and 1221. The input is a per-ID mapping like the plate thickness settings. |
 | `materials` | Sets descriptive defaults for `3d-print`, `cut-to-length`, `laser-cut` or `harness`. A laser-cut default also affects copper busbars. Prefer individual overrides for dissimilar materials. |
 | `parts` | Overrides a specific item's material or finish where applicable. Add notes, supplier details or a price. Quote the part ID. |
@@ -138,7 +174,7 @@ and inspect the meshes. Profile changes apply to generated solids in
 are separate from the frame editor.
 
 The feature handles complete, axis-aligned cylinders on 2111, 2131,
-2211, 2311, 2312, 2313, 2321, 2331, 2333, 2341 and 2411. It does not infer a fastener fit or update other
+2211, 2311, 2312, 2313, 2321, 2331, 2333, 2341, 2411 and the repaired 2412. It does not infer a fastener fit or update other
 components. Counterbore stages are independent. Verify wall thickness,
 clearances, and mating hardware separately. See the [print review](../src/printing/README.md)
 for geometry checks and exclusions.

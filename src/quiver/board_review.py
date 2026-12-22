@@ -13,6 +13,7 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
+from quiver.circuit_review import audit as circuit_audit
 from quiver.harness_review import audit_harness
 from quiver.pcb_sourcing import write_sourcing
 from quiver.board_inventory import project_courtyards, write_inventory
@@ -140,6 +141,10 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         board_counts = {Path(b.design_ref).name: b.qty for b in boards}
         sourcing, drill_flags = write_sourcing(Path(temp), battery.with_suffix(".kicad_pcb"), board_counts)
         harness = audit_harness(Path(temp), selected)
+        layouts = {p.parent.name: p.with_suffix(".kicad_pcb") for p in projects}
+        circuit_flags, ties = circuit_audit(Path(temp), layouts)
+        with (Path(temp) / "harness-stock.csv").open(newline="", encoding="utf-8") as stream:
+            short = sum(r["review"] == "below longest cut" for r in csv.DictReader(stream))
         main, = [p for p in projects if p.parent.name == "main_pcb"]
         projected = project_courtyards(cli, main, Path(temp))
         for path in Path(temp).iterdir():
@@ -154,12 +159,16 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         f"Resistor value conflicts with legacy fields: {resistor_flags}",
         f"PCB sourcing: {sourcing['candidate']} candidates, {sourcing['board feature']} board features, "
         f"{sourcing['hold']} on hold, {sourcing['unresolved']} unresolved",
+        f"Candidate pad or ratio exceptions: {circuit_flags}",
         f"Harness IDs with documentation flags: {harness}",
+        f"Harness kit lengths shorter than a single cut: {short}",
+        f"Possible zero-ohm links on both ends of a harness pair: {ties}",
     ]
     text = "\n".join(result) + "\n"
     (output / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
-    return int(any((total["error"], changed, projected, harness, drill_flags, resistor_flags, sourcing["hold"])))
+    return int(any((total["error"], changed, projected, harness, drill_flags, resistor_flags,
+                    circuit_flags, short, ties, sourcing["hold"])))
 
 
 def main() -> int:

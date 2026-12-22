@@ -67,3 +67,42 @@ a matching build, without identifying Arrow's exact host environment.
   firmware for an aircraft.
 - The [Python tests](../../src/tests/test_release_review.py) check recorded
   hashes and the newline difference. Only the script runs a new compiler build.
+
+## Host regression and read-only linker trial
+
+Run from the root with the verified checkout and the project environment active.
+The host build also needs a native C++ compiler. Both scripts use disposable
+source copies. The linker comparison uses GNU readelf.
+
+```sh
+python verification/firmware-build/host-tests.py --output build/host-regression
+verification/firmware-build/rebuild.sh --readonly-trial
+```
+
+The [host record](host-tests.csv) contains **936 passing cases across 59 executables**.
+The runner configures the upstream SITL debug target and runs the GoogleTest
+executables in separate working directories. The first non-debug run had
+13 failed cases in bitmask, math, double math and rotations. Those cases expect
+the child process to abort. The [pinned implementation](https://github.com/ArduPilot/ardupilot/blob/20622a390035d439268cb40583b8fb62c033ed50/libraries/AP_InternalError/AP_InternalError.cpp#L17-L30)
+enables that behavior in SITL with HAL_DEBUG_BUILD. The debug run used the
+unmodified sources and retained every case. These are native library tests.
+No PT3 flight simulation, controller execution or device I/O is covered.
+
+GNU ld originally put startup, constructors, .text and .ARM.exidx into
+one RWE load segment at 0x08020000. The only writable section there was the
+160-byte INIT_ARRAY at 0x080202e0. The optional trial uses the standard
+`.init_array` output name with the [READONLY attribute](https://sourceware.org/binutils/docs/ld/Output-Section-Type.html)
+on the generated copy of common.ld. Marking the old name read-only alone
+changed the section type to PROGBITS. The retained trial checks INIT_ARRAY
+and the load flags, then performs the normal binary comparisons.
+
+| Result | Reference | Read-only trial |
+| --- | --- | --- |
+| First LOAD | RWE | R E |
+| Constructor table | constructors, WA | .init_array, A |
+| Address and size | 0x080202e0, 0xa0 | 0x080202e0, 0xa0 |
+| Binary, ABIN, APJ with final LF | Exact matches | Exact matches |
+
+The [recorded segment comparison](linker.json) shows that the warning disappeared in the trial. The default upstream recipe still
+emits it. The ELF metadata change says nothing about runtime memory protection.
+The pinned checkout and archived packages remain unchanged.

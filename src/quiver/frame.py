@@ -12,7 +12,7 @@ from quiver.design import FRAME_BEAMS
 from quiver.part_review import single_body
 
 # Sign of the fixed mating face. Thickness grows away from that face.
-EXTRUSIONS = {"2111": ("+X",), "1111": ("-Z",), "1112": ("+Z",), "1113": ("+Z",)}
+EXTRUSIONS = {"3324": ("-Z",), "2111": ("+X",), "1111": ("-Z",), "1112": ("+Z",), "1113": ("+Z",)}
 SIDES = ("-X", "+X", "-Z", "+Z")
 
 

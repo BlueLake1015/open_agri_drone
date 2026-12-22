@@ -24,7 +24,7 @@ def plate(source):
     return face, thickness
 
 
-def mesh_face(face, size, path):
+def mesh_face(face, size, path, *, circle_points=32):
     import gmsh
     from skfem import MeshTri
 
@@ -43,8 +43,8 @@ def mesh_face(face, size, path):
         if len(gmsh.model.getEntities(2)) != 1:
             raise ValueError("expected one meshed plate surface")
         gmsh.option.setNumber("Mesh.MeshSizeMax", size)
-        gmsh.option.setNumber("Mesh.MinimumCirclePoints", 32)
-        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 32)
+        gmsh.option.setNumber("Mesh.MinimumCirclePoints", circle_points)
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", circle_points)
         gmsh.model.mesh.generate(2)
         gmsh.write(str(path))
         tags, xyz, _ = gmsh.model.mesh.getNodes()
@@ -68,6 +68,19 @@ def mesh_face(face, size, path):
         gmsh.finalize()
 
 
+def grip_nodes(mesh):
+    x = mesh.p[0]
+    rails = []
+    for edge in (x.min(), x.max()):
+        boundary = mesh.boundary_facets()
+        segments = mesh.facets[:, boundary]
+        nodes = np.unique(segments[:, np.all(np.abs(x[segments] - edge) < 1e-6, axis=0)])
+        if len(nodes) < 2:
+            raise ValueError("each grip needs a straight boundary edge at the X extreme")
+        rails.append(nodes)
+    return rails
+
+
 def solve_plate(mesh, thickness, young, poisson, extension):
     from skfem import Basis, ElementTriP1, ElementVector, asm, condense, solve
     from skfem.models.elasticity import linear_elasticity
@@ -79,15 +92,7 @@ def solve_plate(mesh, thickness, young, poisson, extension):
     lam = young * poisson / (1 - poisson ** 2)
     mu = young / (2 * (1 + poisson))
     matrix = thickness * asm(linear_elasticity(lam, mu), basis)
-    x = mesh.p[0]
-    rails = []
-    for edge in (x.min(), x.max()):
-        boundary = mesh.boundary_facets()
-        segments = mesh.facets[:, boundary]
-        nodes = np.unique(segments[:, np.all(np.abs(x[segments] - edge) < 1e-6, axis=0)])
-        if len(nodes) < 2:
-            raise ValueError("each grip needs a straight boundary edge at the X extreme")
-        rails.append(nodes)
+    rails = grip_nodes(mesh)
     left, right = (basis.nodal_dofs[0, nodes] for nodes in rails)
     fixed = np.r_[left, right, basis.nodal_dofs[1, rails[0][0]]]
     u0 = np.zeros(basis.N)

@@ -1,6 +1,6 @@
 # Quiver PT3 engineering workspace
 
-**[Start here](START_HERE.md)** · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
+**[Start here](START_HERE.md)** · [Latest digital results](verification/DIGITAL_REVIEW.md) · [Customize PT3](profiles/README.md) · [Verification report](verification/README.md) · [Bench electronics](labs/electronics/README.md) · [Offline labs](labs/README.md)
 
 This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
@@ -9,7 +9,7 @@ reproduces the archived image from the pinned ArduPilot sources.
 The four source boards have seven footprint warnings. The
 [spacing trial](verification/README.md#main-board-spacing-trial) clears
 five projected conflicts on a separate main-board copy. All 118 drilled pads
-are unchanged. Seven surface-mount placements still need populated CAD review. The
+are unchanged. The [populated review](verification/populated/centers.csv) identifies four possible groups and leaves three unresolved. The
 [harness review](verification/README.md#harness-checks) flags 21 harness
 IDs, including conflicting J7 and J9 power labels. Upstream Gerbers
 predate local main, battery and carrier artwork edits.
@@ -20,7 +20,10 @@ is on hold pending the [J9/J10 drill review](verification/battery-drills.csv).
 The [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
 The [region review](verification/README.md#locating-all-23-overlaps)
 locates all 54 regions across those pairs. A [converter lead trial](verification/README.md#converter-lead-trial)
-clears one pair under an assumed protrusion. The [spacer profile](profiles/README.md#attachment-spacers)
+clears one pair under an assumed protrusion. The [combined scan](verification/integrated-review/summary.json)
+found 22 remaining pairs with original spacer depths. Open the
+[offline 3D viewer](profiles/README.md#combined-review-and-offline-3d-editor)
+to inspect parts and edit the mass profile. The [spacer profile](profiles/README.md#attachment-spacers)
 adds an editable side sketch and checks both mounting faces.
 See the [open items](verification/OPEN_ITEMS.md), [engineering studies](profiles/README.md#additional-engineering-studies),
 [interactive frame editor](profiles/frame/README.md) and

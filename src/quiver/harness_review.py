@@ -147,6 +147,33 @@ def compare_route(section, route, ids, key, nets):
                            contact=contact, destination_net=dest_net, destination_review=dest_result)
 
 
+def stock_review(section):
+    """Compare one harness template, without inferring the kit's quantity basis."""
+    cut = [rows for header, rows in tables(section) if "Cut Length" in header]
+    if not cut:
+        return [None] * 4 + ["no cut table"]
+    rows, = cut
+    kit, = [r for _, data in tables(section) for r in data if r[0] == "Wire"]
+
+    def mm(value):
+        result = re.fullmatch(r"(\d+)\s*mm", value)
+        if not result or int(result[1]) <= 0:
+            raise ValueError(f"unrecognized wire length {value!r}")
+        return int(result[1])
+
+    if any(len(r) != 6 for r in rows) or len({r[0] for r in rows}) != len(rows):
+        raise ValueError("invalid or duplicate cut row")
+    lengths = [mm(r[3]) for r in rows]
+    stock = mm(kit[-1])
+    if stock < max(lengths):
+        status = "below longest cut"
+    elif stock < sum(lengths):
+        status = "below sum, clarify quantity basis"
+    else:
+        status = "covers listed sum only"
+    return [len(rows), max(lengths), sum(lengths), stock, status]
+
+
 def audit_harness(directory, bom):
     guide = GUIDE.read_text(encoding="utf-8")
     quick = {}
@@ -158,6 +185,7 @@ def audit_harness(directory, bom):
     catalog = {}
     nets = {}
     pin_rows = []
+    stock = []
     endpoints = []
     items = bom.by_id()
     for board in ("battery_pcb", "main_pcb", "attach_pcb"):
@@ -183,6 +211,7 @@ def audit_harness(directory, bom):
             if key not in records[path] or key not in quick:
                 raise ValueError(f"{item.id}: missing endpoint section or routing reference")
             ids, section = records[path][key]
+            stock.append([item.id, *stock_review(section)])
             routes, = [rows for header, rows in tables(section) if header == ["FROM", "TO"]]
             if any(len(row) != 2 for row in routes):
                 raise ValueError(f"{item.id}: expected two endpoint columns")
@@ -239,4 +268,8 @@ def audit_harness(directory, bom):
         writer.writerow(["id", "ref", "pin", "source_net", "scope", "guide_contact",
                          "device_role", "comparison", "reference"])
         writer.writerows(endpoints)
+    with (directory / "harness-stock.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["id", "cuts", "longest_mm", "sum_mm", "kit_mm", "review"])
+        writer.writerows(stock)
     return flagged

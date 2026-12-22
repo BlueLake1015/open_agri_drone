@@ -222,6 +222,8 @@ def generate(directory, bom=None, *, resized=None):
         writer.writerows(rows)
     from quiver.drawings import generate as draw
     draw(directory)
+    from quiver.inspection import generate as inspect
+    inspect(directory)
 
 
 def main():

@@ -101,8 +101,9 @@ def export_bores(key, source, changes, target):
     body = printable_body(key, shape, sha256(source.read_bytes()).hexdigest(), target.parent)
     requested = expected_rims(groups(body), changes)
     # Automatic face merging invalidates 2313 and rejoins the split 2321
-    # cone seam. Retain the original faces and still verify the cut and rims.
-    if key in {"2313", "2321"}:
+    # cone seam. On the repaired cap it also perturbs the measured volume.
+    # Retain original faces and still verify the cut and rims.
+    if key in {"2313", "2321", "2412"}:
         with SkipClean():
             result = resize(body, changes)
     else:

@@ -5,7 +5,7 @@
   "compiler": "Arm GNU Toolchain 14.3.Rel1 (GCC 14.3.1)",
   "upstream_pr": "https://github.com/Arrow-air/project-quiver/pull/230",
   "recipe_sha256": {
-    "rebuild.sh": "2e876a7932cd911a50d3489b9050b92cc85613b14d1d921adce67e4cbfe87caf",
+    "rebuild.sh": "e4cfef5cdc7aed48a5cb0d9b39a08eb2aa87d98fde8cd41bd04b6155a1c484ef",
     "archives.sha256": "26e8e7a3b0fa74ad9ee3cdd5fd639cde6ff468940bb69fa3bf0bc30e187317a7",
     "requirements.txt": "28d876d708170fc311c7ad5d0e71fbcdb1cd8803f1efe505250b971ba593768a",
     "quiver.hwdef": "b7d86fa10fd27f7efc71fdf03f406e15b19187df620bbb581d5b1dd32c67c80b"

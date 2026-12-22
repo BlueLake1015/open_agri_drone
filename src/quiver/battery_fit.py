@@ -30,9 +30,23 @@ def intersections(left, right):
                     yield i, j, piece
 
 
+def pack_envelope(battery):
+    """Report each solid separately to retain protrusions absent from a case drawing."""
+    boxes = [body.box for body in battery]
+    for index, box in enumerate([*boxes, None]):
+        points = [box] if box else boxes
+        low = [min(tuple(b.min)[i] for b in points) for i in range(3)]
+        high = [max(tuple(b.max)[i] for b in points) for i in range(3)]
+        yield dict(solid=index if box else "all",
+                   **{f"{axis}_mm": round(b-a, 6) for axis, a, b in zip("xyz", low, high)},
+                   **{f"{axis}min_mm": round(a, 6) for axis, a in zip("xyz", low)},
+                   **{f"{axis}max_mm": round(b, 6) for axis, b in zip("xyz", high)})
+
+
 def locate(parts, pack, output):
     output.mkdir()
     battery = bodies(pack)
+    write_csv(output / "envelope.csv", list(pack_envelope(battery)))
     totals = []
     with (output / "contacts.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")

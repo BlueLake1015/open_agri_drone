@@ -3,6 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 root=$PWD
+case "${1:-}" in
+    ""|--readonly-trial) ;;
+    *) echo "usage: $0 [--readonly-trial]" >&2; exit 2 ;;
+esac
 recipe=$root/verification/firmware-build
 cache=${ARM_CACHE:-$root/build/arm-cache}
 python -m quiver.firmware_source
@@ -42,9 +46,29 @@ cp -a build/firmware-source "$work/source"
     unset PYTHONPATH
     arm-none-eabi-gcc --version
     ./waf configure --board Pixhawk6C --no-submodule-update --extra-hwdef "$recipe/quiver.hwdef"
+    if [[ ${1:-} == --readonly-trial ]]; then
+        # Modify only the generated copy inside this temporary build.
+        link=build/Pixhawk6C/common.ld
+        cmp "$link" libraries/AP_HAL_ChibiOS/hwdef/common/common.ld
+        grep -q '^    constructors : ALIGN(4) SUBALIGN(4)$' "$link"
+        sed -i 's/^    constructors :/    .init_array (READONLY) :/' "$link"
+    fi
     ./waf copter -j"${JOBS:-4}"
 )
 bin="$work/source/build/Pixhawk6C/bin"
+elf="$bin/arducopter"
+readelf -Wl "$elf"
+readelf -WS "$elf" | grep -E ' constructors | \.init_array | startup | \.text '
+if [[ ${1:-} == --readonly-trial ]]; then
+    readelf -Wl "$elf" > "$work/segments.txt"
+    readelf -WS "$elf" > "$work/sections.txt"
+    grep -Eq ' \.init_array +INIT_ARRAY .* A +' "$work/sections.txt"
+    grep -Eq 'LOAD .* R E ' "$work/segments.txt"
+    if grep -Eq 'LOAD .* RWE ' "$work/segments.txt"; then
+        echo 'Trial still contains an RWX segment' >&2
+        exit 1
+    fi
+fi
 # Waf emits JSON without a final line feed. Keep its original hash visible.
 (cd "$bin" && sha256sum arducopter.apj)
 { cat "$bin/arducopter.apj"; printf '\n'; } > "$bin/archived-format.apj"

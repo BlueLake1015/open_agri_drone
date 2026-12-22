@@ -1,0 +1,44 @@
+{
+  "default": {
+    "load_flags": [
+      "RWE",
+      "RW",
+      "RW",
+      "RW",
+      "RW",
+      "RW"
+    ],
+    "constructor_section": "constructors",
+    "section_type": "INIT_ARRAY",
+    "address": "0x080202e0",
+    "size_bytes": 160,
+    "flags": "WA",
+    "linker_rwx_warning": true,
+    "images": {
+      "archived-format.apj": "59d6e7abfdb9498f9df5f9895273d711add6ff507f779ba2848195fd84484e7e",
+      "arducopter.abin": "267ba645e503ac6dc2c61f8c35099e0cb0f63d71cbbf5b3551d24a8e24eac0cf",
+      "arducopter.bin": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff"
+    }
+  },
+  "readonly_trial": {
+    "load_flags": [
+      "RE",
+      "RW",
+      "RW",
+      "RW",
+      "RW",
+      "RW"
+    ],
+    "constructor_section": ".init_array",
+    "section_type": "INIT_ARRAY",
+    "address": "0x080202e0",
+    "size_bytes": 160,
+    "flags": "A",
+    "linker_rwx_warning": false,
+    "images": {
+      "archived-format.apj": "59d6e7abfdb9498f9df5f9895273d711add6ff507f779ba2848195fd84484e7e",
+      "arducopter.abin": "267ba645e503ac6dc2c61f8c35099e0cb0f63d71cbbf5b3551d24a8e24eac0cf",
+      "arducopter.bin": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff"
+    }
+  }
+}

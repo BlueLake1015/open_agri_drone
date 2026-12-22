@@ -13,7 +13,7 @@ import uuid
 from quiver.board_inventory import overlay
 from quiver.board_review import connectivity, count_findings
 from quiver.bom import REPO_ROOT
-from quiver.footprint_review import library_path
+from quiver.footprint_review import compare, library_path, pad_layers, serialize
 
 SOURCE = REPO_ROOT / "src/pcb/main_pcb"
 LAYOUT = "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57"
@@ -136,6 +136,55 @@ def substrate_change(cli, layout, candidate, output):
     return compare_body(*bodies)
 
 
+def native_comparison(cli, path, library, output, version):
+    """Run a second DRC on identical artwork against the native export of the archive."""
+    import pcbnew
+
+    folder = path.parent
+    table = folder / "fp-lib-table"
+    original = table.read_text()
+    archive = library_path(folder, "EasyEDA_Lib")
+    spec = '(type "EasyEDA / JLCEDA Pro")(uri "${KIPRJMOD}/EasyEDA_Lib/EasyEDA_Lib.elibz")'
+    if original.count(spec) != 1 or archive.read_bytes() != library_path(SOURCE, "EasyEDA_Lib").read_bytes():
+        raise ValueError("unexpected EasyEDA library registration or contents")
+    board = pcbnew.LoadBoard(str(path))
+    writer = pcbnew.PCB_IO_KICAD_SEXPR()
+    checks = {}
+    with TemporaryDirectory() as work:
+        for ref in ("C9", "C10", "C12"):
+            part = board.FindFootprintByReference(ref)
+            name = str(part.GetFPID().GetLibItemName())
+            if name != "CAP-TH_BD8.0-P3.50-D0.6-FD" or str(part.GetFPID().GetLibNickname()) != "EasyEDA_Lib":
+                raise ValueError(f"{ref}: unexpected capacitor")
+            pads = serialize(writer, part, Path(work) / f"{ref}.pretty")
+            for key, source in [("archive", archive), ("native", library)]:
+                fp = pcbnew.FootprintLoad(str(source), name)
+                expected = serialize(writer, fp, Path(work) / f"{ref}-{key}.pretty")
+                if (compare(pads, expected) != ("identical pad blocks", 0)
+                        or pad_layers(part) != pad_layers(fp) or len(part.Pads()) != 2):
+                    raise ValueError(f"{ref}: differing {key} pad definitions")
+            checks[ref] = 2
+    artwork = path.read_bytes()
+    shutil.copytree(library, folder / "EasyEDA.pretty")
+    report = output / "native-drc.json"
+    try:
+        table.write_text(original.replace(spec, '(type "KiCad")(uri "${KIPRJMOD}/EasyEDA.pretty")'))
+        subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--all-track-errors",
+                        "--format", "json", "-o", report, path], check=True)
+    finally:
+        table.write_text(original)
+    result = json.loads(report.read_text())
+    counts = count_findings(result, "drc")
+    if (path.read_bytes() != artwork or result["kicad_version"] != version
+            or Path(result["source"]).name != path.name
+            or not {"warning", "error"} <= set(result["included_severities"])):
+        raise ValueError("inconsistent native library comparison")
+    return dict(archive_sha256=sha256(archive.read_bytes()).hexdigest(),
+                same_artwork=True, matching_capacitor_pads=checks,
+                errors=counts["error"], warnings=counts["warning"],
+                unconnected=len(result["unconnected_items"]), parity=len(result["schematic_parity"]))
+
+
 def generate(cli, output):
     import pcbnew
 
@@ -187,14 +236,17 @@ def generate(cli, output):
                       findings=sorted([row["type"], item["description"]] for row in result["violations"]
                                       for item in row["items"]),
                       unconnected=len(result["unconnected_items"]), parity=len(result["schematic_parity"]))
+        native = native_comparison(cli, path, library, output, result["kicad_version"])
+        report["native_comparison"] = native
         (output / "spacing.json").write_text(json.dumps(report, indent=2) + "\n")
         if changed or report["original_vs_candidate"]["status"] != "match":
             raise ValueError("spacing candidate changed holes or board geometry")
-        if counts["error"] or result["unconnected_items"] or result["schematic_parity"]:
+        if counts["error"] or native["errors"] or result["unconnected_items"] or result["schematic_parity"]:
             raise ValueError(f"review incomplete, inspect {drc}")
         (folder / "REVIEW_ONLY.md").write_text(
             "# Spacing trial only\n\nCheck the seven moved parts, connector fit, "
-            "trace entry and package margins before any release. See ../spacing.json.\n")
+            "trace entry and package margins before any release. See ../spacing.json. "
+            "The original archive remains active. EasyEDA.pretty is a comparison export.\n")
         path.with_suffix(".kicad_prl").unlink(missing_ok=True)
         folder.rename(output / "main_pcb")
         print(f"Spacing candidate in {output}, {counts['warning']} warnings. Review only.")

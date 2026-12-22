@@ -1,7 +1,7 @@
 id,source,destination,reference_review,section_review
 HAR-0001,BC_PCB J1,Pushbutton,references present,"guide hold, source label differs (4)"
 HAR-0002,BC_PCB J2,Main_PCB J43,references present,guide hold
-HAR-0003,BC_PCB J3,Main_PCB J46,references present,destination label differs (3)
+HAR-0003,BC_PCB J3,Main_PCB J46,references present,"guide hold, destination label differs (3)"
 HAR-0004,Main_PCB J25,ESC1 PWR,references present,manual pin verification needed
 HAR-0005,Main_PCB J28,ESC2 PWR,references present,manual pin verification needed
 HAR-0006,Main_PCB J34,ESC3 PWR,references present,manual pin verification needed

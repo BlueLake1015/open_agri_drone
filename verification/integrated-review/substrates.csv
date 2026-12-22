@@ -1,0 +1,5 @@
+id,model,status,layout_x_mm,layout_y_mm,layout_z_mm,layout_openings,model_x_mm,model_y_mm,model_z_mm,model_openings,max_bound_delta_mm,excess_mm3,missing_mm3
+3310,3310_main_pcb.step,match,235.1,213.682728,1.51,129,235.1,213.682728,1.51,129,0.0,0.0003974,1.02e-05
+3320,3320_bc_pcb.step,match,172.2,91.85,1.51,161,172.2,91.85,1.51,161,0.0,0.0,0.0
+3330,3310_main_pcb.step,match,70.0,60.0,1.51,8,70.0,60.0,1.51,8,0.0,0.0,0.0
+3331,QuiverAttachPCB_V1_4.step,match,23.5,15.8,1.11,14,23.5,15.8,1.11,14,0.0,0.0,0.0

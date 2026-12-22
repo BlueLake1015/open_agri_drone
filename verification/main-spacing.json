@@ -104,5 +104,18 @@
     ]
   ],
   "unconnected": 0,
-  "parity": 0
+  "parity": 0,
+  "native_comparison": {
+    "archive_sha256": "8ef5bbe90e0188da2898210509c3b74cd7f15e31f0e45facfb26dc4572183489",
+    "same_artwork": true,
+    "matching_capacitor_pads": {
+      "C9": 2,
+      "C10": 2,
+      "C12": 2
+    },
+    "errors": 0,
+    "warnings": 0,
+    "unconnected": 0,
+    "parity": 0
+  }
 }

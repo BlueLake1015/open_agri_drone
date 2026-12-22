@@ -6,6 +6,16 @@ This is a development snapshot. The [verification report](verification/README.md
 records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
+## Latest combined review
+
+Read the [digital results](verification/DIGITAL_REVIEW.md) and
+[remaining work](verification/OPEN_ITEMS.md). The combined profile clears
+one of the earlier 23 overlap pairs under an assumed lead length. The 22
+remaining pairs and 47 contact regions are visible in the review reports.
+Use the [3D viewer and mass worksheet](profiles/README.md#combined-review-and-offline-3d-editor)
+to inspect the selected assembly. The geometry trials preserve the source models.
+The spacing copy and enclosure example remain separate.
+
 ## Open the project
 
 Open [Quiver-PT3.code-workspace](Quiver-PT3.code-workspace) from this directory.

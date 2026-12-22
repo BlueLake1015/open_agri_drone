@@ -1,0 +1,2 @@
+id,wire_a,wire_b,source,source_link,destination,destination_link,review
+HAR-0003,W2,W3,battery_pcb,R2,main_pcb,R33,both conductors tied if both zero-ohm parts fitted
