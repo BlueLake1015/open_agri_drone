@@ -1,0 +1,25 @@
+kind,value,manufacturer,mpn,catalog_spec,source
+R,100K,Yageo,RC0805FR-07100KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/730491
+R,10K,Yageo,RC0805FR-0710KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535
+R,1K5,Yageo,RC0805FR-071K5L,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K5L/727496
+R,10R,Yageo,RC0805FR-0710RL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710RL/727534
+R,0R,Yageo,RC0805FR-070RL,jumper,https://www.digikey.com/en/products/detail/yageo/RC0805FR-070RL/2827620
+R,330R,Yageo,RC0805FR-07330RL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07330RL/730813
+R,4K7,Yageo,RC0805FR-074K7L,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-074K7L/727929
+R,1K2,Yageo,RC0805FR-071K2L,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K2L/727466
+R,2K2,Yageo,RC0805FR-072K2L,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-072K2L/727676
+R,270K,Yageo,RC0805FR-07270KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07270KL/730731
+R,68K,Yageo,RC0805FR-0768KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0768KL/731045
+R,120R,Yageo,RC0805FR-07120RL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07120RL/730522
+R,22R,Yageo,RC0805FR-0722RL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0722RL/730682
+R,5K1,Yageo,RC0805FR-075K1L,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-075K1L/730935
+R,47K,Yageo,RC0805FR-0747KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0747KL/730920
+R,100R,Yageo,RC0805FR-07100RL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100RL/730490
+R,15K,Yageo,RC0805FR-0715KL,1% 0.125 W,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0715KL/727608
+C,100nF,Yageo,CC0805KRX7R9BB104,10% 50 V X7R,https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874
+C,1uF,Murata,GCG21BR71H105MA01K,20% 50 V X7R,https://www.digikey.com/en/products/detail/murata-electronics/GCG21BR71H105MA01K/17866191
+C,10uF,Yageo,CC0805KKX5R6BB106,10% 10 V X5R,https://www.digikey.com/en/products/detail/yageo/CC0805KKX5R6BB106/2833766
+C,47uF,Murata,GRM21BR61A476ME15K,20% 10 V X5R,https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61A476ME15K/13693130
+J,2077601281,Molex,2077601281,12 circuits,https://www.molex.com/en-us/products/series-chart/207760
+J,464379206,Molex,464379206,6 circuits press fit,https://www.molex.com/en-us/products/series-chart/46437
+R,PWR163S-25-33R0F,Bourns,PWR163S-25-33R0F,33 ohm 1%,https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf

@@ -14,6 +14,7 @@ import tempfile
 from xml.etree import ElementTree
 
 from quiver.harness_review import audit_harness
+from quiver.pcb_sourcing import write_sourcing
 from quiver.board_inventory import project_courtyards, write_inventory
 from quiver.bom import REPO_ROOT, Bom, load_bom
 
@@ -135,6 +136,9 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         archives = {Path(b.design_ref).name: REPO_ROOT / b.production_bom if b.production_bom else None
                     for b in boards}
         write_inventory(Path(temp), archives)
+        battery, = [p for p in projects if p.parent.name == "battery_pcb"]
+        board_counts = {Path(b.design_ref).name: b.qty for b in boards}
+        sourcing, drill_flags = write_sourcing(Path(temp), battery.with_suffix(".kicad_pcb"), board_counts)
         harness = audit_harness(Path(temp), selected)
         main, = [p for p in projects if p.parent.name == "main_pcb"]
         projected = project_courtyards(cli, main, Path(temp))
@@ -146,12 +150,15 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
         "Connectivity changes vs 0369b57: " + (", ".join(changed) or "none"),
         f"Source boards: {total['error']} errors, {total['warning']} warnings",
         f"Separate main-board courtyard projection: {projected} errors",
+        f"Battery connectors with drill discrepancies: {drill_flags}",
+        f"PCB sourcing: {sourcing['candidate']} candidates, {sourcing['board feature']} board features, "
+        f"{sourcing['hold']} on hold, {sourcing['unresolved']} unresolved",
         f"Harness IDs with documentation flags: {harness}",
     ]
     text = "\n".join(result) + "\n"
     (output / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
-    return 1 if total["error"] or changed or projected or harness else 0
+    return 1 if total["error"] or changed or projected or harness or drill_flags or sourcing["hold"] else 0
 
 
 def main() -> int:

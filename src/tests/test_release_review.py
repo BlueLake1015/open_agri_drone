@@ -55,7 +55,7 @@ def test_main_spacing_record():
     assert sha256(layout.read_bytes()).hexdigest() == result["source_sha256"] == board_spacing.LAYOUT
     assert {k: list(v) for k, v in board_spacing.MOVES.items()} == result["offsets_mm"]
     assert result["errors"] == result["unconnected"] == result["parity"] == 0
-    assert result["warnings"] == len(result["findings"]) == 5
+    assert result["warnings"] == len(result["findings"]) == 3
     assert result["original_vs_candidate"]["status"] == "mismatch"
     assert result["changed_holes"] == ["C12", "J53"]
     with pytest.raises(ValueError, match="revision"):
@@ -112,7 +112,7 @@ def test_signal_polarity_and_connector_disagreement():
         assert len(data) == 4 and all(r["review"] == "same label" for r in data.values())
         assert data["1"]["source_net"] == "+5V" and data["1"]["guide_signal"] == "5V"
         assert data["4"]["source_net"] == data["4"]["guide_signal"] == "GND"
-    assert sum(bool(r["destination_net"]) for r in rows) == 10
+    assert sum(bool(r["destination_net"]) for r in rows) == 46
 
 
 def test_duplicate_wire_and_unmapped_ref():

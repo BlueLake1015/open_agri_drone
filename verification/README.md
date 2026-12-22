@@ -7,7 +7,7 @@ trial was used. The upstream main, battery and carrier Gerbers predate these edi
 
 ## Board checks
 
-KiCad 9.0.9 found **zero errors and nine warnings** on the four source projects.
+KiCad 9.0.9 found **zero errors and seven warnings** on the four source projects.
 The separate missing-courtyard check found **five projected errors**.
 The [original rules](upstream/rules.csv) and [original library messages](upstream/libraries.csv)
 record six errors and 789 warnings. The [current rules](rules.csv) and
@@ -18,8 +18,8 @@ record six errors and 789 warnings. The [current rules](rules.csv) and
 | Attachment interface | 2 → 0 | 0 | 0 | 32 |
 | Battery | 0 → 0 | 0 | 0 | 268 |
 | Flight-controller carrier | 0 → 0 | 0 | 0 | 414 |
-| Main | 4 → 0 | 0 | 9 | 842 |
-| **Total** | **6 → 0** | **0** | **9** | **1556** |
+| Main | 4 → 0 | 0 | 7 | 842 |
+| **Total** | **6 → 0** | **0** | **7** | **1556** |
 
 - **Main PCB.** Reduced the radius of four rounded trace corners to 0.36 mm
   and moved the adjacent segment endpoints to retain tangency. Track widths,
@@ -120,8 +120,8 @@ It restores all five missing front courtyards, adds fabrication graphics,
 moves C19, Z1, LED3, C12, D6, F7 and J53, and adjusts the LED3 reference
 position. It keeps existing tracks and pad definitions, refills zones
 and rechecks schematic connectivity and parity. KiCad 9.0.9 found **zero
-errors**, no unconnected items or parity differences, and five library
-warnings on J9, D5, C9, C10 and C12. No rule was relaxed.
+errors**, no unconnected items or parity differences, and three library
+warnings on C9, C10 and C12. No rule was relaxed.
 
 Run the following with KiCad 9 Python bindings and the project dependencies
 in the same environment. Choose a new output directory. In this workspace
@@ -156,9 +156,70 @@ candidates on 218 and supplier codes on 196. Thirteen Mouser fields
 contained only the placeholder `N/A` and are excluded. The `mpn_field` column
 preserves the source field, including less specific `Part` entries.
 Of 34 populated historical LCSC fields, 23 match part-number text and
-11 match supplier-code text. The original strings are retained. The
-106 rows without part-number candidates and any aliases need review
-before ordering.
+11 match supplier-code text. The original strings are retained.
+
+### Purchasing review
+
+The [sourcing report](sourcing.csv) separates all 324 references into four groups.
+The [candidate list](../bom/pcb-candidates.csv) records manufacturer or distributor
+links and nominal specifications. The audit works offline. Run the board review
+again after editing the list or schematic. Quantities in this report are counts
+of references on one of each board type. Three attachment boards are used.
+
+| Group | References | Decision |
+| --- | ---: | --- |
+| Source field | 207 | Retain existing identifiers. Aliases, manufacturer identity and ratings still need verification. |
+| Candidate | 89 | Evaluate the listed parts against the circuit, mechanical envelope and actual land pattern. |
+| Board feature | 27 | Seven solder jumpers, ten test pads and ten attachment contact pads have no separate purchase line. |
+| Hold | 1 | Resolve the intended value of main-board R8 before ordering. |
+
+Of the 106 rows with no source MPN, 17 are board features and 89 have candidates.
+The ten attachment contact pads already carried a part field in the schematic.
+Candidates include 39 battery, 26 carrier, 23 main and one attachment reference.
+The [candidate totals](candidate-totals.csv) group these into 24 distinct
+part numbers and 91 possible placements across the installed boards. They
+exclude spares, existing source fields, board features and R8. Use these
+counts for evaluation only. The 0805 matches use a limited set of value aliases and exact footprint names.
+Check applied voltage, power, pulse load, tolerance, temperature, DC bias and
+effective capacitance before selecting parts. No candidate is order-approved.
+
+**R8 conflict.** The schematic and historical BOM say 100 kΩ. Their code
+[RC0805FR-0710KL](https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535)
+identifies a 10 kΩ part. Six other main-board resistors use that code at 10 kΩ.
+The report shows a [100 kΩ candidate](https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/730491)
+for comparison. The intended value is unresolved. The original codes remain intact.
+
+**Battery J9 and J10.** The [Molex 46437 series](https://www.molex.com/en-us/products/series-chart/46437)
+identifies 46437-9206 as a six-circuit press-fit plug.
+[Drawing SD-46437-9000](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/464/46437/464379210_sd.pdf)
+shows 60 holes per plug and a plated hole diameter of 1.02 ± 0.05 mm.
+The [layout audit](battery-drills.csv) found ten drilled pads per contact
+and 1.20 mm nominal drill entries for all 120 holes. After removing translation,
+both hole grids reproduce the drawing's relative spacing within 0.000009 mm.
+The code checks all 60 positions per footprint by contact number, allowing
+0.0001 mm for coordinate rounding. This only tests nominal spacing. It cannot
+establish registration to the board edge or manufacturing tolerance.
+The nominal board thickness
+is 1.60 mm against a 1.58 mm minimum. Confirm finished board and hole tolerances
+and review the guide hardware, plating process and manual soldering proposal
+with the supplier and fabricator. The [assembly guide](../docs/Manufacturing/PCB-Assembly-Guides/BC-PCB.md)
+now holds fabrication and assembly. No drill or copper changes were made.
+
+### Metadata and library corrections
+
+- Restored the unrotated D5 and J9 coordinates in the two recovered main-board
+  footprint libraries. The previous D3 and J15 exports from rotated placements
+  introduced one-nanometre rounding differences. KiCad now accepts all placed
+  copies. No installed pad coordinates changed.
+- Replaced eight unrelated Phoenix Contact datasheet links and populated three
+  empty links for the [JST SM04B-GHS-TB](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf).
+  Eight existing height fields now use the 4.25 mm nominal
+  [insulator height](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SM04B-GHS-TB-LF-SN/807788).
+  Clearance with the cable installed still needs review.
+- Battery R15 and R16 use the [Bourns PWR163 family sheet](https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf)
+  and tags matching the schematic's 33R0F value. The inherited datasheet fields
+  named a different part. The metadata edits changed layout file hashes only
+  outside the physical geometry. All four netlist comparisons still match.
 
 ### Harness checks
 
@@ -167,7 +228,15 @@ The [harness inventory](harness.csv) covers all 28 IDs. A second
 HAR-0001 through HAR-0026. HAR-0027 is external and HAR-0028 uses
 premade SMA leads. The audit binds shared tables by reference, expands
 split destinations, and compares source labels and both ends of the
-ten battery-to-main contact rows against the KiCad XML exports. Grouped
+ten battery-to-main and 36 main-to-attachment contact rows against the KiCad XML exports.
+Each attachment route now explicitly names J1. The [12-way header](https://www.molex.com/en-us/products/series-chart/207760)
+and [cable housing](https://www.molex.com/en-us/products/part-detail/2045231201)
+are identified separately. All three tables enumerate J1 contacts 1 through 12.
+There are 21 exact destination labels and 15 differing labels on those three
+routes. In particular, both side harnesses mark the two leads to J1 contacts 2
+and 4 unused while the attachment schematic joins them on 12VSW. The bottom
+table names that net. Confirm the intended site-specific use and orientation.
+The remaining differences include supply names, CAN and FMU channels. Grouped
 sections share documentation flags. External contacts remain unverified.
 
 **19 harness IDs need review.** The previous count of 13 covered
@@ -219,23 +288,23 @@ contacts, splices, wire ratings, lengths and continuity independently.
 
 ### Remaining warnings
 
-All nine [remaining warnings](findings.csv) are main PCB footprint mismatches.
+All seven [remaining warnings](findings.csv) are main PCB footprint mismatches.
 Review the original device and package drawings before changing these
 definitions. No revised production files have been released.
 
 ### Pad comparison
 
-The [pad comparison](pads.csv) covers all nine footprint warnings and 30
+The [pad comparison](pads.csv) covers all seven footprint warnings and 22
 board pads. After KiCad 9.0.9 serialized both sides in local coordinates,
-Five footprint pairs had identical pad blocks apart from UUIDs and ordering.
-For the other four pairs the maximum per-axis difference was 1 nm in pad
+four footprint pairs had identical pad blocks apart from UUIDs and ordering.
+For the other three pairs the maximum per-axis difference was 1 nm in pad
 position. None of the compared pad blocks differed in hole size, layer
 selection, pad shape or rotation.
 
 This comparison is specific to the project libraries and KiCad exporter.
 It excludes footprint-wide overrides, drawing layers and 3D models. A
 recovered library can share a common source with the layout. The result
-cannot verify the vendor's dimensions or clear the nine outstanding warnings.
+cannot verify the vendor's dimensions or clear the seven outstanding warnings.
 
 After the base board review, run
 `python3 src/quiver/footprint_review.py` with KiCad 9's `pcbnew` Python
@@ -252,7 +321,7 @@ installed. In this workspace use the private installation with
 `python -m quiver.board_review --cli build/kicad-toolchain/cli`.
 The command writes eight rule reports, four XML netlists, CSV inventories
 and a summary in `build/board-audit/`. Exit 1 indicates source or projected errors,
-changed connectivity or harness flags. Exit 2 indicates an incomplete run. Inspect console
+changed connectivity, harness flags, battery drill discrepancies or sourcing conflicts. Exit 2 indicates an incomplete run. Inspect console
 messages for library and font problems. Failed runs can leave earlier reports
 on disk. The [Python source tests](../src/tests/test_pcb_sources.py) also
 check component quantities, designators, placement exceptions and recovered
@@ -451,7 +520,48 @@ model and stack-up review before changing the actual enclosure or board.
 The static scan still returns 1 for the 23 outstanding findings. Neither
 the reference nor the repaired model is cleared for production.
 
+### Locating all 23 overlaps
+
+We rechecked each pair that exceeded the threshold in the previous full
+fit-review scan. All 23 pair volumes agree within 0.0000001 mm³. The
+[54 intersection regions](fit-review/regions.csv) retain zero-based solid
+indices, individual volumes and assembly-frame bounds. Each region is a
+solid returned by a pairwise intersection. Adjacent regions can touch.
+The offline report groups pairs by interface. Select an interface to inspect
+the coordinates. None of the following classifications clears an overlap.
+
+| Interface | Pairs | Regions | Evidence for review |
+| --- | ---: | ---: | --- |
+| Battery fit | 3 | 23 | Review the pack body and connector geometry separately. |
+| Main board stack | 1 | 7 | All seven involve the printable adapter, solid 33. Check the lead lengths, board seating and underside clearance. |
+| Beam and mount hardware | 2 | 2 | Mount solids 26 and 27 are screw models. Check engagement before changing the printed body. |
+| Arm connector and cover | 2 | 2 | Mirrored intersections at the rear cover corners. Check both parts and placement. |
+| Arm and motor | 4 | 4 | The same nominal overlap occurs at all four tube ends. Verify the joint fit and tolerances. |
+| Battery board stack | 1 | 2 | Board solids 147 and 148 intersect the mount in two 0.003 mm Z bands. |
+| Cover and enclosure | 1 | 1 | Check the right-side boundary near the threshold. |
+| Sensor seating | 1 | 5 | Four narrow Y bands and one Z band, each at most 0.00005 mm thick. |
+| Enclosure hinge | 4 | 4 | Four 0.00005 mm Y bands. Review the shared datum and hinge motion. |
+| Propeller hub | 4 | 4 | Four 0.000047 mm Z bands. Verify the seating plane. |
+
+The thin bands warrant a precision check. Their bounding dimensions do
+not establish physical penetration or a manufacturing allowance.
+The [nearest drilled pads](fit-review/mount-drills.csv) are PS2 pads 1–3
+and U4 pads 5–8. The projected box centers fall within 0.001 mm of those
+axes. The next closest drilled pad is over 2.5 mm away. This locates likely
+leads without claiming the STEP supplier's component identity. Reproduce
+from this profile with KiCad 9 bindings by adding
+`--regions verification/fit-review/regions.csv` to the pad comparison command.
+The tool uses the 3310 datum in `bom/compatibility.yaml` and the base layout.
+
 ### Battery contact regions
+
+The Fusion pose record identifies the imported pack as Tattu 4.0 30Ah v2.
+[Grepow's table](https://www.grepow.com/blog/grepow-tattu-4-0-smart-battery-solution-for-agricultural-drones.html)
+and the [Tattu brochure](https://www.genstattu.com/content/instock/Tattu-UAV-Product-Brochure.pdf)
+give different widths for the 14S 30Ah 4.0 pack, 251 and 237 mm respectively.
+The largest repaired solid spans about 251 mm in X. Neither listing identifies
+the exact installed connector revision or gives the required mating surfaces.
+Keep the supplier geometry review open.
 
 The [focused scan](battery-fit/summary.csv) reproduced the full scan's
 three largest pair totals to seven decimal places. They consist of 23
@@ -591,11 +701,15 @@ profiles and left the reference dimensions unchanged.
 
 ## Python results
 
-The suite collected 418 cases. Both reference assembly partitions passed
-97 cases each and skipped two placement records each for the alternate
-configuration. The 220 remaining cases passed with the optional FEA
-dependencies present. The combined result was **414 passed, 4 skipped,
-0 failed**. The focused battery check and KiCad checks ran separately.
-The full assembly scan and compiler comparison are retained from the
-previous batch. The spacer profile has no full assembly scan. The earlier ngspice and plate fixture studies are
-independent of this test count.
+The suite collected 426 cases. The Here4 and Holybro F9P assemblies
+each passed 97 cases and skipped two pose records for the alternate
+configuration. Both runs stopped after 72 tests. The remaining cases
+ran separately with one overlapping test per configuration. The counts
+include each test once. The other 228 cases passed with the optional
+FEA dependencies available. The combined result was **422 passed,
+4 skipped, 0 failed**.
+
+KiCad and the recheck of all 23 overlapping pairs ran separately.
+The original 3,240-pair scan, firmware comparison and fixture studies
+are retained from earlier batches. The spacer profile still needs a
+full assembly scan.

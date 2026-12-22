@@ -3,7 +3,7 @@
 The active project in `open_agri_drone` is the Quiver PT3 Dev-Kit. The branch
 `pt3/workspace` starts at [Arrow commit 0369b57](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
 This is a development snapshot. The [verification report](verification/README.md)
-records the board corrections, nine remaining footprint warnings, five projected courtyard conflicts and mechanical review
+records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
 
 ## Open the project
@@ -58,7 +58,9 @@ Open `review.md` under the printed output directory. The [board fit
 record](verification/README.md#board-fit) gives the reference comparison
 and limits of the checks.
 
-The combined board review currently exits 1. Five component courtyard
+The combined board review currently exits 1. Check the [sourcing review](verification/sourcing.csv)
+for main-board R8 and the [drill report](verification/battery-drills.csv)
+before ordering the battery board. Five component courtyard
 conflicts and 19 harness IDs requiring review are documented in the report.
 The [device comparison](verification/endpoints.csv) checks the selected
 F9P and CubeNode ETH ports. The inherited J7/J9 diagrams disagree with
@@ -76,7 +78,8 @@ repaired geometry. For partial mass and inertia run
 `python -m quiver.variant build mass-study --mass`. See [plate analysis and
 review packaging](profiles/README.md#additional-engineering-studies).
 The [offline report](profiles/README.md#assembly-interference-and-partial-mass)
-lists overlaps and incomplete CAD checks. Expect exit code 1 on this
+lists overlaps and incomplete CAD checks. Select an interface to inspect
+each region's volume, solid indices and bounds. See the [location review](verification/README.md#locating-all-23-overlaps). Expect exit code 1 on this
 profile. The mass report covers a subset of the placed parts.
 
 To inspect the battery contacts or edit a side spacer, run the following.

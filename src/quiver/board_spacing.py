@@ -16,7 +16,7 @@ from quiver.bom import REPO_ROOT
 from quiver.footprint_review import library_path
 
 SOURCE = REPO_ROOT / "src/pcb/main_pcb"
-LAYOUT = "c220c2c143e1f9cd78727351d09be3e1c4e300849d6404e393bda6036f0cdb82"
+LAYOUT = "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57"
 # Candidate offsets in KiCad board coordinates, millimetres. C12 and J53 move holes.
 MOVES = {"C19": (0.15, 0), "Z1": (-0.15, 0), "LED3": (-0.20, -0.35),
          "C12": (0.28, 0.28), "D6": (-0.04, -0.04), "F7": (0.27, 0.27),

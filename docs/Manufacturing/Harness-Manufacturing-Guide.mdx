@@ -35,8 +35,8 @@ Use this table only as a harness-side checklist for endpoints and major routing 
 | HAR-0003 BC_PCB SSR | Bat_PCB J3 | Main_PCB J46 | Direct PCB interconnect. |
 | HAR-0004 / HAR-0005 / HAR-0006 / HAR-0007 ESC Power | Main_PCB J25, J28, J34, J42 | ESC power leads | Route through the circular upper-plate opening to the middle plate. |
 | HAR-0008 / HAR-0009 / HAR-0010 / HAR-0011 ESC Signal | Main_PCB J23, J27, J32, J40 | ESC signal leads | No special routing constraint currently noted. |
-| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37, J30, J38 | ATT_INT right/left | Route under the Main PCB to the side circular openings; watch telemetry air-unit clearance. |
-| HAR-0014 Bottom Payload | Main_PCB J31, J39 | ATT_INT bottom | Route through the right-side and mid-plate openings to the underside; watch cable crowding and zip-tie points. |
+| HAR-0012 / HAR-0013 Side Payloads | Main_PCB J29, J37, J30, J38 | ATT_INT J1 right/left | Route under the Main PCB to the side circular openings; watch telemetry air-unit clearance. |
+| HAR-0014 Bottom Payload | Main_PCB J31, J39 | ATT_INT J1 bottom | Route through the right-side and mid-plate openings to the underside; watch cable crowding and zip-tie points. |
 | HAR-0015 Altimeter | Main PCB J8 | NRA15 | Route from the right-side top-plate entry to the bottom plate; watch other cables and marked zip tie. |
 | HAR-0016 360 LIDAR | Main PCB U5 | S2L LIDAR | Route downward toward the connector; use the marked zip tie. |
 | HAR-0017 Front Radar | Main PCB J49 | Front radar | Route from the right-side top-plate entry to the bottom plate; watch other cables and marked zip tie. |
@@ -431,8 +431,8 @@ The destination numbers below document the unresolved drawing conflict. Do not t
 ## HAR-0012 -> HAR-0013 Side Payloads
 | **FROM**    | **TO**  |
 | ------------| ------- |
-| Main_PCB J29, J37|ATT_INT (right) |
-| Main_PCB J30, J38|ATT_INT (left) |
+| Main_PCB J29, J37|ATT_INT J1 (right) |
+| Main_PCB J30, J38|ATT_INT J1 (left) |
 
 
 <Steps>
@@ -489,7 +489,7 @@ The destination numbers below document the unresolved drawing conflict. Do not t
 
   <Step title="Termination &amp; Pinout Map">
 
-> **Hold for review.** The signal column lists right and left main-board nets in that order. The shared source contacts on pins 1 and 6 require termination review.
+> **Hold for review.** The signal column lists right and left main-board nets in that order. The shared source contacts on pins 1 and 6 require termination review. Both side tables mark pin 6 unused, but the corresponding J1 contacts 2 and 4 share the attachment board's 12VSW net. Check the intended use of that net for each site. J1 names the local channel FMU_CH1. Confirm the channel and Ethernet pair assignments independently.
 
 *Connect End A or B to End C following this chart.*
 
@@ -527,7 +527,7 @@ The destination numbers below document the unresolved drawing conflict. Do not t
 ## HAR-0014 Bottom Payload
 | **FROM**    | **TO**  |
 | -----------------| ------- |
-| Main_PCB J31, J39|ATT_INT (bottom) |
+| Main_PCB J31, J39|ATT_INT J1 (bottom) |
 
 <DemoImage src="Assembly-Guides/assets/images/Harnessing/HAR-014-reference.jpg" alt="Complete HAR-014 harness reference" caption="Complete HAR-014 bottom payload harness reference" />
 
@@ -591,7 +591,7 @@ Build HAR-0014 from the 10-conductor jacketed cable and short Molex-terminated l
 
   <Step title="Termination &amp; Pinout Map">
 
-*Connect the 10-conductor cable to the Phoenix connectors and splice it to the Molex tails following this chart.*
+> **Hold for review.** Confirm J1 orientation, the shared contacts and the correspondence of the numbered main-board Ethernet pairs to the J1 labels before using this table.
 
 | Cable Color | From: 1704859 | To: 204523-1201 | Function / Signal |
 | :--- | :--- | :--- | :--- |
@@ -854,7 +854,7 @@ N/A
 
   <Step title="Termination &amp; Pinout Map">
 
-> **Hold for review.** J14 uses P and N in the schematic. The numeric cable contacts below have no verified correspondence to those pad identifiers.
+> **Hold for review.** J14 uses P and N in the schematic. The numeric cable contacts below have no verified correspondence to those pad identifiers. Kitting specifies XT30-M while the table names 1704857. The wire preparation and termination tables also disagree on the W2 color. Resolve these conflicts before assembly.
 
 *Connect End A to End B following this chart.*
 

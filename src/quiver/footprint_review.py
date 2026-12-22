@@ -5,6 +5,8 @@ import argparse
 from collections import Counter
 import csv
 from decimal import Decimal
+from hashlib import sha256
+from math import hypot
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -120,9 +122,46 @@ def review(findings, output):
     print(f"Compared {len(rows)} footprint pairs. See {output}")
 
 
+def nearby_drills(regions, drills):
+    """Report XY proximity only. A second distance helps expose ambiguous matches."""
+    for row in regions:
+        if (row["left"], row["right"]) != ("2311_main_pcb_mount-1", "3310_main_pcb-1"):
+            continue
+        x, y = [(float(row[f"{a}min_mm"]) + float(row[f"{a}max_mm"])) / 2 for a in "xy"]
+        first, second = sorted((hypot(px - x, py - y), ref, pin) for px, py, ref, pin in drills)[:2]
+        yield [row["region"], row["right_solid"], round(x, 7), round(y, 7), first[1], first[2],
+               round(first[0], 7), round(second[0], 7)]
+
+
+def mount_review(regions, output):
+    import pcbnew
+    import yaml
+
+    entry = yaml.safe_load((ROOT / "bom/compatibility.yaml").read_text())["board_models"]["3310"]
+    path = ROOT / "src/pcb/main_pcb" / entry["layout"]
+    if sha256(path.read_bytes()).hexdigest() != entry["layout_sha256"]:
+        raise ValueError("review the changed 3310 layout datum")
+    board = pcbnew.LoadBoard(str(path))
+    dx, dy, _ = entry["layout_to_step_mm"]
+    # Board Y is down. The placed assembly translates 3310 only in Z.
+    drills = [(pcbnew.ToMM(p.GetPosition().x) + dx, dy - pcbnew.ToMM(p.GetPosition().y),
+               p.GetParentFootprint().GetReference(), p.GetNumber())
+              for p in board.GetPads() if p.GetDrillSize().x > 0]
+    with regions.open(newline="", encoding="utf-8") as stream:
+        rows = list(nearby_drills(csv.DictReader(stream), drills))
+    with output.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["region", "board_solid", "box_center_x_mm", "box_center_y_mm",
+                         "nearest_ref", "nearest_pad", "distance_mm", "second_distance_mm"])
+        writer.writerows(rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--findings", type=Path, default=ROOT / "build/board-audit/findings.csv")
     parser.add_argument("--output", type=Path, default=ROOT / "build/board-audit/pads.csv")
+    parser.add_argument("--regions", type=Path, help="fit-review regions.csv for main mount proximity")
     args = parser.parse_args()
     review(args.findings, args.output)
+    if args.regions:
+        mount_review(args.regions, args.output.with_name("mount-drills.csv"))

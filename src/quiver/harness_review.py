@@ -36,6 +36,9 @@ def tables(text):
 def refs(cells):
     result = set()
     for cell in cells:
+        if re.match(r"ATT_INT\b", cell):
+            result.update(("attach_pcb", ref) for ref in re.findall(r"\bJ\d+\b", cell))
+            continue
         name = re.match(r"(Main|Bat|BC)[_ ]PCB\b", cell, re.I)
         if name:
             board = "main_pcb" if name[1].lower() == "main" else "battery_pcb"
@@ -157,7 +160,7 @@ def audit_harness(directory, bom):
     pin_rows = []
     endpoints = []
     items = bom.by_id()
-    for board in ("battery_pcb", "main_pcb"):
+    for board in ("battery_pcb", "main_pcb", "attach_pcb"):
         xml = ElementTree.parse(directory / f"{board}.xml")
         catalog[board] = {node.attrib["ref"] for node in xml.findall("./components/comp")}
         if board == "main_pcb":
@@ -206,6 +209,11 @@ def audit_harness(directory, bom):
             if all_refs:
                 route, = routes
                 rows = list(compare_route(section, route, ids, key, nets))
+                if key in (12, 13, 14):
+                    if refs([route[1]]) != {("attach_pcb", "J1")}:
+                        issues.append("attachment connector reference differs")
+                    if Counter(r["contact"] for r in rows) != Counter(map(str, range(1, 13))):
+                        issues.append("incomplete or repeated attachment contacts")
                 pin_rows.extend(rows)
                 for field, side in (("review", "source"), ("destination_review", "destination")):
                     for issue, count in Counter(row[field] for row in rows).items():

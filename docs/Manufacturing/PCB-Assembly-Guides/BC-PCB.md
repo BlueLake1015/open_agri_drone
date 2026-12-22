@@ -14,7 +14,9 @@ This is not a final version of this document. The given instructions will give a
 
 This PCB can be ordered (almost) fully assembled from the respective PCB manufacturer (e.g. JLCPCB). There are several parts that are normally not in stock at the PCB manufacturer and need to be sourced from one of the large electronic component distributors by the PCB manufacturer. This means that the production time for a finished PCB is around 3 weeks.
 
-The large Molex battery connectors (J9, J10) still need manual assembly at the moment. A quick explanation is written under the chapter: **Additional Steps**
+:::warning
+**Hold board fabrication and J9/J10 assembly.** The active layout specifies 1.20 mm drills. The [Molex drawing SD-46437-9000](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/464/46437/464379210_sd.pdf) specifies compliant pins and 1.02 ± 0.05 mm plated holes. Confirm the selected connector revision, finished hole tolerances, board stack and termination process with the supplier and fabricator. A CAD drill value alone cannot establish finished hole size.
+:::
 
 The manual soldering of the circuit board can be done with the help of this interactive BOM which is stored in the respective GitHub folder of this PCB (it is not recommended):
 
@@ -43,9 +45,7 @@ It is essential to use a PCB stencil to place the solder paste in the right plac
 
 **1. Adding the Molex battery connector (J9, J10):**
 
-The Molex battery connector cannot be bought in one piece at the moment (12/25). It's assembled from four individual parts (1x guiding pin left, 1x guiding pin right, 2x Molex 46437-9206). The guiding pins are sourced from a pre-assembled Molex connector 464379-301. The individual parts can be clipped together and then inserted into the PCB. The connector pins should be manually soldered to the PCB.
-
-Picture:PCB with Molex connector
+The December 2025 guide describes two 46437-9206 modules and left and right guides from a donor identified as `464379-301`. The donor number, guide fit and the suggested manual soldering process are unverified. Keep these steps on hold until the connector review is complete.
 
 **2. Installation of the heatsink:**
 

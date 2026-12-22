@@ -10,9 +10,9 @@ HAR-0008,Main_PCB J23,ESC1 Signal,references present,"table 1 repeats to pin 1, 
 HAR-0009,Main_PCB J27,ESC2 Signal,references present,"table 1 repeats to pin 1, guide hold, unverified"
 HAR-0010,Main_PCB J32,ESC3 Signal,references present,"table 1 repeats to pin 1, guide hold, unverified"
 HAR-0011,Main_PCB J40,ESC4 Signal,references present,"table 1 repeats to pin 1, guide hold, unverified"
-HAR-0012,"Main_PCB J29, J37",ATT_INT (right),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4)"
-HAR-0013,"Main_PCB J30, J38",ATT_INT (left),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4)"
-HAR-0014,"Main_PCB J31, J39",ATT_INT (bottom),references present,source label differs (4)
+HAR-0012,"Main_PCB J29, J37",ATT_INT J1 (right),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4), destination label differs (6)"
+HAR-0013,"Main_PCB J30, J38",ATT_INT J1 (left),references present,"table 1 repeats from pin 1, table 1 repeats from pin 6, guide hold, source label differs (4), destination label differs (6)"
+HAR-0014,"Main_PCB J31, J39",ATT_INT J1 (bottom),references present,"guide hold, source label differs (4), destination label differs (3)"
 HAR-0015,Main_PCB J8,NRA15,references present,manual pin verification needed
 HAR-0016,Main_PCB U5,S2l,references present,manual pin verification needed
 HAR-0017,Main_PCB J49,Front Radar,references present,guide hold

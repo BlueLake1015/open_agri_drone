@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(tags "PWR163S-25-2000FE ")
+	(tags "PWR163S-25-33R0F ")
 	(property "Reference" "REF**"
 		(at 0 6.8 0)
 		(unlocked yes)
@@ -28,7 +28,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "PWR163S-25-2000FE"
+	(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

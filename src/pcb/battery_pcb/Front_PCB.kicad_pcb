@@ -15159,7 +15159,7 @@
 		(layer "B.Cu")
 		(uuid "45a01a44-9b84-4a88-9bea-7e3e0bfb71e1")
 		(at 112.5 108 90)
-		(tags "PWR163S-25-2000FE ")
+		(tags "PWR163S-25-33R0F ")
 		(property "Reference" "R15"
 			(at 0 -6.8 270)
 			(unlocked yes)
@@ -15186,7 +15186,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "PWR163S-25-2000FE"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -20674,7 +20674,7 @@
 		(layer "B.Cu")
 		(uuid "9a939a6e-98a9-409a-9bf2-faf40efe544a")
 		(at 125.9 108 90)
-		(tags "PWR163S-25-2000FE ")
+		(tags "PWR163S-25-33R0F ")
 		(property "Reference" "R16"
 			(at 0 -6.5 270)
 			(unlocked yes)
@@ -20701,7 +20701,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "PWR163S-25-2000FE"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

@@ -3,8 +3,6 @@ main_pcb,C10,EasyEDA_Lib,CAP-TH_BD8.0-P3.50-D0.6-FD,2,identical pad blocks,0
 main_pcb,C12,EasyEDA_Lib,CAP-TH_BD8.0-P3.50-D0.6-FD,2,identical pad blocks,0
 main_pcb,C19,EasyEDA_Lib,CAP-SMD_L7.3-W4.3-RD_PA300LV227M0J,2,identical pad blocks,0
 main_pcb,C9,EasyEDA_Lib,CAP-TH_BD8.0-P3.50-D0.6-FD,2,identical pad blocks,0
-main_pcb,D5,PCM_JLCPCB,D_SMB,2,pad coordinates differ,1.000000
 main_pcb,D6,EasyEDA_Lib,SMB_L4.6-W3.6-LS5.3-RD,2,pad coordinates differ,1.000000
 main_pcb,J17,EasyEDA_Lib,CONN-TH_SM03B-GHS-TB-LF-SN,5,pad coordinates differ,1.000000
-main_pcb,J9,Samacsys,SM04B-GHS-TB,6,identical pad blocks,0
 main_pcb,U4,EasyEDA_Lib,PWRM-TH_YLPTEC_URBXXXXS-6WR3,7,pad coordinates differ,1.000000

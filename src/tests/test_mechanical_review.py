@@ -85,7 +85,7 @@ def test_interference_and_failed_intersection_are_distinct(tmp_path, monkeypatch
     def fail(*_):
         raise ValueError("invalid intersection")
 
-    monkeypatch.setattr(interference, "common_volume", fail)
+    monkeypatch.setattr(interference, "common_solids", fail)
     assert interference.scan(shapes, tmp_path / "error") == 1
     counts = json.loads((tmp_path / "error/summary.json").read_text())
     assert counts["overlaps"] == 0 and counts["incomplete"] == 1

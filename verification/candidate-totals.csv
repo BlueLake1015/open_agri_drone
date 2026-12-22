@@ -1,0 +1,25 @@
+manufacturer,candidate_mpn,catalog_spec,placements,references,reference
+Molex,2077601281,12 circuits,3,attach_pcb J1 x3,https://www.molex.com/en-us/products/series-chart/207760
+Molex,464379206,6 circuits press fit,2,"battery_pcb J10 x1, battery_pcb J9 x1",https://www.molex.com/en-us/products/series-chart/46437
+Yageo,CC0805KKX5R6BB106,10% 10 V X5R,10,"fc_pcb C1 x1, fc_pcb C10 x1, fc_pcb C11 x1, fc_pcb C12 x1, fc_pcb C13 x1, fc_pcb C14 x1, fc_pcb C2 x1, fc_pcb C7 x1, fc_pcb C8 x1, fc_pcb C9 x1",https://www.digikey.com/en/products/detail/yageo/CC0805KKX5R6BB106/2833766
+Yageo,CC0805KRX7R9BB104,10% 50 V X7R,3,"battery_pcb C1 x1, battery_pcb C3 x1, battery_pcb C5 x1",https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874
+Murata,GCG21BR71H105MA01K,20% 50 V X7R,2,"battery_pcb C4 x1, battery_pcb C6 x1",https://www.digikey.com/en/products/detail/murata-electronics/GCG21BR71H105MA01K/17866191
+Murata,GRM21BR61A476ME15K,20% 10 V X5R,4,"fc_pcb C3 x1, fc_pcb C4 x1, fc_pcb C5 x1, fc_pcb C6 x1",https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61A476ME15K/13693130
+Bourns,PWR163S-25-33R0F,33 ohm 1%,2,"battery_pcb R15 x1, battery_pcb R16 x1",https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf
+Yageo,RC0805FR-070RL,jumper,2,"battery_pcb R2 x1, main_pcb R33 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-070RL/2827620
+Yageo,RC0805FR-07100KL,1% 0.125 W,8,"battery_pcb R1 x1, battery_pcb R10 x1, battery_pcb R3 x1, battery_pcb R4 x1, main_pcb R2 x1, main_pcb R26 x1, main_pcb R4 x1, main_pcb R5 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/730491
+Yageo,RC0805FR-07100RL,1% 0.125 W,3,"main_pcb R22 x1, main_pcb R3 x1, main_pcb R6 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100RL/730490
+Yageo,RC0805FR-0710KL,1% 0.125 W,11,"battery_pcb R12 x1, battery_pcb R13 x1, battery_pcb R24 x1, battery_pcb R27 x1, battery_pcb R28 x1, battery_pcb R29 x1, battery_pcb R30 x1, battery_pcb R31 x1, battery_pcb R38 x1, main_pcb R7 x1, main_pcb R9 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535
+Yageo,RC0805FR-0710RL,1% 0.125 W,7,"battery_pcb R18 x1, battery_pcb R19 x1, battery_pcb R20 x1, battery_pcb R21 x1, battery_pcb R22 x1, battery_pcb R23 x1, battery_pcb R37 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710RL/727534
+Yageo,RC0805FR-07120RL,1% 0.125 W,1,battery_pcb R9 x1,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07120RL/730522
+Yageo,RC0805FR-0715KL,1% 0.125 W,2,"main_pcb R31 x1, main_pcb R32 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-0715KL/727608
+Yageo,RC0805FR-071K2L,1% 0.125 W,9,"battery_pcb R34 x1, fc_pcb R10 x1, fc_pcb R12 x1, fc_pcb R5 x1, fc_pcb R6 x1, fc_pcb R7 x1, fc_pcb R8 x1, main_pcb R23 x1, main_pcb R24 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K2L/727466
+Yageo,RC0805FR-071K5L,1% 0.125 W,4,"battery_pcb R14 x1, main_pcb R1 x1, main_pcb R27 x1, main_pcb R28 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K5L/727496
+Yageo,RC0805FR-0722RL,1% 0.125 W,4,"fc_pcb R1 x1, fc_pcb R2 x1, fc_pcb R3 x1, fc_pcb R4 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-0722RL/730682
+Yageo,RC0805FR-07270KL,1% 0.125 W,1,battery_pcb R7 x1,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07270KL/730731
+Yageo,RC0805FR-072K2L,1% 0.125 W,1,battery_pcb R36 x1,https://www.digikey.com/en/products/detail/yageo/RC0805FR-072K2L/727676
+Yageo,RC0805FR-07330RL,1% 0.125 W,3,"battery_pcb R32 x1, fc_pcb R11 x1, fc_pcb R9 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-07330RL/730813
+Yageo,RC0805FR-0747KL,1% 0.125 W,1,main_pcb R15 x1,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0747KL/730920
+Yageo,RC0805FR-074K7L,1% 0.125 W,5,"battery_pcb R33 x1, battery_pcb R35 x1, main_pcb R25 x1, main_pcb R29 x1, main_pcb R30 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-074K7L/727929
+Yageo,RC0805FR-075K1L,1% 0.125 W,2,"main_pcb R12 x1, main_pcb R13 x1",https://www.digikey.com/en/products/detail/yageo/RC0805FR-075K1L/730935
+Yageo,RC0805FR-0768KL,1% 0.125 W,1,battery_pcb R8 x1,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0768KL/731045

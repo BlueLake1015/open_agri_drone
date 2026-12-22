@@ -6,17 +6,20 @@ This checkout follows Arrow's Quiver PT3 Dev-Kit. The original OAD-H6 work
 is archived separately. The [firmware rebuild](verification/firmware-build/README.md)
 reproduces the archived image from the pinned ArduPilot sources.
 
-The four source boards have nine footprint warnings. The
+The four source boards have seven footprint warnings. The
 [spacing trial](verification/README.md#main-board-spacing-trial) clears
 five projected conflicts on a separate main-board copy. Two drilled
 footprints move, so the trial requires a CAD revision. The
 [harness review](verification/README.md#harness-checks) flags 19 harness
 IDs, including conflicting J7 and J9 power labels. Upstream Gerbers
 predate local main, battery and carrier artwork edits.
+The [purchasing review](verification/README.md#purchasing-review) identifies
+89 part candidates and a value conflict at R8. Battery board fabrication
+is on hold pending the [J9/J10 drill review](verification/battery-drills.csv).
 
 The [fit review](verification/fit-review/summary.json) found 23 overlaps in 3,240 pairs.
-The [battery review](verification/README.md#battery-contact-regions)
-locates the three largest. The [spacer profile](profiles/README.md#attachment-spacers)
+The [region review](verification/README.md#locating-all-23-overlaps)
+locates all 54 regions across those pairs. The [spacer profile](profiles/README.md#attachment-spacers)
 adds an editable side sketch and checks both mounting faces.
 See the [open items](verification/OPEN_ITEMS.md), [engineering studies](profiles/README.md#additional-engineering-studies),
 [interactive frame editor](profiles/frame/README.md) and

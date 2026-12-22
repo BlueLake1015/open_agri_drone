@@ -1,5 +1,5 @@
 {
-  "source_sha256": "c220c2c143e1f9cd78727351d09be3e1c4e300849d6404e393bda6036f0cdb82",
+  "source_sha256": "4ec54619bd46b4660911570b39894ca27abe26a2dbfb99e05defadb0576eab57",
   "kicad_version": "9.0.9",
   "original_vs_candidate": {
     "status": "mismatch",
@@ -87,7 +87,7 @@
     "J53"
   ],
   "errors": 0,
-  "warnings": 5,
+  "warnings": 3,
   "findings": [
     [
       "lib_footprint_mismatch",
@@ -100,14 +100,6 @@
     [
       "lib_footprint_mismatch",
       "Footprint C9"
-    ],
-    [
-      "lib_footprint_mismatch",
-      "Footprint D5"
-    ],
-    [
-      "lib_footprint_mismatch",
-      "Footprint J9"
     ]
   ],
   "unconnected": 0,

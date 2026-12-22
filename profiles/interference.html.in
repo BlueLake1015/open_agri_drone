@@ -5,15 +5,27 @@
 <title>Quiver PT3 · Interference review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#162e32;font:16px/1.5 system-ui,sans-serif}
-main{max-width:1120px;padding:32px 20px;margin:auto}h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px;letter-spacing:-.03em}
+main{max-width:1260px;padding:32px 20px;margin:auto}h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px;letter-spacing:-.03em}
 header{color:#14736b;font-size:13px;font-weight:700;letter-spacing:.15em}p{margin:6px 0 18px;max-width:86ch}
 section{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}article{background:white;border:1px solid #d5dedd;border-radius:10px;padding:14px;flex:1 1 125px}
 strong{font-size:26px;display:block}small{font-size:14px}input,select{display:block;color:inherit;background:white;font:inherit;border:1px solid #809797;border-radius:6px;padding:9px;width:100%}
 label{flex:1 1 190px;font-size:14px;font-weight:600}.panel{overflow:auto;background:white;border-radius:8px;max-height:58vh;border:1px solid #cfd9d8}
 table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-td,th{padding:11px 14px;border-bottom:1px solid #e4e9e9}th{position:sticky;top:0;background:#15393e;color:white}
-tr:hover{background:#edf5f4}td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+td,th{padding:10px 9px;border-bottom:1px solid #e4e9e9}th{position:sticky;top:0;background:#15393e;color:white}
+tr:hover{background:#edf5f4}td:nth-child(n+4),th:nth-child(n+4){text-align:right}
 .alert{color:#a0390f;font-weight:700}#count{display:block;padding:0 0 10px}footer{margin-top:16px;color:#40585b;font-size:14px}
+button{font:inherit;font-weight:600;background:#eff8f6;padding:6px 10px;color:#0d6058;border:1px solid #9dbbb5;border-radius:6px;cursor:pointer}
+dialog{max-width:min(1000px,94vw);padding:20px;border:0;border-radius:12px;color:inherit}
+dialog::backdrop{background:#0b242aa6}dialog h2{margin:0 0 6px;font-size:21px}
+dialog p{overflow-wrap:anywhere}dialog form{float:right}dialog td,dialog th{text-align:right}
+@media(max-width:1050px){
+ table,tbody,tr{display:block}thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ tr{padding:10px 12px;border-bottom:1px solid #cfd9d8}
+ td{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:normal;overflow-wrap:anywhere;padding:3px 0;border:0;text-align:right}
+ td:before{content:attr(data-label);font-size:12px;color:#40585b;white-space:nowrap;font-weight:600}
+ tr:nth-child(even){background:#f4f8f7}
+ dialog{padding:14px;width:96vw}dialog .panel{max-height:46vh}dialog p{font-size:14px}
+}
 </style>
 <main>
 <header>QUIVER PT3 &nbsp; / &nbsp; STATIC CAD</header>
@@ -22,7 +34,7 @@ tr:hover{background:#edf5f4}td:nth-child(n+3),th:nth-child(n+3){text-align:right
 <section id="counts" aria-label="Scan totals"></section>
 <p>A pair can have both a measured overlap and an incomplete check. Invalid solids and failed intersections contribute no volume to the sum. A zero value alone cannot establish clearance.</p>
 <section>
-<label>Part or BOM number<input id="query" type="search" placeholder="Search either component"></label>
+<label>Part, interface or BOM number<input id="query" type="search" placeholder="Search components or interfaces"></label>
 <label>Show<select id="filter">
 <option value="review">Needs review</option><option value="overlap">Measured overlaps</option>
 <option value="incomplete">Incomplete checks</option><option value="all">All candidates</option></select></label>
@@ -30,9 +42,18 @@ tr:hover{background:#edf5f4}td:nth-child(n+3),th:nth-child(n+3){text-align:right
 </section>
 <output id="count" aria-live="polite"></output>
 <div class="panel" tabindex="0" aria-label="Candidate pairs">
-<table><thead><tr><th>Component A</th><th>Component B</th><th>Sum (mm³)</th><th>Invalid pairs</th><th>Failed pairs</th></tr></thead><tbody id="results"></tbody></table>
+<table><thead><tr><th>Interface</th><th>Component A</th><th>Component B</th><th>Sum (mm³)</th><th>Invalid</th><th>Failed</th></tr></thead><tbody id="results"></tbody></table>
 </div>
 <footer>Volumes are summed over distinct solid pairs within each component pair. The numerical reporting threshold is 0.001 mm³. Small overlaps may reflect model precision. Check the mating surfaces and tolerances before changing the design.</footer>
+<dialog id="details" aria-labelledby="interface">
+<form method="dialog"><button>Close</button></form>
+<h2 id="interface"></h2>
+<p id="pair"></p>
+<p>Bounds use assembly coordinates in millimetres. Solid and region numbers start at zero. Each row describes one intersection solid.</p>
+<div class="panel" tabindex="0" aria-label="Region bounds">
+<table><thead><tr><th>Region</th><th>Solid A</th><th>Solid B</th><th>Volume (mm³)</th><th>X range</th><th>Y range</th><th>Z range</th></tr></thead><tbody id="pieces"></tbody></table>
+</div>
+</dialog>
 </main>
 <script>
 const data=__SCAN_DATA__;
@@ -44,11 +65,28 @@ for (const [field,title] of [['instance_pairs','Component pairs'],['separated','
  value.textContent=data.summary[field].toLocaleString('en');
  card.append(value,title); el('counts').append(card);
 }
+function labelCells(tr,body){
+ const titles=body.closest('table').tHead.rows[0].cells;
+ for(const cell of tr.cells)cell.dataset.label=titles[cell.cellIndex].textContent;
+}
+function inspect(row){
+ el('interface').textContent=row.interface;
+ el('pair').textContent=row.left+'  /  '+row.right;
+ el('pieces').replaceChildren();
+ for(const p of row.regions){
+  const tr=el('pieces').insertRow();
+  const bounds=['x','y','z'].map(a=>p[a+'min_mm']+' … '+p[a+'max_mm']);
+  for(const v of [p.region,p.left_solid,p.right_solid,p.volume_mm3,...bounds])tr.insertCell().textContent=v;
+  labelCells(tr,el('pieces'));
+ }
+ el('details').showModal();
+ el('pieces').closest('.panel').scrollTop=0;
+}
 function display(){
  const q=el('query').value.trim().toLowerCase(), mode=el('filter').value;
  const rows=data.rows.filter(r=>{
   const hit=r.overlap==='True', unknown=+r.invalid_pairs>0 || +r.failed_pairs>0;
-  return (r.left+' '+r.right).toLowerCase().includes(q) &&
+  return (r.left+' '+r.right+' '+(r.interface||'')).toLowerCase().includes(q) &&
    ({review:hit||unknown,overlap:hit,incomplete:unknown,all:true})[mode];
  });
  rows.sort((a,b)=>el('sort').value==='name'?a.left.localeCompare(b.left):b.overlap_sum_mm3-a.overlap_sum_mm3);
@@ -56,10 +94,18 @@ function display(){
  el('results').replaceChildren();
  for(const row of rows){
   const tr=document.createElement('tr');
+  const details=tr.insertCell();
+  if(row.regions){
+   const button=document.createElement('button');
+   button.textContent=row.interface+' · '+row.regions.length;
+   button.addEventListener('click',()=>inspect(row));
+   details.append(button);
+  }else details.textContent='—';
   for(const key of ['left','right','overlap_sum_mm3','invalid_pairs','failed_pairs']){
    const cell=tr.insertCell();cell.textContent=row[key];
    if(key==='overlap_sum_mm3'?row.overlap==='True':+row[key]>0)cell.className='alert';
   }
+  labelCells(tr,el('results'));
   el('results').append(tr);
  }
 }

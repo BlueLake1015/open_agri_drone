@@ -15896,7 +15896,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1778719/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 324.612 255.626 0)
 			(effects
 				(font
@@ -15915,7 +15915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "7.65"
+		(property "Height" "4.25"
 			(at 324.612 455.626 0)
 			(effects
 				(font
@@ -18730,7 +18730,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 326.39 255.626 0)
 			(effects
 				(font
@@ -18749,7 +18749,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 326.39 455.626 0)
 			(effects
 				(font
@@ -21593,7 +21593,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 137.922 298.044 0)
 			(effects
 				(font
@@ -21612,7 +21612,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 137.922 498.044 0)
 			(effects
 				(font
@@ -21857,7 +21857,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 164.084 344.018 0)
 			(effects
 				(font
@@ -21876,7 +21876,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 164.084 544.018 0)
 			(effects
 				(font
@@ -27761,7 +27761,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 137.414 343.764 0)
 			(effects
 				(font
@@ -27780,7 +27780,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 137.414 543.764 0)
 			(effects
 				(font
@@ -28307,7 +28307,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 137.414 329.286 0)
 			(effects
 				(font
@@ -28326,7 +28326,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 137.414 529.286 0)
 			(effects
 				(font
@@ -30510,7 +30510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 362.712 255.626 0)
 			(effects
 				(font
@@ -30529,7 +30529,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 362.712 455.626 0)
 			(effects
 				(font
@@ -30832,7 +30832,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 274.828 415.138 0)
 			(effects
 				(font
@@ -32132,7 +32132,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1814935/pdf"
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 164.084 329.54 0)
 			(effects
 				(font
@@ -32151,7 +32151,7 @@
 				(hide yes)
 			)
 		)
-		(property "Height" "5.1"
+		(property "Height" "4.25"
 			(at 164.084 529.54 0)
 			(effects
 				(font

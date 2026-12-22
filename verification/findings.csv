@@ -3,8 +3,6 @@ main_pcb,drc,warning,lib_footprint_mismatch,Footprint C10,Footprint 'CAP-TH_BD8.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C12,Footprint 'CAP-TH_BD8.0-P3.50-D0.6-FD' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C19,Footprint 'CAP-SMD_L7.3-W4.3-RD_PA300LV227M0J' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint C9,Footprint 'CAP-TH_BD8.0-P3.50-D0.6-FD' does not match copy in library 'EasyEDA_Lib'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint D5,Footprint 'D_SMB' does not match copy in library 'PCM_JLCPCB'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint D6,Footprint 'SMB_L4.6-W3.6-LS5.3-RD' does not match copy in library 'EasyEDA_Lib'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint J17,Footprint 'CONN-TH_SM03B-GHS-TB-LF-SN' does not match copy in library 'EasyEDA_Lib'.
-main_pcb,drc,warning,lib_footprint_mismatch,Footprint J9,Footprint 'SM04B-GHS-TB' does not match copy in library 'Samacsys'.
 main_pcb,drc,warning,lib_footprint_mismatch,Footprint U4,Footprint 'PWRM-TH_YLPTEC_URBXXXXS-6WR3' does not match copy in library 'EasyEDA_Lib'.

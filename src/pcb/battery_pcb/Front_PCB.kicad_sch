@@ -12165,7 +12165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "PWR163S-25-2000FE"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf"
 			(at 48.006 93.218 0)
 			(effects
 				(font
@@ -21935,7 +21935,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "PWR163S-25-2000FE"
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/PWR163.pdf"
 			(at 42.672 93.218 0)
 			(effects
 				(font

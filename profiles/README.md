@@ -251,7 +251,10 @@ Add `--assembly` to export the same placed model as STEP. Add `--boards --board-
   forked 2412, omit this option. Without either change the reference
   assembly retains the original cap.
 - **Interference.** Open `interference/review.html` offline. Search by BOM
-  number and filter overlaps and incomplete cases. The CSV lists pairs
+  number or interface and filter overlaps and incomplete cases. Select an
+  interface to see the region bounds. `regions.csv` records every positive
+  intersection solid in pairs above the threshold, with zero-based indices.
+  `pairs.csv` lists pairs
   that passed the bounding box filter. Suffixes such as `-1` identify
   successive instances of the same label in assembly order. The scan
   compares different instances at their current poses. It omits contacts

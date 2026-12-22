@@ -41,42 +41,42 @@ HAR-0011,W2,main_pcb,J40,2,CAN1_L,CAN1_L,same label,ESC4 Signal,3,,external
 HAR-0011,W3,main_pcb,J40,3,CAN1_H,CAN1_H,same label,ESC4 Signal,2,,external
 HAR-0011,W4,main_pcb,J40,4,GND,GND,same label,ESC4 Signal,1,,external
 HAR-0011,W5,main_pcb,J40,5,PWM,/IO_CH3,generic label,ESC4 Signal,1,,external
-HAR-0012,W1,main_pcb,J29,1,GND,GND,same label,ATT_INT (right),6,,external
-HAR-0012,W2,main_pcb,J29,1,GND,GND,same label,ATT_INT (right),8,,external
-HAR-0012,W3,main_pcb,J29,2,12V_PL,+12V_PL,same label,ATT_INT (right),10,,external
-HAR-0012,W4,main_pcb,J29,3,CAN2_L,/CAN2_L,same label,ATT_INT (right),9,,external
-HAR-0012,W5,main_pcb,J29,4,CAN2_H,/CAN2_H,same label,ATT_INT (right),11,,external
-HAR-0012,W6,main_pcb,J29,5,FMU_CH7,/FMU_CH7,same label,ATT_INT (right),12,,external
-HAR-0012,W7,main_pcb,J29,6,X,unconnected-(J29-Pad6),marked unused,ATT_INT (right),2,,external
-HAR-0012,W8,main_pcb,J29,6,X,unconnected-(J29-Pad6),marked unused,ATT_INT (right),4,,external
-HAR-0012,W9,main_pcb,J37,1,ETH_RX+,ETH1_3B+,label differs,ATT_INT (right),1,,external
-HAR-0012,W10,main_pcb,J37,2,ETH_RX-,ETH1_3B-,label differs,ATT_INT (right),3,,external
-HAR-0012,W11,main_pcb,J37,3,ETH_TX+,ETH1_3A+,label differs,ATT_INT (right),5,,external
-HAR-0012,W12,main_pcb,J37,4,ETH_TX-,ETH1_3A-,label differs,ATT_INT (right),7,,external
-HAR-0013,W1,main_pcb,J30,1,GND,GND,same label,ATT_INT (left),6,,external
-HAR-0013,W2,main_pcb,J30,1,GND,GND,same label,ATT_INT (left),8,,external
-HAR-0013,W3,main_pcb,J30,2,12V_PL,+12V_PL,same label,ATT_INT (left),10,,external
-HAR-0013,W4,main_pcb,J30,3,CAN2_L,/CAN2_L,same label,ATT_INT (left),9,,external
-HAR-0013,W5,main_pcb,J30,4,CAN2_H,/CAN2_H,same label,ATT_INT (left),11,,external
-HAR-0013,W6,main_pcb,J30,5,FMU_CH8,/FMU_CH8,same label,ATT_INT (left),12,,external
-HAR-0013,W7,main_pcb,J30,6,X,unconnected-(J30-Pad6),marked unused,ATT_INT (left),2,,external
-HAR-0013,W8,main_pcb,J30,6,X,unconnected-(J30-Pad6),marked unused,ATT_INT (left),4,,external
-HAR-0013,W9,main_pcb,J38,1,ETH_RX+,ETH2_1B+,label differs,ATT_INT (left),1,,external
-HAR-0013,W10,main_pcb,J38,2,ETH_RX-,ETH2_1B-,label differs,ATT_INT (left),3,,external
-HAR-0013,W11,main_pcb,J38,3,ETH_TX+,ETH2_1A+,label differs,ATT_INT (left),5,,external
-HAR-0013,W12,main_pcb,J38,4,ETH_TX-,ETH2_1A-,label differs,ATT_INT (left),7,,external
-HAR-0014,Black,main_pcb,J31,1,GND,GND,same label,ATT_INT (bottom),6,,external
-HAR-0014,Black,main_pcb,J31,1,GND,GND,same label,ATT_INT (bottom),8,,external
-HAR-0014,Orange,main_pcb,J31,2,12V_PL,+12V_PL,same label,ATT_INT (bottom),10,,external
-HAR-0014,White,main_pcb,J31,3,CAN2_L,/CAN2_L,same label,ATT_INT (bottom),9,,external
-HAR-0014,Gray,main_pcb,J31,4,CAN2_H,/CAN2_H,same label,ATT_INT (bottom),11,,external
-HAR-0014,Blue,main_pcb,J31,5,FMU_CH1,/FMU_CH1,same label,ATT_INT (bottom),12,,external
-HAR-0014,Red,main_pcb,J31,6,12VSW,12VSW,same label,ATT_INT (bottom),2,,external
-HAR-0014,Red,main_pcb,J31,6,12VSW,12VSW,same label,ATT_INT (bottom),4,,external
-HAR-0014,Yellow,main_pcb,J39,1,ETH_RX+,ETH1_2B+,label differs,ATT_INT (bottom),1,,external
-HAR-0014,Purple,main_pcb,J39,2,ETH_RX-,ETH1_2B-,label differs,ATT_INT (bottom),3,,external
-HAR-0014,Brown,main_pcb,J39,3,ETH_TX+,ETH1_2A+,label differs,ATT_INT (bottom),5,,external
-HAR-0014,Green,main_pcb,J39,4,ETH_TX-,ETH1_2A-,label differs,ATT_INT (bottom),7,,external
+HAR-0012,W1,main_pcb,J29,1,GND,GND,same label,ATT_INT J1 (right),6,GND,same label
+HAR-0012,W2,main_pcb,J29,1,GND,GND,same label,ATT_INT J1 (right),8,GND,same label
+HAR-0012,W3,main_pcb,J29,2,12V_PL,+12V_PL,same label,ATT_INT J1 (right),10,+12V,label differs
+HAR-0012,W4,main_pcb,J29,3,CAN2_L,/CAN2_L,same label,ATT_INT J1 (right),9,CAN1_N,label differs
+HAR-0012,W5,main_pcb,J29,4,CAN2_H,/CAN2_H,same label,ATT_INT J1 (right),11,CAN1_P,label differs
+HAR-0012,W6,main_pcb,J29,5,FMU_CH7,/FMU_CH7,same label,ATT_INT J1 (right),12,FMU_CH1,label differs
+HAR-0012,W7,main_pcb,J29,6,X,unconnected-(J29-Pad6),marked unused,ATT_INT J1 (right),2,12VSW,label differs
+HAR-0012,W8,main_pcb,J29,6,X,unconnected-(J29-Pad6),marked unused,ATT_INT J1 (right),4,12VSW,label differs
+HAR-0012,W9,main_pcb,J37,1,ETH_RX+,ETH1_3B+,label differs,ATT_INT J1 (right),1,ETH_RX+,same label
+HAR-0012,W10,main_pcb,J37,2,ETH_RX-,ETH1_3B-,label differs,ATT_INT J1 (right),3,ETH_RX-,same label
+HAR-0012,W11,main_pcb,J37,3,ETH_TX+,ETH1_3A+,label differs,ATT_INT J1 (right),5,ETH_TX+,same label
+HAR-0012,W12,main_pcb,J37,4,ETH_TX-,ETH1_3A-,label differs,ATT_INT J1 (right),7,ETH_TX-,same label
+HAR-0013,W1,main_pcb,J30,1,GND,GND,same label,ATT_INT J1 (left),6,GND,same label
+HAR-0013,W2,main_pcb,J30,1,GND,GND,same label,ATT_INT J1 (left),8,GND,same label
+HAR-0013,W3,main_pcb,J30,2,12V_PL,+12V_PL,same label,ATT_INT J1 (left),10,+12V,label differs
+HAR-0013,W4,main_pcb,J30,3,CAN2_L,/CAN2_L,same label,ATT_INT J1 (left),9,CAN1_N,label differs
+HAR-0013,W5,main_pcb,J30,4,CAN2_H,/CAN2_H,same label,ATT_INT J1 (left),11,CAN1_P,label differs
+HAR-0013,W6,main_pcb,J30,5,FMU_CH8,/FMU_CH8,same label,ATT_INT J1 (left),12,FMU_CH1,label differs
+HAR-0013,W7,main_pcb,J30,6,X,unconnected-(J30-Pad6),marked unused,ATT_INT J1 (left),2,12VSW,label differs
+HAR-0013,W8,main_pcb,J30,6,X,unconnected-(J30-Pad6),marked unused,ATT_INT J1 (left),4,12VSW,label differs
+HAR-0013,W9,main_pcb,J38,1,ETH_RX+,ETH2_1B+,label differs,ATT_INT J1 (left),1,ETH_RX+,same label
+HAR-0013,W10,main_pcb,J38,2,ETH_RX-,ETH2_1B-,label differs,ATT_INT J1 (left),3,ETH_RX-,same label
+HAR-0013,W11,main_pcb,J38,3,ETH_TX+,ETH2_1A+,label differs,ATT_INT J1 (left),5,ETH_TX+,same label
+HAR-0013,W12,main_pcb,J38,4,ETH_TX-,ETH2_1A-,label differs,ATT_INT J1 (left),7,ETH_TX-,same label
+HAR-0014,Black,main_pcb,J31,1,GND,GND,same label,ATT_INT J1 (bottom),6,GND,same label
+HAR-0014,Black,main_pcb,J31,1,GND,GND,same label,ATT_INT J1 (bottom),8,GND,same label
+HAR-0014,Orange,main_pcb,J31,2,12V_PL,+12V_PL,same label,ATT_INT J1 (bottom),10,+12V,label differs
+HAR-0014,White,main_pcb,J31,3,CAN2_L,/CAN2_L,same label,ATT_INT J1 (bottom),9,CAN1_N,label differs
+HAR-0014,Gray,main_pcb,J31,4,CAN2_H,/CAN2_H,same label,ATT_INT J1 (bottom),11,CAN1_P,label differs
+HAR-0014,Blue,main_pcb,J31,5,FMU_CH1,/FMU_CH1,same label,ATT_INT J1 (bottom),12,FMU_CH1,same label
+HAR-0014,Red,main_pcb,J31,6,12VSW,12VSW,same label,ATT_INT J1 (bottom),2,12VSW,same label
+HAR-0014,Red,main_pcb,J31,6,12VSW,12VSW,same label,ATT_INT J1 (bottom),4,12VSW,same label
+HAR-0014,Yellow,main_pcb,J39,1,ETH_RX+,ETH1_2B+,label differs,ATT_INT J1 (bottom),1,ETH_RX+,same label
+HAR-0014,Purple,main_pcb,J39,2,ETH_RX-,ETH1_2B-,label differs,ATT_INT J1 (bottom),3,ETH_RX-,same label
+HAR-0014,Brown,main_pcb,J39,3,ETH_TX+,ETH1_2A+,label differs,ATT_INT J1 (bottom),5,ETH_TX+,same label
+HAR-0014,Green,main_pcb,J39,4,ETH_TX-,ETH1_2A-,label differs,ATT_INT J1 (bottom),7,ETH_TX-,same label
 HAR-0015,W1,main_pcb,J8,1,GND,GND,same label,NRA15,4,,external
 HAR-0015,W2,main_pcb,J8,2,CAN2_L,/CAN2_L,same label,NRA15,3,,external
 HAR-0015,W3,main_pcb,J8,3,CAN2_H,/CAN2_H,same label,NRA15,2,,external
