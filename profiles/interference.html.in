@@ -31,6 +31,7 @@ dialog p{overflow-wrap:anywhere}dialog form{float:right}dialog td,dialog th{text
 <header>QUIVER PT3 &nbsp; / &nbsp; STATIC CAD</header>
 <h1>Assembly interference review</h1>
 <p id="profile"></p>
+<p id="bay-note" hidden><strong>Battery board review required.</strong> The PT3 reference scan missed a contact at J9 P2 between 3320 and 3410. Check this location independently. See verification/BATTERY_BAY.md before interpreting region counts and volumes.</p>
 <section id="counts" aria-label="Scan totals"></section>
 <p>A pair can have both a measured overlap and an incomplete check. Invalid solids and failed intersections contribute no volume to the sum. A zero value alone cannot establish clearance.</p>
 <section>
@@ -58,6 +59,7 @@ dialog p{overflow-wrap:anywhere}dialog form{float:right}dialog td,dialog th{text
 <script>
 const data=__SCAN_DATA__;
 const el=id=>document.getElementById(id);
+el('bay-note').hidden=!data.rows.some(r=>r.left.startsWith('3320') && r.right.startsWith('3410'));
 el('profile').textContent=data.profile+' · '+data.summary.instances+' placed instances';
 for (const [field,title] of [['instance_pairs','Component pairs'],['separated','Separated boxes'],['candidates','Candidates'],['overlaps','Overlaps'],['incomplete','Incomplete']]){
  const card=document.createElement('article');

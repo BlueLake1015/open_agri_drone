@@ -1,9 +1,14 @@
 # Quiver PT3 workspace
 
+**[Battery bay trial](verification/BATTERY_BAY.md)** · The separate editable mount and
+cover clear both printed-part overlaps in the full scan. The battery board
+still interferes with the pack. A local check found a contact at J9 P2
+missing from the standard scan. Manufacturing and operation remain on hold.
+
 **[Offline studies and local CAD](verification/OFFLINE.md)** · The Studies tab covers
 110 editable cylinders, the alternative 2131 spacer, plate and power
 models, and eight disarmed simulator configurations. Use the updated
-desktop for profile ZIP exports. Three battery conflicts remain.
+desktop for profile ZIP exports. Its reference assembly retains three battery conflicts.
 
 **[Design handover](verification/HANDOVER.md)** · The independent margin study retains all
 three battery conflicts. The disarmed simulator returned all 280 archived

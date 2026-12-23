@@ -25,7 +25,7 @@ from quiver.variant import profile_path, resolve
 ACTIVE = set(KEYS) - {"2333"}
 
 
-def assemble(run, stock, out, keys, jobs):
+def reference(run, keys, jobs):
     profile, items = read_run(run)
     variant = resolve(profile_path("clearance-study"))
     if (
@@ -46,6 +46,11 @@ def assemble(run, stock, out, keys, jobs):
             steps[source] = run / model["path"]
         elif sha256(steps[source].read_bytes()).hexdigest() != model["sha256"]:
             raise ValueError("changed reference")
+    return variant, items, steps
+
+
+def assemble(run, stock, out, keys, jobs):
+    variant, items, steps = reference(run, keys, jobs)
     out.mkdir(parents=True)
     (out / "models").mkdir()
     shutil.copyfile(run / "profile.yaml", out / "profile.yaml")
@@ -88,14 +93,20 @@ def assemble(run, stock, out, keys, jobs):
         )
         print("Prepared", key, flush=True)
     write_csv(out / "models.csv", records)
+    return rescan(
+        variant, steps, out, jobs, "independent hole patterns", {"stock": records}
+    )
+
+
+def rescan(variant, steps, out, jobs, title, evidence):
     with use_design(replace(variant.design, steps=steps)):
         model = make_assembly(primary_gps=variant.gps)
     placed = instances(model, variant.bom)
     write_csv(out / "seating.csv", verify(placed))
     code = scan(placed, out / "interference", jobs=jobs)
-    render(out / "interference", "independent hole patterns")
+    render(out / "interference", title)
     report = compare(out)
-    report["stock"] = records
+    report.update(evidence)
     (out / "comparison.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )

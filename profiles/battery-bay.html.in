@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT3 • Battery bay study</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1180px;background:#eef3f6;color:#122c42;font:15px/1.45 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 8px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px}
+small,p,footer{color:#415971}small{font-weight:bold;letter-spacing:1px}
+strong{color:#844100;background:#ffebcb;border-radius:6px;padding:8px 12px}
+main{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(340px,1fr);gap:18px;margin:18px 0}
+section,form{background:white;border:1px solid #d5dfe6;padding:20px;border-radius:14px;min-width:0}
+form{display:flex;gap:13px;flex-direction:column}select,input,button{font:inherit;border:1px solid #9aafbe;border-radius:6px;padding:6px;background:white;color:inherit;min-width:0}
+input[type=number]{width:100%;font-variant-numeric:tabular-nums}input:invalid{background:#ffdfdf}button{padding:9px 14px;cursor:pointer;font-weight:bold}button[type=submit]{background:#12586c;color:white;border:1px solid #12586c}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}label{font-size:14px}
+#fields span{display:block;color:#54697d;font-size:12px}
+output{padding:12px;background:#eef4fa;border-radius:8px}output[data-alert]{color:#8f301b;background:#ffede6}
+svg{display:block;width:100%;max-height:490px;background:#f8fafc;margin:12px 0;border:1px solid #e1e9f1;border-radius:8px}
+#legend{display:flex;flex-wrap:wrap;gap:10px 14px}label{font-weight:550}
+#legend label{display:flex;align-items:center;cursor:pointer}#legend input{accent-color:currentColor}
+@media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}section,form{padding:14px}svg{max-height:390px}h1{font-size:25px}}
+</style>
+<header><div><small>QUIVER PT3 &nbsp; / &nbsp; 2312 + 2313</small><h1>Battery bay study</h1></div><strong>HOLD · Geometry review only</strong></header>
+<p>The trial replaces the central 88 mm of the front interface. The pack and populated board stay fixed. Board interference remains unresolved.</p>
+<main><section><div class="row"><h2>Section at X = 9.25 mm</h2><small>+Y → &nbsp; +Z ↑</small></div>
+<div id="legend"></div>
+<svg viewBox="-178 -25 48 50" role="img" aria-label="Section of battery bay with five millimetre grid">
+<defs><pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#c4d2df" stroke-width=".08"/></pattern></defs>
+<rect x="-178" y="-25" width="48" height="50" fill="url(#grid)"/>
+<g id="layers" fill-rule="evenodd" stroke-width=".11"></g>
+<path d="M-138 22v1h5v-1" stroke="#152e41" stroke-width=".16" fill="none"/><text x="-135.5" y="21.4" text-anchor="middle" font-size="1.25">5 mm</text>
+</svg>
+<p>Curves are sampled. The section shows battery solids 1, 17 and 18 and board solids 82 and 146. The opening and tab widths extend across the section plane.</p>
+<h2>Tab plan view</h2>
+<svg style="max-height:100px" viewBox="-25 -1 50 14" role="img" aria-label="Top view of the crossbar and side webs">
+<path d="M-25 0H25" stroke="#51697c" stroke-width=".15"/>
+<path id="plan" fill="#87b7ad" stroke="#047457" stroke-width=".12"/>
+<path d="M9.25 -1V13" stroke="#354d66" stroke-width=".16" stroke-dasharray=".8 .5"/>
+</svg><p id="widths"></p></section>
+<form id="editor"><h2>Dimensions in millimetres</h2>
+<select id="presets" aria-label="Measured cases"></select>
+<div id="fields"></div>
+<output id="result" aria-live="polite"></output>
+<div class="row"><button id="reset" type="button">Reset trial</button><button type="submit">Save recipe JSON</button></div>
+<p>Run the exported recipe through the CAD checks. Edits do not recompute the assembly scan in your browser.</p></form></main>
+<footer>Retention, support, insertion, manufacturing variation and strength remain unverified. The 30.5 × 5.2 mm opening in the new tab clears space behind its crossbar.</footer>
+<script>
+'use strict';
+const {limits,cases,slices}=__BAY_DATA__;
+const el=id=>document.getElementById(id);
+const labels=['Opening width','Opening back Y','Floor thickness','Opening top Z','Front face Y','Tab width','Tab projection','Tab base Z','Tab height'];
+const keys=Object.keys(limits),fields={};
+for(const [i,k] of keys.entries()){
+ const label=document.createElement('label'),input=document.createElement('input'),range=document.createElement('span');
+ const [min,max]=limits[k];label.append(labels[i]);Object.assign(input,{id:k,type:'number',step:'any',min,max,required:true});
+ range.textContent=min+' to '+max;label.append(input,range);el('fields').append(label);fields[k]=input;
+ input.addEventListener('input',draw);
+}
+const select=el('presets');
+for(const [index,c] of cases.entries()){
+ const key=keys.find(k=>cases[0].recipe[k]!==c.recipe[k]);
+ select.add(new Option(!key?'Default trial':labels[keys.indexOf(key)]+' = '+c.recipe[key]+(c.volume>0?' · overlap':''),index));
+}
+select.add(new Option('Custom dimensions','custom'));select.lastElementChild.disabled=true;
+function load(c){for(const k of keys) fields[k].value=c.recipe[k];draw()}
+select.onchange=()=>load(cases[select.value]);el('reset').onclick=()=>load(cases[0]);
+for(const [id,title,color] of [['pack','Battery','#276091'],['pcb','Board','#a54c07'],['original','Reference','#814b93'],['trial','Trial','#047457']]){
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id=id;el('layers').append(g);
+ g.setAttribute('stroke',color);g.setAttribute('fill',id==='original'?'none':color);g.setAttribute('fill-opacity',id==='pack'?'.25':'.46');
+ if(id==='original')g.setAttribute('stroke-dasharray','.4 .25');
+ for(const d of slices[id]||[]){const p=document.createElementNS(g.namespaceURI,'path');p.setAttribute('d',d);g.append(p)}
+ const label=document.createElement('label'),check=document.createElement('input');
+ label.style.color=color;check.type='checkbox';check.checked=true;check.onchange=()=>g.style.display=check.checked?'':'none';
+ label.append(check,title);el('legend').append(label)
+}
+function values(){return Object.fromEntries(keys.map(k=>[k,fields[k].valueAsNumber]))}
+function draw(){
+ const result=el('result');select.value='custom';el('trial').replaceChildren();el('plan').removeAttribute('d');el('widths').textContent='';
+ if(keys.some(k=>!fields[k].validity.valid)){result.textContent='Enter a value within each study range.';result.dataset.alert='';return}
+ const d=values(), i=cases.findIndex(c=>keys.every(k=>c.recipe[k]===d[k]));
+ const back=d.back_y_mm,roof=d.soffit_z_mm,nose=d.nose_y_mm,z=-20+d.floor_mm,tab=d.tab_base_z_mm,end=nose-d.tab_depth_mm,top=tab+d.tab_height_mm;
+ const paths=[[[-140,-20],[nose,-20],[nose,z-.5],[nose+.5,z],[-140,z]],[[-140.1,.268],[back,.268],[back,roof],[nose,roof],[nose,22],[-140.1,22]],[[nose-5.2,tab],[end+.6,tab],[end,tab+.6],[end,top-1],[end+2,top],[nose-5.2,top]]];
+ for(const points of paths){const p=document.createElementNS(el('trial').namespaceURI,'polygon');p.setAttribute('points',points.map(([y,z])=>y+','+(-z)).join(' '));el('trial').append(p)}
+ const w=d.tab_width_mm/2,depth=d.tab_depth_mm;
+ el('plan').setAttribute('d','M'+(-w)+' 0H-15.25V5.2H15.25V0H'+w+'V'+depth+'H'+(-w)+'Z');
+ el('widths').textContent='Opening '+d.window_width_mm+' mm wide · tab '+d.tab_width_mm+' mm wide · side webs '+(w-15.25).toFixed(2)+' mm each. Dashed line marks the section.';
+ result.toggleAttribute('data-alert',i<0||cases[i].volume>0);
+ if(i<0){result.textContent='Untested combination. The preview shows the selected section only.';return}
+ select.value=String(i);const v=cases[i].volume;
+ result.textContent=(v>0?v.toFixed(4)+' mm³ of overlap. ':'No volume overlap found. ')+'Local check of both prints against all 21 battery solids.';
+}
+el('editor').onsubmit=e=>{e.preventDefault();const url=URL.createObjectURL(new Blob([JSON.stringify(values(),null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='battery-bay.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+load(cases[0]);
+</script></html>

@@ -1,0 +1,86 @@
+{
+  "status": "HOLD",
+  "settings": [],
+  "new": [],
+  "cleared": [
+    "2312_bc_pcb_mount-1 / 3410_battery-1",
+    "2313_bc_pcb_cover-1 / 3410_battery-1"
+  ],
+  "pairs": [
+    {
+      "pair": "2312_bc_pcb_mount-1 / 3410_battery-1",
+      "before_mm3": 664.3704097,
+      "after_mm3": 0,
+      "delta_mm3": -664.3704097
+    },
+    {
+      "pair": "2313_bc_pcb_cover-1 / 3410_battery-1",
+      "before_mm3": 1176.1930009,
+      "after_mm3": 0,
+      "delta_mm3": -1176.1930009
+    },
+    {
+      "pair": "3320_bc_pcb-1 / 3410_battery-1",
+      "before_mm3": 1050.8951854,
+      "after_mm3": 1050.8951854,
+      "delta_mm3": 0.0
+    }
+  ],
+  "battery_bay": {
+    "window_width_mm": 94.4,
+    "back_y_mm": -147.95,
+    "floor_mm": 2.0,
+    "soffit_z_mm": 10.95,
+    "nose_y_mm": -153.0,
+    "tab_width_mm": 36,
+    "tab_depth_mm": 10,
+    "tab_base_z_mm": 16.25,
+    "tab_height_mm": 3.5
+  },
+  "models": [
+    {
+      "part": "2312",
+      "model": "center",
+      "reference_mm3": 57452.146049,
+      "bores": 0,
+      "volume_mm3": 2277.0,
+      "brep_sha256": "e1a09f83070e483ddd57ef072f0505d34069ba0e7d85915dbdf50639ef619b78",
+      "brep_delta_mm3": 0.0,
+      "step_sha256": "97ce9302333468036ded6f3f39570e811118c70db2e8e67d45b8623eaf8fd3b2",
+      "step_delta_mm3": 0.0
+    },
+    {
+      "part": "2312",
+      "model": "trial",
+      "reference_mm3": 57452.146049,
+      "bores": 10,
+      "volume_mm3": 53742.8223867,
+      "brep_sha256": "079b8d3855cd209f87819c62ad8afdc7b7f49f7b5c8ba48be81cd434c49011bd",
+      "brep_delta_mm3": 0.0,
+      "step_sha256": "c3e9f2503d13a29af296148a1bf51c82f0fa6213ad990d914d6d95fdd643b6a4",
+      "step_delta_mm3": -0.1799934
+    },
+    {
+      "part": "2313",
+      "model": "center",
+      "reference_mm3": 64596.202412,
+      "bores": 2,
+      "volume_mm3": 20434.7091526,
+      "brep_sha256": "e42fade3f74a46840d44eaaedd8e204b8696a9c80444addf975d79e96cb70272",
+      "brep_delta_mm3": -0.0,
+      "step_sha256": "6781f97877020eaa0c8700aed2bea73851790c1fc47bf493a4e861ebbaac6ef7",
+      "step_delta_mm3": -0.0
+    },
+    {
+      "part": "2313",
+      "model": "trial",
+      "reference_mm3": 64596.202412,
+      "bores": 6,
+      "volume_mm3": 56730.5004904,
+      "brep_sha256": "cbf7c13b8f288d5d38fc2471389aa236862849b3df126214822df10bec47e2f9",
+      "brep_delta_mm3": 0.0,
+      "step_sha256": "416700d98dae053a80cf7dd6aa174e2f378763ca2b9759edeeaf43cacd4ec1d3",
+      "step_delta_mm3": 0.1720853
+    }
+  ]
+}
