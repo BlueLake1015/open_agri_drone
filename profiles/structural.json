@@ -1,0 +1,10 @@
+{
+  "plate": {"young_mpa": 69000, "nu": 0.33, "density_kg_m3": 2700, "w_mk": 160},
+  "print": {"young_mpa": 2000, "nu": 0.35, "density_kg_m3": 1250, "w_mk": 0.2},
+  "board": {"young_mpa": 20000, "nu": 0.25, "density_kg_m3": 1850, "w_mk": 0.4},
+  "tube": {"young_mpa": 70000, "nu": 0.3, "density_kg_m3": 1537, "w_mk": 5},
+  "tube_wall_mm": 1,
+  "joint_n_mm": 1000,
+  "contact_w_k": 0.05,
+  "ratios": [0.1, 1, 10]
+}

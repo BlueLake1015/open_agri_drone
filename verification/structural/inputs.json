@@ -1,0 +1,68 @@
+{
+  "status": "HOLD",
+  "settings": {
+    "plate": {
+      "young_mpa": 69000,
+      "nu": 0.33,
+      "density_kg_m3": 2700,
+      "w_mk": 160
+    },
+    "print": {
+      "young_mpa": 2000,
+      "nu": 0.35,
+      "density_kg_m3": 1250,
+      "w_mk": 0.2
+    },
+    "board": {
+      "young_mpa": 20000,
+      "nu": 0.25,
+      "density_kg_m3": 1850,
+      "w_mk": 0.4
+    },
+    "tube": {
+      "young_mpa": 70000,
+      "nu": 0.3,
+      "density_kg_m3": 1537,
+      "w_mk": 5
+    },
+    "tube_wall_mm": 1,
+    "joint_n_mm": 1000,
+    "contact_w_k": 0.05,
+    "ratios": [
+      0.1,
+      1,
+      10
+    ]
+  },
+  "inputs": {
+    "frame/1111_upper_plate.step": "790fac8b249560b0269bbd8555c48a1cad72c697c8abc86de5b46a3f69d9ed6a",
+    "frame/1112_middle_plate.step": "15dad6b651895322c2c695254c1623a95acee3feda24f87edf3e24da4aaa7faa",
+    "frame/1113_lower_plate.step": "88a54b06c4555c75adc1fb26fde00b9eceb870721cd7b0fa194ec3eafbfd526b",
+    "original/2312_bc_pcb_mount.brep": "e3a72254c06ea66ba274f13ef97d74f17a0b1df49e80c61d1d5a93bb903c909b",
+    "trial/2312-trial.brep": "079b8d3855cd209f87819c62ad8afdc7b7f49f7b5c8ba48be81cd434c49011bd",
+    "reinforced/2312-trial.brep": "c8f160488c79cc4ea00cedbb6cfbc1f11625593071e7e7f6aaa9fb25c822899a",
+    "original/2313_bc_pcb_cover.brep": "8309bb19d46689b33901d9ec95377a12a3a954e1e16862dd87a242b5849bcc79",
+    "trial/2313-trial.brep": "cbf7c13b8f288d5d38fc2471389aa236862849b3df126214822df10bec47e2f9",
+    "reinforced/2313-trial.brep": "a6bdf74be8df0f98851bbfa96d764d3fd8a3fad30d8b84466afe3dede0ee17ec",
+    "original/original.step": "acd9235b596e85390e385298f99357496f3940249da1057a0ea562bfdea771a0",
+    "trial/trial.step": "ccc89f4e9cd926a4fabd24b51c3fde0e92f8f170fbdb6d72855326bc3cb2ff15"
+  },
+  "axes_sha256": "df7398195bf2ef847b312ff369faf77a54fe84b007ae39d9d4ffb8e4bf7e3909",
+  "levels": [
+    [
+      16,
+      3,
+      10
+    ],
+    [
+      10,
+      2,
+      12
+    ],
+    [
+      7,
+      1.4,
+      14
+    ]
+  ]
+}

@@ -1,5 +1,10 @@
 # Quiver PT3 workspace
 
+**[Frame and battery bay study](verification/STRUCTURAL.md)** · Compare four
+designs, rebuild the editable bare board and inspect 49 mounting poses.
+The thicker prints remain experimental. The populated board still
+intersects the pack. Manufacturing and operation remain on hold.
+
 **[Battery connector board trial](verification/BATTERY_EDGE.md)** · The separate 3320
 outline clears the board substrate in CAD. Both guides and twelve connector
 columns still overlap the pack model. Manufacturing and operation remain on hold.

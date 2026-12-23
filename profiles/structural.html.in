@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiver PT3 · Frame and battery bay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173335;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;padding:24px;margin:auto}header{background:#103638;color:#fff;padding:26px 0}header main{padding-block:0}h1{font-size:clamp(28px,4vw,43px);margin:8px 0;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 8px}p{margin:5px 0 14px}small,label{font-weight:650}small{color:#8edbc3;letter-spacing:.13em}aside{font-size:13px;font-weight:bold;background:#ffddaa;color:#6b3104;padding:5px 10px;border-radius:4px;display:inline-block}article,form{padding:21px;border-radius:12px;background:white;border:1px solid #d5e0dc;min-width:0}form,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}.grid{grid-template-columns:1.15fr 1fr}.grid>article{display:flex;flex-direction:column}select{display:block;width:100%;margin-top:5px;background:#f8fbfa;color:#103638;border:1px solid #adbfbd;padding:9px;border-radius:5px;font:inherit}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid #e1e9e9;padding:9px 5px}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#46605d}.note{font-size:13px;color:#506965;margin:11px 0 0}.bar{height:12px;border-radius:2px;background:#ddebe7;margin:5px 0 13px}.bar b{background:#538a86;display:block;height:100%;border-radius:2px}.bar:last-child b{background:#e18a39}.stat{display:flex;justify-content:space-between;font-size:14px}.lead{font-size:25px;letter-spacing:-.03em;color:#126856;line-height:1.2;font-weight:650;margin:10px 0 15px}.scroll{overflow:auto}#poses{max-height:300px}tr.hit{color:#872a00;background:#fff2df}code{font-size:13px}footer{margin-top:18px;font-size:13px;color:#435e5b}@media(max-width:770px){form,.grid{grid-template-columns:1fr}main{padding:12px}article,form{padding:14px}td,th{padding:8px 3px}table{font-size:13px}}
+</style>
+<header><main><small>QUIVER PT3 &nbsp; / &nbsp; STRUCTURAL STUDY</small><h1>Frame and battery bay</h1>
+<aside>HOLD · Manufacturing and operation</aside>
+<p style="margin:12px 0 0">Both guides and 12 connector columns still overlap the modeled pack. The frame model excludes the pack and installed equipment.</p></main></header>
+<main>
+<form>
+<label>Load location<select id="load"><option value="tab">Cover tab</option><option value="floor">Mount floor</option><option value="J9">Left guide bore · J9</option><option value="J10">Right guide bore · J10</option><option value="arms">All four arm tips equally</option><option value="FR">Front right arm tip</option></select></label>
+<label>Joint and contact multiplier<select id="ratio"><option>0.1</option><option selected>1</option><option>10</option></select></label>
+<label>Mesh level<select id="level"><option value="1">1 · Coarse</option><option value="2">2 · Intermediate</option><option value="3" selected>3 · Finest tested</option></select></label>
+</form>
+<div class="grid">
+<article><h2>Vertical displacement per unit force</h2><p class="note">Each bar shows mean displacement at the applied load in mm/N.</p><div class="lead" id="difference"></div><p id="caution" style="color:#854000;font-weight:600"></p><div id="bars"></div>
+<p class="note">The bay trial changes the two prints. The edge trial adds two PCB cuts. The thicker trial retains the cuts and changes the floor from 2 to 2.4 mm and the tab from 36 × 3.5 to 40 × 4 mm.</p></article>
+<article><h2>Mesh sensitivity</h2><div class="scroll"><table><thead><tr><th>Design</th><th>Level 1</th><th>Level 2</th><th>Level 3</th><th>2 → 3</th></tr></thead><tbody id="refine"></tbody></table></div>
+<p class="note">Compare the change from refinement with the apparent design effect. Thin sections and local peaks can be especially sensitive. No convergence threshold has been accepted.</p>
+<p class="note">The fixture holds the skids at four sleeve centers. The nominal vertical springs are 1,000 N/mm and the thermal contacts are 0.05 W/K. Both vary with the multiplier.</p></article>
+<article><h2>Conduction and vibration</h2><div class="scroll"><table><thead><tr><th>Design</th><th>K/W</th><th>Hz 1</th><th>Hz 2</th><th>Hz 3</th></tr></thead><tbody id="modes"></tbody></table></div>
+<p class="note">The thermal model applies a separate unit heat flow between the selected location and the four supports. It omits convection, wiring and copper layers. Frequencies use reduced shapes with assumed properties. These results cannot establish operating temperatures or resonance limits.</p></article>
+<article><h2>Thicker trial · Stress per unit force</h2><div class="scroll"><table><thead><tr><th>Part</th><th>RMS</th><th>Power 3</th><th>Power 5</th><th>Peak</th></tr></thead><tbody id="stress"></tbody></table></div>
+<p class="note">Fixed at 1× joints. Equivalent stress in MPa/N. Larger exponents give more weight to local peaks in a zero-to-unit cycle. No measured fatigue curve or life estimate.</p></article>
+</div>
+<article><h2>Bare PCB · Alignment sensitivity</h2><p>Translations are in mm. Yaw is in degrees about the hole at (0, −64) mm. The grid tests the substrate against plug solid 18 only. The hole offset is the largest planar mismatch to the three mount axes.</p>
+<label>Combined perturbation<select id="amp"><option>0</option><option>0.025</option><option selected>0.05</option><option>0.1</option></select></label>
+<div class="lead" id="count"></div><div id="poses" class="scroll"><table><thead><tr><th>X</th><th>Y</th><th>Z</th><th>Yaw</th><th>Gap (mm)</th><th>Overlap (mm³)</th><th>Hole offset (mm)</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p class="note">Highlighted rows have positive overlap. These discrete samples do not establish achievable assembly positions, yield or permissible tolerances.</p></article>
+<footer>Linear fixture comparisons only. Inspect the complete study, material assumptions and mesh results in <code>verification/STRUCTURAL.md</code> before interpreting any values.</footer>
+</main>
+<script>
+const data=__RESULTS__;
+const byId=id=>document.getElementById(id);
+const labels={original:'Reference',bay:'Bay',trial:'Edge',reinforced:'Thicker'};
+const fmt=x=>Number(x).toPrecision(4);
+const delta=(x,y)=>100*(x/y-1);
+const row=(values,hit=false)=>'<tr class="'+(hit?'hit':'')+'">'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function update(){
+ const load=byId('load').value,ratio=byId('ratio').value,level=byId('level').value;
+ const responses=data.response.filter(x=>x.load===load&&x.ratio===ratio);
+ const selected=responses.filter(x=>x.level===level);
+ const ref=v=>+selected.find(x=>x.version===v).mm_per_n;
+ const change=delta(ref('reinforced'),ref('trial'));
+ byId('difference').textContent=Math.abs(change)<.005?'Below 0.005% change from edge trial':Math.abs(change).toFixed(2)+'% '+(change<0?'less':'more')+' displacement than edge trial';
+ const sensitivity=Math.max(...['trial','reinforced'].map(v=>{
+ const at=l=>responses.find(x=>x.version===v&&+x.level===l).mm_per_n;
+ return Math.abs(delta(at(3),at(2)))}));
+ byId('caution').textContent=sensitivity>Math.abs(change)?'The last mesh refinement changed the result more than this design change.':'';
+ const max=Math.max(...selected.map(x=>+x.mm_per_n));
+ byId('bars').innerHTML=selected.map(x=>'<div class="stat"><span>'+labels[x.version]+'</span><strong>'+fmt(x.mm_per_n)+'</strong></div><div class="bar"><b style="width:'+100*x.mm_per_n/max+'%"></b></div>').join('');
+ byId('refine').innerHTML=Object.keys(labels).map(v=>{
+ const a=responses.filter(x=>x.version===v).sort((a,b)=>a.level-b.level).map(x=>+x.mm_per_n);
+ return row([labels[v],...a.map(fmt),delta(a[2],a[1]).toFixed(2)+'%'])}).join('');
+ byId('modes').innerHTML=data.modes.filter(x=>x.level===level&&x.ratio===ratio).map(x=>row([labels[x.version],fmt(selected.find(r=>r.version===x.version).k_per_w),...[x.hz1,x.hz2,x.hz3].map(fmt)])).join('');
+ byId('stress').innerHTML=data.stress.filter(x=>x.level===level&&x.load===load&&x.version==='reinforced').map(x=>row([x.part,...[x.rms_mpa,x.p3_mpa,x.p5_mpa,x.peak_mpa].map(fmt)])).join('');
+ const poses=data.poses.filter(x=>Math.abs(x.x_mm)===+byId('amp').value).sort((a,b)=>b.overlap_mm3-a.overlap_mm3||a.plug_gap_mm-b.plug_gap_mm);
+ byId('count').textContent=poses.filter(x=>+x.overlap_mm3>0).length+' of '+poses.length+' poses with overlap';
+ byId('grid').innerHTML=poses.map(x=>row([x.x_mm,x.y_mm,x.z_mm,x.yaw_deg,...[x.plug_gap_mm,x.overlap_mm3,x.max_post_offset_mm].map(fmt)],+x.overlap_mm3>0)).join('');
+}
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',update));update();
+</script></html>

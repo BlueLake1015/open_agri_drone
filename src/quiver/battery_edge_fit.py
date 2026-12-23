@@ -77,11 +77,11 @@ def populated(board, output):
     return src, checks
 
 
-def run(folder, board, out, jobs):
+def run(folder, board, out, jobs, recipe_path=DEFAULT):
     keys = ["2312", "2313"]
     variant, items, steps = reference(folder, keys, jobs)
     sources = {k: REPO_ROOT / items[k]["design_ref"] for k in keys}
-    recipe = json.loads(DEFAULT.read_text())
+    recipe = json.loads(recipe_path.read_text())
     generate({k: steps[src] for k, src in sources.items()}, recipe, out)
     shutil.copyfile(folder / "profile.yaml", out / "profile.yaml")
     for key, src in sources.items():
@@ -108,5 +108,6 @@ if __name__ == "__main__":
     cli.add_argument("board", type=Path)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=4)
+    cli.add_argument("--recipe", type=Path, default=DEFAULT)
     opt = cli.parse_args()
-    raise SystemExit(run(opt.reference, opt.board, opt.output, opt.jobs))
+    raise SystemExit(run(opt.reference, opt.board, opt.output, opt.jobs, opt.recipe))
