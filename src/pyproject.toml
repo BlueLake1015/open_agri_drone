@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mesh = ["manifold3d==4.0.0"]
 fea = ["gmsh==4.13.1", "scikit-fem==11.0.0", "matplotlib>=3.7"]
 dev = [
     "ocp-vscode>=2.0",

@@ -1,5 +1,9 @@
 # Quiver PT3 engineering workspace
 
+**[Battery connector board trial](verification/BATTERY_EDGE.md)** · The separate 3320
+outline clears the board substrate in CAD. Both guides and twelve connector
+columns still overlap the pack model. Manufacturing and operation remain on hold.
+
 **[Battery bay trial](verification/BATTERY_BAY.md)** · The separate editable mount and
 cover clear both printed-part overlaps in the full scan. The battery board
 still interferes with the pack. A local check found a contact at J9 P2

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT3 • Battery connector board review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1070px;margin:auto;padding:28px;background:#f0f4f6;color:#122d41;font:15px/1.5 system-ui,sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 8px}h1{font-size:30px;letter-spacing:-.7px}h2{font-size:19px}h3{font-size:16px}
+small{font-weight:bold;letter-spacing:1px;color:#43627a}strong{background:#ffead0;color:#7e3e00;padding:7px 12px;border-radius:6px}
+section{background:white;border:1px solid #d5dfe6;margin:16px 0;padding:20px;border-radius:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+article{min-width:0;background:#f2f7fa;border-radius:9px;padding:12px}
+svg{display:block;width:100%;height:auto;background:#fff;margin:6px 0}
+select{font:inherit;padding:5px;border:1px solid #9db1c1;background:white;color:inherit;border-radius:6px;max-width:100%}
+p,footer{color:#405c71}b{color:#0a6659}b.bad{color:#a63d22}
+.pin{display:grid;grid-template-columns:30px 1fr 60px;gap:10px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}
+i{height:13px;border-radius:2px;background:#277790}.miss i{background:#ba531f}.miss{color:#a63d22;font-weight:bold}
+@media(max-width:670px){body,section{padding:12px}.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+<header><div><small>QUIVER PT3 &nbsp; / &nbsp; 3320 + 3410</small><h1>Battery connector board</h1></div><strong>HOLD · Review only</strong></header>
+<p>The substrate clears the pack in the selected trial. Both guides and all twelve connector columns still overlap the modeled battery. Confirm the mating geometry with the supplier.</p>
+<section><div class="row"><h2>Compare corner cuts</h2><select id="cut" aria-label="Corner width and depth in millimetres"></select></div>
+<div class="row"><span id="status"></span><label>Compress the nominal gap by <select id="error"><option>0</option><option>0.05</option><option>0.10</option><option>0.20</option></select> mm</label></div>
+<div class="grid" id="sides"></div>
+<p>Top view with both corners at the same scale. Orange lines and dots show nearby tracks and vias across layers. The dashed line marks the original edge. Pads and copper pours are hidden. The copper margin uses the 0.495 mm project rule.</p>
+<p>The gap adjustment is an illustrative one-direction displacement. Only the 4.26 × 4.03 mm trial received a full assembly scan. Its projected board area beneath the guides fell 9.63% on the left and 12.26% on the right.</p></section>
+<section><div class="row"><h2>Connector overlap by column</h2><label>Mesh deflection <select id="mesh"></select></label></div>
+<p>Volumes in mm³. The independent mesh check found contact at J9 P2, highlighted in orange, where the standard solid check returned zero.</p>
+<div id="bars" class="grid"></div><p id="totals"></p></section>
+<footer>These measurements describe fixed CAD models. Actual engagement, guide retention, finish, board strength and electrical performance remain open. No manufacturing or operating approval.</footer>
+<script>
+'use strict';
+const data=__EDGE__, el=id=>document.getElementById(id);
+data.layouts.forEach((v,i)=>el('cut').add(new Option(v.width_mm+' × '+v.depth_mm+' mm'+(v.candidate?' · trial':''),i,false,v.candidate)));
+data.levels.forEach((v,i)=>el('mesh').add(new Option(v.deflection+' mm',i,false,i===data.levels.length-1)));
+const tag=(v)=>'<b class="'+(v<=0?'bad':'')+'">'+v.toFixed(4)+' mm</b>';
+function display(){
+ const row=data.layouts[+el('cut').value],w=+row.width_mm,h=+row.depth_mm;
+ el('status').textContent='KiCad DRC · '+row.errors+' errors · '+row.warnings+' warnings';
+ el('sides').replaceChildren();
+ for(const side of ['left','right']){
+  const sign=side==='right'?1:-1,s=row[side];
+  let svg='<svg viewBox="32 34.8 11 6.9" role="img" aria-label="'+side+' corner outline"><g transform="'+(sign<0?'translate(75 0) scale(-1 1)':'translate(0 0)')+'">';
+  svg+='<path d="M32 34H41.75V'+(40.75-h)+'L'+(41.75-w)+' 40.75H32Z" fill="#d0e8e4" stroke="#1b6e63" stroke-width=".04"/>';
+  svg+='<path d="M41.75 '+(40.75-h)+'V40.75H'+(41.75-w)+'" stroke="#657f93" stroke-width=".03" stroke-dasharray=".1 .12" fill="none"/>';
+  for(const c of data.copper){
+    const [[x,y],p]=c.points;
+    svg+=p?'<line x1="'+sign*x+'" y1="'+y+'" x2="'+sign*p[0]+'" y2="'+p[1]+'" stroke="#b65c24" stroke-linecap="round" stroke-width="'+2*c.radius+'"/>':'<circle cx="'+sign*x+'" cy="'+y+'" r="'+c.radius+'" fill="#b65c24"/>';
+  }
+  const card=document.createElement('article');
+  card.innerHTML='<h3>'+(sign<0?'Left · J9':'Right · J10')+'</h3>'+svg+'</g></svg>Pack gap '+tag(s.face_to_pack_mm-el('error').value)+'<br>Nearest '+s.kind+' '+tag(+s.trace_or_via_mm)+'<br>Margin above rule '+tag(+s.above_rule_mm);
+  el('sides').append(card)
+ }
+}
+function chart(){
+ const m=data.levels[+el('mesh').value];el('bars').replaceChildren();
+ for(const ref of ['J9','J10']){
+  const a=document.createElement('article');a.innerHTML='<h3>'+ref+'</h3>';
+  for(let n=1;n<=6;n++){
+   const k=ref+' P'+n,v=m.pins[k];
+   a.innerHTML+='<div class="pin'+(k==='J9 P2'?' miss':'')+'"><span>P'+n+'</span><i style="width:'+v+'%"></i><span>'+v.toFixed(3)+'</span></div>';
+  }
+  el('bars').append(a);
+ }
+ el('totals').textContent='Including guides, the local mesh check reports '+m.pieces+' regions totaling '+m.total.toFixed(2)+' mm³. The standard scan reports 17 regions totaling '+data.raw.toFixed(2)+' mm³. These estimates use different methods and must be kept separate.';
+}
+el('mesh').onchange=chart;el('cut').onchange=el('error').onchange=display;display();chart();
+</script></html>

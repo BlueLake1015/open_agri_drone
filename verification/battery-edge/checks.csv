@@ -1,0 +1,11 @@
+width_mm,depth_mm,version,errors,warnings,types
+4.04,4.04,9.0.9,0,0,
+4.28,4.28,9.0.9,1,0,copper_edge_clearance
+4.24,4.02,9.0.9,0,0,
+4.26,4.03,9.0.9,0,0,
+4.27,4.04,9.0.9,0,0,
+4.28,4.05,9.0.9,0,0,
+4.3,4.06,9.0.9,2,0,copper_edge_clearance
+4.32,4.06,9.0.9,2,0,copper_edge_clearance
+4.36,4.1,9.0.9,3,0,copper_edge_clearance
+4.4,4.14,9.0.9,3,0,copper_edge_clearance

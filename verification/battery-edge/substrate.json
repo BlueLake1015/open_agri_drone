@@ -1,0 +1,17 @@
+{
+  "exchange": {
+    "status": "match",
+    "layout_x_mm": 172.2,
+    "layout_y_mm": 91.85,
+    "layout_z_mm": 1.51,
+    "layout_openings": 161,
+    "model_x_mm": 172.2,
+    "model_y_mm": 91.85,
+    "model_z_mm": 1.51,
+    "model_openings": 161,
+    "max_bound_delta_mm": 0.0,
+    "excess_mm3": 0.0,
+    "missing_mm3": 0.0
+  },
+  "removed_mm3": 25.923378
+}

@@ -35,14 +35,14 @@ def reconcile(text):
     return text.replace(blocks[0], revised)
 
 
-def drill_commands(cli, path, output):
+def drill_commands(cli, path, output, layers=6):
     subprocess.run([cli, "pcb", "export", "drill", "--excellon-separate-th",
                     "-o", str(output)+"/", path], check=True)
     records = {}
     for kind in ("PTH", "NPTH"):
         file, = output.glob(f"*-{kind}.drl")
         raw = file.read_text()
-        hits = check_drill(raw, kind, 6)
+        hits = check_drill(raw, kind, layers)
         commands = "\n".join(line for line in raw.splitlines() if not line.startswith(";"))
         records[kind] = dict(hits=hits, command_sha256=sha256(commands.encode()).hexdigest())
     return records
