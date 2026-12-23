@@ -1,0 +1,83 @@
+[
+  {
+    "part": "2211",
+    "features": 4,
+    "volume_mm3": 72375.30191509414,
+    "volume_delta_mm3": 0.00018845146405510604,
+    "area_delta_mm2": -1.2369127944111824e-10,
+    "valid": true,
+    "pattern_sha256": "d3314f9415b9dfaefb8d55a71f6888d1deede61add69c3e2d8ab86ccec2831ab"
+  },
+  {
+    "part": "2311",
+    "features": 16,
+    "volume_mm3": 27579.941532906898,
+    "volume_delta_mm3": 0.0005492677446454763,
+    "area_delta_mm2": -3.637978807091713e-12,
+    "valid": true,
+    "pattern_sha256": "b7e5988164b2897398b20d777f743c2efbd08d873d617b556e46ab10bf714b57"
+  },
+  {
+    "part": "2312",
+    "features": 10,
+    "volume_mm3": 57452.802028758844,
+    "volume_delta_mm3": -0.0005343621669453569,
+    "area_delta_mm2": -7.275957614183426e-11,
+    "valid": true,
+    "pattern_sha256": "f625b030cc33ce41644ab4a545d76d6735729305a705b0390f75d89556ae64b1"
+  },
+  {
+    "part": "2313",
+    "features": 6,
+    "volume_mm3": 64644.98044033005,
+    "volume_delta_mm3": 0.0008789550847723149,
+    "area_delta_mm2": -1.8189894035458565e-11,
+    "valid": true,
+    "pattern_sha256": "b9e10f9a411c3531286159d84c02b71bfb26472e98d84a9fbfab27f8bc3d9d12"
+  },
+  {
+    "part": "2321",
+    "features": 22,
+    "volume_mm3": 63331.59169761456,
+    "volume_delta_mm3": -9.643234079703689e-06,
+    "area_delta_mm2": 3.637978807091713e-11,
+    "valid": true,
+    "pattern_sha256": "c2a197e30f86c0522be2eb29dd4590886cf31595ee0ac1cf8773112684289b2c"
+  },
+  {
+    "part": "2331",
+    "features": 9,
+    "volume_mm3": 18921.82412944985,
+    "volume_delta_mm3": -0.0013765628355031367,
+    "area_delta_mm2": 1.0913936421275139e-11,
+    "valid": true,
+    "pattern_sha256": "60f8f997f1bad09d79012ebed945b0782512f6e2cc512245bfb92f21411ea410"
+  },
+  {
+    "part": "2333",
+    "features": 6,
+    "volume_mm3": 13144.51969192557,
+    "volume_delta_mm3": 0.0015830433658265974,
+    "area_delta_mm2": -1.8189894035458565e-12,
+    "valid": true,
+    "pattern_sha256": "016903e3db138789020abcc362da85755addff34a59a275853225babea40e6e6"
+  },
+  {
+    "part": "2411",
+    "features": 21,
+    "volume_mm3": 310934.9710119208,
+    "volume_delta_mm3": 0.00016302958829328418,
+    "area_delta_mm2": 2.0372681319713593e-10,
+    "valid": true,
+    "pattern_sha256": "468cd82d55c167445f804937601b7c97376699e76d30914de910615f7487b628"
+  },
+  {
+    "part": "2412",
+    "features": 16,
+    "volume_mm3": 343296.77493283624,
+    "volume_delta_mm3": -0.0024146068026311696,
+    "area_delta_mm2": -1.4551915228366852e-10,
+    "valid": true,
+    "pattern_sha256": "fdb2b753c66373b00bc990cb5bafa8ce697ecfde544a7dab73ea5d8e0c4fc4b5"
+  }
+]

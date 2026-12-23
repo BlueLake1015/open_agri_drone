@@ -1,0 +1,625 @@
+name,version,path,sha256,notice,status
+cadquery-ocp,7.8.1.1.post1,OCP/OCP.cpython-312-x86_64-linux-gnu.so,4d97c0536c662d1556a50c8871c7cfdc31def8f5de6d0759970e2ec5741da2d3,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libHalf-614356b1.so.24.0.0,acff93102359addd8f57db20e28741453c3e5f34792fcc74fe581e846dfdff70,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libIex-2_3-f9b27411.so.24.0.0,80eadd28410445eb2920db5b9f40205b622a54aa227c8b6b41657ccf73cacf2d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libIlmImf-2_3-72bfabbd.so.24.0.0,d5574c61a1cf572635cd838be0684a0d5420d43a06be2a57a6605b80ab102216,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libIlmThread-2_3-b765c51d.so.24.0.0,466fba4b1c3cb7cd589b43ed7373b7647d66b3580b3e59496815c8aac6e14228,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBO-e04bdec9.so.7.8.1,f0fdaa3460d827f50553653283160aa79b48a316739e8ad250f765ef1b3fb88d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBRep-34fcebf6.so.7.8.1,036ec406742f1b1fabf9e462e6a0f04d9047194e64df0d3c032110157ac4c57d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBin-d30c1665.so.7.8.1,60be1d8b099c71518be0f70fe3d948711089a4f2913ae51df1dcb4c33054d64a,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBinL-f4334993.so.7.8.1,20b35edd281c712610383635d5cd3806b93e28fd512e2532df99ab1deaf3beff,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBinTObj-8f3717d2.so.7.8.1,6ff4d63c888274dc284195f815bbe6415804a88effe7b566a0588a79aa2253cf,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBinXCAF-346a670c.so.7.8.1,148b80000c96461b5ab52c6b654b4c78f84b366f2888db1e0032985c78421621,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKBool-b462a987.so.7.8.1,2efbe0db6c2478890c2943d3ecb76f6b4383a0f7ea401e473997a5506e4f3da7,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKCAF-ddc94374.so.7.8.1,41ad0b1cf9a855b68ed30f019192a9d6dc742895ba06a26785acf55d6b9b8316,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKCDF-17028379.so.7.8.1,6e1f7183b0513060258e3c325da7905df50a4c974479f51888e68215cd73ec14,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDE-9e86f1b7.so.7.8.1,74d6d86ed513a24b2a953d958df24757fda23fad645675068d339d94a0ba841f,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDEGLTF-e5842973.so.7.8.1,e3751d74174b8b358c6ac85404ea308c93bfca46bd01089491117dee9e5dfb41,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDEIGES-683b22e9.so.7.8.1,ed815bed38609924a3f60773ed5707788f32b5e59a4aa9a132c41d852655fdc9,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDESTEP-a8f283ec.so.7.8.1,111256767a49ed7323ea49bfd951044bd689b98243f437ab03fb67272841dcc3,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDESTL-e8d02f76.so.7.8.1,cec4d4e9bf1759709271335b2da75c1e172f7d46785fa9fea715da9f91134445,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKDEVRML-761487f6.so.7.8.1,cb976d371b855759ea13d0069e8cd5caa86e00242edf37b61675f6b4e2cfff81,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKFeat-6ff7cd84.so.7.8.1,45246e4a56ef6cc5a2121a4a32d8944e0682a9967db148443b53837c64e3d1b5,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKFillet-b139847f.so.7.8.1,a2e4239906b2d071d66874ca3ffbd5e4d780390e5bc4950c46b301572a5bb40d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKG2d-f6680c25.so.7.8.1,992b241b22ade5a48788110ea01ba54ac9d7ab36d017c32c91e21400988a339d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKG3d-8782647b.so.7.8.1,021eaf99a2de08de7303985b34b711e20495e6b93d4366a1e3c06c1ec2afb0ef,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKGeomAlgo-0f78a4dc.so.7.8.1,26ab6e227a908112408d7cce4ad15c560e810bbcb0df5ea56c3d54dd3d45477f,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKGeomBase-43885705.so.7.8.1,677f4fa7ce7ecd9e7528c269583f8463ea4869bc62f061857d006a29e39dfbb3,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKHLR-19ef52fa.so.7.8.1,829f6fce479583a97caaac01f82cfbd070250dd95fd82f79f062d33939329699,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKIVtk-a1a167e9.so.7.8.1,7e146007c796e24dd4e12739d080f81daf4d76aa8f4dc6319789d77ba9f9d529,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKLCAF-016176b3.so.7.8.1,1ed82d49090f9d654dc37982a2051006f2aced33e17bacbd4d3b72bf3a9f3e82,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKMath-5fb4c9d7.so.7.8.1,24d33373783699be8628dc4cb1bb2b1e8d1baac105683e093bad5654656a6a0e,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKMesh-8ce2c381.so.7.8.1,059b58b6d2edb50bba2a1d67e307d485c503bd9e2719d50a8981c6cb6e0b8e63,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKMeshVS-770ce039.so.7.8.1,3cf8684924c262612876cb5989ac46e966269e655ecdefa07a68a1ba90e2b62b,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKOffset-102e0bac.so.7.8.1,1759527d9f3d36e26b7a4408aa83029b06eb58078d05074fe86888dc90bd8c06,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKOpenGl-d85d7c65.so.7.8.1,56ab777cf4110d2b36d007ab83611c9c719bee0a27bf092c4a475dd6eca163f7,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKPrim-16eb6f4f.so.7.8.1,126b813af1be2fec359364d44f6b93fb97890dba1c08b638440f1db9fd6a8a02,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKRWMesh-7392de00.so.7.8.1,2c0bdde038afe0c4e018caa8b8277bdb955da7e3c59d6803ce9458f351d2f407,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKService-0015aa04.so.7.8.1,ab3f8ba1c12c9eb93bb0a27a07a1affde159778cce544d84309306809421172a,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKShHealing-7e9d3ce2.so.7.8.1,a4739f69908bde06b62d35a264ef6827e2bd85609b6798047ca44a6337d309da,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKStd-b4d6365a.so.7.8.1,e204e817e902b8933c65f7c16198e030579b9d3ad66363e3e6075f555be0e2c7,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKStdL-8a858aab.so.7.8.1,62161deb3e58728467b9a1c77d75cb811e5b91837e959a22a7b77352591ac0e7,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKTObj-68575024.so.7.8.1,1760c938107cf79d31655aebe2d021e072d6f485a978648dd14a31b62c79c7f9,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKTopAlgo-7e964450.so.7.8.1,23b08801b20c2895aef082df4ed6378a2cff664f9b46faa68c5053f40305894f,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKV3d-8995f89a.so.7.8.1,2f8772f97b16fae7f92473583e3b44b73cdefe5f452a068f6b777335cbee36cc,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKVCAF-ab1fa78b.so.7.8.1,70286a30211df8eebb7e7b282746ee637b42deb030842ab4530684e9ba5c1670,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXCAF-d4ac40e7.so.7.8.1,9eb0a7ba026b584a18c76f1f725f16f6169828ad5028ab0b9701fbdf28891924,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXSBase-3470409b.so.7.8.1,71116e9407840f50d96921241faa11abd8669c5153405ef94ff231804612cefb,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXml-9979ee48.so.7.8.1,615f5f78c397903288c180c3e1430cad936419a7d832577177b73813dddd974d,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXmlL-07363517.so.7.8.1,e074a3bcf05b05d2d5ee6630ea03c9e00fd782c39d5f02e053c80661fb723205,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXmlTObj-4e173007.so.7.8.1,1236f4f0877b0248e01f47866e56eea3dc9f054e0dae3ae2348e95942451bed0,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKXmlXCAF-e1df9386.so.7.8.1,637d9b1b6798e09b320e8fe0d8c665c12e517d98bea1b6c9cd61375be03d8219,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libTKernel-a0a37e48.so.7.8.1,683e1577206f6d3cea64ffb2f18d2de52e30ee9ae4a511f684274b746c023ee5,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libfontconfig-ebabad56.so.1.12.0,e0aa6f9dae162095743750f7ee2e42ac48ee8893e891d43641f0aa1cee9ce755,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libfreeimage-3-bcaddc28.18.0.so,2782f10cfaf12be40567bb9a2c2d41de6461507687a2f9586ef5dc8cfce8584e,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libfreetype-53ccf2d6.so.6.17.1,a5c55ca401a0306d44b689222ef56a2fdddc44df75944fff19c5eba40bbd5b9a,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libgomp-83e84f24.so.1.0.0,6cdc19ed79d5bfce325d7d1eb816966b31a4efc2c3f584ebc0d7f4259a3cddcb,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libjbig-0f1087b4.so.0,9454efc2c3236e5be51ab2d31948614bd42f4d888602801d65cb0bb5f9e60c99,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libjpeg-55cb507f.so.8.2.2,df35e378dff1a03f1cb9b33271c1c44a47231cd6be7b38948363c5737d2af35c,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libjpegxr-2d5c0d18.so.1.1,194160d042cb6d4a01788d5ef115b09d750fb02f5731c760e8fc15019ef73681,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libjxrglue-4a31577b.so.1.1,3e7215728ff35928605e1d45c9f5107e5cd187b4343dfc7eab69128be7279683,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/liblcms2-caa5d83f.so.2.0.8,2c6064bad4dcf26c62fa7e6b7a4a23283078a113bce6a41dec861bd826ab1d65,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/liblzma-a7858e7c.so.5,cc121044ce11efbcc0f2ec23face534e9b9564772dd24bcebc87ff8a0830d8e5,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libopenjp2-711390ff.so.2.3.1,12491f5f959b5e485d1f579cb8a4bc81012cccd5aca41eb2d643f5b818e3604e,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libpng16-4a697b98.so.16.37.0,2cd749c4daf0e8b8747ab9a83a2118577a1b1909257465de2c881ccc5814865e,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libraw-cd738bd4.so.19.0.2,dbdf4ede4db3b6cdb2e57e23dfd0170a7dd3e203b793ffb8c18d401cba8b261b,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libtiff-688daa34.so.5.5.0,73fbcfa427c11a0f9053d977d8bdb9acad49874490a98e5324748d29140ee5c3,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libuuid-40d0abac.so.1.3.0,646406fbecbe6b9fed2c0a49f43f9368602a6ec5860243e1a0fc96c1f68937bd,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libwebp-702eed9c.so.6.0.2,743847c1b1b47713c416cbaa93f12b9a89bd6e7eea872779cb913d69e2c99dd2,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libwebpmux-ac6651ba.so.3.0.1,28864ba34a8c303c1df4cf55273a1da1cb1ffef642a75c53f6464ad34e9c0211,Apache-2.0 (distribution license file),native dependency rights review
+cadquery-ocp,7.8.1.1.post1,cadquery_ocp.libs/libzstd-0f56e521.so.1.5.6,3175d2af41bd4a746f51864801b8470edce5621f0d485ade1b9e5d0e628fd69a,Apache-2.0 (distribution license file),native dependency rights review
+charset-normalizer,3.4.7,81d243bd2c585b0f4821__mypyc.cpython-312-x86_64-linux-gnu.so,c4f4c607ef62b8ea89e517c8dea681d56cee1409b5a1859b80dd49cfd535c27d,MIT,native dependency rights review
+charset-normalizer,3.4.7,charset_normalizer/cd.cpython-312-x86_64-linux-gnu.so,80e7bae47fffdcef3fe1af9a495301f20c47b11c55c900d4aaa688bab3e62211,MIT,native dependency rights review
+charset-normalizer,3.4.7,charset_normalizer/md.cpython-312-x86_64-linux-gnu.so,8986906f26bb355451ef183916d2b5c80292e6c8664c5c26b64aaa41b6ef116b,MIT,native dependency rights review
+contourpy,1.3.3,contourpy/_contourpy.cpython-312-x86_64-linux-gnu.so,e0b9b191d388233fd9dea1ac3fd25828b40f65f19d52e6dd56478cb29271da58,BSD License,native dependency rights review
+debugpy,1.8.21,debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_cython.cpython-312-x86_64-linux-gnu.so,d94d233d2a581eadba2b5c741c02fecc4a858ac526a0eacfe985c88d063ae55b,MIT License,native dependency rights review
+debugpy,1.8.21,debugpy/_vendored/pydevd/_pydevd_sys_monitoring/_pydevd_sys_monitoring_cython.cpython-312-x86_64-linux-gnu.so,cbef897ee216421d318f7d3c55e0d5cd2f1b5c90236cad92a90af18ce1b010dc,MIT License,native dependency rights review
+debugpy,1.8.21,debugpy/_vendored/pydevd/pydevd_attach_to_process/attach_linux_amd64.so,46c844ac02c44775611ca8854279470da8c47995270d6462529b0f65fdc9c111,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/bezier3p.cpython-312-x86_64-linux-gnu.so,d10cc450722227c051ff153c0d2408501e07d57b6c991c4cda2a041cac5ae95b,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/bezier4p.cpython-312-x86_64-linux-gnu.so,813e1eb1b76156d58e739d66809b3326af639cd3a48e78ea63db25fa22211ac0,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/bspline.cpython-312-x86_64-linux-gnu.so,897ab6a41a276051ee4a20a7ad406bf05735385b65a188ef0a4bc6bcbbce64de,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/construct.cpython-312-x86_64-linux-gnu.so,999471ed5a277eb9a26f92d4f9a4fa305c36556b1369535d19644cf1493ceeb6,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/linetypes.cpython-312-x86_64-linux-gnu.so,0d5c3fc2cb05356b69a79185f76dc28aa6112876bc7bf8ab70ac7ae87d9b035d,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/mapbox_earcut.cpython-312-x86_64-linux-gnu.so,d7a23b76b7f684cfa48fe6e49a9c66cf2adca563b44c1a61a34c5cea2a81e806,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/matrix44.cpython-312-x86_64-linux-gnu.so,4ea72d90c20ee202762fe6632e26d972ad052c46abb0ac3da54e53df27de93de,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/np_support.cpython-312-x86_64-linux-gnu.so,24053066db7f1f798d36536ee2a3daba5612dd100cfb6c0ab4ef279553624ab9,MIT License,native dependency rights review
+ezdxf,1.4.4,ezdxf/acc/vector.cpython-312-x86_64-linux-gnu.so,6eb90613308d49ae8bbbd034ba099daaeebe0e46c2a9cf3951f52bab98e37154,MIT License,native dependency rights review
+fonttools,4.63.0,fontTools/cu2qu/cu2qu.cpython-312-x86_64-linux-gnu.so,311587f8f9627fad36aa91e06ca42641f796ea03cf518ae4a0bd3776f216c78c,MIT,native dependency rights review
+fonttools,4.63.0,fontTools/feaLib/lexer.cpython-312-x86_64-linux-gnu.so,bbaa201b9148d73aeeb311704bc5c518ef405bfc2d6e36a305e21c04d993981c,MIT,native dependency rights review
+fonttools,4.63.0,fontTools/misc/bezierTools.cpython-312-x86_64-linux-gnu.so,ad7c62e18eff3b9303c782987909416256b2576554241fcb988d06e4cd16b20d,MIT,native dependency rights review
+fonttools,4.63.0,fontTools/pens/momentsPen.cpython-312-x86_64-linux-gnu.so,8caa45e11953ca438d81e031159bdffd2805fc3cd6130e9b591dfd9f28f6264a,MIT,native dependency rights review
+fonttools,4.63.0,fontTools/qu2cu/qu2cu.cpython-312-x86_64-linux-gnu.so,340ab6f29d0812262899ceb8aff69c06d07bafaf06c1f6ab43945f71a0504b3e,MIT,native dependency rights review
+fonttools,4.63.0,fontTools/varLib/iup.cpython-312-x86_64-linux-gnu.so,e52a86b31bda732692a6d552aa44ed0019ca64464c3f07b5354357a264233c4d,MIT,native dependency rights review
+kiwisolver,1.5.0,kiwisolver/_cext.cpython-312-x86_64-linux-gnu.so,141ee3ec620e0c00cf353bba6dcb0ab54d2442756bc3725d90277bd0efef0c6f,BSD License,native dependency rights review
+lib3mf,2.5.0,lib3mf/lib3mf.so,6d2905faee1960a5f4a40032c73139696c64f63fee3230c279ed1e4086e97ac3,BSD License,native dependency rights review
+MarkupSafe,3.0.3,markupsafe/_speedups.cpython-312-x86_64-linux-gnu.so,f4a31de071c565959002db29bf36c6f8d35ae7929f64700adeeba46fa4f90daf,BSD-3-Clause,native dependency rights review
+matplotlib,3.10.9,matplotlib/_c_internal_utils.cpython-312-x86_64-linux-gnu.so,9f881a98dc78359d1d8124a542bfaa37184672dabb2dda1614f48d46c9b949dc,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/_image.cpython-312-x86_64-linux-gnu.so,562c9c0b0a6ea2d8d5895bde83e51aeaeba0ff648d1e771a4c1ca6c734af941a,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/_path.cpython-312-x86_64-linux-gnu.so,fc6e421c28745d638129f7c617709316483d274814d101d60c3659b30a5733c3,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/_qhull.cpython-312-x86_64-linux-gnu.so,72c2cab5a1cea7797c12f4e03548b9d9970978c05f67381d47ab5363be1eb04a,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/_tri.cpython-312-x86_64-linux-gnu.so,a1ff5fbaae2965d9bfa6657bd85a33d071183e6d3fb1fce915d3fd54b42ad99c,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/backends/_backend_agg.cpython-312-x86_64-linux-gnu.so,20a6c2d6eb1af925eaafe55e34ff5b6cf1f37989f54bc142dd72a6a18f2f9709,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/backends/_tkagg.cpython-312-x86_64-linux-gnu.so,708dabfd34121db2cfb80d688f7a7d00d6d4bc0d830e5059fee4072c05104470,Python Software Foundation License,native dependency rights review
+matplotlib,3.10.9,matplotlib/ft2font.cpython-312-x86_64-linux-gnu.so,e84d9e0b37250144c6179899c769c3df36ea7a808e2eb8075c6e591a77ddfe84,Python Software Foundation License,native dependency rights review
+numpy,2.4.6,numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0,c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0,6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy.libs/libscipy_openblas64_-32a4b2a6.so,05c9f9eb89ee68a4b9d673184fa91c99587e736392c0c2d49180a8aa5303d080,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_multiarray_tests.cpython-312-x86_64-linux-gnu.so,5e1acdbc2bd842e6cdb8df031709f5a3d062cbac743c6b33423d85661a85111b,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so,2bd8ea4ada756eb29d34bcb5049df8d48710721b57c2c23cbdd87d77cdf5fa77,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_operand_flag_tests.cpython-312-x86_64-linux-gnu.so,362199e29eed0dc5fd00171b76ef77cae97e6c8726a9ee8f0c2a5f06c34b12d8,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_rational_tests.cpython-312-x86_64-linux-gnu.so,015bc612af94cb631f5283489bf98e8b3181aeb286a0602f40ed0af116cc3a86,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_simd.cpython-312-x86_64-linux-gnu.so,515e45afdec0bac5ae85bcf7013b0977acc8a345cfc86cb77f31c2b26863d7c2,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_struct_ufunc_tests.cpython-312-x86_64-linux-gnu.so,463159caaae0e3c1c618937e9558930f0681d6aa3a3af47c5a4d81357549827f,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/_core/_umath_tests.cpython-312-x86_64-linux-gnu.so,2f8da6dbadba693c0f489839347d69eb48cab6bd0e099c3708905e1e4e55be6d,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/fft/_pocketfft_umath.cpython-312-x86_64-linux-gnu.so,76d21c7aa5df953f38e1ce25c75aeb0a2816ee01082eb8a83c6bb48695c90fe3,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so,d826c92d6a98bda58ddb2f5a6f086d9581937538c2c2aef5b8879ed43282b995,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/linalg/lapack_lite.cpython-312-x86_64-linux-gnu.so,3e3e01c53370b95aad87ae4b0175ad390fc6b532479c70901a5696ebdea5cd36,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_bounded_integers.cpython-312-x86_64-linux-gnu.so,caad7426c528b281d09db4a22feda5b22b5329ae34b84407494a674dad0fd61f,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_common.cpython-312-x86_64-linux-gnu.so,9be2b66ae0012c6d27840d0c9e17b79793371d559375d2e9133f9f49107f9427,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_generator.cpython-312-x86_64-linux-gnu.so,ed8b6189ef166c39ec222110070ff1f79e3822d3caa7f753950460ff10450a1a,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_mt19937.cpython-312-x86_64-linux-gnu.so,97bf4cb1a6f646fff688f63450ea337609a7cd27aa001c377f061b5bf9876a1a,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_pcg64.cpython-312-x86_64-linux-gnu.so,b0056b5b520e494b48484d8fd90aa466693df82bee0c08373351cb8c88e14d41,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_philox.cpython-312-x86_64-linux-gnu.so,d52f1233efca7707a410806ae64487d207945728e08c75b65e7228646afad882,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/_sfc64.cpython-312-x86_64-linux-gnu.so,149ab8e8d110caa6e708009b3f0503bb5a7af8a2473a415ccfb7a3dd7fb18dd7,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/bit_generator.cpython-312-x86_64-linux-gnu.so,69362a3f6c0bd7ce400c2544fe9246716fa4da8590f83006a16340b444480ed1,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+numpy,2.4.6,numpy/random/mtrand.cpython-312-x86_64-linux-gnu.so,cf9de76997b88647ceacd687890b20bcc120e2f601ec8532de36f63b7c55c33e,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,native dependency rights review
+orjson,3.11.9,orjson/orjson.cpython-312-x86_64-linux-gnu.so,cf95e4edd9c6752be617f8afc1f08bfd6b015007520e15069e56c102ffb9d295,MPL-2.0 AND (Apache-2.0 OR MIT),native dependency rights review
+pillow,12.2.0,PIL/_avif.cpython-312-x86_64-linux-gnu.so,1274d690597efcd817a27730a587b61e3895c9e7debb9dd92c632952f653b9b3,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imaging.cpython-312-x86_64-linux-gnu.so,d89c8834f1c5b869708c241d81817c5781d38b6bc84b2bca099cb110bdb4a6c6,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imagingcms.cpython-312-x86_64-linux-gnu.so,683b1482bcae0357b47fd6ffcdbfa6e815ff24f38764cf34385034cea4dc09c7,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imagingft.cpython-312-x86_64-linux-gnu.so,61a0f12e3c220b2e1512d800f9d4988667de1e1bd116663d70d121e4949e35bd,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imagingmath.cpython-312-x86_64-linux-gnu.so,6bad043127aaace53ff67d9263f1e695c54c9a2e78e7b6c1685a6de7e1b2fbf6,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imagingmorph.cpython-312-x86_64-linux-gnu.so,a174107c436b9485bc8d41e11e4dd1dc1baf24f3ac0f6e7ad52d9615bb34a9ff,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_imagingtk.cpython-312-x86_64-linux-gnu.so,fc97a87fc806b005040d1eecd8b6c447d9d91e27e21d77e986fbc09ab79da984,MIT-CMU,native dependency rights review
+pillow,12.2.0,PIL/_webp.cpython-312-x86_64-linux-gnu.so,29f71d0d569c05377a1d61fba6faf71bf6858e6b9cdf6209867cc57ce3d6997b,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libXau-154567c4.so.6.0.0,05484d24bf78cb8ed03169f1cb067204d829cb7af21de8820400d29d115e4320,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libavif-a883386a.so.16.4.1,583bcfbc868cc289c19f8efeccd413a5daf74b035cb5725db97f01a270eccf2c,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libbrotlicommon-785b7a00.so.1.2.0,dc98aecac2580eca0bf637d77a2a1dcc1ee4606d00187139b50fc064d00023b8,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libbrotlidec-08d35d18.so.1.2.0,9c8fc92dc06d6cb7b5f5302a96e36acd52d5162d85721583de3067ec971c36ea,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libfreetype-d2d71ad9.so.6.20.6,5542ed456a4d931975a1bad8b8129b8d0398325fbc91f31a744249cba0f61078,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libharfbuzz-ef65cc8a.so.0.61321.0,6f68517c84bace435b9fb9bb48024beeaaf8454ef6d7d5c33d0c072173591858,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libjpeg-8296d2fa.so.62.4.0,7d756b9abefcfaffa6e0958931332c1a066f060931e311c811f6a4dff801bdf2,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/liblcms2-545f6561.so.2.0.18,c3f718ceefd4312af48f8ed57a0d8b26e0727908413a269e5d012a198507f412,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/liblzma-3c942967.so.5.8.3,6b452ee3bde01d571d8854c42df2d225ff39571d078b13479c4e6f62a5b33e29,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libopenjp2-f3576751.so.2.5.4,2b534a95b85b3000f3a8ee97b8f1eedecb10ce72f4b8213729500e1206593d10,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libpng16-65c953c0.so.16.56.0,30e8f1e3fcc6703ffcfe327c8ca49de207f1c65f940cdb4714bb18c2a679a8df,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libsharpyuv-0bacc318.so.0.1.2,27de1dba3546f088957c251f49f31becb797e6ff4a68246948f21cd737ce69d7,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libtiff-f4bc73ff.so.6.2.0,da609a6e8abd0b44d5e160bae614babc0073b311703abdbe69920094c7f06fca,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libwebp-67ee3789.so.7.2.0,7fb7686775de32146fc52852f4daed65077d048da61780e6c03701ca09c877db,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libwebpdemux-eeb71312.so.2.0.17,5ceafa37e483e41f2bc3aa58cfb9d55e08aa80e3367f6c86488e3a53e6bab9b7,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libwebpmux-20a90b09.so.3.1.2,72d253c93712a7f1bf8e26ae13d858b7576514c7c60567d963858c980bdf9f62,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libxcb-bac6ebc8.so.1.1.0,dfd64008fd2135a4cd8bb872f2fd70edb4982f25f12b9083983e6057d10c7276,MIT-CMU,native dependency rights review
+pillow,12.2.0,pillow.libs/libzstd-6ea785c0.so.1.5.7,e1b3a49bde31c799a932b7f9efd84cd99fb11c0c1c8f85b05424f1a1d3f20045,MIT-CMU,native dependency rights review
+psutil,7.2.2,psutil/_psutil_linux.abi3.so,8085c743a77f6059be6d18d54317ccce2e715425bb5f15aa8835770463d6b9fd,BSD-3-Clause,native dependency rights review
+PyYAML,6.0.3,yaml/_yaml.cpython-312-x86_64-linux-gnu.so,957a099a4521c1f7669306fb6f79ca63fa4b9a0b4c463f7cac833a65a5c5c0cb,MIT License,native dependency rights review
+pyzmq,27.1.0,pyzmq.libs/libsodium-19479d6d.so.26.2.0,0ddb0009726fd4ea61cf66f2c29e52829ae95cc6600e392a0974b311e41b1be3,BSD License,native dependency rights review
+pyzmq,27.1.0,pyzmq.libs/libzmq-7b073b3d.so.5.2.5,811573ed3af354fa8da51e0a7b055cfe38d15ea6bd067a2c6c4974b55de38c8b,BSD License,native dependency rights review
+pyzmq,27.1.0,zmq/backend/cython/_zmq.abi3.so,f1eb00d8890b3ba39b98e5505f7e80ca902974c80cb24801ece23baf5856924d,BSD License,native dependency rights review
+scipy,1.17.1,scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0,c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980,BSD License,native dependency rights review
+scipy,1.17.1,scipy.libs/libgfortran-8f1e9814.so.5.0.0,a95cc4ac4afad889f2d83088f46b5e6fa6cd5efd729db887e1e639147ec55b73,BSD License,native dependency rights review
+scipy,1.17.1,scipy.libs/libquadmath-828275a7.so.0.0.0,71bdc2ec57ab2fc939360597968f73230426b1c6764048e62a2cb6c8d8c3a1fd,BSD License,native dependency rights review
+scipy,1.17.1,scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0,6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6,BSD License,native dependency rights review
+scipy,1.17.1,scipy.libs/libscipy_openblas-6cdc3b4a.so,8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_cyutility.cpython-312-x86_64-linux-gnu.so,b2db4000073aadfe6ba6e02dac053872c069f1e9df6e36105ef2f1a9de81311f,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so,bbf5afe1395eb9a1a580d25c6b2af38e709070aa2661b525578dba12cbd0f6bb,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so,e031a6c372499cea5ec27792e75de108602339f6035306aff44831e926d6c2c7,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so,110f457bef6e32b2effa150a0e7b7d48769aef9810743ab0df396fbe69820aeb,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so,a7e580f1654d24d9f97d0e03f8f96c663f14c4515b85722c004f337bf027d82e,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so,a6487c26f65bc6cff7f1bb69e9fd4b49a4b0e2fc1bba0be0a61fc1772684f2a2,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so,dcea488a187210d41a96c4283fd677d5c2a602e5b29c66bd43bca288a84755d2,BSD License,native dependency rights review
+scipy,1.17.1,scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so,f27e436e615d7ba8d3b6f15768a92023eb2f77510bb791c901c835a22c8a1cf3,BSD License,native dependency rights review
+scipy,1.17.1,scipy/cluster/_hierarchy.cpython-312-x86_64-linux-gnu.so,28cbf65630cc63c9cc4b8ef1047b61ad4c1b3dd779bb1ff17337f3081746dd8e,BSD License,native dependency rights review
+scipy,1.17.1,scipy/cluster/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so,5ed0cb4acce4fa3e7873120f86ee2df7e61559459142365b90a2f4cf7f6f4c43,BSD License,native dependency rights review
+scipy,1.17.1,scipy/cluster/_vq.cpython-312-x86_64-linux-gnu.so,cca52f436ae07e4f6ad50abc4fcb97bf385b82697c02e77a1dac8a415a3b8a73,BSD License,native dependency rights review
+scipy,1.17.1,scipy/fft/_pocketfft/pypocketfft.cpython-312-x86_64-linux-gnu.so,9083bc6446e9408c6b5b90c8923e230e36ed80945854387b70249c6b8a06c138,BSD License,native dependency rights review
+scipy,1.17.1,scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so,1a8bf51e53a4a6d5a222c36b225ef8682bbc7bae17bdda9f23484cf3a8eac06a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so,0c4809a8ead8fabb3c6f15b361f6c1ff2d139b54184b7b233b61cac17e8c2f9c,BSD License,native dependency rights review
+scipy,1.17.1,scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so,54238b21b48d4fa2fbd1cfc6cff601bb6fe4cba4c4579615c366e17205eeec83,BSD License,native dependency rights review
+scipy,1.17.1,scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so,f0d7d5e5f18f87fb68c9626c1ecc64194c24138f54b3b5729a7c88fd88a99c7b,BSD License,native dependency rights review
+scipy,1.17.1,scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so,c10bf3f068ff6fbd8a8bc055d48c7e0f9ec40d91166f416e3287308960f79088,BSD License,native dependency rights review
+scipy,1.17.1,scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so,27bf06e837caa49587df8ea76c3a10ed4f839c0e50789c7c05a4077be9bbf909,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_dfitpack.cpython-312-x86_64-linux-gnu.so,886e5924b50b6c6576bfb3bf72e50ccd9d1373e828cccc13125d46d138b3b006,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so,25dd630feb4699908030ffa11b7ed4dfc49e70ef2cc5633c5d8ce4f34f5ed3f8,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so,7e6d72b4f94406ed1192a4f848c03b82c90ec4d3faaca88f1a41b6c956069afe,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so,ddd01fa3670762b4bb88030743c208ab0ce145785d6739c84a6a71eeefd4984a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so,98b0ec9a4538125faa9bc0d88bd0d167862f25c9fbfdca0418a990cfc6fe377a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so,7701cbe3eb67a6711e0c865fbdd9c5d2f65b1ce02c147b5c42cde910dc14d131,BSD License,native dependency rights review
+scipy,1.17.1,scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so,46e19c31db76e015664450388719a3c0a31e7a3c953c57bcae07d846c08bf077,BSD License,native dependency rights review
+scipy,1.17.1,scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so,17f478024e331acb88f50e2895804806bebf1edeb3a6394871a30c6bf77c0038,BSD License,native dependency rights review
+scipy,1.17.1,scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so,28afe00637cb2da9430c02508aa07bbef9f23d241932ee8ca29ee59a79e67411,BSD License,native dependency rights review
+scipy,1.17.1,scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so,23980287cc88d8fefc1044714aa4a0e6c7bae14f76d4b773a354b474f909219b,BSD License,native dependency rights review
+scipy,1.17.1,scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so,9f98f059443102f29adcb8df38b0736db0d2313fc1368bcc777b861d44dcda00,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so,e5c3c7a8c6ef685701a32557c67a582cccdd8e31ff7225c7caba64d8b4278c37,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so,e7a1dc128b814415ec9a40a373a3f983b9e54629a8489ae241c8f4742c52ead8,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so,2615a1b4ef47cf06f297f86277f649d367bc0e3b61f388a13a190e5fe9b9cef9,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_decomp_lu_cython.cpython-312-x86_64-linux-gnu.so,3d2b7f91bed2bb372bf3b4f28b1e417b6abf982dc659fb9aac5745ac40ea1714,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so,2fca0fcb78e10974bf87322ff61db810308b5cde14aebe46873d901eb3a8af98,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so,820f853f2ad2c33df694bebdcb09731e12b23dbbfb3c908f6f19f264c445baf2,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so,bcf38228b3b47caa3143836137d8176fc56a63f6758964804d388c7523c76e3a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so,271c437d186ccacad419a2b59b38d1ac434771207c612e972b9c029aec26b497,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_matfuncs_expm.cpython-312-x86_64-linux-gnu.so,c3b0f51595e73e1ef080b79dd420c7c5643503bc6f5998ef8a788dce37633b6e,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_matfuncs_schur_sqrtm.cpython-312-x86_64-linux-gnu.so,952f3db167ad104b4570458751d653a2fc7b08c9d5a093c237ba7d1ac899e263,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so,a484f7dd3f54272427a9d6d4a61d08d3ddce47a676b5e8139bad517de0b3d80a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so,d250989739cbc53d5b64a15be6fe790df9020b0c488625a04859c5ee143a910e,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so,5a770e0b90ad7bd0ec173b3dcdb132e6da8ac24b43a976bcace543a174a412cf,BSD License,native dependency rights review
+scipy,1.17.1,scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so,aaddde84bdcade6f7acddd089b857ac3daa6a17d90c6185bba7ca827375563ea,BSD License,native dependency rights review
+scipy,1.17.1,scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so,a9d7638ec11d5d96ac8d61f257aede614914c1f830a73d881380b573376e0fbb,BSD License,native dependency rights review
+scipy,1.17.1,scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so,bcd84f9aec11ce32351a81740ef242367dfd553c9a0514250185e6152bf935dd,BSD License,native dependency rights review
+scipy,1.17.1,scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so,abdf9d423a9afd4ab528d86ade65b86f363de6327ee5451809670f6dc17566bd,BSD License,native dependency rights review
+scipy,1.17.1,scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so,a9fcd790a4dbf594b8eb9c10385f6ab8e2d8c0c6d0c460d733d9b377deee9d90,BSD License,native dependency rights review
+scipy,1.17.1,scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so,798bb6c0103222f9deda578d55a8ce0d127adb7723f90210bc7cc9ab63566726,BSD License,native dependency rights review
+scipy,1.17.1,scipy/odr/__odrpack.cpython-312-x86_64-linux-gnu.so,49497560faea1dcaac476e38a1fa0aba2fd4d83fedb3a35b4a8acd2532127692,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so,f0ef9705e6759083423cca225b81f8361a700b5d76de47aa5f566100d9df0516,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so,ab0bdce5b22d24a1939156ae630fa1d06c6980d74bb53627d74461f5edc8256c,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so,66ccededa9482eaac2edc1790418b1b87a51c198867fc0f239798f3590f12dc8,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so,63338935d7a42ad8c469c967dc2d903524f60304d369693f852eecf1fb7c2e9b,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so,7db3c3cbb45c278a864fe7734c2b7dd6118f5b2c87ae77cf075205eef8d005b7,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so,6c10bdfcdd8f2904af8632b8b2dc5e85d84ff1dd05914f108dd608de27829513,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so,85bfe0413de99fc7ee0009cc12b22e4884ea8924638b38f37b4212e841e178fb,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so,0aa2c26a4bcd1842f28b347c3bec8c8ee6eb370aae41a888112bea82f6d47eb1,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so,bc68dd6fc4d48b24b340bb4cb42e4bd2f3e41171a7e43be46fa7e6e2d17f57f9,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so,cdb50918946a744631ece8c4c89a9f318cfaec418014f033f1152ea1378c1178,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so,8bb3d80c1757849e4c6425b34bab7916316446176dc894fb458466e6de9c8cbf,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so,5b4ccb5ffcbd92b70b1e04ba13464ee5b9b08c6ca4b56f675c0d68996f736556,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so,0ac494421abdf683e726edcbc9c78baf910f8e0f409f1965f1c377ea04616016,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so,a3ad9ddbc1bd584848f32d27b149d15d9d99ca78a2fe4c6cacc50db98e17c4dd,BSD License,native dependency rights review
+scipy,1.17.1,scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so,8f3c2356d7c8415004ee29189b447da157f460c3ea3262f6d096aa21262f409f,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so,8a48a8ed824828b1585047f46a1130c0ec01078a9cf2287ca5ee760801d4ace0,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so,f00794556c914c32b8011b80700434a99eb196ad928679bc3fe48e830ae9c231,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so,b273ca9f84c51adea88dd0d8a7677098ede03b411974d5fa46827fe89793830d,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so,a2488402c0b870b43967a816cfd5bdb2c12df70417c5cce66887260aa319f5ea,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so,c169130383308e1b960dbff6cc11a51485149a50bce286ebcf7f8a783e30349b,BSD License,native dependency rights review
+scipy,1.17.1,scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so,6e851028e3e28d38478387d0cc32837bbb8f694aebe499894b8acd31e355d754,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so,8e06040987bc32ff4e7a7d3df94b827386ca5591d18b907666528f3f7cfbd598,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/_sparsetools.cpython-312-x86_64-linux-gnu.so,439c7c1ed1729d81bf4a6d01647ff6e9f1965dbff2505848e36247aabec46131,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so,9c4cb80d9aaf224e2b7fa2e51e808485405442dfdb6296b6c383a143b482f8e0,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so,6fb1a7d3b01dcd19218ecbcc764090a39b59080b9f1e57bc1ac672fdec36231c,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so,549b0484c733be4d40bab991ca5199497b7428e90d08f0642271ca09ad9e6266,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so,e5e780148d63480d969eb452d7136540e8c8d82522a8e50d36df14281ede6ab3,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so,014ebcc480fb0c30fc7f0d6b56db9539d1d40c9f16ecf1f60c26ec1c532fec97,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so,51f071cab0235313415c0d1bf0f959ccccca3ce4f63bd6c05b0d1e29e29f38db,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so,3bba7379d246041c77fc7ed9e41e68f450c6d44d4150b1edf68689f7ac09a253,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so,8bc863fc723ee3bc4d603bf2cdf540fa728ce5df35302686588f0ee926dae261,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so,4a6d9274ff6def64476bc9de26eff1ea5a0967287abe0f7eb7421d37b20981a4,BSD License,native dependency rights review
+scipy,1.17.1,scipy/sparse/linalg/_propack.cpython-312-x86_64-linux-gnu.so,d9934cad70b4767edb54160d068c0688bf729b85fbce9cbb07e6cebc154b8a77,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so,a456943d3d677013b5756c17c51930d608d1fc799161208df9bf3662997a7c92,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_distance_pybind.cpython-312-x86_64-linux-gnu.so,82e41e6e6417536f93adfd96f8c009039ef9fcb408d77651f38f59708c6a3553,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_distance_wrap.cpython-312-x86_64-linux-gnu.so,c15803536f4c2367838ec03a1e723f3e36a24caee858c3e82e025c7485179371,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_hausdorff.cpython-312-x86_64-linux-gnu.so,1ade9aa6ee51ad9bc3b62b108f9549ddc15ec1da3e977430433309354926a506,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so,5df5562a562d36ff0d5e5222b2dce1c34684cf4e81d222d796da8827998f381d,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so,cc40b9dc63b3958d1fea29f75a1b05a99b47659f7820c4fbe8000161f95ee465,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so,e5672286429f426e47f1d9f96c3c95c83d98f160ed7178de46337ee3a67968ba,BSD License,native dependency rights review
+scipy,1.17.1,scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so,ab2fc51376cd70db5a23e11981c8cff6fc075d674936a5a1cae90117d00bdd61,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_comb.cpython-312-x86_64-linux-gnu.so,1b805327ce1b95ccd11be838e843ae2b12c79ba14ee11b4df816dfcbcf3ff547,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so,b2b9cf339152862237629304193b599f9f614c28430d52b878b204dd42e9fd02,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so,0a508e084ba7e1aeb762e9a33ab2ce97ce542efad685f9e88f9367d16c33fee1,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so,c21a2594301a59ac53c640b0a664fb9b13d2abd7864973574b13a9af56fd7785,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so,6dfa3fcabac8d89d15df4f005b667741841dd9054713bbca93267f5249d2fb57,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_test_internal.cpython-312-x86_64-linux-gnu.so,2168c68da4cf8a7401fb790adf2c01ef4fcd70f8c0bec9be4931ee1e7e383eb7,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so,3013f3e2797e50dd415c37e517ff803d651b88633e797895585bd6dd8a9c5da7,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so,00961fe529ec3f656db4c373b37cf3df2ff640c70b463a5458ed3d2bc0c7af6a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so,1849d2c6a6b14cd03c992d25bebda90d1b63561d58b0452c4b623a8fbaeedb9c,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so,944be5c14c5149886e7efe1b7138fdc044398fab90c8405d8c81efea7772cb86,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so,7c86c81dff6d6dbe15671c14b36e5ce54126b211fd5e6ab92aeb8639c5ca202a,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so,b3b22557da8ce8e5c3b16eab700063b2878ea96789ac311a3969cd043072f88c,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so,f808de32dbe61aa066d29ada0d8bbc85591ed27702d94916e94065913f274e10,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so,4c4f8bd43d116226fc878f25bc91189acc45abc63180af93faede7d705869f80,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so,30f1aae6357283adef92ab929b9543663cc6bf1a8b86ab9991a7b21c9db13785,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so,b2a7d1acba1550a204078aca871fb0ccb50a3a3b086ac26a7c348fc64d676c76,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so,1ab5ade77822e6cb305126cd78848b4765b0dab771de978df9cb61cb9c6bd9d4,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so,8a9f7ae908388f2f56726945993c602dcb7485f2f2b1748045189dc9aa6de498,BSD License,native dependency rights review
+scipy,1.17.1,scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so,b6ad36ee243165acad8f77ab494cda57a743ce6e982cf634475804add00ef98c,BSD License,native dependency rights review
+tornado,6.5.7,tornado/speedups.abi3.so,780553046b6dd77a1e3e95fccda57a608661683c6d8d5f4b56a24f756559d4f6,Apache Software License,native dependency rights review
+vtk,9.3.1,vtk.libs/libXcursor-1a09904e.so.1.0.2,cd83d6297d2ee493d609a255f885646a301bec355285a1cc5a869cda3c7bf219,BSD License,native dependency rights review
+vtk,9.3.1,vtk.libs/libXfixes-d274cb03.so.3.1.0,39038ef8cc462a1bd3efdd41afc7b8622d42326609e8e5d21a6d0084272d07ca,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkAcceleratorsVTKmCore-9.3.so,ac53f714eb1ab0905704c925869bd365b803bd646c1662cd03a49e6410261ea3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkAcceleratorsVTKmDataModel-9.3.so,4a94576515dc0669f5d1e2d546645cf83a01eca27dba6e09f3e6fa6980f443f0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkAcceleratorsVTKmFilters-9.3.so,401268393849f95db994ce412a2b9c2bbfa0a01e735822f7e51a1343375ebf9b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkChartsCore-9.3.so,925fe009e893fd8df14c35e1658475820e922311e2ba90616b0a53d53e7ba441,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonColor-9.3.so,3594d6b99f9a163dac94e0edf5d857750aa6aedf0c05c831e748e2184a1e660a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonComputationalGeometry-9.3.so,35ec0f5dd4584cc68ec08abf592b6b34eb80d31328c04d5eac6093968b844be3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonCore-9.3.so,e86a26652afeada8f06a89e5a7918f6a9a134a5581e10bb7e89330179f72d8da,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonDataModel-9.3.so,9180d4f85ae14b91b67814331b50e62183df7646432501c0a247007911857619,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonExecutionModel-9.3.so,71fff6e55b755a096174cdad4c96e3e7b2e1bda108ba3070ffa50733e6b1c540,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonMath-9.3.so,da928a530d7bef91bdd6cdb08b0e476113694e461a637e2bb4a2bb8d445f62f0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonMisc-9.3.so,8188684e65608b21067bf0255450ea68863cc968f446f42491df93138ed9f2bf,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonPython-9.3.so,2dd913ae2b2f6d23e616d305717feb5ea6b8b7bbd3458c0c8a9056ca6c7ed4c6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonSystem-9.3.so,eb90f8033c4b84e030c1573e2ba8ae26e3a997ea6f04029ae6964a975bcfe7f4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkCommonTransforms-9.3.so,ca645d844cb57925eaa78414d29de1dc0667c0976ab30be15791823c518ee1e8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkDICOMParser-9.3.so,8c4bab04e5e0094ea5a18519255e093b392e6beb182e4eddeaedcddfca5e2e77,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkDomainsChemistry-9.3.so,51c451f9af280e100d0527c8e69edb3e1d5d8d1ab1f179e862f6086eec368bb3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkDomainsChemistryOpenGL2-9.3.so,61c910d37f09d449a4964c19c13a4a38198cd34d651e234fd10937253a7bfc67,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersAMR-9.3.so,2b58264a7571c5c31fbc9e629fd83ea057ad2057b18890f2d64ad8aab5ce606c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersCellGrid-9.3.so,b52cfc0d938efb46775e6ea8b29bc23871939ac1d6024984f20de4f64c7dbd6d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersCore-9.3.so,103066593d75202f528379708fe755c63adfcde52370136b0fd8aae295d992dd,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersExtraction-9.3.so,e6254a1ffb032185aab8419b996162d266e0d8422ec2608c9fba32dfc5936791,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersFlowPaths-9.3.so,b40cce49234b3d4aa74d0e21ef9ff5e0be5c178fd8893131ab5281d2efd5901d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersGeneral-9.3.so,d56e54f078a2e4057b9186b2bc1ff2e34fc180074acc5ed99f78d7c59bb2c5f5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersGeneric-9.3.so,6709183835dd233dd1ba74ef91232f16101446fdac045d83b990a5981d995316,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersGeometry-9.3.so,cb7e517d4d503cc3d44b73ac6fddfbc31466dd66783e12936aecc07962cb2529,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersGeometryPreview-9.3.so,22b27eab9d56beb8e41f99188bb423f3858a050b12657e7b18a41f63e28d1cd2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersHybrid-9.3.so,88f166429bbb997f1809363759ed8c4271b87b2cf4649b5b1da1453f82a98e22,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersHyperTree-9.3.so,2298a5ca0709f57e02627e102a119e45c12afbbbbff9afbca77380cd5af50e41,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersImaging-9.3.so,fd03b4419aed8ff7d5a887b98c104b307ddd1a49aea07a1929ad4cf744e83c63,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersModeling-9.3.so,ef85126535c14d8d086c5f7c81399c444268be2a2535299ff94bf753c68c3c89,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersParallel-9.3.so,82962ebc6292b3fe382b074bd0f1dabb6c6e54dfd11a539d52c2f51d423f6683,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersParallelDIY2-9.3.so,1dcb38204a40d74d764a264b1071d400c791039076b5b0f88da87c4e175e5a17,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersParallelImaging-9.3.so,b45e303d74751cfecc6969072c96e85e4bf94c7dea023934d8e2f3ad8098cd33,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersParallelStatistics-9.3.so,72102ed369a117d2044908e445087ff874ffd275b56889fb399bcb0579e83d92,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersPoints-9.3.so,940f4588ed3aecc2763dd833b7066c977f461b0985856b85502b0af8d4393e22,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersProgrammable-9.3.so,5b989de90575d02cad06ab4df1d7e685bb919e98442f1ffec92f8288a488f5f9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersPython-9.3.so,b25a9229374e5355a64d2a10e40d46cda940b4099937d1c534460653e6ec0f97,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersReduction-9.3.so,5355cc1db8ec8c6f301e13e624e478c10dfa34fc68b96c5c913b1ce056ee5f28,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersSMP-9.3.so,26e2dc687d6ac7bdbdcd6905ca5483d1f30174a29d581ddffee8c42b1be7f3f3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersSelection-9.3.so,47f74f371699ba1c61733bd706f12a0b4160c09a7557b1615f34051989d6b536,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersSources-9.3.so,c18249c14878c868c052981f6f8b73632503b12705c89efcffd653fd3be3ab2a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersStatistics-9.3.so,dabc95e5ec4c7ec9332b8e7752a495808cf0bd62537a5c921a970c8f86dd255f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersTensor-9.3.so,3f9ac9e0661387c757085ea6c92ba3d642a91dab3f3e8643dafb367a492d85b7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersTexture-9.3.so,7794120e86b59bc015c6cbe46576d6cb3a9291d3084a2be3955ff8ebb2281400,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersTopology-9.3.so,61f497999995a0719b671a6d562bfecaf980c50e2958fc486e2d68aa00fe5915,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkFiltersVerdict-9.3.so,8764b34dede26f0d6dafa04afffb76234187a25a77ec74543753156598cd6da5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkGeovisCore-9.3.so,3c531706fe81f6e906873178e8ff4da98e25e252abc0ef30bc01b30dc52f989e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOAMR-9.3.so,002161dbf3696deb0bf4fdde74333e50e19ed029544b2e2fdd002e9083093bc4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOAsynchronous-9.3.so,b6e4c72078ff457b888b4801a43d9add0096c0969abbcacf4016411d0e570622,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCGNSReader-9.3.so,f476019fb70ef240093c983fddcfcba4197b49cc529c7e0a5d3bcf2fafc692ae,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCONVERGECFD-9.3.so,6decc3c0bd0a99cc0a5992fdeb85759d2c666f0af05866cecee9fafb145fff3c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCellGrid-9.3.so,19535a9e1d1fa5cf1416b5f9c427fae989a9751f1277ab79b9511d8ccbe24945,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCesium3DTiles-9.3.so,7b8e317989d1fd9a94e909d527822eea8f93625360eacbd9561d35e41efad414,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOChemistry-9.3.so,38750a84da2ba4cce3cb7d1193d0397cb09fdf20edaa60dcf69dd870eb6432d6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCityGML-9.3.so,007b353c93e21b8a9380fe962378f8651f8f3b2964a3a5f1f915b095aa93eb0e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOCore-9.3.so,05cd26676f4aca763b76889fe7352686e7c26423767f0418e516ef2b33edab4f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOEnSight-9.3.so,3c1b478af1d84d7d22bab26f89d03ba838d75126d9825486e420b6a6922d8f29,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOExodus-9.3.so,35e0e309a65e9b97982a97e05ea6103f4aee5b1c5d140c685f1f5126573fa132,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOExport-9.3.so,ac0d0196679f362dcd1266b5ec5d915687c2243144bb49c11963412e27e3a7df,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOExportGL2PS-9.3.so,6de621b00d3b4872ad0761bfecb7ce0ac0985979c61f4067e0d555c350367643,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOExportPDF-9.3.so,08ebdb471b9a92ef8e216ee350630d96f00b80a0f1f358575ab50b5d69a7247c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOFLUENTCFF-9.3.so,8e7b614381661f2d592624dc7d6463e1a8d3631d497bd6c99bb05a002a2a59fa,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOGeoJSON-9.3.so,c04f9fe8e2025207c9ec5fbde2af4bcf1309a427bc2f364e94e970fb4672476d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOGeometry-9.3.so,0ed454d914a672aca3e709d95ac7c8623479ef25a740d632766ee80367b10b32,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOH5Rage-9.3.so,24e52bd15f4cc157c62d084c61dd2d859be0214dcbe748870dad6e9866012e1f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOH5part-9.3.so,bd42f09d267cb3f6c61ef4fc1c03b0dfb144e648de539455c511c0d0f195846a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOHDF-9.3.so,effdf3f4cd08afdea8ab0ca18b9814966eb4ba3602337e29fa2783efe915591e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOIOSS-9.3.so,44276461a556241e08c1ef96ee1f2d9870181f94d8d23391a6e0b87117a3a496,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOImage-9.3.so,f4d2c8c4446d28f0905190fddb9f078dcd142f5da5cb0b9467c48986aead88f2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOImport-9.3.so,bcdc71147ce4e5f9c9a43110f15f1ad228e0fa976253158a231bed11386f778d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOInfovis-9.3.so,d9326d1323bc4c7ea704f34764d8443cff4967a9540dbcb8fbe0300926dc53cb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOLSDyna-9.3.so,a6ad4b791e3aceeb70fa6a0ff58f4be222fd104568e86a975beebc3e85119e09,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOLegacy-9.3.so,16e33ade592a1c58c1673eb6df0c5a0c06e21259e8284a1e66a6a5faaeb5b688,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOMINC-9.3.so,3863f081df45f56b172af887afeefdff7089771f052683ea9620e7ee97007ec4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOMotionFX-9.3.so,15290d9c859e59a52af393620a9dd3e9f4b1309643f9b5b66c1f43d8571bed27,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOMovie-9.3.so,5a5e7f2ab04f04a9a3bdbaccad5ce77bf88ebc6761555c1dbeb7e59553e57bc6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIONetCDF-9.3.so,1a482e3fc7de97c8c521be5aa5d9d66f65cacc1ab8c360936bdf3e94cd862cc6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOOMF-9.3.so,7455a1454c1d311e0da5877474d33e0a838a2f357f7401ef7b1ac9e316a32188,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOOggTheora-9.3.so,5bd6808fad8def5445b00b82ccead8df28d914c28cd27a363eef4de7c14d2c48,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOPIO-9.3.so,b627de9ff6564974ab60c66b246f4ee413cbfffd6cbc72d2f8060a49d05b77b4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOPLY-9.3.so,0398eb92425c687ae00facca3b8d1b9575a20a7c69ac8a5eca5256376f82d85c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOParallel-9.3.so,92a5f89063d7d126a85a7e0d58697766bafa4b8e34a21199fbbd44ee0f666c1c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOParallelExodus-9.3.so,a6997e6a00af4f6e177dfa5d6fda02a0bb5459aa23abb5b2c1ca0318c23679be,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOParallelLSDyna-9.3.so,9a2df82ffafd859b193f63c1e694d35695e05687caef79d8d2358599802b8abc,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOParallelXML-9.3.so,168ea1633d4f288b95a50b83a27a2319bec404c333c69652c0c3f4ed9fcb60b1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOSQL-9.3.so,2ae9b1f9827d27d49a8c14f0fb54270b6506e9b57484c9be092bad92f1cd275e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOSegY-9.3.so,d918f1877d569918398f87f267c4ce81056a6240a484c1b1e782004c85d3d088,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOTRUCHAS-9.3.so,ea85c9ca8a0969698d5bef070c8dbf72cfa741be3097f8b882d992c1b16316c2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOTecplotTable-9.3.so,d7b51d6b94c6ec6d81654ffddd54b4e1bf32ea7416d42990df6ffe1922aa5fd6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOVPIC-9.3.so,ba987e6d58c83e594e977e05f7c8d8093459db935f57e6af83c14da9441d0950,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOVeraOut-9.3.so,eb93aed175daaf355526787073971b3ea730b3f1b22d8123a1828b2c90119374,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOVideo-9.3.so,56db065458c7cff1e1461008a7f69540394c653f23ceb198b0f2d93239aa3666,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOXML-9.3.so,97a12438fcf37f3e98e65a5a195bff79e18d03a4d43b5e5b6b8181dceabd2613,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOXMLParser-9.3.so,fe5ae73df3e576159be92df04c64b76e41f2212e9323bf14d6d986cded627ccd,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkIOXdmf2-9.3.so,772fdb9005f5155edb1e1d437f232378b886d0f17e700d670d0d68b3f5880875,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingColor-9.3.so,90d3b4c527ab82b4ac4bc34ff1eb4ed91fa75721a6c50e41d541f58754f5cc60,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingCore-9.3.so,8e22e107fc9d1d7adae8975079289046ad118471af761c0a0c01829083304852,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingFourier-9.3.so,6aad41d84923b5faac7f7177bd165aa66087ad64fb1c2a93b8c849ff7a2b32a8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingGeneral-9.3.so,1e9f2bb1344f85314bc3df5c73b51a577fe5613a4fd1ec6d6daf7b9d21f887d8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingHybrid-9.3.so,820b4395043e10cbd4e4d5b117e91d0ae47411527ccc07cc38552fc74505300d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingMath-9.3.so,3138eb90181745f64f03c653ca4118b79aa5f5dcf89fdb8286c495d8a3e6c6c3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingMorphological-9.3.so,cace0a770bb67ce17afac0a9635d8f6d02a69ead8485c6ea2c4de2a31d411b20,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingOpenGL2-9.3.so,d1b332cc440496d042a2aa498fdd44e30aa2af8e9cf78d11fad836cd64c909eb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingSources-9.3.so,641fba85c8da225ef5dc0d26c1ff108be361361930c5245d38f39e2c896a2fa3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingStatistics-9.3.so,56a5af4540bccd13dce6f34964fbdffd2bbcd66f6511b1d9b31490acb27995a9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkImagingStencil-9.3.so,396b20b5c66a528267dde2353d99985fa36c2df1a2b01a8b72020c277dbfe0c6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkInfovisCore-9.3.so,70a80a2169fe680cf73b6c5e74f36268775c6a147efea2dbde3a06633f6f6a78,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkInfovisLayout-9.3.so,f7479208d600949a27ffef956261c7a2cd67249a24479000360d75ce9e3d0e3a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkInteractionImage-9.3.so,8863df51ad2518acb1812b2bca8b10c93ec31285d285306150e842e149d776bf,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkInteractionStyle-9.3.so,52962db03008f25f01cbb8fdea79a7e830799b514929a0dc5653712f0e7907b9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkInteractionWidgets-9.3.so,0bd46831e9c9cd7761020e4439b206334661596af1cd422ee80adf8715aa4705,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkParallelCore-9.3.so,8f86abda440f511fdd0d2f582e5e7d5c6fc9fc160f8ecc51193b69de20492dd7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkParallelDIY-9.3.so,db8302315aeb5e208d0949297302081bf753a6cd30def54b3f1a65b9fec1d965,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkPythonContext2D-9.3.so,63a233c745412b4a2b9a6fb0d8c350a21f5967f30c9bf537c5975800bb67abab,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkPythonInterpreter-9.3.so,344caa83b4339b09f5d7ffc2d76446e3b8ce30a494f25a8bbec14fc96db0ef98,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingAnnotation-9.3.so,4e7b5ae17d5793f52c0d637a9b2788485d17ff222c56251a9af35b600030f1a0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingCellGrid-9.3.so,8ddab512d73271276775b69effbcdd386881cd0ea57b822a8690260c6e16552d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingContext2D-9.3.so,a7c275971ba67977a5d5eb9c2223e354961c21be58f1ae11f75ebfd0489dce1b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingContextOpenGL2-9.3.so,6197b4d5ec1a475bcc158d426d9729a3b20605f16b69c0a937a9c79f00eb6ae2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingCore-9.3.so,7ec7c57453cde7cb454a35bf94bc53d1446a0c0934e377b4942ce7d6e6e2cb94,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingExternal-9.3.so,882e4030b1b116a7ca53a2b320fca231bff9d4d5d46bfcb8fa3d7bd1834d9e44,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingFreeType-9.3.so,7c580152e1a8441db1cb3c17d497c5ee1953a4e6a3450b3f7b899f1bd226c9e8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingGL2PSOpenGL2-9.3.so,b335d6f2707a09e7bedff3901c8ea20f2c0642155f8a8838f3d634ee043c75a0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingHyperTreeGrid-9.3.so,3f54854cc15e22b867b54b34b45e20792b07c02130f8aea1b0365ec4c14da890,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingImage-9.3.so,fb0589c8430acd036a407147cccf4e121c8c596ba453f84ea6928d8bb2e80aac,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingLICOpenGL2-9.3.so,570d5f0d3a22fd4294f1aac36aec958b4bec673214fc0cc2968a2051344241f1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingLOD-9.3.so,45bcd278ba3cea40795a566149b97b4433038a0947736615c72d864de477fb50,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingLabel-9.3.so,37028316832f3b0a010c6964c5c73e6cf4d2c013f4ace380aef07334f005ad56,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingMatplotlib-9.3.so,e307a9c172aa1e8a8aa2c39f3d519e692ec0d14fb455551715aafaba8d68336b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingOpenGL2-9.3.so,fed986619c446701924a635fdd72dad3b2380edfa9ec25658380b7dc94db743c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingParallel-9.3.so,4060f531e3308fc893bb3aaa57f0c76904bd1e01a8c1fd882e61ad6fcfdffcae,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingSceneGraph-9.3.so,d4234e3667522fecddef5114cd91011304dacddc77366dc5570cd5a7920cebe2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingUI-9.3.so,75fbffaf9462ea7acd212792cfb67232402468fa927c7d3b281e40097e0823d5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingVR-9.3.so,1ef74a7b0fff4f70e5849786d10d607e2ab16bb946b865412771621409d5e802,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingVolume-9.3.so,f829c156168b7a8d62d774d91547789e75716d9b425504452a9b116550f9603b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingVolumeAMR-9.3.so,6a095aeb75aec7e9975c762adf7f5d0b4ae0467b7125fa49b54b0c9abb27458f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingVolumeOpenGL2-9.3.so,3d921afac000eeddf3781eeab97c23b4cce19bd8866e4cee772b9c55fd0f3e3a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkRenderingVtkJS-9.3.so,144a2aa9ec42aa1ad47222d4f6c61702b844a1395306c1822ad49fefde68f5fd,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkTestingDataModel-9.3.so,5cdf0c67a0634f58f61ba394fd51cea19db923b8e1d30dafab63b922771075b0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkTestingGenericBridge-9.3.so,958e7509641d18baed6f15e455df84cc67ba7e3eae8661895db7a6ddd541d065,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkTestingIOSQL-9.3.so,5895ed4e2973163082be13a7d713dd7a3467b218c18ec9a0b24980cc98b1a800,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkTestingRendering-9.3.so,4a1c3d4807054f17e2a4033ac5811e4e55768fdbd76546ac45181f489ad7189b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkUtilitiesBenchmarks-9.3.so,d988adbab29b776f3235fd980c3d8b969f764b187f6f20893c01fe8815930f19,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkViewsContext2D-9.3.so,009960adc5fa3f7012b826099e81b3d51fd23ab73787f817f69c8a59c0bd8eca,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkViewsCore-9.3.so,2b0cb4afb8b07926b3a82522d64bda5fe3d9d1bbf02e7029e1a04829a9eee686,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkViewsInfovis-9.3.so,0d85101d14ab376ccfbb9f51b8b66285a93bae94b285268d7c5cf41037f030a3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkWebCore-9.3.so,8da0446399f19d5c44520706ce3749d6d83faf9ec4cc2cefa4a6a3f02673f4e3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkWebGLExporter-9.3.so,1aafd894f1b5f9326e783f985c7ea5b92b0d70aa0c50cff82c9f57e2519aa9b2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkWrappingPythonCore3.12-9.3.so,a31c4f5eab04f2b96633f741182d193fe1f35183870a36b0d42238bf578956b1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkWrappingTools-9.3.so,9ff30556a9c93ecb7315d7dca0c1f42e6e270b442223276b3ac6a518be04a75b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkcgns-9.3.so,15f135c5a563ac5c46427b71155829871cc8b910b448ecd15c38158b5c8bf581,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkdoubleconversion-9.3.so,7b27019fa5b6c5217f091c454538369f1441d710b8380648c96d8e2171905ad6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkexodusII-9.3.so,c056f5c100e11df0769e93021a5456ac00fe43bd6e89e3ef6e70d4cd14f05d92,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkexpat-9.3.so,2423b2775eb98a8189f38dad9bdbb1e4a33e74b5b3d43dde0302f953baaee7cd,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkfmt-9.3.so,2ed071c075fc4f9ff3940b4df9cda72a99da163677a64f6187a348124013d583,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkfreetype-9.3.so,2eb2230e734b6ffd8a75bbff0aa34140f880464f7a6504ec8a9afe8184c19ff8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkgl2ps-9.3.so,c4a0769d6a87c7d70dd0d2963aaccab89c6d63c58b0bcff4a3dad9da0547fa3e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkglew-9.3.so,e8d49d4cc2343d7478055dfc8ce57aaa9aa4e8f1011d23da4c9e3019c96ac574,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkh5part-9.3.so,6648f0d38060e0a6b7a7d8d58186e355ec488b59cc8daa8f0c4a23d658697e7f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkhdf5-9.3.so,b568cb52867775974b3dce36a1e199ca9e5db3d983a0969d65ccede36811a0d9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkhdf5_hl-9.3.so,20dbe8c7155470051a07b344ebcb3a98c0b56adafe79205276e3cfdee831029d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkioss-9.3.so,68873f319c0cf7bab2f176ff6ca230ab96480891ec2a80662f09e991937d4e0b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkjpeg-9.3.so,3fc7c0e7b7c648663a517982d9c331438b271619d63091529b7ac9eb6e44f78e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkjsoncpp-9.3.so,53328367be9901817c1f546d0fae74b4a284ac6a58a2623142f911952d5f6050,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkkissfft-9.3.so,9bdd9699c0dc4191aef3765d25c9db885c3ce6d3abfb29955db81dfc28988a8f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtklibharu-9.3.so,7d72bb5f2d127cd2babe35fb476eeaee139a3e2fc029487dcdcf0477077d12fe,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtklibproj-9.3.so,3b5403a68efd80acec26a08cc9726211b723c2e087658a1028d92ec65b9f2b7e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtklibxml2-9.3.so,b75035000a3b33b3948d73af2d42c31a44ddf362de6b57ce0b4ade95286f9b1c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkloguru-9.3.so,6176018979d990c2b12c1a147344d9314838b2429c0531f86f41f67aac925881,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtklz4-9.3.so,a47b188b1d1d667df69a410390ca404169f32373719b1d02f0f7c9891b78f00c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtklzma-9.3.so,face83db72f4055fb6e348dbfc3a1b0e932af5f00c24af4896e7e9ccff5a786c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_cont-9.3.so,8a9c7ab493099568725684215219bc1781e3ec9459c954fcf54e78482358c08b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_cont_testing-9.3.so,16d705a35517e7e43fa735fb5de13e3ded0ea28f9b66363cf264dbabd0f113f2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_clean_grid-9.3.so,ff922b921e0f577cfba57ecd02a6475e7b77151e1a667a98056ca8574f87f454,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_connected_components-9.3.so,c2218d3d825181fdcc059395fd04bc6ea58698cb3112d5b2f671a7b0423059d2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_contour-9.3.so,994edfc770a8b373972c64ae80f55113b21f4d0838219b8753028daf7ee1877f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_core-9.3.so,5dae30766f0f5c50da627041048cbaddde75fb6237ce620cad956eb3555e9a90,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_density_estimate-9.3.so,e7f77ed8e136a7402884a04c8d6b7772aef7a8816f7d4e9734af74ef88092795,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_entity_extraction-9.3.so,c028230e37d968028f8bdd9667271de6af3cc7542b9657b458ca26d07624a070,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_field_conversion-9.3.so,d91bf88886e6076d5903639f1c116e125d9c93b4959ef1d48825636630be17cd,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_field_transform-9.3.so,372aa4da6f207cec230b47e5e731f7b91ecf4001275e469fe08227d3dc5a5f26,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_flow-9.3.so,34a0611ec4d8b5c98b581edb349c73c23648de799fdb2e54a359f23bf348ec52,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_geometry_refinement-9.3.so,5ada54d1482a43f9708b785349b5b870fb3e3ec9b49b5df7a3172c64950f2ee2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_image_processing-9.3.so,d0839b27c041f3b775670daf98e3cd8ab53dac70c92668d6198a9319cbe22b09,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_mesh_info-9.3.so,496b713e667bb54ced36c535699e0e61c64e585e73858444eaf0b2255964e97e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_multi_block-9.3.so,11a727c1cdc181c19f7a4a99e7df74844f5114738af2fd845746c19fad75c848,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_resampling-9.3.so,facb9a9758b284b3901d81aca75e96e5506f15987f6726b07a0ee39342b5b188,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_scalar_topology-9.3.so,047ec5146f794c4c6d0751fae2da420d62b209e38e719d7e3c8a4af4211b6686,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_vector_analysis-9.3.so,2052d41571e58c55c5c1b1531c7dbbe7a0791a4d4e43c969ff61d90e9e335b03,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_filter_zfp-9.3.so,419515ca31c0d83919c5262a08ec90ad48888af805d4ad8f156bb9454ebb0720,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_io-9.3.so,d91970402e006be59d57ea2c556a737406cc585c43eef6cf2f04bc46ae885b27,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_source-9.3.so,04dbcf88f7ecea4cb3c65a6b3396305eb5ea4f8861c8e978c025dbcd3a39c266,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkm_worklet-9.3.so,83e43c4f442fb26cc145da65908b36aed70447ec212126b54624b2b6d0a1924c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkmdiympi_nompi.so,6c65a52124e2c5e1f0ffd3a352d38314ff3b0f5ebfbe70e8639ca88003ebb2c4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkmetaio-9.3.so,47f5ab61513ab6af5f8e6310dab3665d7fb8d15a9e519e7d900ffaf70ac66e89,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtknetcdf-9.3.so,244e3f9cbd26c731a5705183f1b9dda97c583e4d62127f74b00f19fd83573e76,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkogg-9.3.so,1eb28b2f38422f5b0d0b670c9a16db31546a0f8287c1776e3d941f482710b63d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkpng-9.3.so,44166a15988f4c1afa44bb884dca07474323907ca7d9f6dc344a5d29ac4ccdb2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkpugixml-9.3.so,e6982719ce698e098994e8fd1810b5bfe3f096859aae9825a9b8ba74ab7887b5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtksqlite-9.3.so,cf7745996b71ce8f59b3de4ae91fc4bf181d456150b66e779519b5036d884541,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtksys-9.3.so,95bed46d94690ceff95bfd3f85e74008467bc89b32597be8aa121fd9816cc37a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtktheora-9.3.so,f743aa871a662f9ab5bde40f5de5db73226edd15488def9d17491fbb14f7fe85,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtktiff-9.3.so,f7af9ed125ade069fd6528275b0e8981f70940a532eb5a25ba4038e9ff558dce,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkverdict-9.3.so,8fdbf696280abfa1c23963cda69d01e006e0d76f54f0fa261b3ec56494fffdcb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkvpic-9.3.so,5c98fd806577dfa67e95055bdddbb29d5917003abb676c0e8d6e40af0bc8b85b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkxdmf2-9.3.so,9ea7848b025a430d5b80ef3cd4f05105f42cf44c1cdf7655439a3180ce443b87,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkzfp-9.3.so,99e05d9668b6baa687b7a58a74c28813282d49fbe1c0dc049bc5af97611bbc08,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/libvtkzlib-9.3.so,4a9dc01d4c08a693ca854eb5b322b9b3bea83d283cbb313699c6319b7f9e1afe,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkAcceleratorsVTKmCore.cpython-312-x86_64-linux-gnu.so,87ceb1b472f284fd8c77509cda0cf8e61b81a0007e5f03010ba9b80045fd5ee5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkAcceleratorsVTKmDataModel.cpython-312-x86_64-linux-gnu.so,3e87aac4abad59dba5175a32ee6b8663d8bdd27b93f9f267471d846292014e7a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkAcceleratorsVTKmFilters.cpython-312-x86_64-linux-gnu.so,82f38d4e514ece93945741ab3836820888bc79054601432378ef883fe51c3579,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkChartsCore.cpython-312-x86_64-linux-gnu.so,aec06cb07f664eb3a0d1be20312371854d65df7fc2ee0f388cfff6d2885caa6e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonColor.cpython-312-x86_64-linux-gnu.so,18c06c1892150184a3946265442a582133088386e03104a1b1e7a5497106844a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonComputationalGeometry.cpython-312-x86_64-linux-gnu.so,b2729d330cd21e425c45923d54fad472cd2833cfad9087b3716d988ea84885e5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonCore.cpython-312-x86_64-linux-gnu.so,5ef5eadc255c461ff28f3781a697c302fb2ce28fa62d56d6d00cad95004cf026,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonDataModel.cpython-312-x86_64-linux-gnu.so,7f8b99063eb15cec4ac6115440bede2b53e45c96d5408dbe29f0675053dd0c9e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonExecutionModel.cpython-312-x86_64-linux-gnu.so,68f62ac8eb03648e1d0a6356dd0138f042acca4097736b044695784b473f788b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonMath.cpython-312-x86_64-linux-gnu.so,0cbe411b88f3726f1b6e8427d3add65b6b62ba3f8d043b0c8108fc88d7a5beb6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonMisc.cpython-312-x86_64-linux-gnu.so,c2bc6d22e9ceb0cdaf2f48f2962fda6a1df271773c2ae5f9750e67574fe9f0fe,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonPython.cpython-312-x86_64-linux-gnu.so,c5a1302103136c1169e6ece98087db5912f668007169aec4b1dd0d30bb214973,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonSystem.cpython-312-x86_64-linux-gnu.so,64be83bd3384cf33ac086b6e9122424df8793ea3cddd9495721552c0232a9e4b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkCommonTransforms.cpython-312-x86_64-linux-gnu.so,dcb8043c1dd2be1889985259be3cf428b75b8b0d0dea31502f300fe44fe35cf7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkDomainsChemistry.cpython-312-x86_64-linux-gnu.so,c09bf04be5fd1c3101256e366355127dc31c904dd3c970ad4776450049423c7d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkDomainsChemistryOpenGL2.cpython-312-x86_64-linux-gnu.so,cd677b1615249a32a0cc815978ee67738daa3c3ffbb9a107222bb319d07b08c1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersAMR.cpython-312-x86_64-linux-gnu.so,948db95b45021627a9bcbc1773213bf2760845baed888f29fc381beb00acff98,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersCellGrid.cpython-312-x86_64-linux-gnu.so,588c6841bf65cb41870777e495109b30de27e18af49d3f74d46c358f8fed81af,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersCore.cpython-312-x86_64-linux-gnu.so,a57f7eb2d1dc90ecebdc2df4e1468f65c31fbe56004429c84f0a599d68f75a49,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersExtraction.cpython-312-x86_64-linux-gnu.so,f226c9ca6cb0039abf1dced1e5464e3507a4d77f68d10603fb5cebf5e85230c1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersFlowPaths.cpython-312-x86_64-linux-gnu.so,d4d8ce1d224f2ecb23041fb89c8439b7290edd1332a7696c7c09afa1de9b5cbc,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersGeneral.cpython-312-x86_64-linux-gnu.so,572cc6e18ccf5b27bac3670800dfd82251246274e9424419e74b00348f1ddba3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersGeneric.cpython-312-x86_64-linux-gnu.so,f198f63bab792b8450997df57f29f9df6b8d7a06ac028749712d66264c4f8ea4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersGeometry.cpython-312-x86_64-linux-gnu.so,31678af6a7feae3932a06e258b55c87e5af31252692734f458732bb927c11a25,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersGeometryPreview.cpython-312-x86_64-linux-gnu.so,8659cb77faa2b3c8a719d3043d1e56a45e919d14aa397d72ddc2b6310efafb7b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersHybrid.cpython-312-x86_64-linux-gnu.so,d0049434f696f65c723af12543ebf104fca9f109048a92f0e5ee96feac997025,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersHyperTree.cpython-312-x86_64-linux-gnu.so,80f9159e2da354ec85d00f1119af565d0b0804ce9b015cb8ec98ae900406d3f8,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersImaging.cpython-312-x86_64-linux-gnu.so,79e0d77351c88e69e9ce83b5532ff12fc527b86040eb7333574673a10a6058c9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersModeling.cpython-312-x86_64-linux-gnu.so,dde3018cd8f413a61aae126104e9056f4e83020eea6a716301456d297e3eee35,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersParallel.cpython-312-x86_64-linux-gnu.so,d5e9ce70110ccf099162ba9bb788f34f257834074603a9cd8d0ea2169597afc6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersParallelDIY2.cpython-312-x86_64-linux-gnu.so,203f874e876cf1ee81081bad627cc40a7625d7412f5cb163fb545d0aae0de854,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersParallelImaging.cpython-312-x86_64-linux-gnu.so,392ac7d9602d8fc22bccc72ebaabb53ba85c398fe1a58bf46dd87364fd0fa179,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersParallelStatistics.cpython-312-x86_64-linux-gnu.so,291cfd4c909aff082854ba94494502868f7137b59b621a5887c68542492a9647,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersPoints.cpython-312-x86_64-linux-gnu.so,f7392ce5aad59674d49cdc08f580939d41d54fe82b8e07a8dc2cab54f2d6907a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersProgrammable.cpython-312-x86_64-linux-gnu.so,9a5800aff779b84f8c507a92175fd3ec02f2dbd28fe1d1635c755f1e5021964a,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersPython.cpython-312-x86_64-linux-gnu.so,2d083f255e3cba336b29f53199a1738f40fcab7d72ffe23a1da5ff2036f8336b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersReduction.cpython-312-x86_64-linux-gnu.so,3fbd472ec88e5e81089c2eaf32db424de69f7bfdeb8a1ae20201d8f9c54a9a13,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersSMP.cpython-312-x86_64-linux-gnu.so,88034de56101ad85349d279b7eeb836fa8d96a21e9484b1a2567db43103e9ca7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersSelection.cpython-312-x86_64-linux-gnu.so,4b843ec40c40e4f6948e6be5743b44beac0b72bd7db56e7f77bb48de64ee706e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersSources.cpython-312-x86_64-linux-gnu.so,52b78288eae09d115c2b8c1b179b584fb9d2d01d2bc331b18942841cd1137ff7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersStatistics.cpython-312-x86_64-linux-gnu.so,1fbd53af6849d05344fecfb561466997e74f4c61bf8e8e7528a9054c51afea30,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersTensor.cpython-312-x86_64-linux-gnu.so,a651493e3aff220a2ab28f1a632f81a3a716eddc26d7c18926a87e5b953e9b98,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersTexture.cpython-312-x86_64-linux-gnu.so,cbf9e3938c5367b0707891af6411acd47c74aded3832b054a9fed906e1bf07fb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersTopology.cpython-312-x86_64-linux-gnu.so,d92042df466afee815c2c32abe2b80510c4be5c601c126b668b0cd75091f1fd2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkFiltersVerdict.cpython-312-x86_64-linux-gnu.so,59dedc2a4feb65ec33231ed502af70665f082e3509fefbd9f18fdcf960d3bcb9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkGeovisCore.cpython-312-x86_64-linux-gnu.so,4b1aa8575e3bb6774f1bb5b18b599bdd8ca63c6f82c2da9da0178dc32292e6c4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOAMR.cpython-312-x86_64-linux-gnu.so,4635c0ed05923bf7e92d193bc8ba105564b404e645dbb00f176e5056c784f5eb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOAsynchronous.cpython-312-x86_64-linux-gnu.so,60a850365d120a76ffe5ca8ab3fb3507695f462b14d70e3e0420f19b56bbe5b5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCGNSReader.cpython-312-x86_64-linux-gnu.so,8f878553e2cbf853878546fb21451d40f57684c07677e1a31e1f3e3eda761a21,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCONVERGECFD.cpython-312-x86_64-linux-gnu.so,e2f0cdeea41b3e265793b15f36503f59ba68b470d7d951f67a0c0a949c1e830d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCellGrid.cpython-312-x86_64-linux-gnu.so,0029ba23ffc74937fdbf01b035399f11793ca6ff78324f4b7fdd0e5acbe50f1d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCesium3DTiles.cpython-312-x86_64-linux-gnu.so,e3104c0ac8fae5b6455606d44e80141890cbb236d5ae5607ff124225f88d0c76,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOChemistry.cpython-312-x86_64-linux-gnu.so,67a8a71cff6df96aad5c486e8847e2dbb4e702c199d772f37a354efb7e57536c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCityGML.cpython-312-x86_64-linux-gnu.so,13601b2b53a23895da8db492961aed4ca4bc10fac21dfeebf26f89495237e4fb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOCore.cpython-312-x86_64-linux-gnu.so,14bfcef478789dbbdade28526c768e492afbe27579a6cf5fe8c725f4292e9aa0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOEnSight.cpython-312-x86_64-linux-gnu.so,48299fdbf122625272803791575813e6e6b16e240ef68d8f425b8935b8e7805b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOExodus.cpython-312-x86_64-linux-gnu.so,8fe21d20fd1a153eff9c99cd21fc8de414bc55107fbea0ea00b192315dfbcd92,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOExport.cpython-312-x86_64-linux-gnu.so,dbd0d5ff2be880c1a2ded88839e956ce0991f876e73726f7b158c82c0b979fc2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOExportGL2PS.cpython-312-x86_64-linux-gnu.so,05433de1e4f2e64e614650fac4b27b613a786d099e8ddecdb96263463b92781f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOExportPDF.cpython-312-x86_64-linux-gnu.so,4b34cb1a26207908cbd9a9a1d6e8b56b2e9726f72960dab24ce39f8159fa6e3b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOFLUENTCFF.cpython-312-x86_64-linux-gnu.so,36c9827df9b6655a03fbbbce12975aa62bd43b7f1d60995db2b7575836590dd9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOGeoJSON.cpython-312-x86_64-linux-gnu.so,e0efb134fbf2d4846801f720a1c40c62bab011ae4340924523ac9abe5090975c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOGeometry.cpython-312-x86_64-linux-gnu.so,d14abeb919828a96ccad25ae04f39f78055582c8961ee0bcbe694de44f5a6665,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOH5Rage.cpython-312-x86_64-linux-gnu.so,6745da9f144dc0f039c43cf909025a79ce8f6321fd97dac1493461d30351f5ac,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOH5part.cpython-312-x86_64-linux-gnu.so,92fcd2788bc8dff5dc27bb5216ad0a30b8896c2dea554d72d58bf5fed27d5a48,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOHDF.cpython-312-x86_64-linux-gnu.so,43209f34b9a1c393796c6b2c80f77ed2a21281f009ddc8f42485cf350f70107c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOIOSS.cpython-312-x86_64-linux-gnu.so,43327b8bda4a673657fb9e80560cffc4fc4db71b7f2be0323d6685df554b5dcb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOImage.cpython-312-x86_64-linux-gnu.so,1cb0929b4c92dcd84e771e60e8ff30cbe59f9f9daebaa342689edf6c8daf84b1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOImport.cpython-312-x86_64-linux-gnu.so,09e2a5adb7ec673418ee5cfd67a00863e072d04b02f8b4e6e3d0b428c46f0594,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOInfovis.cpython-312-x86_64-linux-gnu.so,3ab3f26e86865f766959b40bff1f79f440fe0779f2eeff8379c8fa96e16ae834,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOLSDyna.cpython-312-x86_64-linux-gnu.so,fd8a0a1a7a6090cf233a293c07a4e1224cd7f443ea256e9c3aa27d78a51e2bfc,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOLegacy.cpython-312-x86_64-linux-gnu.so,01bbe825817ae56256d65320d949c881efb170b46f7df02dca3989b0dc8ee767,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOMINC.cpython-312-x86_64-linux-gnu.so,739fab01a893e6bf7b03484405fbe62c7ad161e999eed27769f7d5f859e3d179,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOMotionFX.cpython-312-x86_64-linux-gnu.so,85e31190e41000e9f4114a5c7bc803da2d92e04e5686c792f2c30445be93a4c0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOMovie.cpython-312-x86_64-linux-gnu.so,237d90040431fe9c6f3afa330e31585e67cd5992f55ee07cc198a53903bbf1c5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIONetCDF.cpython-312-x86_64-linux-gnu.so,d589b3c2b688cdb5e8ddcc7636853fdef5dd4477deac4eaa26d5b144a6469ad7,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOOMF.cpython-312-x86_64-linux-gnu.so,c127f04930fb55a11a3c28d7bd82ab45c56dfc9bd2cf28c62a560e736c26cd3f,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOOggTheora.cpython-312-x86_64-linux-gnu.so,c1c44e107aae46d4ff8005f51ec6e1aa3eb86de7e32f47c450611c6eb14f0dc2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOPIO.cpython-312-x86_64-linux-gnu.so,7597153c8df9321874ba5bc927de6f2cbaa80571d94a16c1cf581cdc226fe791,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOPLY.cpython-312-x86_64-linux-gnu.so,a49b20223bc3e30bfbab2f490ac8c3ffdfed2d8d8cd45e49a1936dfddcbc1315,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOParallel.cpython-312-x86_64-linux-gnu.so,800d53f0fd5129685bfe99cba1c170764c7b09a7d2946598d60c55a2ade6c078,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOParallelExodus.cpython-312-x86_64-linux-gnu.so,f08ee62e486aee00758c1032d54353a9887f56754b2117e5863527598e8cb974,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOParallelLSDyna.cpython-312-x86_64-linux-gnu.so,7dc4f81c9979eae11a3d4901a7baf329b0bfaca5d8fb18d50907c58bbb4fdb65,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOParallelXML.cpython-312-x86_64-linux-gnu.so,7214bccb8fe41880ce529de28cf8d371e4f9701ef15e3fb188d8c2e1cb1bcece,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOSQL.cpython-312-x86_64-linux-gnu.so,c9b9515d8a77d93de11b339fb2a84ea6c2bf8abce48e6217fd6fe83b3ff78a6b,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOSegY.cpython-312-x86_64-linux-gnu.so,dc5d947437cfac69a99e773f0ae7d13c6468f8f948fb2df01743aa686a7a3e7d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOTRUCHAS.cpython-312-x86_64-linux-gnu.so,6556e4596e173811f325645157b988946727236258a725951af518d1fc9801a1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOTecplotTable.cpython-312-x86_64-linux-gnu.so,dfd754b9d1456c4c5fc74fdc8879ce4f1021da7d13a1596dc904ff0277a3c2f2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOVPIC.cpython-312-x86_64-linux-gnu.so,4e59f25f707908cdbdc1e00c776ec1b1c0d96eaac32a03f0d8cc6a4e7a3d469d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOVeraOut.cpython-312-x86_64-linux-gnu.so,32adc3feb89d8b2d636028b446e9a7d891543142bc1139ed25bae04d2898cee0,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOVideo.cpython-312-x86_64-linux-gnu.so,16c840fb8d66e5385cd35e47324ae941d34f105da68cd2f671de0e5830cb33c5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOXML.cpython-312-x86_64-linux-gnu.so,6c8587642ffc42a57a4bcba237f15dea30cd723c05168deffff8397ac5f5fd70,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOXMLParser.cpython-312-x86_64-linux-gnu.so,886006b2edfcdea1c679c5b9bda44631c6a532a98db27f136fd5afb707de163c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkIOXdmf2.cpython-312-x86_64-linux-gnu.so,7ce861698e11c6d7c84fdd9b307e1e99f66200f3dd86e47f1794c278f1158696,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingColor.cpython-312-x86_64-linux-gnu.so,48b61701bcaa1220b7f988d14e5de2ffd76f1a50fca150cded06c2895e4bfa94,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingCore.cpython-312-x86_64-linux-gnu.so,717d31b62896b7822152b6a4c2529963119615b941448b2961dff41630509faa,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingFourier.cpython-312-x86_64-linux-gnu.so,11462cda8dc76edf68b171536f45b167ae6bf9bb8dfeb91470c44b81cad002f4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingGeneral.cpython-312-x86_64-linux-gnu.so,19b35da58866ac95bceb3877f4a34d342c50c1fc8db32e74f8ff635a3a59c04c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingHybrid.cpython-312-x86_64-linux-gnu.so,6e07533bf42cb5ce0efe16e1f05005cb4baca2930d5da163e9d1850c1ab91e09,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingMath.cpython-312-x86_64-linux-gnu.so,0e38169b2a56ee54b0ce9886c3da9358c74f6a8d677089f6f733b3e0ea60c99e,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingMorphological.cpython-312-x86_64-linux-gnu.so,daee2d52cddf2d50b111e77a802e83fd46c42b22e4230b25e3bdfa798a8e5395,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingOpenGL2.cpython-312-x86_64-linux-gnu.so,8cd32cedd5b1563ccd76c416693629ea0f8baf04e03ce81a2153b809aed0aecb,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingSources.cpython-312-x86_64-linux-gnu.so,6f5ce91af527f366fb5e377e6552f809952abd5d5f36402f34040839b29549dc,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingStatistics.cpython-312-x86_64-linux-gnu.so,f5244ee8602072844a64785dcf093e3ce5586bca1f7218b6877f4199f312a243,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkImagingStencil.cpython-312-x86_64-linux-gnu.so,332cd52d00401384156f1f0fe46dda650968ae700e3f76c67b41065bb5f80984,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkInfovisCore.cpython-312-x86_64-linux-gnu.so,f45e57125e597f6ac7f7973621fd0602cc84b671e3a460123d90b06a1c2dbbb2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkInfovisLayout.cpython-312-x86_64-linux-gnu.so,e2cdd3df0794864ab138aea28a3fb4a78f6dea50be4e5307c05f55cb6db13583,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkInteractionImage.cpython-312-x86_64-linux-gnu.so,4c89b81de43239c00a37e9038a47a66a81972700c0998699e8107567c7458a81,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkInteractionStyle.cpython-312-x86_64-linux-gnu.so,9e22d6988f9e12c5f7caf6c28a45f82156e2cef66a1456762dd0922bc858fd0d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkInteractionWidgets.cpython-312-x86_64-linux-gnu.so,d3998080fa13fa54427bceb180c9172ed3799b62e1016f0d865d874516b1a26c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkParallelCore.cpython-312-x86_64-linux-gnu.so,95347476f6b38814b2f2d71de793251af3ea945692069ba5d7f55290a207f452,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkPythonContext2D.cpython-312-x86_64-linux-gnu.so,eaa3169fab4fe3910fd81b5c4294255403164d873140e8a37311e6c6c8911b81,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingAnnotation.cpython-312-x86_64-linux-gnu.so,e486f736136ad1659042047fefda402635b80a48068f1b1922dffc035b592c93,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingCellGrid.cpython-312-x86_64-linux-gnu.so,eab6f96b6738798582f75ef0b827fd29e659fdc6409eba1af4b55fb41c3022a1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingContext2D.cpython-312-x86_64-linux-gnu.so,b50e365896d0b0b470a3dff7e9593225011c669ea94f35230b17e781343e6e9c,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingContextOpenGL2.cpython-312-x86_64-linux-gnu.so,c2b79d490b5b5562bdee0a39d1fac8dd836448e35e08a85ba6ca21246c5ec784,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingCore.cpython-312-x86_64-linux-gnu.so,fed57da6a2407c6cad3d8dd12e9c362536b83107093f1557367587f238c74545,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingExternal.cpython-312-x86_64-linux-gnu.so,816ac7a3b63c3b0e83bf39462f662f3af74dece587facc7a1f17aca1625fa16d,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingFreeType.cpython-312-x86_64-linux-gnu.so,534d9a81aed1bc97830514b75ce1370edc7feaaf5151a4007c3c70249ccdf1f2,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingGL2PSOpenGL2.cpython-312-x86_64-linux-gnu.so,3663c0da08659f8b7b1615f7993d4dcc8a0433c18b074584c5b729e83656f7bf,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingHyperTreeGrid.cpython-312-x86_64-linux-gnu.so,1db853459ed209754c9884e37669b50deecbc33b023e2e38d5ac2100c2b1c724,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingImage.cpython-312-x86_64-linux-gnu.so,a30294067a6f04d53b6ad7cffa3404240250df9f4e19a32526a9a923c92b92d9,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingLICOpenGL2.cpython-312-x86_64-linux-gnu.so,f5e7d1b056994820feeeb6ca6166671bbf559d2146bd94683b00fb04dd814856,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingLOD.cpython-312-x86_64-linux-gnu.so,da470f5a52472ac009d422bcb34c0b4eb73a761be1d22b1ac83ea4f307dedc03,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingLabel.cpython-312-x86_64-linux-gnu.so,c8e94afcdd26a2947f0c06cb81ef25a299053ae79740f885063f23a062e9edb3,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingMatplotlib.cpython-312-x86_64-linux-gnu.so,271e2221338b024d86f9a223cfbe4e328a43572cbb7eb1f089cef3f9269da2db,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingOpenGL2.cpython-312-x86_64-linux-gnu.so,51dd7b8f14e55219896982d99048fcec1ded94c238e025ef15c0c057df18adfc,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingParallel.cpython-312-x86_64-linux-gnu.so,93c3793983ec20ee16785444be1fcfa84e74d1596ac1de19576dc91b57b13740,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingSceneGraph.cpython-312-x86_64-linux-gnu.so,9465e89087d7741b4d2d462ae74d6b1eeff38da79c4d314893cf865977a690aa,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingUI.cpython-312-x86_64-linux-gnu.so,50ac5fbe4ea32bcd9e057f50674b4d590e3e1e55438836666079d076454a6e25,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingVR.cpython-312-x86_64-linux-gnu.so,18ebaaad140abec36822d6a4c3fd27d6f4047393b7ba8a9893802e3ac1adface,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingVolume.cpython-312-x86_64-linux-gnu.so,88723e6f5f5e91d48286321687c8f0dfabe67e7ea46fec2e04fe98d10a016bc6,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingVolumeAMR.cpython-312-x86_64-linux-gnu.so,7b35941f824efae714cd675574e45123b170fef2c88069b673e4e3ddd9adabca,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingVolumeOpenGL2.cpython-312-x86_64-linux-gnu.so,0a6483100d0f5f17503bcf8b917bd1d20936f7b0df0a6ea58fe5e40dbe2517b1,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkRenderingVtkJS.cpython-312-x86_64-linux-gnu.so,5cb5c5deb59168eff0abd186b6656f1b2e95d975ec9e22749b944ac939056220,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkTestingRendering.cpython-312-x86_64-linux-gnu.so,c257a25d272e78b5aef3de6943681f9017932ebe17f9e846ef2b317ccd6c61e4,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkViewsContext2D.cpython-312-x86_64-linux-gnu.so,d8c6337cac3a28e7db2984c9fd78fb0ffd0bf4b56c317f054d0f7a18d38de8df,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkViewsCore.cpython-312-x86_64-linux-gnu.so,4268a8b05c45ef58b244be1755f8e990a21f311be05fdaf482d1ca842966aaf5,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkViewsInfovis.cpython-312-x86_64-linux-gnu.so,9f233cafe04c1fc2d2a7677498da269485fb0833839ad7cea8e3a6a0b3b4a087,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkWebCore.cpython-312-x86_64-linux-gnu.so,80e4b903987eb3f97b85b78efc3bc08c7c673f7d7e97880a65e52d74b9988e63,BSD License,native dependency rights review
+vtk,9.3.1,vtkmodules/vtkWebGLExporter.cpython-312-x86_64-linux-gnu.so,6d300f7fbec9e2068b816d5a5db3cccf22a317306cacf279c3f74cc59c4a3983,BSD License,native dependency rights review
+websockets,16.0,websockets/speedups.cpython-312-x86_64-linux-gnu.so,17c16255eae5422fd9d184acb98fc04841ef59c75d5e4cb245adf296457cd01d,BSD-3-Clause,native dependency rights review
+wrapt,2.2.1,wrapt/_wrappers.cpython-312-x86_64-linux-gnu.so,9076d0e239dcf2ae115cea2a5b026657b464a6b1dbcbb5fc613ebd43bf0545e4,BSD-2-Clause,native dependency rights review

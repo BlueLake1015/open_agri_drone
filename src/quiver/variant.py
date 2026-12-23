@@ -303,6 +303,7 @@ class Variant:
     vendor_repairs: list[str]
     clearance: dict
     pads: dict
+    cable: dict | None = None
 
 
 def resolve(directory: Path) -> Variant:
@@ -310,7 +311,7 @@ def resolve(directory: Path) -> Variant:
     fields(raw, {"primary_gps", "materials", "stock", "parts", "plate_thickness_mm",
                  "beam_wall_mm", "spacer_depth_mm", "bottom_plate_shift_y_mm", "bore_diameters_mm", "attachment_board_model",
                  "attachment_offsets_mm", "vendor_repairs", "f9p_mount_shift_mm", "seat_adapters",
-                 "surface_pads_mm", "reliefs_mm", "lower_head_envelope_mm", "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
+                 "cable_passage_mm", "surface_pads_mm", "reliefs_mm", "lower_head_envelope_mm", "repair_cap", "register_faces", "arm_edge_mm", "post_height_mm", "density_g_cm3", "unit_mass_g", "converter_tail_mm"}, "profile")
     gps = raw.get("primary_gps", DEFAULT_PRIMARY_GPS)
     bom = load_bom()
     bom.meta["config"] = directory.name
@@ -342,6 +343,14 @@ def resolve(directory: Path) -> Variant:
             plates.setdefault(key, SKETCH_PLATES[key])
         else:
             beams.setdefault(key, FRAME_BEAMS[key])
+    cable = raw.get("cable_passage_mm")
+    if "cable_passage_mm" in raw:
+        from quiver.frame import cable_dimensions
+        if "2131" not in sketches:
+            raise ValueError("2131: channel needs an independent sketch")
+        cable_dimensions(cable, spacers["2131"])
+        items["2131"].notes = "Native channel trial. Check edges and cable clearance."
+        items["2131"].unit_cost_usd = None
     for key, height in posts.items():
         if (key not in sketches or type(height) not in (float, int) or not math.isfinite(height) or height <= 2):
             raise ValueError("2341: post_height_mm requires a sketch and height above 2 mm")
@@ -505,7 +514,7 @@ def resolve(directory: Path) -> Variant:
                     converter_tail_mm=tail, attachment_offsets_mm=offsets, f9p_mount_shift_mm=shift,
                     seat_adapters=seat, register_faces=register, spacer_depth_mm=spacers, bottom_plate_shift_y_mm=bottom_y)
     return Variant(directory, gps, bom, design, plates, inactive,
-                   beams, sketches, bores, repair, density, masses, vendor, clearance, pads)
+                   beams, sketches, bores, repair, density, masses, vendor, clearance, pads, cable)
 
 
 def create_sketches(directory, ids):
@@ -559,7 +568,11 @@ def build_models(variant, output, *, drawings=False):
                 target = target.with_suffix(".brep")
                 rebuild(source, data, thickness, target)
             elif key == "2131":
-                bottom_spacer(source, thickness, target, data)
+                if variant.cable:
+                    from quiver.frame import cable_spacer
+                    cable_spacer(data, thickness, variant.cable, target)
+                else:
+                    bottom_spacer(source, thickness, target, data)
             elif data is not None or key in variant.beams or key in {"2111", "3324"}:
                 if data is None:
                     data = extract(key, source)
@@ -771,6 +784,7 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             "spacer_depth_mm": design.spacer_depth_mm,
             "bottom_plate_shift_y_mm": design.bottom_plate_shift_y_mm,
             "bore_diameters_mm": variant.bores,
+            **({"cable_passage_mm": variant.cable} if variant.cable else {}),
             **({"surface_pads_mm": variant.pads} if variant.pads else {}),
             **({"clearance": variant.clearance} if variant.clearance else {}),
             "attachment_offsets_mm": design.attachment_offsets_mm,

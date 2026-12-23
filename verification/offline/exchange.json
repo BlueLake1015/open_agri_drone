@@ -1,0 +1,92 @@
+[
+  {
+    "step_volume_delta_mm3": -1.2980308383703232e-08,
+    "step_area_delta_mm2": -2.331944415345788e-09,
+    "part": "2211",
+    "features": 4,
+    "volume_mm3": 72375.30191509414,
+    "volume_delta_mm3": 0.00018845146405510604,
+    "area_delta_mm2": -1.2369127944111824e-10,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": -0.00768380918452749,
+    "step_area_delta_mm2": -0.013100916501571191,
+    "part": "2311",
+    "features": 16,
+    "volume_mm3": 27579.941532906898,
+    "volume_delta_mm3": 0.0005492677446454763,
+    "area_delta_mm2": -3.637978807091713e-12,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": -0.18512601307884324,
+    "step_area_delta_mm2": 0.012849762802943587,
+    "part": "2312",
+    "features": 10,
+    "volume_mm3": 57452.802028758844,
+    "volume_delta_mm3": -0.0005343621669453569,
+    "area_delta_mm2": -7.275957614183426e-11,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": 0.1632197783110314,
+    "step_area_delta_mm2": -0.010661793781764572,
+    "part": "2313",
+    "features": 6,
+    "volume_mm3": 64644.98044033005,
+    "volume_delta_mm3": 0.0008789550847723149,
+    "area_delta_mm2": -1.8189894035458565e-11,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": 0.04760688763053622,
+    "step_area_delta_mm2": -0.00882466320763342,
+    "part": "2321",
+    "features": 22,
+    "volume_mm3": 63331.59169761456,
+    "volume_delta_mm3": -9.643234079703689e-06,
+    "area_delta_mm2": 3.637978807091713e-11,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": -0.04961290909704985,
+    "step_area_delta_mm2": -0.020030988907819847,
+    "part": "2331",
+    "features": 9,
+    "volume_mm3": 18921.82412944985,
+    "volume_delta_mm3": -0.0013765628355031367,
+    "area_delta_mm2": 1.0913936421275139e-11,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": 0.9983557020314038,
+    "step_area_delta_mm2": 0.10315037643522373,
+    "part": "2333",
+    "features": 6,
+    "volume_mm3": 13144.51969192557,
+    "volume_delta_mm3": 0.0015830433658265974,
+    "area_delta_mm2": -1.8189894035458565e-12,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": -2.362457434355747,
+    "step_area_delta_mm2": 0.006278739921981469,
+    "part": "2411",
+    "features": 21,
+    "volume_mm3": 310934.9710119208,
+    "volume_delta_mm3": 0.00016302958829328418,
+    "area_delta_mm2": 2.0372681319713593e-10,
+    "valid": true
+  },
+  {
+    "step_volume_delta_mm3": -0.01568519009742886,
+    "step_area_delta_mm2": -0.001173508702777326,
+    "part": "2412",
+    "features": 16,
+    "volume_mm3": 343296.77493283624,
+    "volume_delta_mm3": -0.0024146068026311696,
+    "area_delta_mm2": -1.4551915228366852e-10,
+    "valid": true
+  }
+]

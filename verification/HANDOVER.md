@@ -148,13 +148,12 @@ by default, 273 with the planner selected, 271 with sensor groups,
 274 with the bus group and 280 together. All 11 previously missing
 names were observed. A [second rebuild](handover/replay.json) reproduced
 the five inventories exactly. The host simulator executables had different
-hashes. The cause was not isolated. This comparison is independent of
+hashes. The [follow-up](OFFLINE.md) isolated two embedded source paths and obtained byte-identical host builds. This comparison is independent of
 the byte-matched embedded image. The [eight overlay checks](handover/encoding.csv)
 compare archived values with observed storage types, using the union
 of the two relevant inventories where the planner is off. They flag no
 unrepresented names or storage range failures. Float rounding remains
-visible. These checks do not load complete combinations, verify target
-behavior or resolve the [four firmware questions](handover/firmware.csv).
+visible. The [subsequent study](OFFLINE.md) loaded complete combinations in isolated SITL. Target behavior remains untested. See the [four firmware questions](handover/firmware.csv).
 The two linker outputs match the archived binary. Startup remains unverified.
 
 ## E and F · Purchasing, records and release

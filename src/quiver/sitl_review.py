@@ -53,7 +53,7 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False, in
         if visible:
             argv.remove("--unhide-groups")
         if values:
-            (directory / "trial.parm").write_text("".join(f"{k} {v:g}\n" if v.is_integer()
+            (directory / "trial.parm").write_text("".join(f"{k} {int(v)}\n" if v.is_integer()
                                                          else f"{k} {v}\n" for k, v in values.items()))
             argv += ["--defaults", "trial.parm"]
         parser = dialect.MAVLink(None, srcSystem=255, srcComponent=190)
@@ -122,6 +122,8 @@ def study(output, python, jobs, *, expanded=False, catalog=False, groups=False):
     output.mkdir(parents=True)
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
+    # Waf embeds this in two SITL resource names. Preserve real source revision metadata.
+    env["AP_BUILD_ROOT"] = "."
     env["PATH"] = str(python.absolute().parent) + os.pathsep + env["PATH"]
     with TemporaryDirectory(dir=SOURCE.parent) as tmp:
         host = shutil.copytree(SOURCE, Path(tmp)/"source")

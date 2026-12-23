@@ -207,7 +207,7 @@ def rights():
             "review": r["review"],
         }
     for r in read(DESK / "packages.csv"):
-        if r["evidence"] == "metadata only":
+        if r["evidence"] == "metadata only" or r["name"] == "cadquery-ocp":
             yield {
                 "asset": r["name"],
                 "scope": r["version"],

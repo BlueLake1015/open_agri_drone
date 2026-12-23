@@ -42,7 +42,7 @@ def python_evidence(group, lock, paths):
         if len(found) != 1:
             raise ValueError(f"{group} {line}: need one matching distribution or wheel")
         dist, = found
-        files = [p for p in (dist.files or []) if ".dist-info/" in str(p) and
+        files = [p for p in (dist.files or []) if (".dist-info/" in str(p) or str(p)=="cadquery_ocp/LICENSE") and
                  re.match(r"^(?:LICENSE|LICENCE|COPYING|NOTICE|COPYRIGHT)(?:$|[.-])", p.name, re.I)]
         texts = sorted((p.name,sha256(p.read_binary()).hexdigest()) for p in files)
         declared = label(dist.metadata)
@@ -59,7 +59,7 @@ def python_evidence(group, lock, paths):
             if marker.encode() not in content:
                 raise ValueError(f"{name}: module header changed")
             texts.append((filename, sha256(content).hexdigest()))
-        if name=="ocpsvg" and declared=="NOASSERTION":
+        if name in ("ocpsvg","cadquery-ocp") and declared=="NOASSERTION":
             documents = [p for p in files if b"Apache License" in p.read_binary()[:120]
                          and b"Version 2.0" in p.read_binary()[:160]]
             if documents:

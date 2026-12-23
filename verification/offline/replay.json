@@ -1,0 +1,29 @@
+{
+  "toolchain": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "revision": "20622a390035d439268cb40583b8fb62c033ed50",
+  "default": [
+    {
+      "binary_sha256": "dc41351b85d9f62d6803e7554acb7565a46a1e1d19fafe9fd5f770b3d7842737",
+      "absolute_source_occurrences": 2,
+      "build_id": "eb6dad4d4651ddf196abe7bd8e91cec2d9516520"
+    },
+    {
+      "binary_sha256": "61d1b7a77932b342e9e18d272692da3da0dc9e42e49cc1a7fcec026e58ee7852",
+      "absolute_source_occurrences": 2,
+      "build_id": "f4cf426db8d8b4db1b62fdaf9a9d168dd771482e"
+    }
+  ],
+  "same_after_removing_two_equal_length_paths_and_build_id": true,
+  "relative_root": [
+    {
+      "binary_sha256": "359123a556bb97c479d2f052148e5476a7f732d5395a027394bfddf8f8f9ad67",
+      "absolute_source_occurrences": 0,
+      "build_id": "0fda74a1885b15da42b89d6bcb45353f3120b876"
+    },
+    {
+      "binary_sha256": "359123a556bb97c479d2f052148e5476a7f732d5395a027394bfddf8f8f9ad67",
+      "absolute_source_occurrences": 0,
+      "build_id": "0fda74a1885b15da42b89d6bcb45353f3120b876"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ mass cases always describe the recorded clearance profile.
 | Purchasing | Search all BOM fields, missing prices, supplier records and tier comparisons. Export filtered CSVs. |
 | Records | Download revision-bound worksheets and browse the 22 assembly steps and wiring reviews. |
 | Evidence | Inspect the disarmed simulator inventory, plate and circuit studies, CAD data and licenses. |
+| Studies | Edit hole patterns, review rivet allowances and inspect the P74–P113 register. |
 | Handover | Review all 48 follow-up items, the group selector tests and the independent clearance trial. |
 
 Keep edits and evidence outside the original package. Use Save locally to store a named draft. Browser availability varies for local files.
@@ -126,7 +127,7 @@ unhides groups. The 11 unanswered requests cover five CAN parameters,
 four avoidance fields and two receive IDs. No conclusion about target
 availability follows from a missing response. The [16 comparisons](desk/configurations.csv)
 check storage types for all eight combinations of archive fragments against
-both inventories. The [follow-up inventory](HANDOVER.md) retrieves all 280 names with selected groups. Full combinations were never loaded. Neither the type
+both inventories. The [follow-up inventory](HANDOVER.md) retrieves all 280 names with selected groups. The [isolated trials](OFFLINE.md) subsequently loaded all eight combinations. Neither the type
 screen nor the standby readbacks resolve the four firmware decisions in
 the [clearance study](CLEARANCE.md).
 
@@ -195,9 +196,8 @@ nested dependencies rely on sampled file headers. That evidence is
 file-specific. The [Python inventory](desk/packages.csv) covers 93 CAD
 and development pins including a platform-only wheel, two FEA add-ons and
 ten Waf requirements. Entries can repeat between environments. The
-`ocpsvg` distribution contains an Apache 2.0 license. The `cadquery-ocp`
-wheel has no usable declaration in this scan. The [upstream binding license](https://github.com/CadQuery/OCP/blob/master/LICENSE)
-is a lead for version-specific review. Verify the bundled native libraries
+`ocpsvg` distribution contains an Apache 2.0 license. The updated [follow-up audit](OFFLINE.md) found the Apache 2.0 notice
+in the installed `cadquery_ocp` directory. Verify the bundled native libraries
 separately. The proxy has metadata-only evidence. [Gmsh](https://gmsh.info/)
 has separate GPL and linking terms. This inventory does not grant rights
 for vendor STEP models, recovered libraries or toolchain redistribution.

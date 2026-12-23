@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import yaml
 
 from quiver.bom import REPO_ROOT
-from quiver import fit_budget
+from quiver import fit_budget, offline
 from quiver.handover import EVIDENCE, materialize
 from quiver.desk_records import DESK, fingerprint, setup
 from quiver.desk_cost import samples, unpriced
@@ -67,7 +67,7 @@ def make_editor(out):
         editor(resolve(path), destination=out)
 
 
-def produce(run, drawings, out):
+def produce(run, drawings, out, *, stock=None):
     for source in (run, drawings):
         if out.resolve().is_relative_to(source.resolve()) or any(p.is_symlink() for p in source.rglob("*")):
             raise ValueError("unexpected link or nested output")
@@ -76,6 +76,29 @@ def produce(run, drawings, out):
     records = out/"records"
     setup(run,records)
     materialize(run,records)
+    studies=offline.audit()
+    from quiver.adapter_recipe import recipe_editor
+    recipe = REPO_ROOT/"profiles/adapter-recipe.json"
+    recipe_editor(recipe,out/"adapter.html")
+    shutil.copyfile(recipe,out/"adapter-recipe.json")
+    offline.make_records(records,fingerprint(run))
+    shutil.copytree(offline.FOLDER,out/"offline")
+    shutil.copyfile(DESK.parent/"OFFLINE.md",out/"OFFLINE.md")
+    if stock is not None:
+        from quiver.feature_stock import KEYS,editor as stock_editor,pattern_digest
+        from quiver.clearance import source_digest
+        digests={r["part"]:r["pattern_sha256"] for r in offline.load(offline.FOLDER/"stock.json")}
+        (out/"stock").mkdir()
+        for key in KEYS:
+            blank=stock/(key+".brep")
+            features=stock/(key+".json")
+            spec=json.loads(features.read_text())
+            if (blank.is_symlink() or features.is_symlink() or pattern_digest(spec)!=digests[key] or
+                    spec["source_sha256"]!=source_digest(key) or spec["stock_sha256"]!=sha256(blank.read_bytes()).hexdigest()):
+                raise ValueError(f"{key} stock source changed")
+            for source in (blank,features):
+                shutil.copyfile(source,out/"stock"/source.name)
+        stock_editor(out/"stock",out/"hole-editor.html")
     fit_budget.registers(fit_budget.dimensions(),out/"dimensions")
     shutil.copyfile(EVIDENCE/"supplement.csv",records/"supplement.csv")
     (records/"curve.csv").write_text("condition,range_mpa,cycles_to_failure,source\n")
@@ -110,7 +133,7 @@ def produce(run, drawings, out):
     for name in ("pcb-price-samples.csv","stock-price-samples.csv","desk-suppliers.csv"):
         shutil.copyfile(REPO_ROOT/"bom"/name,out/"evidence"/name)
     data = dict(revision=fingerprint(run), profile=yaml.safe_load((run/"profile.yaml").read_text()),
-                groups=(run/"mass/groups.yaml").read_text(), sketch=(run/"sketches/2341.json").read_text(),
+                massGroups=(run/"mass/groups.yaml").read_text(), sketch=(run/"sketches/2341.json").read_text(),
                 bom=list(items.values()),records={p.name:p.read_text() for p in records.iterdir()},
                 mass=json.loads((DESK/"mass-grid.json").read_text()), tests=json.loads((DESK/"sitl.json").read_text()),
                 tables={p.stem: read(p) for directory in (out/"evidence",out/"desk") for p in directory.glob("*.csv")} | {"plate-circles":read(run/"geometry/circles.csv")},
@@ -118,7 +141,13 @@ def produce(run, drawings, out):
                 viewer=encoded(out/"reference/assembly.html"), editor=encoded(out/"sketches.html"),
                 padExample=yaml.safe_load((profile_path("surface-example")/"profile.yaml").read_text()),
                 fea=[json.loads((DESK/f"{k}.json").read_text()) for k in ("1111","1112","1113")])
-    for folder in (EVIDENCE,records):
+    data["studies"]=studies
+    data["adapter"]=encoded(out/"adapter.html")
+    data["trialCases"]=[{k:v for k,v in case.items() if k!="host"}
+                        for case in offline.load(offline.FOLDER/"trials.json")["cases"]]
+    if stock is not None:
+        data["holeEditor"]=encoded(out/"hole-editor.html")
+    for folder in (EVIDENCE,records,offline.FOLDER):
         for file in sorted(folder.glob("*.csv")):
             if file.stem not in data["tables"]:
                 data["tables"][file.stem]=read(file)
@@ -129,7 +158,7 @@ def produce(run, drawings, out):
     raw = json.dumps(data,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     (out/"index.html").write_text(html.replace("__DESK_DATA__",raw))
     (out/"README.md").write_text("# Quiver PT3 engineering desk\n\nOpen [index.html](index.html) locally. "
-        "See [HANDOVER.md](HANDOVER.md) and [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
+        "See [OFFLINE.md](OFFLINE.md), [HANDOVER.md](HANDOVER.md) and [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
         "The 3D assembly uses the fixed clearance study. This package is on hold for manufacturing and operation.\n")
     files = sorted(p for p in out.rglob("*") if p.is_file())
     (out/"SHA256SUMS").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n"
@@ -156,7 +185,8 @@ if __name__=="__main__":
     cli.add_argument("drawings",type=Path)
     cli.add_argument("--output",type=Path,required=True)
     cli.add_argument("--zip",type=Path)
+    cli.add_argument("--stock",type=Path,help="blank bodies and matching JSON from feature_stock")
     opt=cli.parse_args()
-    produce(opt.run,opt.drawings,opt.output)
+    produce(opt.run,opt.drawings,opt.output,stock=opt.stock)
     if opt.zip:
         package(opt.output,opt.zip)

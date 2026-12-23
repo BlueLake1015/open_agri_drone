@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT3 · Main PCB mount</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17333d;background:#f2f5f4;font:15px/1.5 system-ui,sans-serif}
+header{background:#122c36;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}small{font:600 12px monospace;letter-spacing:1px;color:#99dfce}
+main{width:min(1200px,94%);margin:24px auto;display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+section{min-width:0;background:white;border-radius:14px;border:1px solid #d5dfde;padding:20px}
+p{color:#4d666b;margin:8px 0 16px}.heading{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.tag{color:#8b4515;padding:6px 12px;background:#ffe8ce;font:600 12px monospace;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:12px 0 14px}
+button,input,select{border:1px solid #b7c8c9;border-radius:7px;padding:8px 10px;font:inherit;color:inherit;background:white;width:100%}
+button{cursor:pointer;width:auto;font-weight:600}button:hover{border-color:#117663}button.primary{background:#116859;color:white}
+label{font-weight:550;font-size:14px;display:block}input{font-weight:400;margin-top:3px}
+svg{display:block;width:100%;height:auto;max-height:70vh;margin-top:10px;background:#f6faf9;border-radius:10px}
+svg g{cursor:pointer}svg g:hover circle{stroke:#d57326}kbd{font:12px monospace;background:#e8f2f1;padding:2px 6px}
+#status{color:#a44920}code{display:block;background:#e9f2f1;padding:12px;border-radius:7px;word-break:break-word}
+@media(max-width:800px){main{grid-template-columns:1fr}section{padding:14px}header{padding:14px}h1{font-size:20px}}
+</style></head>
+<body><header><div><small>QUIVER   /   PT3    ·    PART 2311</small><h1>Main PCB mount</h1></div><div class="tag">INDEPENDENT DESIGN TRIAL</div></header>
+<main><section><div class="heading"><h2>Deck and mounting pattern</h2><button id="reset">Reset</button></div>
+<p>Select a post to change its center, height or diameter. All dimensions are local millimetres.</p>
+<svg id="map" viewBox="-108 -135 216 232" role="img" aria-label="Top view of the adapter plate and sixteen mounting posts">
+<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="#d7e5e3" stroke-width=".27"/></pattern></defs>
+<rect x="-108" y="-135" width="216" height="232" fill="url(#grid)"/>
+<path d="__DECK__" fill="#deebe8" stroke="#265566" stroke-width=".52" fill-rule="evenodd"/>
+<g id="detail"></g></svg>
+<p>Grid spacing is 10 mm. Outer circles show nominal post radii before trimming. CAD regeneration checks intersections and cylindrical rims.</p>
+<code>python -m quiver.adapter_recipe adapter-recipe.json --output build/adapter</code></section>
+<section><form id="form"><label>Selected post<select id="choose"></select></label><div id="post" class="grid"></div>
+<h2>Deck</h2><div class="grid" id="deck"></div>
+<h2>Center rib</h2><div id="rib" class="grid"></div>
+<div class="heading"><button type="button" id="undo">Undo last edit</button><button class="primary">Save recipe JSON</button></div></form>
+<p id="status" role="status"></p><p>Hardware remains fixed in the reference assembly. A position change needs a separate fit review.</p></section></main>
+<script>
+const source=__RECIPE__;
+const el=k=>document.getElementById(k);
+let model=structuredClone(source), index=0,previous=null;
+const controls={
+ post:{x:"X center",y:"Y center",bore:"Bore diameter",radius:"Post radius",height:"Height above deck"},
+ deck:{thickness:"Thickness",root_radius:"Root fillet radius"},
+ rib:{x:"X center",start_y:"First center Y",end_y:"Second center Y",height:"Height",radius:"Radius"}
+};
+el("choose").replaceChildren(...model.posts.map((p,i)=>new Option("Post "+(i+1)+"   ·   "+p.id,i)));
+function show(){
+ const points=model.posts.map((p,i)=>'<g data-number="'+i+'"><title>Post '+(i+1)+'</title><circle cx="'+p.x+'" cy="'+(-p.y)+'" r="'+p.radius+'" stroke="'+(i===index?'#a84416':'#096756')+'" stroke-width=".66" fill="'+(i===index?'#faca94':'#84d8bf')+'"/><circle cx="'+p.x+'" cy="'+(-p.y)+'" r="'+(p.bore/2)+'" fill="white" stroke="#265566" stroke-width=".42"/></g>');
+ const rib=model.rib;
+ el("detail").innerHTML='<path d="M'+rib.x+' '+(-rib.start_y)+'V'+(-rib.end_y)+'" stroke="#265566" stroke-width="'+(2*rib.radius)+'" stroke-linecap="round"/>'+points.join("");
+ el("choose").value=String(index);el("undo").disabled=!previous;
+ const p=model.posts[index];
+ el("status").textContent="Post "+(index+1)+" · Total height "+(p.height+model.thickness).toFixed(3)+" mm";
+}
+function inputs(){
+ for(const [section,fields] of Object.entries(controls)){
+  const obj=section==="post"?model.posts[index]:section==="deck"?model:model.rib;
+  el(section).innerHTML=Object.entries(fields).map(([k,label])=>'<label>'+label+'<input id="'+section+'-'+k+'" type="number" step="any" min="'+(["x","y","start_y","end_y"].includes(k)?-300:0.001)+'" max="300" required value="'+obj[k]+'"></label>').join("");
+ }
+ show();
+}
+function update(){
+ if(!el("form").reportValidity())return false;
+ const next=structuredClone(model);
+ for(const [section,fields] of Object.entries(controls)){
+  const obj=section==="post"?next.posts[index]:section==="deck"?next:next.rib;
+  for(const k of Object.keys(fields))obj[k]=el(section+"-"+k).valueAsNumber;
+ }
+ const p=next.posts[index];
+ if(p.bore>=2*p.radius||next.rib.start_y>=next.rib.end_y){
+  el("status").textContent="Keep the bore inside the boss and the rib centers in increasing Y order.";return false;
+ }
+ if(JSON.stringify(next)!==JSON.stringify(model)){previous=model;model=next}
+ show();return true;
+}
+el("form").onchange=e=>{if(e.target.id!=="choose")update()};
+el("choose").onchange=e=>{const target=+e.target.value;if(update()){index=target;inputs()}else el("choose").value=String(index)};
+el("detail").onclick=e=>{const post=e.target.closest("[data-number]");if(post&&update()){index=+post.dataset.number;inputs()}};
+el("undo").onclick=()=>{if(previous){model=previous;previous=null;inputs()}};
+el("reset").onclick=()=>{previous=model;model=structuredClone(source);inputs()};
+el("form").onsubmit=e=>{
+ e.preventDefault();if(!update())return;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)+"\n"],{type:"application/json"}));
+ a.download="adapter-recipe.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+inputs()
+</script></body></html>

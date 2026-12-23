@@ -1,0 +1,16 @@
+topic,identifier,observed,unresolved,source
+Main converter PS1,REC20K-4805SZ,5 V 4 A and 88% at the catalog point,Installed loads and thermal conditions,https://recom-power.com/pdf/Econoline/REC20K-Z.pdf
+Main converter PS2,REC30K-4812SZ,12 V 2.5 A and 89% at the catalog point,Installed loads and thermal conditions,https://recom-power.com/pdf/Econoline/REC30K%28-Z%29.pdf
+Threaded insert FAST-021,94459A140,M3 x 0.5 brass insert with 5.7 mm installed length and 4 mm maximum bore. Pack of 50,Identify exact bore seats and installation allowances,https://www.mcmaster.com/product/94459A140/
+Threaded insert FAST-024,94180A331,Secondary cross-reference lists 3.8 mm for M3. The CAD label specifies a different 4 mm product,Verify original manufacturer and installation geometry,https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/8/147/files/2026/07/Instructions-for-FDM-3D-Printing.pdf#page=9
+Flange FAST-014,97654A674,Secondary cross-reference has 6.9 mm flange and 1.65 mm head as in original model,Smaller 5.7 mm proxy does not establish a replacement,https://www.skdin.com/products/productid-0171FA00061
+LiDAR 3210,S2M1-R2L,S2L data sheet includes final L. Dev-Kit record omits it,Obtain module identification before choosing cable,https://wiki.slamtec.com/download/attachments/83066883/SLAMTEC_rplidar_datasheet_S2L_v2.0_en.pdf?api=v2
+Radar 3290,MR82,CAN and UART appear in product material. Some controller firmware is listed as UART only,Confirm protocol for delivered revision,https://www.nanoradar.com/Products_UAV-Radar-MR82.html
+Backup GNSS 3251,M9N-G4-3100,Listed as EOL with two MCU packaging variants,No equivalent replacement confirmed,https://www.mateksys.com/?portfolio=m9n-g4-3100
+Ethernet switch 3313,GigaBlox Nano A-C,18 g excludes daughterboard. Confirm both switch variants and their included boards,Verify kit screws and complete installed masses,https://botblox.io/content/GigaBlox_Nano_DataSheet_A_C.pdf#page=4
+Controller 3332,Pix32 v6,Module and baseboard should be accounted separately,Confirm supplied hardware and carrier revision,https://holybro.com/products/pix32-v6
+Battery 3410,TA430K14S35MHV,Molex 46562-2657 listed for product option,Installed SKU and mating geometry unknown,https://genstattu.com/tattu-4-0-30000mah-53-2v-14s1p-35c-lipo-smart-battery-pack-with-molex-plug/
+Geometry package,cadquery-ocp 7.8.1.1.post1,Packaged license matches Apache 2.0 text in upstream tag 7.8.1.1,Review native dependencies separately,https://github.com/CadQuery/OCP/blob/7.8.1.1/LICENSE
+Latch alternative 2430,21-1785SS and 01-1785SS,Upstream added separate EU latch and catchplate at about EUR 7.53 per set in December 2026,Verify delivery and revision before substituting for 6082A11,https://github.com/Arrow-air/project-quiver/commit/f8b39876154f06550ef18a6dadd40a00515230e2
+Latch catalogue 2430,21-1785SS,Manufacturer lists type 304 stainless steel and separate catchplate,Check installed stack and any environmental limits,https://protex.com/media/catalog/Protex%20Product%20Brochure.pdf#page=8
+Historical mass,Log 103,Upstream 30 Ah comparison reports 20.94 kg without additional payload,Do not assign residual mass to individual unmeasured parts,https://github.com/Arrow-air/project-quiver/blob/5d94e3dbd46ea7b89db17f98e9be197aa556e847/docs/Operations/T-03_Endurance-Metrics-Study/Report_of_T-03_Endurance_Metrics_Study.md

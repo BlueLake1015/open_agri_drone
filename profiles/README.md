@@ -559,3 +559,22 @@ Use the [margin study](margin-study/profile.yaml) to reproduce an independent
 clearance comparison. The four enlarged pockets still leave three battery
 conflicts. The [handover](../verification/HANDOVER.md) explains the results,
 saved desk settings, local ZIP rebuild and tolerance forms.
+
+## Individual holes and native channel trial
+
+The [offline studies](../verification/OFFLINE.md) cover the blank-solid
+workflow, the standalone hole editor, the full assembly recheck and
+the local desktop runner. Use the separate
+[native-passage profile](native-passage/profile.yaml) to edit the 2131
+cable channel. Its four inputs use millimetres. Positive drop moves the
+channel center below the mounting plane. The lip extends along positive
+Y. The trial replaces the molded mouth with a straight open U-section.
+The existing 2131 workflows retain the original shape.
+
+
+For a fully sketched 2311 alternative, edit [adapter-recipe.json](adapter-recipe.json)
+or the downloadable mount editor. Generate with
+`python -m quiver.adapter_recipe profiles/adapter-recipe.json --output build/adapter`.
+The deck, sixteen bosses, holes and rib are generated from the recipe.
+The original complex root blends are approximated by circular profiles.
+The reference body stays in the unchanged base assembly.

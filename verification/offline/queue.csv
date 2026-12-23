@@ -1,0 +1,41 @@
+id,scope,work,remaining
+P74,Molded parts,Rebuilt nine bodies with 110 editable bores and generated a separate 2311 recipe,Complex curved stock still derives from original shapes
+P75,Parametric features,Added individual hole editing and a STEP-independent 2131 channel,Verify molded details and cable fit
+P76,Assembly constraints,Matched 46 actual beam to plate rivet centers,Validate clamping and as-built datums
+P77,Tolerance propagation,Checked 48 radial error combinations,Obtain process limits
+P78,Collision regression,Compared three additional complete assemblies with the clearance baseline,Three battery conflicts remain
+P79,Structural analysis,Coupled three perforated plate meshes through 23 shared axes,Replace fixture constraints with verified joint and service data
+P80,Thermal and fatigue,Computed thermal and dynamic studies and added cycle counting,Supply measured stress history and matched material data
+P81,Mass accounting,Added populated board reconciliation and wire segment inertia,Obtain gross totals and harness geometry
+P82,Active electronics,Added behavioral sources for PS1 and PS2,Other active components and vendor dynamic models remain
+P83,Power and heat,Compared 108 converter outputs with ngspice,Measure copper losses and thermal boundary conditions
+P84,Firmware regression,Read back eight archive combinations on isolated disarmed SITL,Embedded behavior unverified
+P85,Host reproducibility,Verified byte equality of two builds using a relative resource root,Resolve relative resources when using other simulator modes
+P86,Hosted checks,GitHub CAD checks passed for 42f896f,Follow-up changes tested locally
+P87,Local CAD,Added opt-in loopback runner and fixed malformed mass group exports,Local Python CAD installation required
+P88,Drawing changes,Compared 203 inspection rows across revisions,Changed exports require independent inspection
+P89,Dependency review,Matched packaged OCP notice to upstream and inventoried native binaries,Review bundled library rights and vendor assets
+P90,Release decisions,Consolidated forty work items and review forms,Human review required
+P91,Battery conflicts,Confirmed unchanged overlap volumes with the revised spacer,Pack drawing required
+P92,Battery identity,Rechecked supplier part reference,Confirm installed pack and mating pair
+P93,Connector board,Preserved two guide options and both finished-hole cases,Fabricator and connector evidence required
+P94,Main layout,Retained original and separate candidate,Seven placement assumptions need review
+P95,R8,Preserved both conflicting values,Designer and jumper decision required
+P96,Harnesses,Calculated stock differences and preserved electrical findings,Confirm end views gauges and terminations
+P97,Hardware,Reconciled inclined bores and six aligned clearances,Check five short candidates and four unmatched cap positions
+P98,Sensors,Distinguished S2M1-R2L and S2M1-R2 plus MR82 firmware concern,Installed versions unknown
+P99,GNSS,Confirmed discontinued receiver,Requalify any replacement mechanically and electrically
+P100,Mass input,Separated daughterboard and embedded contents,16 CAD masses unknown
+P101,Firmware decisions,Distinguished storage behavior from four source discrepancies,Maintainer review required
+P102,Procurement,Rechecked catalogue and retained outstanding RFQ lines,91 lines still lack approved prices
+P103,Alternative components,Preserved 89 site-specific candidate assessments,Operating limits and footprints require qualification
+P104,Manufacturing limits,Added revision comparison and tolerance checks,Need documented acceptance basis
+P105,Permissions,Updated license evidence,Distribution approval not established
+P106,Intended use,Added configuration-bound application evidence register,Site operator equipment and product required
+P107,Equipment compatibility,Identified supplier interface evidence needed,Equipment supplier review
+P108,Environmental protection,Recorded sealing and exposure evidence fields,As-built ingress evidence
+P109,Material compatibility,Recorded material and cleaning evidence fields,Exact material and product declarations
+P110,Hazard assessment,Linked 13 concerns to independent review evidence,Independent assessment pending
+P111,Maintenance,Linked cleaning service and traceability records,Approved intervals and criteria pending
+P112,Jurisdiction,Kept jurisdiction-specific questions separate,Local authority determination required
+P113,Acceptance,Added evidence expiry and cross-record checks,Independent field evidence required

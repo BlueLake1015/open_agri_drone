@@ -14,4 +14,4 @@ py="$envdir/bin/python"
 "$py" -m quiver.bom validate
 "$py" -m quiver.bom render --check
 "$py" -m quiver.handover
-"$py" -m pytest -q src/tests/test_handover.py src/tests/test_engineering_desk.py
+"$py" -m pytest -q src/tests/test_offline.py src/tests/test_handover.py src/tests/test_engineering_desk.py

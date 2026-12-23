@@ -1,0 +1,12 @@
+{
+  "step_volume_delta_mm3": 2.8776921681128442e-06,
+  "step_area_delta_mm2": 2.0074359781574458e-05,
+  "part": "2311",
+  "features": 16,
+  "volume_mm3": 27580.39348854894,
+  "volume_delta_mm3": 0.45250490978651214,
+  "area_delta_mm2": 0.7564019488418126,
+  "valid": true,
+  "recipe_sha256": "45c4c6088878c3cfd39a25c1b5feabfd0f1ed3eafb35869337112e81f2c254b1",
+  "status": "HOLD"
+}

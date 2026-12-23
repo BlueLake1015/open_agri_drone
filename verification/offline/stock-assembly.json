@@ -1,0 +1,108 @@
+{
+  "status": "HOLD",
+  "settings": [],
+  "new": [],
+  "cleared": [],
+  "pairs": [
+    {
+      "pair": "2312_bc_pcb_mount-1 / 3410_battery-1",
+      "before_mm3": 664.3704097,
+      "after_mm3": 664.3704097,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "2313_bc_pcb_cover-1 / 3410_battery-1",
+      "before_mm3": 1176.1930009,
+      "after_mm3": 1176.1930009,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "3320_bc_pcb-1 / 3410_battery-1",
+      "before_mm3": 1050.8951854,
+      "after_mm3": 1050.8951854,
+      "delta_mm3": 0.0
+    }
+  ],
+  "stock": [
+    {
+      "part": "2211",
+      "features": 4,
+      "volume_mm3": 72375.30191509414,
+      "volume_delta_mm3": 0.00018845146405510604,
+      "area_delta_mm2": -1.2369127944111824e-10,
+      "valid": true,
+      "inputs": "6b3e8180f0b933edaedeaedd3dda143a769c48c70c80aacbb22fc8f867991b67",
+      "installed": "bfbf63f6ae3ca7151616fe16c8facfae9bcbf9b752a547e6c1839dedcdb47628"
+    },
+    {
+      "part": "2311",
+      "features": 16,
+      "volume_mm3": 27579.941532906898,
+      "volume_delta_mm3": 0.0005492677446454763,
+      "area_delta_mm2": -3.637978807091713e-12,
+      "valid": true,
+      "inputs": "49eefe898c4b410d4db03be63655bacf8ca63223dc95ced98b0227198df5c232",
+      "installed": "f52dfb45ea113d080323c7b61c64c699bee6b3003b1dd50ef654b308db95c33d"
+    },
+    {
+      "part": "2312",
+      "features": 10,
+      "volume_mm3": 57452.802028758844,
+      "volume_delta_mm3": -0.0005343621669453569,
+      "area_delta_mm2": -7.275957614183426e-11,
+      "valid": true,
+      "inputs": "8ea9494fb16f3d4c6e7695f6e157ee3e8a3759347a2a4e0c837a8562c510ad39",
+      "installed": "e28010e5a7aaaf52e39a711652a4720b22f6183023a6fc0fd94bb587294f6802"
+    },
+    {
+      "part": "2313",
+      "features": 6,
+      "volume_mm3": 64644.98044033005,
+      "volume_delta_mm3": 0.0008789550847723149,
+      "area_delta_mm2": -1.8189894035458565e-11,
+      "valid": true,
+      "inputs": "abb159deb76a1ba92cf6d78b238823d2d88908047a4e9d19d4f0f232e08c1539",
+      "installed": "7a106e08e80b49200d8ca0936e4f1c495bc283fbdec5f309d20e9540ab9d0b4f"
+    },
+    {
+      "part": "2321",
+      "features": 22,
+      "volume_mm3": 63331.59169761456,
+      "volume_delta_mm3": -9.643234079703689e-06,
+      "area_delta_mm2": 3.637978807091713e-11,
+      "valid": true,
+      "inputs": "353f7faf02877b00f1c29e66da81e3c01a09ce5d01b8b2b5e6a9591abe4ef117",
+      "installed": "40ff20350c7484af53a94beba4e0cf99a247ba6b3dab68119b812be2e3260105"
+    },
+    {
+      "part": "2331",
+      "features": 9,
+      "volume_mm3": 18921.82412944985,
+      "volume_delta_mm3": -0.0013765628355031367,
+      "area_delta_mm2": 1.0913936421275139e-11,
+      "valid": true,
+      "inputs": "ffa05b2a5c3c7f76400e41aec4a7b00a521a717e3d6bb558331c7eac6dfe792e",
+      "installed": "2e291178683567e09357e66db2beb45b965366de1efef8daaf047a64c6b557d5"
+    },
+    {
+      "part": "2411",
+      "features": 21,
+      "volume_mm3": 310934.9710119208,
+      "volume_delta_mm3": 0.00016302958829328418,
+      "area_delta_mm2": 2.0372681319713593e-10,
+      "valid": true,
+      "inputs": "486f08bae186b214b611f6111ba8ee331e09f139e08675b34e7fdc2d86c4a9fd",
+      "installed": "cf797eb754d171ec7d1058e766ac33ab57d8d48df60fb96339ac11d0110a7249"
+    },
+    {
+      "part": "2412",
+      "features": 16,
+      "volume_mm3": 343296.77493283624,
+      "volume_delta_mm3": -0.0024146068026311696,
+      "area_delta_mm2": -1.4551915228366852e-10,
+      "valid": true,
+      "inputs": "9dc8d2b34e08ed5848ec15142044a8145c16ccd18b2f067de3f496f0311e323f",
+      "installed": "ef728bb047cc46d02d9f6406bae76ee29cb2d5d8280ad8050b904af7cb34ef98"
+    }
+  ]
+}

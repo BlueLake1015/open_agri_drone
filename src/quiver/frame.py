@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from hashlib import sha256
-from math import isclose, isfinite
+from math import isclose, isfinite, pi
 from pathlib import Path
 
 from build123d import Axis, Edge, Face, GeomType, Keep, Plane, Solid, Wire, export_step, import_step
@@ -229,3 +229,51 @@ def bottom_spacer(source, depth, target, sketch=None):
                 or not isclose(part.volume, expected, abs_tol=0.005)
                 or len(part.faces().sort_by(Axis.Z)[0].inner_wires()) != openings):
             raise ValueError("2131: unexpected change to notch, axial depth or openings")
+
+
+def cable_dimensions(spec, depth):
+    """Sizes of the open U-channel, relative to the stock's top plane."""
+    keys = ("diameter", "wall", "extension", "drop")
+    if not isinstance(spec, dict) or set(spec) != set(keys):
+        raise ValueError(f"2131: require {keys}")
+    diameter, wall, length, drop = (number(spec[k]) for k in keys)
+    outer = diameter / 2 + wall
+    if min(diameter, wall, length, drop) <= 0 or outer >= 8 or drop + outer >= depth:
+        raise ValueError("2131: channel exceeds the central opening or stock depth")
+    return diameter / 2, outer, length, drop
+
+
+def cable_spacer(sketch, depth, spec, target):
+    """Native 2131 alternative. Independent of STEP, preserving the Z=-125 mounting datum."""
+    from quiver.bores import groups, verify_rims, expected_rims
+
+    if set(sketch) != {"-Z"} or number(sketch["-Z"]["level"]) != -155:
+        raise ValueError("2131: expected original sketch plane")
+    inner, outer, extension, drop = cable_dimensions(spec, depth)
+    face = sketch_face("-Z", sketch["-Z"])
+    stock = Solid.extrude(face, (0, 0, depth)).translate((0, 0, 30-depth))
+    rims = expected_rims(groups(stock), {})
+    if len(rims) != 4:
+        raise ValueError("2131: expected four mounting holes")
+    def channel(radius, start, end):
+        origin = (0, start, -125-drop)
+        tube = Solid.make_cylinder(radius, end-start, Plane(origin, z_dir=(0, 1, 0)))
+        tube = tube.split(Plane.XY.offset(-125-drop), keep=Keep.BOTTOM)
+        top = Solid.make_box(2*radius, end-start, drop, Plane((-radius, start, -125-drop)))
+        return single_body(tube.fuse(top).clean())
+
+    end = 25 + extension
+    boss = channel(outer, 25, end)
+    cutter = channel(inner, 0, end+1)
+    result = single_body(stock.fuse(boss).cut(cutter).clean())
+    # Straight channel connects the Y=12 inner wall to the extended outer lip.
+    expected = stock.volume + boss.volume - (2*inner*drop + pi*inner**2/2)*(end-12)
+    if not isclose(result.volume, expected, abs_tol=1e-4):
+        raise ValueError("2131: altered mouth, sidewall or lip intersection")
+    if not export_step(result,target):
+        raise ValueError("2131: STEP export failed")
+    reread = single_body(import_step(target))
+    verify_rims(reread,rims)
+    if abs(reread.bounding_box().max.Z+125)>1e-5 or not isclose(reread.volume,expected,abs_tol=1e-4):
+        raise ValueError("2131: channel volume changed on STEP export")
+    return reread

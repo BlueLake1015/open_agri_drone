@@ -69,14 +69,14 @@ function csv(rows){
  const field=v=>'"'+String(v??"").replaceAll('"','""')+'"';
  return [Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(r=>r.map(field).join(",")).join("\r\n")+"\r\n"
 }
-const views=["Overview","Configure","Assembly","Drawings","Mass study","Purchasing","Records","Evidence","Handover"];
+const views=["Overview","Configure","Assembly","Drawings","Mass study","Purchasing","Records","Evidence","Handover","Studies"];
 const work=$("work"); let generation=0;
-$("revision").innerHTML="OFFLINE &nbsp; / &nbsp; F9P<br>"+D.revision.slice(0,14)+"<br>22 DEC 2026";
-$("nav").innerHTML=views.map((v,i)=>'<button data-view="'+i+'"><span>0'+(i+1)+'</span>'+v+'</button>').join("");
+$("revision").innerHTML="OFFLINE &nbsp; / &nbsp; F9P<br>"+D.revision.slice(0,14)+"<br>23 DEC 2026";
+$("nav").innerHTML=views.map((v,i)=>'<button data-view="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+v+'</button>').join("");
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.view)};
 function go(i){
  generation++; $("title").textContent=views[i]; document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("active",i===j));
- work.innerHTML=""; [overview,configure,assembly,drawings,mass,purchasing,records,evidence,handover][i]();window.scrollTo(0,0)
+ work.innerHTML=""; [overview,configure,assembly,drawings,mass,purchasing,records,evidence,handover,studies][i]();window.scrollTo(0,0)
 }
 let viewer;
 async function preview(full){
@@ -167,15 +167,51 @@ function configure(){
  refreshDrafts();
  $("reset").onclick=()=>{config={...initial};configure()};
  $("edit").onclick=async()=>save(await decode(D.editor),"Quiver-sketches.html","text/html");
- $("form").onsubmit=e=>{
-  e.preventDefault();update();if(config.edge>=config.wall||!e.target.reportValidity())return;
+ function profileZip(){
   const p=structuredClone(D.profile);
   p.stock={tube_wall_mm:config.wall,sleeve_diameter_mm:config.diameter,sleeve_length_mm:config.length};
   p.arm_edge_mm=config.edge;p.lower_head_envelope_mm=[config.head,config.height];p.post_height_mm["2341"]=config.posts;
   if(config.spacer!==30||config.bottom!==30)p.spacer_depth_mm={"2111":config.spacer,"2131":config.bottom};
   if(config.pad>0){p.surface_pads_mm={"2313":structuredClone(D.padExample.surface_pads_mm["2313"])};p.surface_pads_mm["2313"].circle.size[1]=config.pad}
-  save(zip({"profile.yaml":JSON.stringify(p,null,2)+"\n","sketches/2341.json":D.sketch,"mass-groups.yaml":D.groups}),"pt3-profile.zip","application/zip");
+  return zip({"profile.yaml":JSON.stringify(p,null,2)+"\n","sketches/2341.json":D.sketch,"mass-groups.yaml":D.massGroups})
  }
+ $("form").onsubmit=e=>{
+  e.preventDefault();update();if(config.edge>=config.wall||!e.target.reportValidity())return;
+  save(profileZip(),"pt3-profile.zip","application/zip");
+ }
+ if(window.pt3Key){
+  const session={"X-PT3-Session":window.pt3Key};
+  $("form").insertAdjacentHTML("beforeend",'<h3>Local CAD</h3><div class="row"><button id="parts" type="button">Build parts</button><button type="button" id="full">Rebuild assembly</button><button id="getBuild" type="button" hidden>Download last build</button></div><p id="buildState" role="status"></p>');
+  const active=$("buildState");
+  function display(d){
+    if(!active.isConnected)return;
+    const busy=d.state==="running",ready=["built","findings"].includes(d.state);
+    $("parts").disabled=$("full").disabled=busy;
+    $("getBuild").hidden=!ready;
+    active.style.overflowWrap="anywhere";
+    active.textContent=busy?"Building a new snapshot locally. You can revisit this tab.":ready?(d.full?"Assembly":"Parts")+" · "+d.state+" · HOLD · "+d.location:d.error||"Use the current settings to start a new review. The original viewer stays unchanged.";
+    if(busy)setTimeout(poll,3000)
+  }
+  async function poll(){
+    if(!active.isConnected)return;
+    try{const response=await fetch("/status",{headers:session});if(!response.ok)throw Error();display(await response.json())}
+    catch{display({state:"error",error:"Local runner unavailable. Reopen this page from the running server."})}
+  }
+  for(const id of ["parts","full"])$(id).onclick=attempt(async()=>{
+    record();const payload=profileZip();display({state:"running"});
+    const res=await fetch("/"+id,{method:"POST",headers:session,body:payload});
+    if(!res.ok)status("Request declined. Check whether a previous job is still running.");
+  });
+  $("getBuild").onclick=attempt(async()=>{
+    const res=await fetch("/archive",{headers:session});
+    if(!res.ok||res.headers.get("content-type")!=="application/zip")throw Error("No build available.");
+    save(await res.blob(),"pt3-review.zip","application/zip")
+  });
+  poll()
+ }else{
+  $("form").insertAdjacentHTML("beforeend",'<h3>Local CAD</h3><p>Open the desktop with the local runner to build models directly from this tab.</p><pre>python -m quiver.local_desk index.html</pre>');
+ }
+
 }
 let drawing="2313", imgURL, drawID=0;
 function drawings(){
@@ -225,18 +261,49 @@ function purchasing(){
  register({...T,bom:D.bom},"Parts and supplier comparisons",[["bom","Selected BOM"],["unpriced","Unpriced lines"],["pricing","Alternate listings"],["pack-options","Fastener pack comparisons"],["qualification","Component qualification"],["suppliers","Supplier findings"],["sourcing","PCB sourcing"],["candidates","Candidate price tiers"],["stock","Stock comparison"],["fasteners","Step 12 kit cases"]],{bom:["id","name","qty_vehicle","qty_order","supplier","supplier_part_number","order_cost_usd","supplier_url"]})
 }
 function records(){
- const notes={"fit.csv":"Worst-case budgets for eleven interface cases","supplement.csv":"Additional documented mass and moments","priorities.csv":"Review status across all 48 items","hazards.csv":"Independent evidence requests","features.csv":"289 additional nominal dimensions","application.csv":"Operator, jurisdiction and equipment review","events.csv":"Serial, lot, service and retirement history","measurements.csv":"203 mechanical features and 120 finished holes","quotes.csv":"140 order lines with dated supplier evidence","missing-mass.csv":"One input per omitted instance","slots.csv":"81 fixed CAD locations","revision.json":"Configuration identity"};
+ const notes={"scope.csv":"Application identity and evidence","boards.csv":"Populated assembly totals","segments.csv":"Measured wire paths and linear density","stress.csv":"Measured stress history","fit.csv":"Worst-case budgets for eleven interface cases","supplement.csv":"Additional documented mass and moments","priorities.csv":"Review status across all 48 items","hazards.csv":"Independent evidence requests","features.csv":"289 additional nominal dimensions","application.csv":"Operator, jurisdiction and equipment review","events.csv":"Serial, lot, service and retirement history","measurements.csv":"203 mechanical features and 120 finished holes","quotes.csv":"140 order lines with dated supplier evidence","missing-mass.csv":"One input per omitted instance","slots.csv":"81 fixed CAD locations","revision.json":"Configuration identity"};
  work.innerHTML='<article><div class="spread"><h2>Traceability forms</h2><button id="forms" class="primary">Download all records ZIP</button></div><p>Complete copies locally and validate them with the project tools. No data leaves this file. Keep each revision separate.</p><div class="three">'+Object.keys(notes).map(k=>'<div class="card record"><h3>'+k+'</h3><p>'+notes[k]+'</p><button data-file="'+k+'">Download</button></div>').join("")+'</div></article>';
  $("forms").onclick=()=>save(zip(D.records),"pt3-records.zip","application/zip");
  for(const b of work.querySelectorAll("[data-file]"))b.onclick=()=>save(D.records[b.dataset.file],b.dataset.file);
  register(T,"Review registers",[["assembly-steps","Assembly steps"],["application","Application assessment"],["harnesses","Harnesses"],["contacts","Attachment contacts"],["harness-pins","Pin comparisons"],["harness-terminals","Terminal sizes"]])
+}
+function studies(){
+ const cases=D.trialCases.map(r=>({fragments:r.overlays.join(" + ")||"Standard only",requested:r.requested,matched:r.matched}));
+ work.innerHTML=cards([["Bore features","110","Nine molded bodies"],["Rivet locations",D.studies.axes,"23 paired axes"],["Plate cases",D.studies.cases,"Three meshes · two models"],["SITL readbacks",D.studies.archive_readbacks,"Eight disarmed starts"]])+
+ '<div class="two"><article><div class="eyebrow">Mechanical design</div><h2>Independent hole patterns</h2><p>Change individual centers, depths and diameters. Keep the matching stock files from the review ZIP for local regeneration.</p><div class="row"><button class="primary" id="holes">Save hole editor</button><button id="adapter">Save 2311 mount editor</button></div><h2>Assembly sensitivity</h2><p>Compare individual rivet locations under assumed limits.</p><div id="fitControls" class="two"></div><svg style="width:100%" viewBox="0 0 465 180" id="fitFigure" role="img" aria-label="Rivet clearance by plate"></svg><strong id="fitResult" role="status"></strong><p>Dots have positive margin. Crosses need review. Each pin may float independently.</p></article>'+
+ '<article><div class="eyebrow">Firmware</div><h2>Archived combinations</h2><p>Full parameter defaults in isolated simulator starts. Target behavior remains untested.</p>'+table(cases)+'</article></div>'+
+ '<div class="alert">The alternate cable passage leaves three battery conflicts. The original geometry remains active. All results are on hold for manufacturing and operation.</div>';
+ const tests=T.budgets;
+ const criteria=[["axis_bound_each_mm","Axis error per side · mm"],["relative_yaw_deg","Relative yaw · °"],["diameter_loss_each_mm","Diameter loss · mm"],["pin_mm","Pin · mm"]];
+ $("fitControls").innerHTML=criteria.map(([key,title])=>'<label>'+title+'<select id="ft'+key+'">'+options([...new Set(tests.map(r=>r[key]))].map(n=>[n,n]))+'</select></label>').join("");
+ const fitPlot=()=>{
+  const t=tests.find(r=>criteria.every(([k])=>r[k]===$("ft"+k).value));
+  let n=0,svg='';
+  for(const [i,plate] of ["1111","1112","1113"].entries()){
+    const x=6+155*i,y=8,scale=.445;
+    svg+='<rect fill="#eff5f5" stroke="#baced2" x="'+x+'" y="'+y+'" width="139" height="139" rx="6"/><text x="'+(x+69.5)+'" y="168" text-anchor="middle" fill="#264351" font-size="13">'+plate+'</text>';
+    for(const r of T.axes.filter(r=>r.plate===plate)){
+      const u=x+69.5+scale*r.x_mm,v=y+69.5-scale*r.y_mm;
+      const margin=4.2-t.diameter_loss_each_mm-t.pin_mm-r.delta_mm-2*t.axis_bound_each_mm-2*r.radius_mm*Math.sin(t.relative_yaw_deg*Math.PI/360);
+      const ok=margin>1e-9;if(ok)n++;
+      svg+='<g><title>'+plate+' / '+r.beam+' · '+margin.toFixed(5)+' mm</title>'+(ok?'<circle cx="'+u+'" cy="'+v+'" r="2.45" fill="#097666"/>':'<path d="M'+(u-3)+' '+(v-3)+'l6 6m-6 0l6 -6" stroke="#ac4418" stroke-width="2"/>')+'</g>';
+    }
+  }
+  $("fitFigure").innerHTML=svg;
+  $("fitResult").textContent=String(n)===t.positive?n+' of 46 positive · minimum margin '+Number(t.minimum_residual_mm).toFixed(4)+' mm':'Recheck the recorded results';
+ };
+ $("fitControls").onchange=fitPlot;$("ftaxis_bound_each_mm").value="0.05";$("ftrelative_yaw_deg").value="0.05";fitPlot();
+ $("adapter").onclick=async()=>save(await decode(D.adapter),"adapter.html","text/html");
+ $("holes").disabled=!D.holeEditor;
+ $("holes").onclick=async()=>save(await decode(D.holeEditor),"hole-editor.html","text/html");
+ register(T,"Digital studies",[["queue","P74 to P113"],["axes","Rivet centers"],["budgets","Tolerance scenarios"],["coupled","Plate response"],["joints","Plate coupling sites"],["drawing-changes","Dimension changes"],["rails","Converter cases"],["insert-screen","Initial depth screen"],["seat-counts","Insert count reconciliation"],["seats","Candidate insert positions"],["sources","Supplier evidence"],["libraries","Native library inventory"]])
 }
 function handover(){
  const counts=D.groups.samples,groups=D.groups.observations;
  const datasets=[["priorities","All 48 priorities"],["native","Battery overlap witnesses"],["margin","Pocket comparison"],["drill-options","Drill and finish differences"],["main-board","Board moves and warnings"],["cables","Wiring holds"],["hardware","Fastener reconciliation"],["assembly","F9P assembly"],["features","Additional dimensions"],["fit","Fit budget inputs"],["mass-ledger","Mass accounting"],["density-trials","Synthetic density cases"],["stack","Coupled plate study"],["models","Board model coverage"],["ports","Electrical fault study"],["firmware","Firmware decisions"],["encoding","Archive storage types"],["qualification","PCB alternatives"],["pack-options","Pack price samples"],["rights","Distribution review"],["hazards","Application review"]];
  work.innerHTML=cards([["Priorities",T.priorities.length,"Six batches · P26 to P73"],["Simulator",Object.keys(counts.combined.received).length+" / 280","Names observed with groups loaded"],["CAD trial",D.comparison.pairs.length+" pairs","Both profiles retain battery clashes"],["Records",T.features.length,"Additional dimensions awaiting limits"]])+
  '<div class="two"><article><div class="eyebrow">Trial geometry</div><h2>Four expanded reliefs</h2><p>Both guides still have 0.047 mm clearance. Neither arm gap reaches 0.10 mm. No geometry change has been adopted.</p>'+table(T.margin,["adjacent","before_mm","after_mm"])+'</article>'+
- '<article><div class="eyebrow">Disarmed simulator</div><h2>Parameter visibility</h2>'+Object.entries(counts).map(([name,s])=>'<div class="line"><div class="spread"><b>'+esc(name)+'</b><small>'+Object.keys(s.received).length+' names · '+s.missing.length+' missing</small></div></div>').join("")+'<p>Fresh starts with selected groups. The complete archive was checked offline for storage types.</p></article></div>'+
+ '<article><div class="eyebrow">Disarmed simulator</div><h2>Parameter visibility</h2>'+Object.entries(counts).map(([name,s])=>'<div class="line"><div class="spread"><b>'+esc(name)+'</b><small>'+Object.keys(s.received).length+' names · '+s.missing.length+' missing</small></div></div>').join("")+'<p>Fresh starts with selected groups. See Studies for disarmed readbacks of all eight combinations.</p></article></div>'+
  '<div class="alert">HOLD · Review evidence only. No manufacturing, flight or field release. Download the blank review forms in Records.</div>';
  work.insertAdjacentHTML("beforeend",'<article><div class="spread"><h2>Returned records</h2><label>Load handover summary<input type="file" id="returnSummary" accept=".json"></label></div><div id="progress"><p>Use summary.json from quiver.handover to see evidence counts for this configuration.</p></div></article>');
  $("returnSummary").onchange=async e=>{

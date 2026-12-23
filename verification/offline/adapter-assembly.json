@@ -1,0 +1,38 @@
+{
+  "status": "HOLD",
+  "settings": [],
+  "new": [],
+  "cleared": [],
+  "pairs": [
+    {
+      "pair": "2312_bc_pcb_mount-1 / 3410_battery-1",
+      "before_mm3": 664.3704097,
+      "after_mm3": 664.3704097,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "2313_bc_pcb_cover-1 / 3410_battery-1",
+      "before_mm3": 1176.1930009,
+      "after_mm3": 1176.1930009,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "3320_bc_pcb-1 / 3410_battery-1",
+      "before_mm3": 1050.8951854,
+      "after_mm3": 1050.8951854,
+      "delta_mm3": 0.0
+    }
+  ],
+  "stock": [
+    {
+      "part": "2311",
+      "features": 16,
+      "volume_mm3": 27580.39348854894,
+      "volume_delta_mm3": 0.45250490978651214,
+      "area_delta_mm2": 0.7564019488418126,
+      "valid": true,
+      "inputs": "88b31276b095036affb921d1541723f42646830ffb94c3cc7c874c62f2bb24b7",
+      "installed": "b7a43d003223c2fe4f6905f91c03e5edd610ae6d4a22c7f2d1da53d5df624c92"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # PT3 design review queue
 
+**[Offline studies and local CAD](OFFLINE.md)** · The Studies tab covers
+110 editable cylinders, the alternative 2131 spacer, plate and power
+models, and eight disarmed simulator configurations. Use the updated
+desktop for profile ZIP exports. Three battery conflicts remain.
+
 **[Design handover](HANDOVER.md)** · The independent margin study retains all
 three battery conflicts. The disarmed simulator returned all 280 archived
 names after selected groups loaded. The desk includes named drafts,

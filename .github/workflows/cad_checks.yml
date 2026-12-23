@@ -54,6 +54,7 @@ jobs:
           python -m pip check
           python -m quiver.bom validate
           python -m quiver.handover
+          python -m quiver.offline
 
       - name: Run tests
         run: python -m pytest src/tests/ labs/ -q
