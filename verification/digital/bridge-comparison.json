@@ -1,0 +1,34 @@
+{
+  "status": "HOLD",
+  "settings": [],
+  "new": [],
+  "cleared": [],
+  "pairs": [
+    {
+      "pair": "2312_bc_pcb_mount-1 / 3410_battery-1",
+      "before_mm3": 664.3704097,
+      "after_mm3": 664.3704097,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "2313_bc_pcb_cover-1 / 3410_battery-1",
+      "before_mm3": 1176.1930009,
+      "after_mm3": 1176.1930009,
+      "delta_mm3": 0.0
+    },
+    {
+      "pair": "3320_bc_pcb-1 / 3410_battery-1",
+      "before_mm3": 1050.8951854,
+      "after_mm3": 1050.8951854,
+      "delta_mm3": 0.0
+    }
+  ],
+  "bridge": {
+    "bores": 9,
+    "volume_mm3": 17577.741605,
+    "brep_sha256": "cdbff61d45febb8644e41b537132a43f71521d79bf9e5bd869f10ec6fbc74e9d",
+    "brep_delta_mm3": 0.0,
+    "step_sha256": "42d1ce65d89652bdc58c131e996dcd6513750fc05bec405836967fc7a547685f",
+    "step_delta_mm3": -0.0
+  }
+}

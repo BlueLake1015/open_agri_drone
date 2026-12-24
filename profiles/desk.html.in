@@ -69,14 +69,14 @@ function csv(rows){
  const field=v=>'"'+String(v??"").replaceAll('"','""')+'"';
  return [Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(r=>r.map(field).join(",")).join("\r\n")+"\r\n"
 }
-const views=["Overview","Configure","Assembly","Drawings","Mass study","Purchasing","Records","Evidence","Handover","Studies"];
+const views=["Overview","Configure","Assembly","Drawings","Mass study","Purchasing","Records","Evidence","Handover","Studies","Design trials"];
 const work=$("work"); let generation=0;
-$("revision").innerHTML="OFFLINE &nbsp; / &nbsp; F9P<br>"+D.revision.slice(0,14)+"<br>23 DEC 2026";
+$("revision").innerHTML="OFFLINE &nbsp; / &nbsp; F9P<br>"+D.revision.slice(0,14)+"<br>24 DEC 2026";
 $("nav").innerHTML=views.map((v,i)=>'<button data-view="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+v+'</button>').join("");
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.view)};
 function go(i){
  generation++; $("title").textContent=views[i]; document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("active",i===j));
- work.innerHTML=""; [overview,configure,assembly,drawings,mass,purchasing,records,evidence,handover,studies][i]();window.scrollTo(0,0)
+ work.innerHTML=""; [overview,configure,assembly,drawings,mass,purchasing,records,evidence,handover,studies,designTrials][i]();window.scrollTo(0,0)
 }
 let viewer;
 async function preview(full){
@@ -266,6 +266,47 @@ function records(){
  $("forms").onclick=()=>save(zip(D.records),"pt3-records.zip","application/zip");
  for(const b of work.querySelectorAll("[data-file]"))b.onclick=()=>save(D.records[b.dataset.file],b.dataset.file);
  register(T,"Review registers",[["assembly-steps","Assembly steps"],["application","Application assessment"],["harnesses","Harnesses"],["contacts","Attachment contacts"],["harness-pins","Pin comparisons"],["harness-terminals","Terminal sizes"]])
+}
+function designTrials(){
+ const trial=D.digital, rows=trial.tables, ribs=rows.ribs.filter(r=>r.level==="coarse");
+ const pick=(key,label,values,selected)=>'<label>'+label+'<select id="'+key+'">'+values.map(x=>'<option '+(x===selected?"selected":"")+'>'+x+'</option>').join("")+'</select></label>';
+ const fmt=(x,n=3)=>Number(x).toFixed(n);
+ work.innerHTML='<div class="alert">Separate design trials · Manufacturing and operation on hold. The 3320 connector and 3410 pack still overlap. The assembly viewer shows the original reference.</div>'+
+ '<div class="two"><article><div class="eyebrow">2312 mount · 2313 cover</div><h2>Rib comparison</h2>'+
+ '<p>Compare the same 3 mm mesh setting for all 13 candidates. Lower compliance means less movement for the same small load.</p>'+
+ pick("rib","Candidate",ribs.map(r=>+r.candidate),7)+'<div id="ribReport"></div>'+
+ '<div class="row"><button id="ribSave">Save rib JSON</button><button id="baySave">Save mount recipe</button></div></article>'+
+ '<article><div class="eyebrow">3310 board · Three output paths</div><h2>Heat and copper loss</h2>'+
+ '<p>Assumed power and heat transfer. Results show temperature rise above ambient.</p><div class="row">'+
+ pick("load_pct","Load (%)",[25,50,100],50)+pick("copper_um","Copper (µm)",[18,35,70],35)+pick("sink_k_w","Case to air (K/W)",[1,3,6],3)+
+ '</div><div id="thermal"></div><small>The U4 current scale and all thermal resistances are hypothetical.</small></article></div>'+
+ '<article><div class="spread"><h2>Save this comparison</h2><button class="primary" id="comparison">Download settings</button></div><p>Replay the two independent studies with <code>python -m quiver.trial_profile trial.json build/selection</code>. Exported settings leave the reference design unchanged.</p></article>'+
+ '<article><div class="eyebrow">Local contact model</div><h2>Seat opening under load</h2>'+
+ '<p>Medium mesh with in-plane restraints. Each screw has four contact points. Use these results only within this fixture.</p><div class="row">'+
+ pick("connection","Rib and preload per screw",["0 · 0.1 N","0 · 1 N","0 · 5 N","7 · 1 N"],"7 · 1 N")+
+ pick("loadPoint","Load location",["tab","floor"],"tab")+'</div><div id="contactReport"></div></article>'+
+ '<article><h2>Reference assembly mass</h2><p>Independent mass assumptions for 16 instances give a subtotal of '+trial.mass.mass_g.map(v=>fmt(v/1000,2)).join(" to ")+' kg. This excludes unmodeled items and does not establish a payload limit.</p>'+
+ '<div class="row"><button id="gnssSave">Save F9P bridge recipe</button><small>'+trial.readbacks.toLocaleString("en-US")+' matching readbacks · disarmed simulator</small></div></article>';
+ const config=()=>({status:"HOLD",rib:+$("rib").value,load_pct:+$("load_pct").value,copper_um:+$("copper_um").value,sink_k_w:+$("sink_k_w").value});
+ const download=(value,name)=>save(JSON.stringify(value,null,2)+"\n",name,"application/json");
+ const refresh=()=>{
+  const c=config(),r=ribs.find(v=>+v.candidate===c.rib);
+  const bar=(label,value,total,unit)=>'<div class="line"><div class="spread">'+label+'<b>'+fmt(value)+' '+unit+'</b></div><meter value="'+value+'" max="'+total+'"></meter></div>';
+  $("ribReport").innerHTML=bar("Floor",r.rim_floor_mm_n,1,"mm/N")+bar("Cover tab",r.rim_tab_mm_n,7,"mm/N")+
+    '<p>'+fmt(r.added_g,2)+' g of added solid material · '+fmt(r.pcb_gap_mm)+' mm from rib to board</p>';
+  const heat=rows.heat.filter(r=>+r.copper_um===c.copper_um&&+r.sink_k_w===c.sink_k_w&&100*+r.load_fraction===c.load_pct);
+  $("thermal").innerHTML=table(heat.map(r=>({path:r.ref,loss_mW:fmt(r.track_mw,2),rise_10_min_K:fmt(r.case_600s_k,1),steady_K:fmt(r.case_steady_k,1)})))+
+    '<p>Board rise '+fmt(heat[0].board_k,1)+' K · Enclosure rise '+fmt(heat[0].box_k,1)+' K</p>';
+  const joint=rows.joints.filter(r=>r.level==="medium"&&r.load===$("loadPoint").value&&r.candidate+" · "+r.preload_n+" N"===$("connection").value);
+  $("contactReport").innerHTML=table(joint.map(r=>({test_N:r.force_n,motion_mm:fmt(r.travel_mm,5),open_of_16:r.open_points,peak_bolt_N:fmt(r.max_bolt_n),first_mode_Hz:r.loaded_hz?fmt(r.loaded_hz,1):""})));
+ };
+ for(const k of ["rib","load_pct","copper_um","sink_k_w","connection","loadPoint"])$(k).onchange=refresh;
+ refresh();
+ $("comparison").onclick=()=>download(config(),"trial.json");
+ $("ribSave").onclick=()=>download(trial.recipes[config().rib],"rib.json");
+ $("baySave").onclick=()=>download(trial.bay,"battery-stiffness.json");
+ $("gnssSave").onclick=()=>download(trial.gnss,"gnss-bridge.json");
+ register(rows,"Trial records",[["ribs","Rib comparisons"],["joints","Joint tests"],["cycles","Cycle sensitivity"],["quadratic","Quadratic study"],["poses","Board positions"],["routes","Output routes"],["heat","Heat balance"],["pulse","Transient results"],["layout","Placement changes"],["stack","Board thickness"],["wiring","Harness faults"],["backup","Backup GNSS envelopes"],["assemblySteps","Assembly inspection"]]);
 }
 function studies(){
  const cases=D.trialCases.map(r=>({fragments:r.overlays.join(" + ")||"Standard only",requested:r.requested,matched:r.matched}));

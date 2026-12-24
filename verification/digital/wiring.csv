@@ -1,0 +1,32 @@
+id,links,opens,hidden_opens,swaps,hidden_swaps,merged_sources,gauge,stock,status
+HAR-0001,none,4,0,6,1,,outside published AWG range,covers listed sum only,HOLD
+HAR-0002,none,4,0,6,0,,nominal text matches only,covers listed sum only,HOLD
+HAR-0003,none,6,0,15,0,,nominal text matches only,below longest cut,HOLD
+HAR-0003,R33,6,0,15,1,/SSR_S & /SSR_S2,nominal text matches only,below longest cut,HOLD
+HAR-0003,R2,6,0,15,1,/SSR_S & /SSR_S2,nominal text matches only,below longest cut,HOLD
+HAR-0003,R2 + R33,6,2,15,1,/SSR_S & /SSR_S2,nominal text matches only,below longest cut,HOLD
+HAR-0004,none,2,0,1,0,,unassessed,"below sum, clarify quantity basis",HOLD
+HAR-0005,none,2,0,1,0,,unassessed,"below sum, clarify quantity basis",HOLD
+HAR-0006,none,2,0,1,0,,unassessed,"below sum, clarify quantity basis",HOLD
+HAR-0007,none,2,0,1,0,,unassessed,"below sum, clarify quantity basis",HOLD
+HAR-0008,none,5,0,10,2,/IO_CH4 & GND,nominal text matches only,"below sum, clarify quantity basis",HOLD
+HAR-0009,none,5,0,10,2,/IO_CH1 & GND,nominal text matches only,"below sum, clarify quantity basis",HOLD
+HAR-0010,none,5,0,10,2,/IO_CH2 & GND,nominal text matches only,"below sum, clarify quantity basis",HOLD
+HAR-0011,none,5,0,10,2,/IO_CH3 & GND,nominal text matches only,"below sum, clarify quantity basis",HOLD
+HAR-0012,none,12,4,66,2,,"outside published AWG range, strip length requires review","below sum, clarify quantity basis",HOLD
+HAR-0013,none,12,4,66,2,,"outside published AWG range, strip length requires review","below sum, clarify quantity basis",HOLD
+HAR-0014,none,12,4,66,2,,"outside published AWG range, strip length requires review",no cut table,HOLD
+HAR-0015,none,4,0,6,0,,gauge unspecified,"below sum, clarify quantity basis",HOLD
+HAR-0016,none,5,0,10,0,,unassessed,no cut table,HOLD
+HAR-0017,none,4,0,6,0,,gauge unspecified,below longest cut,HOLD
+HAR-0018,none,0,0,0,0,unresolved,unassessed,no cut table,HOLD
+HAR-0019,none,4,0,6,0,,unassessed,no cut table,HOLD
+HAR-0020,none,3,0,3,0,,unassessed,no cut table,HOLD
+HAR-0021,none,4,0,6,0,,unassessed,no cut table,HOLD
+HAR-0022,none,4,0,6,0,,unassessed,no cut table,HOLD
+HAR-0023,none,4,0,6,0,,unassessed,no cut table,HOLD
+HAR-0024,none,5,0,10,0,,unassessed,no cut table,HOLD
+HAR-0025,none,6,0,15,0,,unassessed,no cut table,HOLD
+HAR-0026,none,4,0,6,0,,unassessed,no cut table,HOLD
+HAR-0027,none,0,0,0,0,unresolved,unassessed,no cut table,HOLD
+HAR-0028,none,0,0,0,0,unresolved,unassessed,no cut table,HOLD

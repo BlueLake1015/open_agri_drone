@@ -1,0 +1,82 @@
+{
+  "1340_tube_joint-1": {
+    "low_g": 76.00245,
+    "high_g": 205.20662,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1340_tube_joint-2": {
+    "low_g": 76.00245,
+    "high_g": 205.20662,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1340_tube_joint-3": {
+    "low_g": 76.00245,
+    "high_g": 205.20662,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1340_tube_joint-4": {
+    "low_g": 76.00245,
+    "high_g": 205.20662,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1411_arm_connector-1": {
+    "low_g": 43.4228,
+    "high_g": 117.24155,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1411_arm_connector-2": {
+    "low_g": 43.4228,
+    "high_g": 117.24155,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1411_arm_connector-3": {
+    "low_g": 43.4228,
+    "high_g": 117.24155,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "1411_arm_connector-4": {
+    "low_g": 43.4228,
+    "high_g": 117.24155,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3230_front_telemetry-1": {
+    "low_g": 14.12876,
+    "high_g": 38.14765,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3240_rear_telemetry-1": {
+    "low_g": 14.12876,
+    "high_g": 38.14765,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3260_power_switch-1": {
+    "low_g": 5.68251,
+    "high_g": 15.34277,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3310_main_pcb-1": {
+    "low_g": 137.76315,
+    "high_g": 371.96051,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3320_bc_pcb-1": {
+    "low_g": 49.0443,
+    "high_g": 132.41962,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3331_attach_pcb-1": {
+    "low_g": 0.85919,
+    "high_g": 2.31983,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3331_attach_pcb-2": {
+    "low_g": 0.85919,
+    "high_g": 2.31983,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  },
+  "3331_attach_pcb-3": {
+    "low_g": 0.85919,
+    "high_g": 2.31983,
+    "basis": "Synthetic 1 and 2.7 g/cm³ equivalent density"
+  }
+}

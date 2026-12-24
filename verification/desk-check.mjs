@@ -53,6 +53,38 @@ try {
     ].join("\n"), out], {stdio: "inherit"});
     await tab(3);
     assert.equal(await page.locator("#choose option").count(), 55);
+    await tab(10);
+    assert.equal(await page.innerText("#count"), "17 / 17 rows");
+    assert.equal(await page.locator("#rib option").count(),13);
+    for(let i=0;i<13;i++){
+        await page.selectOption("#rib",String(i));
+        assert.equal(await page.locator("#ribReport meter").count(),2);
+    }
+    await page.selectOption("#rib","7");
+    await page.selectOption("#connection","0 · 0.1 N");
+    assert.equal(await page.locator("#contactReport tbody tr:last-child td").nth(2).innerText(),"12");
+    for(const load of ["25","50","100"]){
+        await page.selectOption("#load_pct",load);
+        for(const um of ["18","35","70"]){
+            await page.selectOption("#copper_um",um);
+            for(const sink of ["1","3","6"]){
+                await page.selectOption("#sink_k_w",sink);
+                assert.equal(await page.locator("#thermal tbody tr").count(),3);
+            }
+        }
+    }
+    await download("#comparison","trial.json");
+    await download("#ribSave","rib.json");
+    await download("#gnssSave","gnss.json");
+    execFileSync("python",["-m","quiver.trial_profile",join(out,"trial.json"),join(out,"selected")],{stdio:"inherit"});
+    const jsonFile=name=>JSON.parse(readFileSync(join(out,name),"utf8"));
+    assert.deepEqual(jsonFile("selected/rib.json"),jsonFile("rib.json"));
+    assert.equal(jsonFile("gnss.json").leg_width_mm,9);
+    assert.equal(jsonFile("selected/result.json").thermal[0].copper_um,"70");
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({width:1310,height:900});
+    console.log("Verified 13 ribs, 27 thermal settings and design exports");
     await tab(9);
     assert.equal(await page.innerText("#count"), "40 / 40 rows");
     const states = await page.evaluate(() => {

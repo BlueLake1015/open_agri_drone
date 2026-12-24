@@ -1,0 +1,168 @@
+{
+  "status": "HOLD",
+  "image_sha256": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff",
+  "start": "0x80202e0",
+  "end": "0x8020380",
+  "entries": [
+    {
+      "pointer": "0x80241c5",
+      "function": "_GLOBAL__sub_I__ZN12AP_FWVersion5fwverE"
+    },
+    {
+      "pointer": "0x8027699",
+      "function": "_GLOBAL__sub_I__ZN4Mode8auto_yawE"
+    },
+    {
+      "pointer": "0x802b79d",
+      "function": "_GLOBAL__sub_I__ZN4ModeC2Ev"
+    },
+    {
+      "pointer": "0x8031da9",
+      "function": "_GLOBAL__sub_I__ZN10ModeGuided16takeoff_completeE"
+    },
+    {
+      "pointer": "0x8038f8d",
+      "function": "_GLOBAL__sub_I__ZN4Mode7takeoffE"
+    },
+    {
+      "pointer": "0x8039be5",
+      "function": "_GLOBAL__sub_I__ZN15AP_AHRS_NavEKF34EKF3E"
+    },
+    {
+      "pointer": "0x80445dd",
+      "function": "_GLOBAL__sub_I__ZNK8Location7is_zeroEv"
+    },
+    {
+      "pointer": "0x80486d1",
+      "function": "_GLOBAL__sub_I__ZN19AP_Compass_DroneCAN17_detected_modulesE"
+    },
+    {
+      "pointer": "0x80506a1",
+      "function": "_GLOBAL__sub_I__ZN15AP_GPS_DroneCAN17_detected_modulesE"
+    },
+    {
+      "pointer": "0x8068e05",
+      "function": "_GLOBAL__sub_I__ZN10AP_Mission8var_infoE"
+    },
+    {
+      "pointer": "0x808ad81",
+      "function": "_GLOBAL__sub_I__ZN8AP_Param15sentinel_offsetE"
+    },
+    {
+      "pointer": "0x808b3dd",
+      "function": "_GLOBAL__sub_I__ZN8AP_Rally8_storageE"
+    },
+    {
+      "pointer": "0x80942b5",
+      "function": "_GLOBAL__sub_I__ZN10AP_Vehicle8var_infoE"
+    },
+    {
+      "pointer": "0x809aaf9",
+      "function": "_GLOBAL__sub_I__Z19mavlink_sha256_initP18mavlink_sha256_ctx"
+    },
+    {
+      "pointer": "0x809b469",
+      "function": "_GLOBAL__sub_I__ZN11GCS_MAVLINK14param_requestsE"
+    },
+    {
+      "pointer": "0x809b7b5",
+      "function": "_GLOBAL__sub_I__ZN11GCS_MAVLINK16_signing_storageE"
+    },
+    {
+      "pointer": "0x80a3cd9",
+      "function": "_GLOBAL__sub_I__ZN11GCS_MAVLINK17last_radio_statusE"
+    },
+    {
+      "pointer": "0x80a446d",
+      "function": "_GLOBAL__sub_I__ZN11RC_ChannelsC2Ev"
+    },
+    {
+      "pointer": "0x80a6625",
+      "function": "_GLOBAL__sub_I__ZN12SRV_Channels8channelsE"
+    },
+    {
+      "pointer": "0x80a7109",
+      "function": "_GLOBAL__sub_I__ZN15AP_RPM_DroneCAN8_driversE"
+    },
+    {
+      "pointer": "0x80b02e5",
+      "function": "_GLOBAL__sub_I__ZN14AP_Mount_Xacti17_detected_modulesE"
+    },
+    {
+      "pointer": "0x80b9f7d",
+      "function": "_GLOBAL__sub_I_lwip_port_rand"
+    },
+    {
+      "pointer": "0x80c97d1",
+      "function": "_GLOBAL__sub_I__ZN19AC_PolyFence_loader4initEv"
+    },
+    {
+      "pointer": "0x80d25bd",
+      "function": "_GLOBAL__sub_I__ZN13AP_Filesystem8backendsE"
+    },
+    {
+      "pointer": "0x80d32a1",
+      "function": "_GLOBAL__sub_I__ZN19AP_Filesystem_FATFS7io_sizeE"
+    },
+    {
+      "pointer": "0x80fc86d",
+      "function": "_GLOBAL__sub_I__Z11sdcard_initv"
+    },
+    {
+      "pointer": "0x80fccad",
+      "function": "_GLOBAL__sub_I_uart_io"
+    },
+    {
+      "pointer": "0x80fe819",
+      "function": "_GLOBAL__sub_I__ZN11lua_scripts8overtimeE"
+    },
+    {
+      "pointer": "0x8116bd9",
+      "function": "_GLOBAL__sub_I__ZN6Canard11HandlerList4headE"
+    },
+    {
+      "pointer": "0x811ac95",
+      "function": "_GLOBAL__sub_I__ZN22AP_DroneCAN_DNA_Server2dbE"
+    },
+    {
+      "pointer": "0x8121111",
+      "function": "_GLOBAL__sub_I__ZN20AP_Airspeed_DroneCAN17_detected_modulesE"
+    },
+    {
+      "pointer": "0x8124289",
+      "function": "_GLOBAL__sub_I__ZN16AP_Baro_DroneCAN17_detected_modulesE"
+    },
+    {
+      "pointer": "0x813f191",
+      "function": "_GLOBAL__sub_I__ZN22AP_RCProtocol_DroneCAN8registryE"
+    },
+    {
+      "pointer": "0x8140c0d",
+      "function": "_GLOBAL__sub_I__ZN21AP_Proximity_DroneCAN5itemsE"
+    },
+    {
+      "pointer": "0x8144995",
+      "function": "_GLOBAL__sub_I__ZN29AP_TemperatureSensor_DroneCAN8_driversE"
+    },
+    {
+      "pointer": "0x8147019",
+      "function": "_GLOBAL__sub_I__ZN7ChibiOS16I2CDeviceManager7businfoE"
+    },
+    {
+      "pointer": "0x81498f9",
+      "function": "_GLOBAL__sub_I__ZN7ChibiOS8RCOutput14pwm_group_listE"
+    },
+    {
+      "pointer": "0x814a451",
+      "function": "_GLOBAL__sub_I__ZN7ChibiOS16SPIDeviceManager12device_tableE"
+    },
+    {
+      "pointer": "0x814d49d",
+      "function": "_GLOBAL__sub_I__ZN7ChibiOS10Shared_DMA5locksE"
+    },
+    {
+      "pointer": "0x814db99",
+      "function": "_GLOBAL__sub_I__ZN7ChibiOS4GPIOC2Ev"
+    }
+  ]
+}

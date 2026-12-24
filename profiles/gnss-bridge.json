@@ -1,0 +1,15 @@
+{
+  "deck_width_mm": 38.35,
+  "deck_depth_mm": 47.5,
+  "leg_width_mm": 9,
+  "wall_mm": 3.2,
+  "elbow_z_mm": 62,
+  "access_diameter_mm": 6,
+  "foot_x_mm": 26,
+  "foot_y_mm": 18.75,
+  "foot_diameter_mm": 3.2,
+  "deck_bores_mm": [
+    [-10.825, -9.375, 2.6], [0, 9.375, 2.6], [10.825, -9.375, 2.6],
+    [-0.399997, -16.99999216594, 4], [-0.399997, 18.000008165944, 4]
+  ]
+}

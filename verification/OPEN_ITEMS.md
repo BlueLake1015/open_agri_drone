@@ -1,5 +1,7 @@
 # PT3 design review queue
 
+**[Design trials and engineering handover](DIGITAL_BATCH.md)** · Compare 13 ribs, joint opening, thermal response, wiring faults and the revised J53 signal routing. The latest battery trial still has one board-to-pack conflict. Manufacturing and operation remain on hold.
+
 **[Battery connector board trial](BATTERY_EDGE.md)** · The separate 3320
 outline clears the board substrate in CAD. Both guides and twelve connector
 columns still overlap the pack model. Manufacturing and operation remain on hold.

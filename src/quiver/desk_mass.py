@@ -32,7 +32,7 @@ def inventory(units):
         yield row["instance"],mass,point,tensor,prints[key]["grids"][-1]["core_fraction"] if key in prints else None
 
 
-def calculate(parts, fill, fraction, motor, battery, extra=None):
+def mass_terms(parts, fill, fraction, motor, battery, extra=None):
     if (not np.isfinite([fill,fraction,motor,battery]).all() or not 0<=fill<=1
             or not 0<fraction<1 or min(motor,battery)<=0):
         raise ValueError("invalid mass assumptions")
@@ -56,6 +56,11 @@ def calculate(parts, fill, fraction, motor, battery, extra=None):
             terms.append((mass,point,unit*mass))
     if overrides:
         raise ValueError("unknown or already accounted instance")
+    return terms, missing
+
+
+def calculate(parts, fill, fraction, motor, battery, extra=None):
+    terms, missing = mass_terms(parts, fill, fraction, motor, battery, extra)
     return dict(included=len(terms),missing=missing,**combine(terms))
 
 

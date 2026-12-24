@@ -1,0 +1,75 @@
+{
+  "status": "HOLD",
+  "trials": [
+    {
+      "x_mm": 0,
+      "y_mm": 0,
+      "unconnected": 0,
+      "violations": []
+    },
+    {
+      "x_mm": -0.1,
+      "y_mm": -0.1,
+      "unconnected": 0,
+      "violations": [
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance"
+      ]
+    },
+    {
+      "x_mm": -0.1,
+      "y_mm": 0.1,
+      "unconnected": 0,
+      "violations": [
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "courtyards_overlap"
+      ]
+    },
+    {
+      "x_mm": 0.1,
+      "y_mm": -0.1,
+      "unconnected": 0,
+      "violations": [
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance"
+      ]
+    },
+    {
+      "x_mm": 0.1,
+      "y_mm": 0.1,
+      "unconnected": 0,
+      "violations": [
+        "clearance",
+        "clearance",
+        "clearance",
+        "clearance",
+        "silk_edge_clearance"
+      ]
+    }
+  ],
+  "source": "cdc997fdd5aba7324a531bff953ab3656df38033c06b01525ec6cf80c9f4c3d5",
+  "layout_sha256": "1de8ca7fbb928835d321ce651af8f12db092f20babec21ad43b46cee3800c93e",
+  "drills": {
+    "PTH": {
+      "hits": 892,
+      "command_sha256": "0192f4b41284c831d2f63ab06a20549739c72121af9e632803aefd009a0d2267"
+    },
+    "NPTH": {
+      "hits": 32,
+      "command_sha256": "82cea07c5170baaa997761be9884fecc8f98890e6db51cb9c07617141e5f7141"
+    }
+  }
+}

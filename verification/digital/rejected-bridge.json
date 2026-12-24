@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "deck_width_mm": 38.35,
+    "deck_depth_mm": 47.5,
+    "leg_width_mm": 10,
+    "wall_mm": 3.2,
+    "elbow_z_mm": 62,
+    "access_diameter_mm": 6,
+    "foot_x_mm": 26,
+    "foot_y_mm": 18.75,
+    "foot_diameter_mm": 3.2,
+    "deck_bores_mm": [
+      [
+        -10.825,
+        -9.375,
+        2.6
+      ],
+      [
+        0,
+        9.375,
+        2.6
+      ],
+      [
+        10.825,
+        -9.375,
+        2.6
+      ],
+      [
+        -0.399997,
+        -16.99999216594,
+        4
+      ],
+      [
+        -0.399997,
+        18.000008165944,
+        4
+      ]
+    ]
+  },
+  "model": {
+    "bores": 9,
+    "volume_mm3": 18588.1342928,
+    "brep_sha256": "d7f69311e37e7870dc4c317146219e92fdf51c152935535177e206321f2e175d",
+    "brep_delta_mm3": 0.0,
+    "step_sha256": "4d36a1c25170279add68681aae8b3c5e489fb0cc2a4e7584c153ccc036263eb0",
+    "step_delta_mm3": 0.0
+  },
+  "status": "HOLD"
+}

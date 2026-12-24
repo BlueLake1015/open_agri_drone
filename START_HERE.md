@@ -1,5 +1,7 @@
 # Quiver PT3 workspace
 
+**[Design trials and engineering handover](verification/DIGITAL_BATCH.md)** · Compare 13 ribs, joint opening, thermal response, wiring faults and the revised J53 signal routing. The latest battery trial still has one board-to-pack conflict. Manufacturing and operation remain on hold.
+
 **[Quadratic battery mount study](verification/QUADRATIC.md)** · Compare 384
 static cases and rebuild the experimental ribbed mount. Its predicted
 movement is lower than the thicker trial. The board and pack still

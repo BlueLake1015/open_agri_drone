@@ -1,0 +1,17 @@
+envelope,z_mm,offset_mm,overlaps,bodies,sum_mm3,overhang_per_side_mm,status
+M9N-G4-3100 box,33.195,-3,4,30 82 92 96,206.139374,0,HOLD
+DroneCAN M9N cylinder,33.195,-3,5,30 59 82 92 96,206.816715,7,HOLD
+M9N-G4-3100 box,35.195,-1,4,30 82 92 96,68.713125,0,HOLD
+DroneCAN M9N cylinder,35.195,-1,5,30 59 82 92 96,68.900785,7,HOLD
+M9N-G4-3100 box,36.195,0,0,,0,0,HOLD
+DroneCAN M9N cylinder,36.195,0,0,,0,7,HOLD
+M9N-G4-3100 box,37.195,1,0,,0,0,HOLD
+DroneCAN M9N cylinder,37.195,1,0,,0,7,HOLD
+M9N-G4-3100 box,39.195,3,0,,0,0,HOLD
+DroneCAN M9N cylinder,39.195,3,0,,0,7,HOLD
+M9N-G4-3100 box,41.195,5,0,,0,0,HOLD
+DroneCAN M9N cylinder,41.195,5,0,,0,7,HOLD
+M9N-G4-3100 box,46.195,10,0,,0,0,HOLD
+DroneCAN M9N cylinder,46.195,10,0,,0,7,HOLD
+M9N-G4-3100 box,51.195,15,0,,0,0,HOLD
+DroneCAN M9N cylinder,51.195,15,0,,0,7,HOLD

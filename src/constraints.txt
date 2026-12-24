@@ -202,6 +202,7 @@ scipy==1.17.1
     # via
     #   build123d
     #   ocp-gordon
+    #   quiver-cad (src/pyproject.toml)
     #   svgpathtools
 simple-websocket==1.1.0
     # via flask-sock

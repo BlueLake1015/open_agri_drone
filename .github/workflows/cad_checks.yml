@@ -55,6 +55,9 @@ jobs:
           python -m quiver.bom validate
           python -m quiver.handover
           python -m quiver.offline
+          python -m quiver.structural_review
+          python -m quiver.bay_comparison
+          python -m quiver.digital_review
 
       - name: Run tests
         run: python -m pytest src/tests/ labs/ -q

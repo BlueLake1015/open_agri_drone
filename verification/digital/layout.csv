@@ -1,0 +1,30 @@
+ref,x_mm,y_mm,findings,types
+control,0,0,0,
+C19,-0.1,-0.1,2,clearance 2
+C19,-0.1,0.1,2,clearance 2
+C19,0.1,-0.1,3,clearance 3
+C19,0.1,0.1,2,clearance 2
+Z1,-0.1,-0.1,2,clearance 2
+Z1,-0.1,0.1,2,clearance 2
+Z1,0.1,-0.1,2,clearance 2
+Z1,0.1,0.1,2,clearance 2
+LED3,-0.1,-0.1,1,clearance 1
+LED3,-0.1,0.1,2,clearance 1 | courtyards_overlap 1
+LED3,0.1,-0.1,1,clearance 1
+LED3,0.1,0.1,2,clearance 1 | courtyards_overlap 1
+F5,-0.1,-0.1,2,clearance 2
+F5,-0.1,0.1,2,clearance 2
+F5,0.1,-0.1,2,clearance 2
+F5,0.1,0.1,2,clearance 2
+D6,-0.1,-0.1,4,clearance 1 | courtyards_overlap 2 | silk_overlap 1
+D6,-0.1,0.1,1,clearance 1
+D6,0.1,-0.1,1,clearance 1
+D6,0.1,0.1,2,clearance 1 | courtyards_overlap 1
+F7,-0.1,-0.1,3,clearance 2 | courtyards_overlap 1
+F7,-0.1,0.1,2,clearance 2
+F7,0.1,-0.1,2,clearance 2
+F7,0.1,0.1,3,clearance 2 | courtyards_overlap 1
+J53,-0.1,-0.1,6,clearance 6
+J53,-0.1,0.1,7,clearance 6 | courtyards_overlap 1
+J53,0.1,-0.1,13,clearance 6 | track_dangling 4 | unconnected_items 3
+J53,0.1,0.1,5,clearance 4 | silk_edge_clearance 1

@@ -141,6 +141,8 @@ def produce(run, drawings, out, *, stock=None):
                 viewer=encoded(out/"reference/assembly.html"), editor=encoded(out/"sketches.html"),
                 padExample=yaml.safe_load((profile_path("surface-example")/"profile.yaml").read_text()),
                 fea=[json.loads((DESK/f"{k}.json").read_text()) for k in ("1111","1112","1113")])
+    from quiver.trial_profile import attach
+    data["digital"] = attach(out)
     data["studies"]=studies
     data["adapter"]=encoded(out/"adapter.html")
     data["trialCases"]=[{k:v for k,v in case.items() if k!="host"}
@@ -158,7 +160,7 @@ def produce(run, drawings, out, *, stock=None):
     raw = json.dumps(data,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     (out/"index.html").write_text(html.replace("__DESK_DATA__",raw))
     (out/"README.md").write_text("# Quiver PT3 engineering desk\n\nOpen [index.html](index.html) locally. "
-        "See [OFFLINE.md](OFFLINE.md), [HANDOVER.md](HANDOVER.md) and [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
+        "See [DIGITAL_BATCH.md](DIGITAL_BATCH.md), [OFFLINE.md](OFFLINE.md), [HANDOVER.md](HANDOVER.md) and [DESK.md](DESK.md) for reproduction, limitations and the evidence register. "
         "The 3D assembly uses the fixed clearance study. This package is on hold for manufacturing and operation.\n")
     files = sorted(p for p in out.rglob("*") if p.is_file())
     (out/"SHA256SUMS").write_text("".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n"
