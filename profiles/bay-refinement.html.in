@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT3 • Battery mount comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#14313a;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:28px 24px}header{background:#102f39;color:white}header p{max-width:780px;color:#d0e4e6;margin:10px 0 0}h1{font-size:clamp(28px,4vw,40px);margin:8px 0;letter-spacing:-.04em}strong{font-weight:680}small{letter-spacing:.14em;color:#93d6ca;font-weight:650}aside{display:inline-block;font-size:13px;font-weight:650;background:#ffe0b4;color:#74330b;border-radius:4px;padding:4px 9px}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}article,form{padding:21px;border-radius:12px;background:white;border:1px solid #d5dfdd;min-width:0}form,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.grid{grid-template-columns:1fr 1fr}select{font:inherit;width:100%;margin-top:5px;border:1px solid #bcc9ca;background:#f7faf9;color:#102f39;border-radius:4px;padding:9px}label{min-width:0;font-size:14px;font-weight:600}.note,footer{font-size:13px;color:#4a6369;margin:12px 0 0}.lead{font-weight:bold;font-size:24px;color:#006b64;line-height:1.15;margin:10px 0 20px}.bar{height:13px;margin:4px 0 13px;border-radius:2px;background:#eff3f2}.bar b{display:block;border-radius:2px;background:#698991;height:100%}.bar:last-child b{background:#068476}.stat{display:flex;justify-content:space-between;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid #e0e9e9;padding:9px 5px}th{text-align:right;color:#45656d;font-size:12px}th:first-child,td:first-child{text-align:left}tr:last-child td{font-weight:bold;color:#00655d}.scroll{overflow:auto}svg{display:block;width:100%;margin:16px 0}svg text{font:14px system-ui;fill:#253d46}#effect{color:#894315}#energy{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:12px 0}#energy b{height:100%}#key{display:grid;grid-template-columns:1fr 1fr;gap:8px}i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}#key span{font-size:13px}footer{margin-top:16px}@media(max-width:780px){form{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:14px}article,form{padding:15px}th,td{padding:8px 4px}table{font-size:13px}}
+</style>
+<header><main><small>QUIVER PT3 &nbsp; / &nbsp; 2312 + 2313</small>
+<h1>Battery mount comparison</h1>
+<aside>HOLD · Manufacturing and operation</aside>
+<p>Explore how a cross-rib changes displacement at the floor and cover tab. The populated board still interferes with the battery. The fixture excludes the installed pack, electrical equipment and latch contact.</p></main></header>
+<main>
+<form>
+<label>Pressure on<select id="load"><option value="tab">Cover tab</option><option value="floor">Mount floor</option></select></label>
+<label>Fastener transfer<select id="contact"><option value="rim">Hole rim</option><option value="wall">Bore wall</option></select></label>
+<label>Spring stiffness<select id="ratio"><option value="0.1">100 N/mm</option><option value="1" selected>1,000 N/mm</option><option value="10">10,000 N/mm</option></select></label>
+<label>Base support<select id="scope"><option value="total_mm_per_n">Flexible frame</option><option value="mm_per_n">Rigid foundation</option></select></label>
+</form>
+<div class="grid">
+<article><h2>Vertical motion per unit force</h2><p class="note">Quadratic elements · Finest global print mesh · mm/N</p>
+<div id="delta" class="lead"></div><div id="bars"></div>
+<p class="note">The original conflicts with the modeled pack. The revised bay clears both printed parts. The thicker version adds material to the floor and tab. The ribbed version keeps the thicker cover.</p></article>
+<article><h2>Where the rib sits</h2>
+<svg viewBox="0 0 460 190" role="img" aria-label="Schematic plan of the added rib with short extensions toward four cover fasteners. The selected load area is highlighted.">
+<rect x="4" y="12" width="452" height="164" fill="#f3f6f5" rx="8"/>
+<path d="M32 132 L32 53 L428 53 L428 132 L340 132 L340 157 L120 157 L120 132Z" fill="#e1e9e8"/>
+<g fill="#fff" stroke="#698991" stroke-width="1.8"><circle cx="48" cy="80" r="5"/><circle cx="412" cy="80" r="5"/><circle cx="133" cy="101" r="5"/><circle cx="327" cy="101" r="5"/></g>
+<path d="M50 54 H410 V69 H404 V60 H332 V71 H324 V60 H136 V71 H128 V60 H56 V69 H50 Z" fill="#068476"/>
+<path d="M230 54 V35 H288" fill="none" stroke="#00655d"/><text x="294" y="39">Added rib</text>
+<rect id="floorPatch" x="170" y="107" width="120" height="13" rx="2"/><text x="299" y="120">Floor</text>
+<rect id="tabPatch" x="206" y="145" width="48" height="7" rx="2"/><text x="262" y="154">Tab</text>
+<text x="18" y="35">Board side</text>
+</svg>
+<p class="note">Schematic plan, with spacing exaggerated. Orange marks the applied load. The rib adds 1.72 cm³ to the printed mount. Its nearest modeled PCB component lies 0.665 mm away. No bore or connector moved.</p></article>
+<article><h2>Mesh sensitivity</h2><div class="scroll"><table><thead><tr><th>Design</th><th>3 mm</th><th>2 mm</th><th>1.4 mm</th><th>Holes*</th></tr></thead><tbody id="levels"></tbody></table></div>
+<p id="effect" class="note"></p>
+<p class="note">Quadratic results in mm/N. *The fourth case returns to 2 mm with a 0.65 mm target near fasteners. The frame mesh stays fixed. Agreement between these samples does not bound the error.</p></article>
+<article><h2>Element order on the same mesh</h2><div class="scroll"><table><thead><tr><th>Design</th><th>Linear</th><th>Quadratic</th><th>Change</th></tr></thead><tbody id="order"></tbody></table></div>
+<p class="note">At 1.4 mm, both solutions use the same straight-sided tetrahedra. The quadratic model adds displacements at edge midpoints. Linear elements can make bending sections appear too stiff.</p></article>
+</div>
+<article><h2>Ribbed trial · Share of elastic energy</h2>
+<div id="energy"></div><div id="key"></div>
+<p class="note">The applied load totals 1 N and is spread uniformly over 60 × 6 mm on the floor or 24 × 2.5 mm on the tab. The 2,000 MPa print modulus, isotropic material and spring connections are assumptions. This is a linear comparison. It gives no allowable load, failure margin or service life.</p></article>
+<footer>384 recorded cases · Offline comparison · See verification/QUADRATIC.md for methods and limits.</footer>
+</main>
+<script>
+const data=__FIXTURES__,id=k=>document.getElementById(k);
+const designs={original:'Original',trial:'Revised',reinforced:'Thicker',ribbed:'Ribbed'};
+const fmt=x=>x.toFixed(4);
+const pct=(x,y)=>(100*(x/y-1)).toFixed(2)+'%';
+const row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function update(){
+ const scope=id('scope').value,load=id('load').value;
+ const match=data.filter(r=>r.load===load&&r.contact===id('contact').value&&r.ratio===+id('ratio').value);
+ const at=(v,l='fine',o=2)=>match.find(r=>r.version===v&&r.level===l&&r.order===o);
+ const val=(v,l,o)=>at(v,l,o)[scope];
+ const labels=Object.keys(designs);
+ const m=Math.max(...labels.map(v=>val(v)));
+ id('delta').textContent=pct(val('ribbed'),val('reinforced'))+' vs. the thicker mount';
+ id('bars').innerHTML=labels.map(v=>'<div class="stat"><span>'+designs[v]+'</span><strong>'+fmt(val(v))+'</strong></div><div class="bar"><b style="width:'+100*val(v)/m+'%"></b></div>').join('');
+ id('levels').innerHTML=labels.map(v=>row([designs[v],...['coarse','medium','fine','holes'].map(l=>fmt(val(v,l)))])).join('');
+ id('order').innerHTML=labels.map(v=>row([designs[v],fmt(val(v,'fine',1)),fmt(val(v)),pct(val(v),val(v,'fine',1))])).join('');
+ id('effect').textContent='Ribbed change from 2 to 1.4 mm is '+pct(val('ribbed'),val('ribbed','medium'))+'. Refining just the fastener regions gives '+pct(val('ribbed','holes'),val('ribbed','medium'))+'.';
+ for(const key of ['floor','tab']) id(key+'Patch').setAttribute('fill',load===key?'#de7f29':'#b4c6c7');
+ const r=at('ribbed'),fraction=r.mm_per_n/r[scope];
+ const segments=[['Mount',r.mount_fraction*fraction,'#068476'],['Cover',r.cover_fraction*fraction,'#d58432'],['Bay springs',r.spring_fraction*fraction,'#84629b'],['Frame and supports',1-fraction,'#698991']];
+ id('energy').innerHTML=segments.map(([k,a,c])=>'<b style="background:'+c+';width:'+a*100+'%"></b>').join('');
+ id('key').innerHTML=segments.map(([k,a,c])=>'<span><i style="background:'+c+'"></i>'+k+' '+(a*100).toFixed(2)+'%</span>').join('');
+}
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',update));update();
+</script></html>

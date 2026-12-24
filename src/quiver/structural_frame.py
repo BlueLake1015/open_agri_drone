@@ -62,7 +62,7 @@ def box(key):
 
 
 class Frame:
-    def __init__(self, parts, settings):
+    def __init__(self, parts, settings, *, include_bay=True):
         from scipy.linalg import block_diag
 
         self.parts = parts
@@ -84,11 +84,10 @@ class Frame:
         n = len(self.names)
         self.core()
         self.tubes()
-        self.bay()
-        if len(self.links) != 124:
-            raise ValueError(
-                "expected 46 rivets, 48 arm, 16 adapter, 10 bay and 4 support links"
-            )
+        if include_bay:
+            self.bay()
+        if len(self.links) != (124 if include_bay else 114):
+            raise ValueError("unexpected frame joint count")
         self.eye = np.eye(len(self.names))
         self.k, self.m, self.h = [np.zeros_like(self.eye) for _ in range(3)]
         for a, attr in [(self.k, "stiffness"), (self.m, "inertia"), (self.h, "heat")]:

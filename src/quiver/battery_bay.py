@@ -200,7 +200,7 @@ def mates(parts, version):
             }
 
 
-def generate(reference_paths, data, out):
+def generate(reference_paths, data, out, *, rib=None):
     centers = inserts(data)
     out.mkdir(parents=True)
     models = out / "models"
@@ -211,6 +211,11 @@ def generate(reference_paths, data, out):
     trial = {}
     for key, center in centers.items():
         body = revise(previous[key], key, data, center)
+        if key == "2312" and rib is not None:
+            from quiver.bay_rib import add_rib
+
+            body = add_rib(body, rib)
+            (out / "rib.json").write_text(json.dumps(rib, indent=2) + "\n")
         for label, solid in (("center", center), ("trial", body)):
             target = models / (key + "-" + label)
             rows.append(
@@ -229,7 +234,7 @@ def generate(reference_paths, data, out):
     return rows
 
 
-def parts_only(data, out):
+def parts_only(data, out, *, rib=None):
     variant = resolve(profile_path("clearance-study"))
     with TemporaryDirectory() as tmp:
         paths = {}
@@ -237,21 +242,22 @@ def parts_only(data, out):
             src = REPO_ROOT / variant.bom.by_id()[key].design_ref
             paths[key] = Path(tmp) / (key + ".brep")
             export_trial(key, src, variant.clearance[key], paths[key])
-        return generate(paths, data, out)
+        return generate(paths, data, out, rib=rib)
 
 
-def run(folder, recipe, out, jobs):
+def run(folder, recipe, out, jobs, rib_path=None):
     from quiver.stock_assembly import reference, rescan
 
     data = validate(json.loads(recipe.read_text()))
+    rib = json.loads(rib_path.read_text()) if rib_path else None
     if folder is None:
-        parts_only(data, out)
+        parts_only(data, out, rib=rib)
         print("HOLD. Parts only. Assembly interference was not checked.")
         return 0
     keys = ["2312", "2313"]
     variant, items, steps = reference(folder, keys, jobs)
     sources = {k: REPO_ROOT / items[k]["design_ref"] for k in keys}
-    rows = generate({k: steps[src] for k, src in sources.items()}, data, out)
+    rows = generate({k: steps[src] for k, src in sources.items()}, data, out, rib=rib)
     shutil.copyfile(folder / "profile.yaml", out / "profile.yaml")
     for key, src in sources.items():
         steps[src] = out / "models" / (key + "-trial.brep")
@@ -261,7 +267,11 @@ def run(folder, recipe, out, jobs):
         out,
         jobs,
         "Battery bay geometry trial",
-        {"battery_bay": data, "models": rows},
+        {
+            "battery_bay": data,
+            "models": rows,
+            **({"rib": rib} if rib is not None else {}),
+        },
     )
 
 
@@ -274,7 +284,8 @@ if __name__ == "__main__":
     cli.add_argument("--recipe", type=Path, default=DEFAULT)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=4)
+    cli.add_argument("--rib", type=Path)
     opt = cli.parse_args()
     if opt.parts_only == (opt.reference is not None):
         cli.error("specify either a reference directory or --parts-only")
-    raise SystemExit(run(opt.reference, opt.recipe, opt.output, opt.jobs))
+    raise SystemExit(run(opt.reference, opt.recipe, opt.output, opt.jobs, opt.rib))

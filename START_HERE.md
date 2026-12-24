@@ -1,5 +1,10 @@
 # Quiver PT3 workspace
 
+**[Quadratic battery mount study](verification/QUADRATIC.md)** · Compare 384
+static cases and rebuild the experimental ribbed mount. Its predicted
+movement is lower than the thicker trial. The board and pack still
+interfere. Manufacturing and operation remain on hold.
+
 **[Frame and battery bay study](verification/STRUCTURAL.md)** · Compare four
 designs, rebuild the editable bare board and inspect 49 mounting poses.
 The thicker prints remain experimental. The populated board still

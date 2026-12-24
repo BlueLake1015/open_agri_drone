@@ -77,12 +77,13 @@ def populated(board, output):
     return src, checks
 
 
-def run(folder, board, out, jobs, recipe_path=DEFAULT):
+def run(folder, board, out, jobs, recipe_path=DEFAULT, rib_path=None):
     keys = ["2312", "2313"]
     variant, items, steps = reference(folder, keys, jobs)
     sources = {k: REPO_ROOT / items[k]["design_ref"] for k in keys}
     recipe = json.loads(recipe_path.read_text())
-    generate({k: steps[src] for k, src in sources.items()}, recipe, out)
+    rib = json.loads(rib_path.read_text()) if rib_path else None
+    generate({k: steps[src] for k, src in sources.items()}, recipe, out, rib=rib)
     shutil.copyfile(folder / "profile.yaml", out / "profile.yaml")
     for key, src in sources.items():
         steps[src] = out / "models" / (key + "-trial.brep")
@@ -98,7 +99,12 @@ def run(folder, board, out, jobs, recipe_path=DEFAULT):
         out,
         jobs,
         "3320 corner trial",
-        {"battery_bay": recipe, "edge": data, "substrate": checks},
+        {
+            "battery_bay": recipe,
+            "edge": data,
+            "substrate": checks,
+            **({"rib": rib} if rib is not None else {}),
+        },
     )
 
 
@@ -109,5 +115,8 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--recipe", type=Path, default=DEFAULT)
+    cli.add_argument("--rib", type=Path)
     opt = cli.parse_args()
-    raise SystemExit(run(opt.reference, opt.board, opt.output, opt.jobs, opt.recipe))
+    raise SystemExit(
+        run(opt.reference, opt.board, opt.output, opt.jobs, opt.recipe, opt.rib)
+    )

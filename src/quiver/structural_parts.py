@@ -80,7 +80,7 @@ def condense(k, rows):
     return shapes, (reduced + reduced.T) / 2
 
 
-def tetra(path, size, segments):
+def tetra(path, size, segments, *, refine_at=()):
     import gmsh
     from skfem import MeshTet
 
@@ -96,6 +96,25 @@ def tetra(path, size, segments):
             raise ValueError("expected one volume")
         gmsh.option.setNumber("Mesh.MeshSizeMax", size)
         gmsh.option.setNumber("Mesh.MinimumCirclePoints", segments)
+        if refine_at:
+            field = gmsh.model.mesh.field
+            balls = []
+            for x, y, z, radius, target in refine_at:
+                ball = field.add("Ball")
+                for name, value in (
+                    ("XCenter", x),
+                    ("YCenter", y),
+                    ("ZCenter", z),
+                    ("Radius", radius),
+                    ("Thickness", radius),
+                    ("VIn", target),
+                    ("VOut", size),
+                ):
+                    field.setNumber(ball, name, value)
+                balls.append(ball)
+            combined = field.add("Min")
+            field.setNumbers(combined, "FieldsList", balls)
+            field.setAsBackgroundMesh(combined)
         gmsh.model.mesh.generate(3)
         tags, xyz, _ = gmsh.model.mesh.getNodes()
         kinds, _, cells = gmsh.model.mesh.getElements(3)
