@@ -1,0 +1,10 @@
+{
+  "plate_mm": 4,
+  "clearance_hole_mm": 3.3,
+  "counterbore_mm": 6.4,
+  "recess_mm": 2,
+  "radial_gap_mm": 0.6,
+  "lip_height_mm": 2,
+  "lip_wall_mm": 1.8,
+  "cable_window_mm": 12
+}

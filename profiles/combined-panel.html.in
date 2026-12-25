@@ -1,0 +1,19 @@
+<style>
+#trial{padding:14px;background:#fff;border:1px solid #c8d6dd;border-radius:10px;margin-bottom:16px}
+#trial h2{margin:0 0 7px}#trial .line{gap:6px;justify-content:start}
+#trial button{color:#075d57;font-size:13px;padding:7px 10px}
+#trial button.active{background:#09695e;color:white;border-color:#09695e}
+#trial label{font-size:13px;flex:1}
+#trial output{display:block;color:#115e5a;font-weight:650;font-size:15px;margin:6px 0}
+#trial small{font-size:12px}
+#trial .sub{padding-top:10px;margin-top:12px;border-top:1px solid #d5dfe2}
+</style>
+<section id="trial">
+<h2>Combined trial · F9P</h2>
+<div class="line" id="focus"><button data-set="2312 2313 3320 3410">Bay</button><button data-set="2321 3270 3290 3220">Sensors</button><button data-set="2311 3310 2331 3250">Stack</button></div>
+<div class="sub">
+<label>Study<select id="study"><option value="exit">Curved wire trials</option><option value="battery">Battery contacts</option><option value="ground">Signal ground coverage</option><option value="pocket">Deeper insert pockets</option><option value="cap">LiDAR attachment</option><option value="joint">Cover contact</option><option value="edge">Battery corner margins</option><option value="wire">Cable obstructions</option><option value="rail">Capacitor charging</option></select></label>
+<div id="selectors" class="line"></div>
+<output id="result" aria-live="polite"></output><small id="scope"></small>
+<button id="wireView" hidden style="margin-top:8px">Show blocked line in 3D</button>
+</div></section>

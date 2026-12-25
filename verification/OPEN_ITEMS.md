@@ -1,5 +1,9 @@
 # PT3 design review queue
 
+**[Installed component review](INSTALLED.md)** · Inspect plug and wire models, the cap and LiDAR conflict, both battery scans, PCB ground coverage and restart results. Manufacture and operation remain on hold.
+
+**[Combined F9P trial](COMBINED.md)** · Inspect five revised prints and two populated board trials together. The board and pack still interfere. All screened straight cable paths cross solid material. Manufacture and operation remain on hold.
+
 **[Design trials and engineering handover](DIGITAL_BATCH.md)** · Compare 13 ribs, joint opening, thermal response, wiring faults and the revised J53 signal routing. The latest battery trial still has one board-to-pack conflict. Manufacturing and operation remain on hold.
 
 **[Battery connector board trial](BATTERY_EDGE.md)** · The separate 3320
@@ -21,6 +25,21 @@ three battery conflicts. The disarmed simulator returned all 280 archived
 names after selected groups loaded. The desk includes named drafts,
 24 additional dimension sheets and the P26–P73 review records.
 Manufacturing and operation remain on hold.
+
+## Current decisions for the combined trial
+
+| Priority | What is still unresolved | Evidence to review |
+|---|---|---|
+| 1 | Confirm the 3410 case, mating position, both guides and every contact before altering 3320. The independent measurement includes J9 P2. | [18 regions at four mesh settings](installed/battery.csv) |
+| 2 | Reconcile Step 20 insert assignments with the Step 21 LiDAR attachment. Confirm the three deeper battery board pockets against the actual insert process. | [Cap stack](installed/cap.csv) and [fixture comparison](installed/pockets.csv) |
+| 3 | Verify terminal views, conductor size, insertion, wire lengths, stock and bend limits. Resolve ESC and side harness conflicts. | [Connector cases](installed/plugs.csv), [wire paths](installed/depth-5/paths.csv) and [electrical conflicts](combined/conflicts.csv) |
+| 4 | Review the 3320 CAN return path, main board routing, R8 and jumper state, converter limits and real component models. | [Ground sampling](installed/returns.csv), [placement sensitivity](combined/registration.csv) and [strap cases](combined/strap.csv) |
+| 5 | Confirm sensor revisions, startup decisions, component qualification, prices and rights. | [Sources](offline/sources.csv), [maintainer questions](handover/firmware.csv) and [restart behavior](installed/restart.json) |
+| 6 | Establish the complete mass, actual loads and field criteria. Select the equipment, product, site and operator before application-specific review. | [Partial mass study](installed/distribution.json) and [validation plan](VALIDATION.md) |
+
+## Earlier reference assemblies
+
+The counts below refer to the named historical runs. The combined trial cleared the two print-to-pack conflicts and keeps the PCB-to-pack finding.
 
 This queue covers the [clearance study](CLEARANCE.md), [interface study](INTERFACES.md), [seating review](SEATING.md) and [earlier combined review](DIGITAL_REVIEW.md).
 The [verification record](README.md) contains the evidence and scope of each check.

@@ -78,7 +78,7 @@ class Solid:
         return energy, internal, lower + sparse.tril(lower, -1).T
 
 
-def seat_row(mesh, point):
+def seat_row(mesh, point, order=1):
     faces = mesh.facets[:, mesh.boundary_facets()]
     faces = faces[:, (abs(mesh.p[2, faces] - point[2]) < 1e-5).all(axis=0)]
     xy = mesh.p[:2, faces].transpose(2, 0, 1)
@@ -89,34 +89,57 @@ def seat_row(mesh, point):
     i = np.argmax(bary.min(axis=1))
     if bary[i].min() < -1e-6:
         raise ValueError(f"probe outside contact face {point}")
+    if order == 2:
+        ids = faces[:, i]
+        b = bary[i]
+        row = np.zeros(mesh.nvertices + mesh.nedges)
+        row[ids] = b * (2 * b - 1)
+        for a, c in ((0, 1), (1, 2), (0, 2)):
+            (edge,) = np.flatnonzero(
+                (mesh.edges == np.sort(ids[[a, c]])[:, None]).all(axis=0)
+            )
+            row[mesh.nvertices + edge] = 4 * b[a] * b[c]
+        return row
     row = np.zeros(mesh.nvertices)
     row[faces[:, i]] = bary[i]
     return row
 
 
-def geometry(folder, level):
+def geometry(folder, level, *, elastic_order=None):
     from build123d import import_brep
 
     from quiver.part_review import single_body
 
     material = json.loads((REPO_ROOT / "profiles/structural.json").read_text())["print"]
     points, cells, ports = [], [], []
+    order = 1 if elastic_order is None else elastic_order
+    stiffness = []
     for key, z in (("2312", -20), ("2313", 16.25)):
         path = folder / "models" / f"{key}-trial.brep"
         body = single_body(import_brep(path))
         mesh = tetra(path, *LEVELS[level][:2])
         cells.append(mesh.t.T + sum(map(len, points)))
         points.append(mesh.p.T)
-        port = {"load": pressure(mesh, key, z, 1)}
+        if elastic_order is not None:
+            from quiver.seat_contact import elasticity
+
+            stiffness.append(elasticity(mesh, body, material, order))
+        port = {"load": pressure(mesh, key, z, order)}
         for name, (bore, height) in sorted(interfaces(key, body).items()):
-            port[name] = fastener(mesh, bore, height, 1, "rim")
+            port[name] = fastener(mesh, bore, height, order, "rim")
             if name.startswith("lid"):
                 for j, (dx, dy) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
                     port[name + str(j)] = seat_row(
-                        mesh, [bore.start.X + 2.6 * dx, bore.start.Y + 2.6 * dy, height]
+                        mesh,
+                        [bore.start.X + 2.6 * dx, bore.start.Y + 2.6 * dy, height],
+                        order,
                     )
         ports.append(port)
-    solid = Solid(np.vstack(points), np.vstack(cells), material)
+    solid = (
+        sparse.block_diag(stiffness, format="csr")
+        if stiffness
+        else Solid(np.vstack(points), np.vstack(cells), material)
+    )
     mount, cover = ports
     links = []
     loads = []
@@ -128,7 +151,9 @@ def geometry(folder, level):
             )
         )
     for key in ("base-91", "base0", "base91"):
-        links.extend(np.kron(np.r_[mount[key], np.zeros(len(points[1]))], np.eye(3)))
+        links.extend(
+            np.kron(np.r_[mount[key], np.zeros_like(cover["load"])], np.eye(3))
+        )
     for key in ("lid-91", "lid-49", "lid49", "lid91"):
         links.extend(np.kron(np.r_[-mount[key], cover[key]], np.eye(3)))
         for j in range(4):

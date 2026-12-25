@@ -1,5 +1,9 @@
 # Quiver PT3 workspace
 
+**[Installed component review](verification/INSTALLED.md)** · Inspect plug and wire models, the cap and LiDAR conflict, both battery scans, PCB ground coverage and restart results. Manufacture and operation remain on hold.
+
+**[Combined F9P trial](verification/COMBINED.md)** · Inspect five revised prints and two populated board trials together. The board and pack still interfere. All screened straight cable paths cross solid material. Manufacture and operation remain on hold.
+
 **[Design trials and engineering handover](verification/DIGITAL_BATCH.md)** · Compare 13 ribs, joint opening, thermal response, wiring faults and the revised J53 signal routing. The latest battery trial still has one board-to-pack conflict. Manufacturing and operation remain on hold.
 
 **[Quadratic battery mount study](verification/QUADRATIC.md)** · Compare 384

@@ -1,0 +1,17 @@
+board,plus,minus,plus_mm,minus_mm,plus_vias,minus_vias,plus_layers,minus_layers,delta_mm,scope
+3310,/CAN2_H,/CAN2_L,596.194677,590.765623,10,8,B.Cu F.Cu In1.Cu In2.Cu,B.Cu F.Cu In1.Cu In2.Cu,5.429054,total branching copper
+3310,/USB_D+,/USB_D-,153.136237,141.267596,3,3,F.Cu In1.Cu In2.Cu,F.Cu In1.Cu In2.Cu,11.868641,planar copper
+3310,CAN1_H,CAN1_L,754.998943,734.207457,11,11,B.Cu F.Cu In1.Cu In2.Cu,B.Cu F.Cu In1.Cu In2.Cu,20.791486,total branching copper
+3310,ETH1_0A+,ETH1_0A-,102.021232,99.948956,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,2.072276,planar copper
+3310,ETH1_0B+,ETH1_0B-,97.753387,96.583506,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,1.169881,planar copper
+3310,ETH1_2A+,ETH1_2A-,109.071384,101.858428,2,2,F.Cu In2.Cu,F.Cu In2.Cu,7.212956,planar copper
+3310,ETH1_2B+,ETH1_2B-,116.041631,107.282198,2,2,F.Cu In2.Cu,B.Cu F.Cu In2.Cu,8.759433,planar copper
+3310,ETH1_3A+,ETH1_3A-,159.079809,138.744431,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,20.335378,planar copper
+3310,ETH1_3B+,ETH1_3B-,160.970621,143.525641,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,17.44498,planar copper
+3310,ETH2_1A+,ETH2_1A-,129.800606,136.528082,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,-6.727476,planar copper
+3310,ETH2_1B+,ETH2_1B-,119.080411,120.461081,2,2,B.Cu F.Cu In2.Cu,B.Cu F.Cu In2.Cu,-1.38067,planar copper
+3310,ETH2_2A+,ETH2_2A-,159.573661,156.879828,2,2,F.Cu In2.Cu,F.Cu In2.Cu,2.693833,planar copper
+3310,ETH2_2B+,ETH2_2B-,156.603887,154.539798,2,2,F.Cu In2.Cu,F.Cu In2.Cu,2.064089,planar copper
+3310,ETH2_3A+,ETH2_3A-,231.966797,223.364539,3,3,F.Cu In1.Cu In2.Cu,F.Cu In1.Cu In2.Cu,8.602258,planar copper
+3310,ETH2_3B+,ETH2_3B-,247.173558,241.283996,3,3,F.Cu In1.Cu In2.Cu,F.Cu In1.Cu In2.Cu,5.889562,planar copper
+3320,/CAN_H,/CAN_L,262.45909,253.584257,1,2,B.Cu F.Cu,B.Cu F.Cu,8.874833,total branching copper

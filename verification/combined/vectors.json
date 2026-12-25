@@ -1,0 +1,12 @@
+{
+  "stack": "0x24000600",
+  "reset": "0x8020a49",
+  "handlers": 183,
+  "unique_targets": 69,
+  "table_sha256": "36e16d1d4e4fc0152f1e9dfc5b0c19cbad7062835fa04d8e3db064a9aef85383",
+  "reset_symbols": [
+    "Reset_Handler"
+  ],
+  "image": "a35ef98aca498f872498df7bbc893180fa3da3922b7174c15208529c783a0aff",
+  "status": "HOLD"
+}

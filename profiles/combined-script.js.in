@@ -1,0 +1,121 @@
+(()=>{
+ const rows=__TRIAL_RESULTS__;
+ const source={
+ exit:["paths",[["depth_mm","Insertion (mm)",5],["path","Free span","HAR-0003-W6"]],()=>true,
+   r=>Number(r.length_mm).toFixed(2)+" mm curve · "+Number(r.wire_margin_mm).toFixed(2)+" mm to nearest wire",
+   "Assumed insertion and 0.75 mm wire radius. The overlay shows plug boxes and free spans. Confirm mating, bend limits and slack before specifying lengths."],
+ battery:["battery",[["contact","Region","J9 P2"]],r=>r.deflection_mm==="0.0004",
+   r=>Number(r.mesh_mm3).toFixed(3)+" mm³ mesh · "+(r.standard_mm3?Number(r.standard_mm3).toFixed(3)+" mm³ standard":"missed by standard scan"),
+   "The mesh finds 18 regions. The standard list below has 17. Both guides and all twelve columns intersect the pack. Check the mating drawings."],
+ ground:["returns",[["board","Board","3320"],["net","Net","/CAN_H"]],()=>true,
+   r=>r.percent+"% without adjacent GND fill · "+r.via_count+" vias",
+   "Centerline samples spaced up to 0.05 mm apart. A fill does not establish a continuous return path. Check grounding and signal integrity separately."],
+ pocket:["pockets",[["load","Load","floor"],["preload_n","Preload (N)",1]],r=>r.level==="fine"&&+r.force_n===1,
+   r=>Number(r.travel_mm).toFixed(6)+" mm travel · "+r.open_points+"/16 seats open",
+   "Separate 6 mm pocket trial under a 1 N test load. The displayed assembly retains the 5 mm pockets. Local retention is unverified."],
+ cap:["cap",[["feature","Cap bore","Z/3.3/4.65/1"],["washer_mm","Washer (mm)",0.5]],()=>true,
+   r=>r.reach_mm+" mm shaft reach · "+r.insert_excess_mm+" mm insert excess",
+   "All four cap axes align with the LiDAR. Washer thickness is assumed. The illustrated insert conflicts with the through hole. Keep these joints on hold."],
+ joint:["contacts",[["candidate","Rib",7],["load","Load","tab"],["preload_n","Preload (N)",1],["level","Mesh","fine"]],r=>r.order==="2"&&+r.force_n===1,
+   r=>Number(r.travel_mm).toFixed(5)+" mm · "+r.open_points+"/16 seats open",
+   "1 N test on a quadratic mesh. Elastic prints and unilateral springs. The 3D view stays on rib 7."],
+ edge:["margins",[["side","Side","right"],["translation_mm","Shift (mm)",0],["yaw_deg","Yaw (°)",0],["edge_mm","Outline (mm)",0],["registration_mm","Copper (mm)",0]],()=>true,
+   r=>"Pack "+Number(r.pack_bound_mm).toFixed(4)+" mm · Copper "+Number(r.copper_bound_mm).toFixed(4)+" mm",
+   "Lower bounds on the local substrate gap and copper rule margin. The guides and connector columns still overlap the pack model."],
+ wire:["cables",[["id","Harness","HAR-0002"],["wire","Wire","W1"]],r=>r.radius_mm==="0.75",
+   r=>r.span_mm+" mm straight · "+r.cut_minus_span_mm+" mm left",
+   "Centerlines use pad datums and a 0.75 mm radius. The red overlay shows a blocked path through solids. Actual wire exits and bend allowances remain unknown."],
+ rail:["charge",[["ref","Source","PS1"],["cap_uf","Cap (µF)",470],["esr_ohm","ESR (Ω)",0.01],["limit_scale","Limit (×)",1.1]],r=>r.copper_um==="35",
+   r=>(1000*r.t95_s).toFixed(3)+" ms to 95% · "+Number(r.track_mj).toFixed(4)+" mJ",
+   "35 µm copper, no load, ideal current limit. The energy covers the output charging traces only."]
+ };
+ let probe=null;
+ const button=$("wireView");
+ const overlay=document.createElement("canvas");
+ overlay.style.pointerEvents="none";
+ overlay.style.inset="0";
+ canvas.after(overlay);
+ window.renderProbe=()=>{
+   overlay.width=canvas.width;overlay.height=canvas.height;
+   if(!probe)return;
+   const ctx=overlay.getContext("2d"),w=overlay.width,h=overlay.height;
+   const project=point=>{
+     const [a,b,z]=point.map((v,i)=>v-origin[i]);
+     const x=Math.cos(yaw)*a-Math.sin(yaw)*b;
+     const y=Math.sin(yaw)*a+Math.cos(yaw)*b;
+     const k=scale*zoom*Math.min(w,h)/2;
+     return [w/2+k*x,h/2-k*(y*Math.sin(pitch)+z*Math.cos(pitch))];
+   };
+   const curved=Boolean(probe.controls_mm);
+   function trace(row,active){
+     const points=curved?JSON.parse(row.controls_mm).map(project):
+       ["a","b"].map(key=>project([..."xyz"].map(axis=>Number(row[key+axis]))));
+     const width=active?4:2;
+     ctx.beginPath();ctx.moveTo(...points[0]);
+     if(curved)ctx.bezierCurveTo(...points[1],...points[2],...points[3]);
+     else ctx.lineTo(...points[1]);
+     ctx.strokeStyle="#251d33";ctx.lineWidth=width+2;ctx.stroke();
+     ctx.lineWidth=width;ctx.strokeStyle=curved?(active?"#ffc04d":"#4bd6d1"):"#ff5c51";ctx.stroke();
+     if(active)for(const pos of [points[0],points.at(-1)]){
+       ctx.beginPath();ctx.arc(...pos,6,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.stroke();
+     }
+   }
+   if(curved){
+     for(const box of rows.plugs.filter(r=>r.depth_mm===probe.depth_mm)){
+       const s=box.harness==="HAR-0002"?1:-1,d=Math.SQRT1_2,vertical=box.end==="A";
+       const vec=vertical?[[1,0,0],[0,1,0],[0,0,1]]:[[d,-s*d,0],[0,0,1],[-s*d,-d,0]];
+       const xyz=[..."xyz"].map(k=>Number(box["exit_"+k+"_mm"]));
+       const v=Array.from({length:8},(_,i)=>project(xyz.map((q,j)=>
+         q+vec[0][j]*box.width_mm*((i&1) ? 0.5 : -0.5)+vec[1][j]*(i&2?2.5:-2.5)-vec[2][j]*(i&4?15:0))));
+       for(const face of [[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]]){
+         ctx.beginPath();for(const index of face)ctx.lineTo(...v[index]);ctx.closePath();
+         ctx.fillStyle="rgba(210,240,255,.15)";ctx.fill();
+         ctx.strokeStyle="#17384c";ctx.lineWidth=1;ctx.stroke();
+       }
+     }
+     for(const row of rows.paths)if(row.depth_mm===probe.depth_mm&&row!==probe)trace(row,false);
+   }
+   trace(probe,true);
+ };
+ function inspectWire(row){
+   const subset=parts.filter(p=>["1111","1211","1212","2311","2312","3310","3320"].includes(id(p)));
+   probe=row.controls_mm?row:rows.endpoints.find(p=>p.id===row.id&&p.wire===row.wire);
+   selected=subset.find(p=>id(p)==="3320");$("part").value=selected.instance;
+   $("pair").value="";$("contact").textContent="";refresh();show(subset);
+   origin=row.controls_mm?[0,-78,15]:[..."xyz"].map(axis=>(Number(probe["a"+axis])+Number(probe["b"+axis]))/2);
+   scale=row.controls_mm?1.6/105:1.6/80;pitch=row.controls_mm ? .48 : .12;yaw=0;draw();
+ }
+ function rebuild(keep={}){
+   const [key,fields,filter,display,note]=source[$("study").value];
+   const form=$("selectors");form.replaceChildren();
+   let choices=rows[key].filter(filter);
+   const selected={};
+   for(const [field,title,initial] of fields){
+     const label=document.createElement("label"),select=document.createElement("select");
+     label.textContent=title;label.append(select);form.append(label);
+     for(const v of new Set(choices.map(r=>r[field])))select.add(new Option(v,v));
+     const value=keep[field]??initial;
+     select.value=[...select.options].find(o=>o.value===String(value)||+o.value===+value)?.value??select.options[0].value;
+     selected[field]=select.value;
+     choices=choices.filter(r=>r[field]===select.value);
+     select.onchange=()=>{rebuild({...selected,[field]:select.value});$("selectors").querySelectorAll("select")[fields.findIndex(f=>f[0]===field)].focus()};
+   }
+   if(choices.length!==1)throw Error("Ambiguous trial selection");
+   $("result").textContent=display(choices[0]);$("scope").textContent=note;
+   button.hidden=!["cables","paths"].includes(key);
+   button.textContent=key==="paths"?"Show all curves in 3D":"Show blocked line in 3D";
+   if(button.hidden&&probe){probe=null;resetView()}
+   if(probe)inspectWire(choices[0]);
+   button.onclick=()=>{clear();inspectWire(choices[0])};
+ }
+ $("study").onchange=()=>rebuild();rebuild();
+ const buttons=[...$("focus").querySelectorAll("button")];
+ const clear=()=>{probe=null;buttons.forEach(b=>b.classList.remove("active"));draw()};
+ for(const b of buttons)b.onclick=()=>{
+   clear();b.classList.add("active");
+   const ids=b.dataset.set.split(" "),subset=parts.filter(p=>ids.includes(id(p)));
+   $("pair").value="";$("part").value=subset[0].instance;single(false);show(subset);
+ };
+ for(const v of [$("pair"),$("part")])v.addEventListener("change",clear);
+ for(const v of document.querySelectorAll("#all,#isolate,#group"))v.addEventListener("click",clear);
+})();

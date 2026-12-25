@@ -1,0 +1,10 @@
+{
+  "battery_z_mm": 7.295,
+  "battery_y_offset_mm": -1.65,
+  "main_z_mm": 30.695,
+  "j43_offset_mm": 18.18,
+  "j46_offset_mm": 18.33,
+  "vertical_handle_mm": 14.0,
+  "diagonal_handle_mm": 6.5,
+  "radius_mm": 0.75
+}

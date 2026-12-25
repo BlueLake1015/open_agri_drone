@@ -55,7 +55,7 @@ def infer(rows, boxes):
     return report
 
 
-def run(placements, diode, output):
+def population(placements, diode):
     entry = compatibility()["board_models"]["3310"]
     source = BOARD_MODELS/entry["model"]
     layout = SOURCE/entry["layout"]
@@ -92,6 +92,11 @@ def run(placements, diode, output):
     groups = GROUPS | {"F5": list(range(start, start+10)), "D6": [start+10], "J53": [393]}
     if groups.keys() != MOVES.keys():
         raise ValueError("incomplete set of trial components")
+    return solids, groups, mapping, positions
+
+
+def run(placements, diode, output):
+    solids, groups, mapping, _ = population(placements, diode)
     output.mkdir(parents=True)
     write_csv(output/"origins.csv", mapping)
     result = []

@@ -1,6 +1,7 @@
 """Re-land the four J53 signal tracks on the moved 3310 candidate pads."""
 
 import argparse
+import gzip
 import json
 import re
 import shutil
@@ -45,7 +46,24 @@ def land(text):
     return text
 
 
-def run(folder, cli, out):
+def recorded_fills(raw):
+    """Apply the archived J53 zone delta. Verify both zone definitions and complete file."""
+    path = REPO_ROOT / "verification/combined/landing-fills.json.gz"
+    lines = raw.splitlines(keepends=True)
+    for start, stop, replacement in reversed(
+        json.loads(gzip.decompress(path.read_bytes()))
+    ):
+        lines[start:stop] = replacement
+    text = merge_zones(raw, "".join(lines))
+    digest = json.loads((REPO_ROOT / "verification/digital/landing.json").read_text())[
+        "layout_sha256"
+    ]
+    if sha256(text.encode()).hexdigest() != digest:
+        raise ValueError("unexpected J53 artwork or fills")
+    return text
+
+
+def run(folder, cli, out, *, recorded=False):
     import pcbnew as p
 
     record = json.loads(
@@ -59,13 +77,16 @@ def run(folder, cli, out):
     shutil.copytree(folder, target.parent)
     raw = land(path.read_text())
     target.write_text(raw)
-    board = p.LoadBoard(str(target))
-    board.BuildListOfNets()
-    if not p.ZONE_FILLER(board).Fill(board.Zones()) or not p.SaveBoard(
-        str(target), board, True
-    ):
-        raise ValueError("could not update pours")
-    text = merge_zones(raw, target.read_text())
+    if recorded:
+        text = recorded_fills(raw)
+    else:
+        board = p.LoadBoard(str(target))
+        board.BuildListOfNets()
+        if not p.ZONE_FILLER(board).Fill(board.Zones()) or not p.SaveBoard(
+            str(target), board, True
+        ):
+            raise ValueError("could not update pours")
+        text = merge_zones(raw, target.read_text())
     rows = []
     for i, (dx, dy) in enumerate([(0, 0), *product((-0.1, 0.1), repeat=2)]):
         (block,) = [

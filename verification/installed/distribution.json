@@ -1,0 +1,720 @@
+{
+  "status": "HOLD",
+  "prints": [
+    {
+      "id": "2311",
+      "unit": {
+        "instance": "2311_main_pcb_mount-1",
+        "assembly_solids": 34,
+        "represented_solids": 1,
+        "volume_mm3": 27580.408251,
+        "x_min_mm": -95.0000014,
+        "y_min_mm": -84.6464147,
+        "z_min_mm": 16.3500001,
+        "x_max_mm": 95.0000001,
+        "y_max_mm": 125.0000001,
+        "z_max_mm": 29.85,
+        "x_center_mm": 0.0828399,
+        "y_center_mm": 3.9984203,
+        "z_center_mm": 23.2134342,
+        "unit_Ixx_mm2": 2006.61159328,
+        "unit_Ixy_mm2": -0.23943216,
+        "unit_Ixz_mm2": 0.00804915,
+        "unit_Iyy_mm2": 2717.92018321,
+        "unit_Iyz_mm2": 0.76355596,
+        "unit_Izz_mm2": 4722.5772723
+      },
+      "mesh_sha256": "364d03a43a78d4ab12e3e2a0ededd26c5db5bd4ccb22e9d137addb86518e8780",
+      "triangles": 139652,
+      "grids": [
+        {
+          "pitch_mm": 0.2,
+          "volume_error": -0.000986,
+          "core_fraction": 0.17244,
+          "mass_g": 29.7196
+        },
+        {
+          "pitch_mm": 0.1,
+          "volume_error": 0.000398,
+          "core_fraction": 0.172215,
+          "mass_g": 29.7257
+        }
+      ]
+    },
+    {
+      "id": "2312",
+      "unit": {
+        "instance": "2312_bc_pcb_mount-1",
+        "assembly_solids": 1,
+        "represented_solids": 1,
+        "volume_mm3": 55948.02755,
+        "x_min_mm": -120.2914647,
+        "y_min_mm": -153.3600296,
+        "z_min_mm": -20.0000001,
+        "x_max_mm": 120.2914647,
+        "y_max_mm": -47.0,
+        "z_max_mm": 19.0000001,
+        "x_center_mm": -0.1216973,
+        "y_center_mm": -112.121326,
+        "z_center_mm": -11.0893922,
+        "unit_Ixx_mm2": 1086.65980032,
+        "unit_Ixy_mm2": -3.92791403,
+        "unit_Ixz_mm2": -0.52239138,
+        "unit_Iyy_mm2": 4041.97946767,
+        "unit_Iyz_mm2": -68.39044943,
+        "unit_Izz_mm2": 4887.33637723
+      },
+      "mesh_sha256": "d73c548caf737e859761009092d27d1b4c243ebc47aa7ca54b6fdf3454c9646e",
+      "triangles": 20050,
+      "grids": [
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.009754,
+          "core_fraction": 0.081575,
+          "mass_g": 65.3711
+        },
+        {
+          "pitch_mm": 0.1,
+          "volume_error": -7.4e-05,
+          "core_fraction": 0.082249,
+          "mass_g": 65.3334
+        }
+      ]
+    },
+    {
+      "id": "2313",
+      "unit": {
+        "instance": "2313_bc_pcb_cover-1",
+        "assembly_solids": 1,
+        "represented_solids": 1,
+        "volume_mm3": 56986.480453,
+        "x_min_mm": -136.4644662,
+        "y_min_mm": -163.0,
+        "z_min_mm": -22.0000001,
+        "x_max_mm": 136.4646094,
+        "y_max_mm": -136.0,
+        "z_max_mm": 22.0000001,
+        "x_center_mm": -0.0211475,
+        "y_center_mm": -149.4249422,
+        "z_center_mm": 5.5547922,
+        "unit_Ixx_mm2": 160.90420502,
+        "unit_Ixy_mm2": -0.03038624,
+        "unit_Ixz_mm2": 0.2632628,
+        "unit_Iyy_mm2": 5073.98079128,
+        "unit_Iyz_mm2": -14.61512751,
+        "unit_Izz_mm2": 4951.99725374
+      },
+      "mesh_sha256": "98aa052c7dc38a68f695ca2cfc034f93a12bb320df0f90bd30602a9205ad339e",
+      "triangles": 49514,
+      "grids": [
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.004776,
+          "core_fraction": 0.192051,
+          "mass_g": 60.2888
+        },
+        {
+          "pitch_mm": 0.1,
+          "volume_error": 0.005728,
+          "core_fraction": 0.187492,
+          "mass_g": 60.5486
+        }
+      ]
+    },
+    {
+      "id": "2321",
+      "unit": {
+        "instance": "2321_altitude_sensor_mount-1",
+        "assembly_solids": 1,
+        "represented_solids": 1,
+        "volume_mm3": 65387.269309,
+        "x_min_mm": -119.85,
+        "y_min_mm": 117.0,
+        "z_min_mm": -132.0,
+        "x_max_mm": 119.85,
+        "y_max_mm": 169.0,
+        "z_max_mm": -69.55,
+        "x_center_mm": -4.5784171,
+        "y_center_mm": 146.7793389,
+        "z_center_mm": -113.8558257,
+        "unit_Ixx_mm2": 468.82356035,
+        "unit_Ixy_mm2": -13.35503916,
+        "unit_Ixz_mm2": -73.05632104,
+        "unit_Iyy_mm2": 3673.05171288,
+        "unit_Iyz_mm2": -62.52909125,
+        "unit_Izz_mm2": 3389.40451741
+      },
+      "mesh_sha256": "80948676d738662bb6512d9934c7ad1b5bdf91c20fa3680b69e3356765783f66",
+      "triangles": 18832,
+      "grids": [
+        {
+          "pitch_mm": 0.2,
+          "volume_error": -0.012673,
+          "core_fraction": 0.214979,
+          "mass_g": 67.6772
+        },
+        {
+          "pitch_mm": 0.1,
+          "volume_error": 0.000244,
+          "core_fraction": 0.209833,
+          "mass_g": 68.0137
+        }
+      ]
+    },
+    {
+      "id": "2331",
+      "unit": {
+        "instance": "2331_gnss_mount_base-1",
+        "assembly_solids": 1,
+        "represented_solids": 1,
+        "volume_mm3": 17577.741605,
+        "x_min_mm": -38.35,
+        "y_min_mm": -23.75,
+        "z_min_mm": 28.11,
+        "x_max_mm": 38.35,
+        "y_max_mm": 23.75,
+        "z_max_mm": 64.56,
+        "x_center_mm": 0.0032599,
+        "y_center_mm": 0.0120656,
+        "z_center_mm": 53.5958363,
+        "unit_Ixx_mm2": 400.23173816,
+        "unit_Ixy_mm2": -0.00159066,
+        "unit_Ixz_mm2": -0.02645161,
+        "unit_Iyy_mm2": 617.17948103,
+        "unit_Iyz_mm2": -0.09790217,
+        "unit_Izz_mm2": 736.37223597
+      },
+      "mesh_sha256": "bb8cb1f8b1bc1db20c3da691acd19e4f5b4816d0ac517de0a78cca45f74506da",
+      "triangles": 8424,
+      "grids": [
+        {
+          "pitch_mm": 0.2,
+          "volume_error": 0.012997,
+          "core_fraction": 0.29703,
+          "mass_g": 16.7511
+        },
+        {
+          "pitch_mm": 0.1,
+          "volume_error": -7.6e-05,
+          "core_fraction": 0.292891,
+          "mass_g": 16.8238
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "fill": 0,
+      "propeller_share": 0.1,
+      "delta_g": 1.6608,
+      "delta_center_mm": [
+        0.00427,
+        0.07389,
+        -0.03226
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18848.2526,
+      "centroid_mm": [
+        -0.60942,
+        -12.27297,
+        -54.42254
+      ],
+      "tensor_kg_m2": [
+        [
+          0.868970238,
+          -2.8405e-05,
+          0.003331437
+        ],
+        [
+          -2.8405e-05,
+          0.84189034,
+          0.001273702
+        ],
+        [
+          0.003331437,
+          0.001273702,
+          1.494324131
+        ]
+      ],
+      "principal_kg_m2": [
+        0.841887808,
+        0.868952537,
+        1.494344364
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.2,
+      "delta_g": 1.6608,
+      "delta_center_mm": [
+        0.00427,
+        0.07389,
+        -0.03232
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18848.2526,
+      "centroid_mm": [
+        -0.60942,
+        -12.27297,
+        -53.77643
+      ],
+      "tensor_kg_m2": [
+        [
+          0.874326657,
+          -2.8414e-05,
+          0.003324015
+        ],
+        [
+          -2.8414e-05,
+          0.84668697,
+          0.001124239
+        ],
+        [
+          0.003324015,
+          0.001124239,
+          1.500260483
+        ]
+      ],
+      "principal_kg_m2": [
+        0.846684994,
+        0.874309049,
+        1.500280068
+      ]
+    },
+    {
+      "fill": 0,
+      "propeller_share": 0.3,
+      "delta_g": 1.6608,
+      "delta_center_mm": [
+        0.00427,
+        0.07388,
+        -0.03237
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18848.2526,
+      "centroid_mm": [
+        -0.60942,
+        -12.27297,
+        -53.13031
+      ],
+      "tensor_kg_m2": [
+        [
+          0.879667339,
+          -2.8423e-05,
+          0.003316593
+        ],
+        [
+          -2.8423e-05,
+          0.851467863,
+          0.000974776
+        ],
+        [
+          0.003316593,
+          0.000974776,
+          1.506196835
+        ]
+      ],
+      "principal_kg_m2": [
+        0.851466373,
+        0.879649823,
+        1.506215842
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.1,
+      "delta_g": -0.7721,
+      "delta_center_mm": [
+        0.0047,
+        0.08026,
+        -0.03629
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18912.4292,
+      "centroid_mm": [
+        -0.61103,
+        -12.21172,
+        -54.40614
+      ],
+      "tensor_kg_m2": [
+        [
+          0.869651364,
+          -2.2213e-05,
+          0.003336324
+        ],
+        [
+          -2.2213e-05,
+          0.843072123,
+          0.001322029
+        ],
+        [
+          0.003336324,
+          0.001322029,
+          1.495608039
+        ]
+      ],
+      "principal_kg_m2": [
+        0.843069413,
+        0.869633614,
+        1.495628498
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.2,
+      "delta_g": -0.7721,
+      "delta_center_mm": [
+        0.0047,
+        0.08026,
+        -0.03626
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18912.4292,
+      "centroid_mm": [
+        -0.61103,
+        -12.21172,
+        -53.76222
+      ],
+      "tensor_kg_m2": [
+        [
+          0.87500741,
+          -2.2222e-05,
+          0.003328883
+        ],
+        [
+          -2.2222e-05,
+          0.847868381,
+          0.001173312
+        ],
+        [
+          0.003328883,
+          0.001173312,
+          1.501544391
+        ]
+      ],
+      "principal_kg_m2": [
+        0.847866245,
+        0.874989754,
+        1.501564182
+      ]
+    },
+    {
+      "fill": 0.2,
+      "propeller_share": 0.3,
+      "delta_g": -0.7721,
+      "delta_center_mm": [
+        0.0047,
+        0.08026,
+        -0.03624
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 18912.4292,
+      "centroid_mm": [
+        -0.61103,
+        -12.21172,
+        -53.1183
+      ],
+      "tensor_kg_m2": [
+        [
+          0.880347773,
+          -2.2231e-05,
+          0.003321441
+        ],
+        [
+          -2.2231e-05,
+          0.852648955,
+          0.001024595
+        ],
+        [
+          0.003321441,
+          0.001024595,
+          1.507480743
+        ]
+      ],
+      "principal_kg_m2": [
+        0.852647324,
+        0.88033021,
+        1.507499936
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.1,
+      "delta_g": -10.5032,
+      "delta_center_mm": [
+        0.00642,
+        0.10549,
+        -0.05213
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 19169.1358,
+      "centroid_mm": [
+        -0.61733,
+        -11.97082,
+        -54.34167
+      ],
+      "tensor_kg_m2": [
+        [
+          0.872374369,
+          2.518e-06,
+          0.003355862
+        ],
+        [
+          2.518e-06,
+          0.847799154,
+          0.001515708
+        ],
+        [
+          0.003355862,
+          0.001515708,
+          1.500742274
+        ]
+      ],
+      "principal_kg_m2": [
+        0.847795635,
+        0.872356449,
+        1.500763714
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.2,
+      "delta_g": -10.5032,
+      "delta_center_mm": [
+        0.00642,
+        0.10548,
+        -0.05178
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 19169.1358,
+      "centroid_mm": [
+        -0.61733,
+        -11.97082,
+        -53.70637
+      ],
+      "tensor_kg_m2": [
+        [
+          0.87772895,
+          2.509e-06,
+          0.003348344
+        ],
+        [
+          2.509e-06,
+          0.852593947,
+          0.001369925
+        ],
+        [
+          0.003348344,
+          0.001369925,
+          1.506678626
+        ]
+      ],
+      "principal_kg_m2": [
+        0.852591077,
+        0.877711126,
+        1.50669932
+      ]
+    },
+    {
+      "fill": 1,
+      "propeller_share": 0.3,
+      "delta_g": -10.5032,
+      "delta_center_mm": [
+        0.00642,
+        0.10548,
+        -0.05143
+      ],
+      "included": 65,
+      "missing": [
+        "1340_tube_joint-1",
+        "1340_tube_joint-2",
+        "1340_tube_joint-3",
+        "1340_tube_joint-4",
+        "1411_arm_connector-1",
+        "1411_arm_connector-2",
+        "1411_arm_connector-3",
+        "1411_arm_connector-4",
+        "3230_front_telemetry-1",
+        "3240_rear_telemetry-1",
+        "3260_power_switch-1",
+        "3310_main_pcb-1",
+        "3320_bc_pcb-1",
+        "3331_attach_pcb-1",
+        "3331_attach_pcb-2",
+        "3331_attach_pcb-3"
+      ],
+      "subtotal_g": 19169.1358,
+      "centroid_mm": [
+        -0.61733,
+        -11.97082,
+        -53.07107
+      ],
+      "tensor_kg_m2": [
+        [
+          0.883068058,
+          2.499e-06,
+          0.003340825
+        ],
+        [
+          2.499e-06,
+          0.857373266,
+          0.001224142
+        ],
+        [
+          0.003340825,
+          0.001224142,
+          1.512614978
+        ]
+      ],
+      "principal_kg_m2": [
+        0.857370978,
+        0.88305033,
+        1.512634993
+      ]
+    }
+  ]
+}

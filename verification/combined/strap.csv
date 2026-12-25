@@ -1,0 +1,13 @@
+r8_ohm,jp5,leakage_ua,drop_v,at_3v3_ua,status
+10000,open,1,,0,HOLD
+10000,open,5,,0,HOLD
+10000,open,10,,0,HOLD
+10000,closed,1,0.01,330.0,HOLD
+10000,closed,5,0.05,330.0,HOLD
+10000,closed,10,0.1,330.0,HOLD
+100000,open,1,,0,HOLD
+100000,open,5,,0,HOLD
+100000,open,10,,0,HOLD
+100000,closed,1,0.1,33.0,HOLD
+100000,closed,5,0.5,33.0,HOLD
+100000,closed,10,1.0,33.0,HOLD

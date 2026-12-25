@@ -15,6 +15,13 @@ def interfaces(key, body):
     for group, bores in groups(body).items():
         for b in bores:
             if key == "2312" and group == "Z/4/6":
+                # The deeper board insert trial also has 6 mm pockets.
+                # Those open on a different face and do not support the lid.
+                if abs(b.end.Z + 12.797) < 1e-5 and any(
+                    abs(b.end.X - x) < 1e-5 and abs(b.end.Y - y) < 1e-5
+                    for x, y in ((-68, -119.4), (0, -63.9), (68, -119.4))
+                ):
+                    continue
                 base = abs(b.start.Z + 20) < 1e-5
                 name = "base" if base else "lid"
                 p = b.start if base else b.end
@@ -22,7 +29,10 @@ def interfaces(key, body):
                 name, p = "lid", b.start
             else:
                 continue
-            sites[name + str(round(p.X))] = (b, p.Z)
+            site = name + str(round(p.X))
+            if site in sites:
+                raise ValueError(f"{key} ambiguous fastener at {site}")
+            sites[site] = (b, p.Z)
     expected = {"lid-91", "lid-49", "lid49", "lid91"}
     if key == "2312":
         expected |= {"base-91", "base0", "base91"}

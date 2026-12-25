@@ -1,0 +1,13 @@
+harness,end,plug,width_mm,depth_mm,header,index,exit_x_mm,exit_y_mm,exit_z_mm,source,clashes
+HAR-0002,A,1704857,11.1,3,3320_bc_pcb-1,91,26.65,-89.65,9.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857,{}
+HAR-0002,B,1704858,13.6,3,3310_main_pcb-1,113,32.930585,-75.569415,30.695,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858,{}
+HAR-0003,A,1704859,16.1,3,3320_bc_pcb-1,13,-29.2,-89.7,9.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}
+HAR-0003,B,1704859,16.1,3,3310_main_pcb-1,85,-34.251905,-77.348095,30.695,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}
+HAR-0002,A,1704857,11.1,5,3320_bc_pcb-1,91,26.65,-89.65,7.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857,{}
+HAR-0002,B,1704858,13.6,5,3310_main_pcb-1,113,34.344798,-74.155201,30.695,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858,{}
+HAR-0003,A,1704859,16.1,5,3320_bc_pcb-1,13,-29.2,-89.7,7.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}
+HAR-0003,B,1704859,16.1,5,3310_main_pcb-1,85,-35.666119,-75.933881,30.695,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}
+HAR-0002,A,1704857,11.1,7,3320_bc_pcb-1,91,26.65,-89.65,5.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-4-p-25-wh-1704857,{}
+HAR-0002,B,1704858,13.6,7,3310_main_pcb-1,113,35.759012,-72.740988,30.695,https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-ptsm-05-5-p-25-wh-1704858,{}
+HAR-0003,A,1704859,16.1,7,3320_bc_pcb-1,13,-29.2,-89.7,5.295,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}
+HAR-0003,B,1704859,16.1,7,3310_main_pcb-1,85,-37.080333,-74.519667,30.695,https://www.phoenixcontact.com/en-mx/products/pcb-connector-ptsm-05-6-p-25-wh-1704859,{}

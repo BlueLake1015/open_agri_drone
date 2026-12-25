@@ -41,13 +41,20 @@ def selection(*, expanded=False):
     return {k: float(v) for k, v in sorted(selected.items())}
 
 
-def run_host(binary, dialect, values, directory, instance, *, expanded=False, inventory=False, visible=False):
+def run_host(binary, dialect, values, directory, instance, *, expanded=False, inventory=False, visible=False,
+             model="quad", loss_trial=False, eeprom=None):
     """Send only parameter read requests to the local child. Never arm or set parameters."""
+    if model not in ("quad", "x") or (loss_trial and not inventory):
+        raise ValueError("unsupported simulator trial")
     directory.mkdir()
+    if eeprom is not None:
+        if not inventory or not eeprom.is_file() or not eeprom.stat().st_size:
+            raise ValueError("expected a previous simulator storage image")
+        shutil.copyfile(eeprom, directory / "eeprom.bin")
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.bind(("127.0.0.1", 0))
         sock.settimeout(0.5)
-        argv = [binary, "-I", str(instance), "--model", "quad", "--speedup", "3",
+        argv = [binary, "-I", str(instance), "--model", model, "--speedup", "3",
                 "--serial0", f"udpclient:127.0.0.1:{sock.getsockname()[1]}",
                 "--serial1", "none", "--serial2", "none", "--unhide-groups"]
         if visible:
@@ -62,6 +69,9 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False, in
         keys = selection(expanded=expanded)
         if inventory:
             keys = {k: None for p in PARAMS.glob("*.param") for k in fragment(p.read_text())}
+        if loss_trial:
+            keys.update({"SIM_GPS1_ENABLE": None, "SIM_GPS2_ENABLE": None})
+        dropped = set()
         attempts = dict.fromkeys(keys, 0)
         types = {}
         standby = 0
@@ -90,13 +100,18 @@ def run_host(binary, dialect, values, directory, instance, *, expanded=False, in
                                     if len(seen) < len(keys)//2:
                                         raise ValueError("insufficient inventory responses")
                                     return dict(armed=False, standby_confirmed=True, received=dict(sorted(seen.items())),
-                                                types=dict(sorted(types.items())), missing=sorted(pending))
+                                                types=dict(sorted(types.items())), missing=sorted(pending),
+                                                **({"dropped": sorted(dropped)} if loss_trial else {}))
                                 for key in pending[:10]:
                                     attempts[key] += 1
                                     request = parser.param_request_read_encode(msg.get_srcSystem(), 1, key.encode(), -1)
                                     sock.sendto(request.pack(parser), peer)
                                     parser.seq = (parser.seq+1) % 256
                         elif msg.get_type() == "PARAM_VALUE" and msg.param_id in keys and standby:
+                            # Ignore one response per key, continuing to monitor every heartbeat.
+                            if loss_trial and msg.param_id not in dropped:
+                                dropped.add(msg.param_id)
+                                continue
                             seen[msg.param_id] = msg.param_value
                             types[msg.param_id] = msg.param_type
                     if not inventory and standby >= 5 and seen.keys() == keys.keys():

@@ -1,0 +1,14 @@
+{
+  "base_thickness_mm": 3,
+  "back_thickness_mm": 2.5,
+  "rear_socket_depth_mm": 6,
+  "side_boss_radius_mm": 5,
+  "foot_bore_mm": 4,
+  "camera_relief_radius_mm": 5,
+  "camera_relief_depth_mm": 1.6,
+  "camera_bore_mm": 3.85,
+  "altimeter_x_mm": [-87.7952305344147, -1.70476946559462],
+  "altimeter_y_mm": [121.256515107493, 164.743484892513],
+  "camera_x_mm": [53.9358471304526, 78.9358471304526],
+  "camera_y_mm": [127.499947125317, 157.499947125317]
+}

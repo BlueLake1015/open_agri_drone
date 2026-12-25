@@ -1,0 +1,8 @@
+{
+  "adapter": "adapter-recipe.json",
+  "bay": "battery-stiffness.json",
+  "rib": "battery-rib-7.json",
+  "bridge": "gnss-bridge.json",
+  "sensor": "sensor-frame.json",
+  "board_cut_mm": [4.26, 4.03]
+}

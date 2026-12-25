@@ -1,0 +1,236 @@
+{
+  "host_sha256": "359123a556bb97c479d2f052148e5476a7f732d5395a027394bfddf8f8f9ad67",
+  "status": "HOLD",
+  "cases": [
+    {
+      "case": 0,
+      "overlays": [],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 254,
+      "matched": 254,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 0,
+      "overlays": [],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 254,
+      "matched": 254,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 1,
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 257,
+      "matched": 257,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 1,
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 257,
+      "matched": 257,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 2,
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 274,
+      "matched": 274,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 2,
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 274,
+      "matched": 274,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 3,
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 259,
+      "matched": 259,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 3,
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 259,
+      "matched": 259,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 4,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 277,
+      "matched": 277,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 4,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 277,
+      "matched": 277,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 5,
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 262,
+      "matched": 262,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 5,
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 278,
+      "requested": 262,
+      "matched": 262,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 6,
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 279,
+      "matched": 279,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 6,
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 279,
+      "matched": 279,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 7,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "model": "x",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 282,
+      "matched": 282,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 7,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "model": "quad",
+      "armed": false,
+      "standby": true,
+      "dropped": 282,
+      "requested": 282,
+      "matched": 282,
+      "missing": [],
+      "different": {}
+    }
+  ]
+}

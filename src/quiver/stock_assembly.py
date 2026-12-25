@@ -102,6 +102,10 @@ def rescan(variant, steps, out, jobs, title, evidence):
     with use_design(replace(variant.design, steps=steps)):
         model = make_assembly(primary_gps=variant.gps)
     placed = instances(model, variant.bom)
+    return scan_placed(placed, out, jobs, title, evidence)
+
+
+def scan_placed(placed, out, jobs, title, evidence):
     write_csv(out / "seating.csv", verify(placed))
     code = scan(placed, out / "interference", jobs=jobs)
     render(out / "interference", title)

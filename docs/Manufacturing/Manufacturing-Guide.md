@@ -994,6 +994,14 @@ Route HM30 and attachment-interface harnesses while installing the telemetry air
 
 ### Step 20. Install Main Enclosure & Top Cap
 
+> **Hold the cap insert installation.** The figure marks four vertical
+> positions that line up with the LiDAR in Step 21. The CAD has 3.3 mm
+> through holes over 4.65 mm at those positions. The listed insert is
+> 5.7 mm long. The eight side positions have different geometry.
+> [Review the cap measurements](../../verification/INSTALLED.md#cap-and-lidar)
+> and obtain the approved joint drawing before fitting hardware or changing
+> the count.
+
 > **Seal length under review.** The two lips of the 2411 groove imply a nominal
 > centerline of 1,091.72 mm for one loop. FAST-036 lists one strip. The
 > [CAD measurement](../../verification/clearance-study/seal.json) excludes
@@ -1021,9 +1029,8 @@ Route HM30 and attachment-interface harnesses while installing the telemetry air
 |---|
 |<img src="Assembly-Guides/assets/images/structural/step20_1.png" alt="Alt Text" width="600">|
 
-- Place Insert 1 to the holes shown in the picture on the top cap.
-  - Use a soldering iron to place them inside the plastic.
-  - 12 in total.
+- The archived top cap illustration shows 12 locations. The four vertical
+  locations remain under review with Step 21.
 
 |Insert 1 (5.7 mm) Locations|
 |---|
@@ -1096,7 +1103,8 @@ Route HM30 and attachment-interface harnesses while installing the telemetry air
 
 - Place the Lidar in its slot over the top cap.
   - Mind the orientation of the cable. It should go through the hole on the top cap.
-- Secure with Screw 5 and Washer 1.
+- The listed Screw 5 and Washer 1 stack is on hold pending the Step 20
+  cap and LiDAR joint review.
 - Use Loctite Threadlocker Purple.
 - Seal the gap around the cable with Würth Super RTV Silicone Black.
 

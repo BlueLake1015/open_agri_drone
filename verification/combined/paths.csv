@@ -1,0 +1,4 @@
+ref,cap,fuse,common_sq,fuse_sq,cap_sq,layers
+PS1,C9,F3,5.09367073,0,4.19265938,F.Cu
+PS2,C10,F4,0,10.94149075,30.40018363,B.Cu F.Cu
+U4,C12,F5,0,12.6809628,12.86195593,B.Cu F.Cu

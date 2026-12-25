@@ -12,12 +12,19 @@ from quiver.part_review import check_stl, read_stl, single_body
 
 
 def generate(bridge, bay, out):
+    render_parts(
+        out,
+        (
+            ("2331", bridge / "2331.brep", "F9P bridge trial"),
+            ("2312", bay / "models/2312-trial.brep", "Battery mount trial 7"),
+            ("2313", bay / "models/2313-trial.brep", "Thicker cover trial"),
+        ),
+    )
+
+
+def render_parts(out, parts):
     out.mkdir(parents=True)
-    for key, path, name in (
-        ("2331", bridge / "2331.brep", "F9P bridge trial"),
-        ("2312", bay / "models/2312-trial.brep", "Battery mount trial 7"),
-        ("2313", bay / "models/2313-trial.brep", "Thicker cover trial"),
-    ):
+    for key, path, name in parts:
         body = single_body(import_brep(path))
         mesh = out / (key + ".stl")
         if not export_stl(body, mesh, tolerance=0.005, angular_tolerance=0.1):

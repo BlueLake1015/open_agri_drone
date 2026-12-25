@@ -1,0 +1,23 @@
+{
+  "profile": {
+    "plate_mm": 4,
+    "clearance_hole_mm": 3.3,
+    "counterbore_mm": 6.4,
+    "recess_mm": 2,
+    "radial_gap_mm": 0.6,
+    "lip_height_mm": 2,
+    "lip_wall_mm": 1.8,
+    "cable_window_mm": 12
+  },
+  "neighbors": 223,
+  "overlap_mm3": {},
+  "model": {
+    "bores": 8,
+    "volume_mm3": 11137.2137663,
+    "brep_sha256": "268c961895bd5482baa277aa2895280c753bfe0fb0ec426c780fb15a766f3f04",
+    "brep_delta_mm3": 0.0,
+    "step_sha256": "ab92bd7b07f5f871521ddc583342474f6d8c4c7455f814963f19a6901f0d0b23",
+    "step_delta_mm3": -0.0
+  },
+  "status": "HOLD"
+}

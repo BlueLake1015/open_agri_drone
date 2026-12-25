@@ -1,0 +1,674 @@
+{
+  "host_sha256": "359123a556bb97c479d2f052148e5476a7f732d5395a027394bfddf8f8f9ad67",
+  "status": "HOLD",
+  "rows": [
+    {
+      "case": 0,
+      "overlays": [],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 0,
+      "overlays": [],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 0,
+      "overlays": [],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 0,
+        "matched": 0,
+        "missing": [],
+        "different": {}
+      }
+    },
+    {
+      "case": 1,
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 255,
+      "matched": 255,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 1,
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 255,
+      "matched": 255,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 1,
+      "overlays": [
+        "params-ethernet.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 3,
+        "matched": 0,
+        "missing": [],
+        "different": {
+          "NET_P1_TYPE": {
+            "archived": 4.0,
+            "observed": 0.0
+          },
+          "NET_P1_PORT": {
+            "archived": 5760.0,
+            "observed": 0.0
+          },
+          "NET_P1_PROTOCOL": {
+            "archived": 1.0,
+            "observed": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": 2,
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 272,
+      "matched": 272,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 2,
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 272,
+      "matched": 272,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 2,
+      "overlays": [
+        "params-object-avoidance.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 20,
+        "matched": 8,
+        "missing": [
+          "OA_BR_CONT_ANGLE",
+          "OA_BR_CONT_RATIO",
+          "OA_BR_LOOKAHEAD",
+          "OA_BR_TYPE"
+        ],
+        "different": {
+          "AVOID_ALT_MIN": {
+            "archived": 2.0,
+            "observed": 0.0
+          },
+          "AVOID_BEHAVE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_MARGIN": {
+            "archived": 4.0,
+            "observed": 2.0
+          },
+          "OA_DB_DIST_MAX": {
+            "archived": 10.0,
+            "observed": 0.0
+          },
+          "OA_DB_EXPIRE": {
+            "archived": 3.0,
+            "observed": 10.0
+          },
+          "OA_DB_OUTPUT": {
+            "archived": 3.0,
+            "observed": 1.0
+          },
+          "OA_DB_RADIUS_MIN": {
+            "archived": 0.2,
+            "observed": 0.009999999776482582
+          },
+          "OA_MARGIN_MAX": {
+            "archived": 4.0,
+            "observed": 5.0
+          }
+        }
+      }
+    },
+    {
+      "case": 3,
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 257,
+      "matched": 257,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 3,
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 257,
+      "matched": 257,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 3,
+      "overlays": [
+        "params-remoteid.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 5,
+        "matched": 2,
+        "missing": [],
+        "different": {
+          "DID_ENABLE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_CANDRIVER": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_OPTIONS": {
+            "archived": 1.0,
+            "observed": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": 4,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 275,
+      "matched": 275,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 4,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 275,
+      "matched": 275,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 4,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 23,
+        "matched": 8,
+        "missing": [
+          "OA_BR_CONT_ANGLE",
+          "OA_BR_CONT_RATIO",
+          "OA_BR_LOOKAHEAD",
+          "OA_BR_TYPE"
+        ],
+        "different": {
+          "NET_P1_TYPE": {
+            "archived": 4.0,
+            "observed": 0.0
+          },
+          "NET_P1_PORT": {
+            "archived": 5760.0,
+            "observed": 0.0
+          },
+          "NET_P1_PROTOCOL": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_ALT_MIN": {
+            "archived": 2.0,
+            "observed": 0.0
+          },
+          "AVOID_BEHAVE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_MARGIN": {
+            "archived": 4.0,
+            "observed": 2.0
+          },
+          "OA_DB_DIST_MAX": {
+            "archived": 10.0,
+            "observed": 0.0
+          },
+          "OA_DB_EXPIRE": {
+            "archived": 3.0,
+            "observed": 10.0
+          },
+          "OA_DB_OUTPUT": {
+            "archived": 3.0,
+            "observed": 1.0
+          },
+          "OA_DB_RADIUS_MIN": {
+            "archived": 0.2,
+            "observed": 0.009999999776482582
+          },
+          "OA_MARGIN_MAX": {
+            "archived": 4.0,
+            "observed": 5.0
+          }
+        }
+      }
+    },
+    {
+      "case": 5,
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 260,
+      "matched": 260,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 5,
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 260,
+      "matched": 260,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 5,
+      "overlays": [
+        "params-ethernet.param",
+        "params-remoteid.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 8,
+        "matched": 2,
+        "missing": [],
+        "different": {
+          "NET_P1_TYPE": {
+            "archived": 4.0,
+            "observed": 0.0
+          },
+          "NET_P1_PORT": {
+            "archived": 5760.0,
+            "observed": 0.0
+          },
+          "NET_P1_PROTOCOL": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_ENABLE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_CANDRIVER": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_OPTIONS": {
+            "archived": 1.0,
+            "observed": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": 6,
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 277,
+      "matched": 277,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 6,
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 277,
+      "matched": 277,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 6,
+      "overlays": [
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 25,
+        "matched": 10,
+        "missing": [
+          "OA_BR_CONT_ANGLE",
+          "OA_BR_CONT_RATIO",
+          "OA_BR_LOOKAHEAD",
+          "OA_BR_TYPE"
+        ],
+        "different": {
+          "AVOID_ALT_MIN": {
+            "archived": 2.0,
+            "observed": 0.0
+          },
+          "AVOID_BEHAVE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_MARGIN": {
+            "archived": 4.0,
+            "observed": 2.0
+          },
+          "OA_DB_DIST_MAX": {
+            "archived": 10.0,
+            "observed": 0.0
+          },
+          "OA_DB_EXPIRE": {
+            "archived": 3.0,
+            "observed": 10.0
+          },
+          "OA_DB_OUTPUT": {
+            "archived": 3.0,
+            "observed": 1.0
+          },
+          "OA_DB_RADIUS_MIN": {
+            "archived": 0.2,
+            "observed": 0.009999999776482582
+          },
+          "OA_MARGIN_MAX": {
+            "archived": 4.0,
+            "observed": 5.0
+          },
+          "DID_ENABLE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_CANDRIVER": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_OPTIONS": {
+            "archived": 1.0,
+            "observed": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": 7,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "fresh",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 280,
+      "matched": 280,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 7,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "restart",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 280,
+      "matched": 280,
+      "missing": [],
+      "different": {}
+    },
+    {
+      "case": 7,
+      "overlays": [
+        "params-ethernet.param",
+        "params-object-avoidance.param",
+        "params-remoteid.param"
+      ],
+      "phase": "base",
+      "armed": false,
+      "standby": true,
+      "storage_bytes": 16384,
+      "type_changes": [],
+      "requested": 252,
+      "matched": 252,
+      "missing": [],
+      "different": {},
+      "removed_overlays": {
+        "requested": 28,
+        "matched": 10,
+        "missing": [
+          "OA_BR_CONT_ANGLE",
+          "OA_BR_CONT_RATIO",
+          "OA_BR_LOOKAHEAD",
+          "OA_BR_TYPE"
+        ],
+        "different": {
+          "NET_P1_TYPE": {
+            "archived": 4.0,
+            "observed": 0.0
+          },
+          "NET_P1_PORT": {
+            "archived": 5760.0,
+            "observed": 0.0
+          },
+          "NET_P1_PROTOCOL": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_ALT_MIN": {
+            "archived": 2.0,
+            "observed": 0.0
+          },
+          "AVOID_BEHAVE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "AVOID_MARGIN": {
+            "archived": 4.0,
+            "observed": 2.0
+          },
+          "OA_DB_DIST_MAX": {
+            "archived": 10.0,
+            "observed": 0.0
+          },
+          "OA_DB_EXPIRE": {
+            "archived": 3.0,
+            "observed": 10.0
+          },
+          "OA_DB_OUTPUT": {
+            "archived": 3.0,
+            "observed": 1.0
+          },
+          "OA_DB_RADIUS_MIN": {
+            "archived": 0.2,
+            "observed": 0.009999999776482582
+          },
+          "OA_MARGIN_MAX": {
+            "archived": 4.0,
+            "observed": 5.0
+          },
+          "DID_ENABLE": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_CANDRIVER": {
+            "archived": 1.0,
+            "observed": 0.0
+          },
+          "DID_OPTIONS": {
+            "archived": 1.0,
+            "observed": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
