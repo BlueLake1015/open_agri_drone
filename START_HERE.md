@@ -1,5 +1,7 @@
 # Quiver PT3 workspace
 
+**[Battery board routing study](verification/ROUTING.md)** · Compare the Inset and Linked KiCad projects, 647 openings, two thicknesses and 200 contact cases. Both retain the unresolved pack interface.
+
 **[Installed component review](verification/INSTALLED.md)** · Inspect plug and wire models, the cap and LiDAR conflict, both battery scans, PCB ground coverage and restart results. Manufacture and operation remain on hold.
 
 **[Combined F9P trial](verification/COMBINED.md)** · Inspect five revised prints and two populated board trials together. The board and pack still interfere. All screened straight cable paths cross solid material. Manufacture and operation remain on hold.
@@ -238,13 +240,12 @@ With a system KiCad 9 installation omit the `--cli` option. Results appear in
 ## Local migration record
 
 The original Git remote remains `origin`. Arrow is `upstream`. The previous
-`master` branch remains at `f453727`. Its complete working tree, including
-uncommitted and ignored files, was archived alongside this repository at
-`../archive/oad-h6-f453727/`. The standalone Quiver copy is archived at
-`../archive/quiver-pt3-0369b57/`. The former `../quiver_pt3` path is now a
-symlink here. Those archives and that symlink are local to this machine.
+`master` branch remains at `f453727`. Its working tree, including changes that
+were never committed to `master`, is kept in `legacy/oad-h6/` under its own
+[GPL licence](legacy/oad-h6/LICENSE). The former `../archive` directory,
+standalone Quiver copy and `../quiver_pt3` symlink were removed on 2026-12-30.
 
-No hexacopter parameters, old flight simulations, missions or actuator code
-were carried over. The two retained standalone Python labs use their
+Outside `legacy/`, no hexacopter parameters, old flight simulations, missions
+or actuator code were carried over. The two retained standalone Python labs use their
 [original licence](labs/LICENSE). The upstream [Quiver licence](LICENSE)
 remains at the repository root.

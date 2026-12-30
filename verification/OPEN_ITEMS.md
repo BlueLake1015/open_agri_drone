@@ -1,5 +1,7 @@
 # PT3 design review queue
 
+**[Battery board routing study](ROUTING.md)** · Compare the Inset and Linked KiCad projects, 647 openings, two thicknesses and 200 contact cases. Both retain the unresolved pack interface.
+
 **[Installed component review](INSTALLED.md)** · Inspect plug and wire models, the cap and LiDAR conflict, both battery scans, PCB ground coverage and restart results. Manufacture and operation remain on hold.
 
 **[Combined F9P trial](COMBINED.md)** · Inspect five revised prints and two populated board trials together. The board and pack still interfere. All screened straight cable paths cross solid material. Manufacture and operation remain on hold.

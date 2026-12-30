@@ -1,0 +1,145 @@
+# =============================================================================
+# OAD-H6 : Open Agri Drone, 6-rotor, 5-litre class precision sprayer
+# -----------------------------------------------------------------------------
+# This file is the SINGLE SOURCE OF TRUTH for the design. Everything below is
+# read by:
+#   oad/sizing.py        -> mass budget, thrust, power, endurance, structure
+#   hardware/cad/*.py    -> parametric CAD (STEP/STL)
+#   oad/sitl_model.py    -> ArduPilot SITL frame model (JSON)
+#   oad/spray.py         -> nozzle / pump / application-rate calculations
+#   oad/coverage.py      -> swath spacing, headland, run-in distances
+# Change a number here, re-run `make all`, and every artefact is regenerated.
+#
+# Units: SI everywhere (m, kg, s, N, W, V, A) except where the key says
+# otherwise (e.g. *_mm, *_lpha = litres per hectare, *_lpm = litres/minute).
+#
+# Design frame for positions: origin = centre of the hub at arm-tube axis,
+# x forward, y LEFT, z UP (CAD convention). SITL export converts to FRD.
+# =============================================================================
+
+name: OAD-H6
+revision: A
+
+environment:
+  air_density: 1.225          # kg/m^3, ISA sea level 15 C. Hot/high fields: recompute!
+  gravity: 9.80665
+  design_wind_mps: 3.0        # do not spray above ~3 m/s (drift); see docs/05
+
+# ----------------------------------------------------------------------------
+# Airframe geometry (hexacopter X, ArduPilot FRAME_CLASS=2, FRAME_TYPE=1)
+# ----------------------------------------------------------------------------
+frame:
+  layout: hexa_x
+  n_rotors: 6
+  prop_diameter_in: 22        # folding agricultural prop, 2 blades
+  prop_pitch_in: 7.5
+  prop_blades: 2
+  prop_tip_clearance: 0.06    # m, gap between adjacent prop tips (>= 10% D recommended)
+  hub_plate_diameter: 0.30    # m, centre plates (CF sheet, 2 mm)
+  hub_plate_thickness_mm: 2.0
+  hub_plate_spacing_mm: 52    # distance between top and bottom plates (clamp height)
+  arm_tube_od_mm: 30.0        # carbon fibre tube (roll-wrapped)
+  arm_tube_id_mm: 27.0
+  arm_cf_modulus_gpa: 70.0    # conservative for roll-wrapped CF tube (datasheet 70-110)
+  arm_cf_strength_mpa: 400.0  # conservative flexural strength
+  cf_density: 1600            # kg/m^3
+  landing_gear_height: 0.42   # m, hub axis to ground
+  skid_spacing: 0.56          # m, between the two skid tubes (y direction)
+  skid_length: 0.60           # m
+  gear_tube_od_mm: 20.0
+  gear_tube_id_mm: 18.0
+
+# ----------------------------------------------------------------------------
+# Propulsion (requirements; candidate parts are listed in hardware/bom)
+# ----------------------------------------------------------------------------
+propulsion:
+  cells_series: 12            # 12S LiPo, 44.4 V nominal, 50.4 V full
+  cell_nominal_v: 3.70
+  cell_full_v: 4.20
+  cell_empty_v: 3.50          # landing voltage under load (BATT_LOW_VOLT ~ 3.55*12)
+  battery_capacity_ah: 16.0
+  battery_usable_fraction: 0.80
+  battery_internal_resistance_ohm: 0.020   # whole pack, typical 16 Ah 12S
+  figure_of_merit: 0.65       # rotor hover efficiency (0.6-0.7 for good props)
+  motor_esc_efficiency: 0.82  # electrical -> shaft
+  thrust_coefficient_ct: 0.10 # C_T = T/(rho n^2 D^4), n in rev/s (APC-style def.)
+  required_thrust_to_weight: 2.0           # >= 2.0 at MTOM for control margin
+  max_thrust_per_rotor_n: 80.0             # >= 8 kgf per axis; take from the chosen unit datasheet
+  motor_kv: 100               # rpm/V, typical for 22" on 12S
+  mot_thst_expo: 0.65         # ArduPilot MOT_THST_EXPO for large props
+  spin_min: 0.15
+  spin_max: 0.95
+  pwm_min: 1100
+  pwm_max: 1940
+
+# ----------------------------------------------------------------------------
+# Mass budget. position = [x, y, z] in metres (design frame, z up).
+# 'box' gives dimensions [dx, dy, dz] for the inertia of distributed items.
+# Items with 'per_arm: true' are replicated at every arm angle.
+# ----------------------------------------------------------------------------
+mass_budget:
+  - {name: hub plates + clamps + hardware, mass: 0.90, position: [0, 0, 0], box: [0.30, 0.30, 0.06]}
+  - {name: arm tube + folding joint, mass: 0.18, per_arm: true, radius_fraction: 0.55, z: 0.0}
+  - {name: propulsion unit (motor+ESC+prop+mount), mass: 0.62, per_arm: true, radius_fraction: 1.0, z: 0.03}
+  - {name: landing gear (legs + skids), mass: 0.60, position: [0, 0, -0.25], box: [0.60, 0.56, 0.40]}
+  - {name: battery 12S 16Ah, mass: 4.20, position: [0, 0, 0.09], box: [0.20, 0.13, 0.12]}
+  - {name: avionics (FC, GNSS, radios, PM, wiring), mass: 0.70, position: [0, 0, 0.05], box: [0.20, 0.20, 0.10]}
+  - {name: tank (empty) + mount, mass: 0.40, position: [0, 0, -0.11], box: [0.26, 0.18, 0.13]}
+  - {name: pump + driver + DC-DC, mass: 0.45, position: [-0.10, 0, -0.10], box: [0.12, 0.08, 0.08]}
+  - {name: boom + nozzles + hoses + flowmeter, mass: 0.35, position: [0, 0, -0.30], box: [0.05, 1.30, 0.05]}
+  - {name: spray liquid (full tank), mass: 5.00, position: [0, 0, -0.11], box: [0.26, 0.18, 0.11], payload: true}
+
+# ----------------------------------------------------------------------------
+# Spray system
+# ----------------------------------------------------------------------------
+spray:
+  tank_volume_l: 5.0          # working volume
+  tank_inner_mm: [260, 180, 125]   # gross ~5.85 L (leaves foam/slosh headroom)
+  target_rate_lpha: 20.0      # litres per hectare (low-volume UAV application, 10-30 typical)
+  swath_m: 3.0                # lane spacing. Derived from the modelled pattern
+                              # (oad.spray.effective_swath gives 2.9 m at CV<=10 %).
+                              # MUST be re-derived from a measured pattern: docs/11 test S-4.
+  speed_mps: 4.0              # spraying ground speed
+  height_m: 2.5               # nozzle height above canopy
+  nozzle:
+    type: ISO 110-01 flat fan (orange), with diaphragm check valve
+    count: 4
+    q_ref_lpm: 0.40           # ISO 10625 size 01: 0.4 L/min at 3 bar (water)
+    p_ref_bar: 3.0
+    p_min_bar: 1.5            # below this the fan collapses / droplets coarsen badly
+    p_max_bar: 5.0
+    check_valve_crack_bar: 0.5
+    fan_angle_deg: 110
+    effective_angle_deg: 80   # fan narrowed by rotor downwash (assumption -> measure!)
+    y_positions_m: [-0.60, -0.20, 0.20, 0.60]   # along the boom (left +)
+  pump:
+    type: 12 V brushed diaphragm pump, >=5.5 L/min open flow, >=6.9 bar (100 psi) shut-off
+    supply_v: 12.0
+    free_flow_lpm: 5.5        # at full command, zero head
+    shutoff_bar: 6.9          # at full command, zero flow (100 psi class pump)
+    deadband: 0.12            # fraction of command below which the motor stalls
+    time_constant_s: 0.35     # first-order flow response (pump + hose compliance)
+    max_current_a: 5.0
+  hose:
+    inner_diameter_mm: 6.0
+    length_m: 1.8
+  flowmeter:
+    type: Hall-effect turbine, 0.3-6 L/min
+    k_factor_ppl: 5880        # pulses per litre (nominal; CALIBRATE, docs/11)
+  # ArduPilot output channel conventions (see firmware/ardupilot/params)
+  pump_servo_channel: 9       # AUX1 on Pixhawk 6C
+  pump_pwm_off: 1000
+  pump_pwm_max: 2000
+
+# ----------------------------------------------------------------------------
+# Mission planning defaults
+# ----------------------------------------------------------------------------
+mission:
+  altitude_m: 2.5             # AGL (= spray.height_m above a short crop)
+  transit_speed_mps: 5.0
+  accel_mps2: 1.0             # WPNAV_ACCEL-like value used for run-in calculation
+  sprayer_latency_s: 0.4      # pump spin-up + hose pressurisation
+  edge_buffer_m: 1.0          # spray boundary = field boundary inset by this (drift buffer)
+  run_in_m: 3.0               # straight approach before each spray line (speed settles)
+  fence_margin_m: 8.0         # geofence = field boundary grown by this
+  max_field_area_ha: 1.0      # planner refuses bigger fields (start small!)

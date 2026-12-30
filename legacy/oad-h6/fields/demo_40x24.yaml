@@ -1,0 +1,8 @@
+# Demo field: 40 m x 24 m rectangle (0.096 ha) with one no-spray zone.
+# Home is the ArduPilot SITL default (CMAC, Canberra) so the mission can be
+# flown in SITL without any further setup. Replace with your own field.
+name: demo_40x24
+home: {lat: -35.363261, lon: 149.165230, alt: 584}
+boundary: [[0, 0], [40, 0], [40, 24], [0, 24]]
+no_spray:
+  - [[18, 8], [26, 8], [26, 16], [18, 16]]   # e.g. a pond or a beehive stand

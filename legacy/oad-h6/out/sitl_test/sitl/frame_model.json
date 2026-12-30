@@ -1,0 +1,95 @@
+{
+  "mass": 17.4,
+  "diagonal_size": 1.238,
+  "refSpd": 12.0,
+  "refAngle": 25.0,
+  "refVoltage": 44.4,
+  "refCurrent": 62.94,
+  "refAlt": 0,
+  "refTempC": 25,
+  "refBatRes": 0.02,
+  "maxVoltage": 50.4,
+  "battCapacityAh": 16.0,
+  "propExpo": 0.65,
+  "refRotRate": 90,
+  "hoverThrOut": 0.3555,
+  "pwmMin": 1100,
+  "pwmMax": 1940,
+  "spin_min": 0.15,
+  "spin_max": 0.95,
+  "disc_area": 1.4715,
+  "mdrag_coef": 0.2,
+  "bbdrag_coef": 1.0,
+  "num_motors": 6,
+  "moment_inertia": [
+    1.0595,
+    1.0412,
+    1.7208
+  ],
+  "motor1_position": [
+    0.0,
+    0.6188,
+    0.0
+  ],
+  "motor1_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor1_yaw": -1.0,
+  "motor2_position": [
+    0.0,
+    -0.6188,
+    0.0
+  ],
+  "motor2_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor2_yaw": 1.0,
+  "motor3_position": [
+    0.5359,
+    -0.3094,
+    0.0
+  ],
+  "motor3_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor3_yaw": -1.0,
+  "motor4_position": [
+    -0.5359,
+    0.3094,
+    0.0
+  ],
+  "motor4_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor4_yaw": 1.0,
+  "motor5_position": [
+    0.5359,
+    0.3094,
+    0.0
+  ],
+  "motor5_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor5_yaw": 1.0,
+  "motor6_position": [
+    -0.5359,
+    -0.3094,
+    0.0
+  ],
+  "motor6_vector": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "motor6_yaw": -1.0
+}

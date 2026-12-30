@@ -1,0 +1,8 @@
+{
+  "left_cut_mm": [4.42, 4.30],
+  "right_cut_mm": [4.80, 4.30],
+  "left_inset_mm": 0.1,
+  "control_via_mm": [190.8, 145.75],
+  "inner_track_y_mm": 149.95,
+  "ground_vias_mm": [[167.2, 65.2], [171.2, 76.2]]
+}

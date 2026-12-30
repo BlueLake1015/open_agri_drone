@@ -30,8 +30,9 @@ TRIALS = [
 RULE = 0.495
 
 
-def routes():
-    text = SOURCE.read_text()
+def routes(text=None):
+    if text is None:
+        text = SOURCE.read_text()
     chamfer(SOURCE.read_bytes(), *CUT)
     if (
         json.loads(SOURCE.with_suffix(".kicad_pro").read_text())["board"][
@@ -48,7 +49,7 @@ def routes():
         size = float(re.search(r"\((?:width|size) ([\d.]+)\)", block)[1])
         net = re.search(r"\(net (\d+)\)", block)[1]
         points = [(float(x) - 150, float(y) - 110, 0) for x, y in ends]
-        # All candidate cuts lie inside |X|=37..42 and Y=36..41. Reject
+        # All candidate cuts lie inside |X|=36..42 and Y=36..41. Reject
         # only segments whose boxes are separated from both search zones.
         if size > 4 or len(points) not in (1, 2):
             raise ValueError("unexpected routed feature")

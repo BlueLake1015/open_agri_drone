@@ -60,6 +60,7 @@ jobs:
           python -m quiver.digital_review
           python -m quiver.combined_review
           python -m quiver.installed_checks
+          python -m quiver.routing_review
 
       - name: Run tests
         run: python -m pytest src/tests/ labs/ -q

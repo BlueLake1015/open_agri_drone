@@ -1,0 +1,28 @@
+{
+  "status": "HOLD",
+  "version": "9.0.9",
+  "variant": "inset",
+  "layout_sha256": "71e1c8b5609553496cdcb3a88f5cd916562a128ca4a6e3400d732417bc3f8d80",
+  "source_sha256": "a3026c5b48a0ef1f7c7f6f6bc192a93d47a81547533a23c5ce570d9f8bc02cee",
+  "connectivity": {
+    "nets": 55,
+    "pins": 268,
+    "sha256": "d8b858810639f9b5e8a754c624619118dc02e81b05dd5bb722805cede5e1b091"
+  },
+  "counts": [
+    78,
+    9,
+    "634",
+    "6"
+  ],
+  "drills": {
+    "PTH": {
+      "hits": 634,
+      "command_sha256": "df5a852cf44bb8f893a4b9a0dce81ecd96c3b4963f79de8ab3c5978494b59a99"
+    },
+    "NPTH": {
+      "hits": 6,
+      "command_sha256": "7c445576e1aa258e448c7b440b3c886ea074bff2c83000ddf2b23874f923569e"
+    }
+  }
+}

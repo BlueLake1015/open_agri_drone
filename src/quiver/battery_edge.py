@@ -39,6 +39,10 @@ def chamfer(raw, width, depth):
             raise ValueError(
                 "use a 3.5 to 4.6 mm cut with at most three decimal places"
             )
+    return _outline(raw, [(width, depth)] * 2)
+
+
+def _outline(raw, cuts):
     text = raw.decode()
 
     def line(key):
@@ -52,6 +56,7 @@ def chamfer(raw, width, depth):
     new = front
     extra = []
     for i, sign in enumerate((-1, 1)):
+        width, depth = cuts[i]
         sx = 150 + sign * 41.75
         a = f"{sx - sign * width:.3f} 150.75"
         b = f"{sx} {150.75 - depth:.3f}"
@@ -64,6 +69,11 @@ def chamfer(raw, width, depth):
 
 
 def prepare(cli, out, width, depth):
+    return refill(cli, out, chamfer(SOURCE.read_bytes(), width, depth))
+
+
+def refill(cli, out, text):
+    """Create an independent inspection project and regenerate only its fills."""
     import pcbnew
 
     version = subprocess.check_output([cli, "version"], text=True).strip()
@@ -71,7 +81,6 @@ def prepare(cli, out, width, depth):
         raise ValueError("matching KiCad 9 CLI and pcbnew bindings required")
     if out.resolve().is_relative_to(BOARD.resolve()):
         raise ValueError("use an output directory outside the source project")
-    text = chamfer(SOURCE.read_bytes(), width, depth)
     out.mkdir(parents=True)
     project = out / "battery_pcb"
     shutil.copytree(
