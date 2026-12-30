@@ -230,15 +230,19 @@ items:
         url: https://holybro.com/products/pix32-v6?variant=43020083527869
     notes: Mounts on the FC PCB; not a separate CAD part.
   - id: "3410"
-    name: Battery, Tattu 4.0 14S 30000 mAh
+    name: Battery, Tattu 4.0 14S 20000 mAh
     qty: 1
     sourcing: cots
     design_ref: src/quiver/equipment/battery/steps/vendor/3410_battery.step
-    unit_cost_usd: 735.00
+    spec: 53.2 V, 7.90 kg
     suppliers:
       - name: Tattu
-        part_number: Tattu 4.0 14S 30000 mAh
-    notes: Smart battery with CAN telemetry.
+        part_number: Tattu 4.0 14S 20000 mAh
+        url: https://grepow.com/uav-battery/14s-20000mah-25c-high-power-smart-battery.html
+    notes: Chosen over the 30 Ah pack because it leaves 7.45 kg of payload instead of 3.95 kg.
+      Sold with Molex or ACES plugs. Ask Arrow which one fits the battery board. The CAD
+      still shows the 30 Ah pack. Needs tattu_bridge_v2.py and params-battery-20Ah.param.
+      No price yet, so the build cost total leaves it out.
   - id: "3501"
     name: Remote Control Transmitter
     qty: 1

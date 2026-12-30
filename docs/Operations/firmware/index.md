@@ -76,6 +76,7 @@ Enables ArduPilot's OpenDroneID support (`AP_OPENDRONEID_ENABLED`) for use with 
 | File | Purpose |
 |------|---------|
 | [`tattu_bridge.py`](./tattu-bridge/tattu_bridge.py) | Tattu smart battery bridge helper script |
+| [`tattu_bridge_v2.py`](./tattu-bridge/tattu_bridge_v2.py) | Version for the 20 Ah pack. Copied from Arrow's open pull request 232 at `b072a7e`, with its test and `params-battery-*.param`. |
 
 ## Parameter Notes
 

@@ -9,7 +9,7 @@ description: Quality reference BOM for the Quiver Dev-Kit
 
 # Bill of Materials
 
-**Dev-Kit configuration** — updated 2026-12-21
+**Dev-Kit configuration** — updated 2026-12-30
 
 This page is generated from the version-controlled BOM master data in
 [`bom/`](https://github.com/Arrow-air/project-quiver/tree/main/bom).
@@ -20,7 +20,7 @@ rather than this live page, which tracks the latest design.
 **Download:** [procurement CSV](./quiver-bom.csv) — one row per line
 item with order quantities, supplier links, and indicative costs.
 
-Indicative build cost: **$6,501.36** (component prices as of
+Indicative build cost: **$5,766.36** (component prices as of
 2026-04-14; verify with suppliers before ordering).
 
 ## Airframe Structure
@@ -88,7 +88,7 @@ Indicative build cost: **$6,501.36** (component prices as of
 | 3330 | Flight Controller PCB, assembled | 1 | pcb-assembly |  |  | $25.00 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/pcb/fc_pcb/) |
 | 3331 | Attachment Interface PCB, assembled | 3 (order 6) | pcb-assembly |  |  | $10.00 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/pcb/attach_pcb/) |
 | 3332 | Flight Controller, Holybro Pix32 v6 | 1 | cots |  | [Holybro](https://holybro.com/products/pix32-v6?variant=43020083527869) | $296.00 |  |
-| 3410 | Battery, Tattu 4.0 14S 30000 mAh | 1 | cots |  | Tattu Tattu 4.0 14S 30000 mAh | $735.00 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/equipment/battery/steps/vendor/3410_battery.step) |
+| 3410 | Battery, Tattu 4.0 14S 20000 mAh | 1 | cots | 53.2 V, 7.90 kg | [Tattu Tattu 4.0 14S 20000 mAh](https://grepow.com/uav-battery/14s-20000mah-25c-high-power-smart-battery.html) |  | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/equipment/battery/steps/vendor/3410_battery.step) |
 | 3501 | Remote Control Transmitter | 1 | cots |  | [RadioMaster Boxer](https://www.radiomasterrc.com/products/boxer-radio-controller-m2) | $150.00 |  |
 | 3510 | Transport Case, Nanuk 976 | 1 | cots |  | [Nanuk 976](https://nanuk.com/products/nanuk-976) | $600.00 |  |
 
