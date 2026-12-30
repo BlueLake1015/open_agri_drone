@@ -50,8 +50,8 @@ the battery. Its mass scenario covers 65 of 81 instances. The native PCB
 comparison passed ERC and DRC with no warnings. The original boards and
 fastener list remain active. See the study for assumptions and repeat commands.
 
-The active project in `open_agri_drone` is the Quiver PT3 Dev-Kit. The branch
-`pt3/workspace` starts at [Arrow commit 0369b57](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
+The active project in `open_agri_drone` is the Quiver PT3 Dev-Kit. The PT3 work on
+`main` starts at [Arrow commit 0369b57](https://github.com/Arrow-air/project-quiver/tree/0369b5709471519e26dd1567eeefb281d13db6d1).
 This is a development snapshot. The [verification report](verification/README.md)
 records the board corrections, seven remaining footprint warnings, five projected courtyard conflicts and mechanical review
 results. The main, battery and carrier board archives predate local artwork changes.
