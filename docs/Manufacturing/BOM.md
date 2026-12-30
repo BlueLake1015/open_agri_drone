@@ -59,7 +59,7 @@ Indicative build cost: **$6,501.36** (component prices as of
 | 2411 | Main Enclosure | 1 | 3d-print | PETG-CF |  |  | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2411_main_enclosure.step) |
 | 2412 | Enclosure Top Cap | 1 | 3d-print | PETG-CF |  |  | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2412_enclosure_top_cap.step) |
 | 2420 | Enclosure Hinge | 2 | cots | Zinc die-cast | [JW Winco GN 237-ZD-30-30-A-SW](https://www.jwwinco.com/en-us/products/3.3-Hinging-latching-locking-of-doors-and-covers/Hinges/GN-237-Zinc-Die-Cast-or-Aluminum-Hinges-Countersunk-Thru-Holes-or-Threaded-Stud-Type) | $10.00 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2420_hinge.step) |
-| 2430 | Enclosure Latch | 2 | cots | Steel | [McMaster-Carr 6082A11](https://www.mcmaster.com/6082A11/) | $10.42 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2430_latch.step) |
+| 2430 | Enclosure Latch | 2 | cots | Steel | [McMaster-Carr 6082A11](https://www.mcmaster.com/6082A11/); [Protex (EU) 21-1785SS + 01-1785SS catchplate](https://protex.com/) | $10.42 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2430_latch.step) |
 
 ## Equipment
 
