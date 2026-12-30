@@ -544,7 +544,6 @@ Yout
 YSCROLLER
 Zeynep
 zoomd
-
 # Fusion source labels, provenance identifiers, and CAD commands
 BCPCB
 PYTHONPATH
@@ -915,3 +914,9 @@ deburr
 LOIT
 milliamp
 recognises
+IRFR
+optocoupler
+optocouplers
+SLLSER
+unranked
+Espressif

@@ -19,7 +19,10 @@ wiring and tests. The firmware is in [agri](../../../agri/README.md).
 KiCad 9 results: no electrical rule errors, no unrouted connections, no
 differences between schematic and board. Four silkscreen warnings remain.
 
-**Check in review:** Q3 during a short circuit, the clamp voltage of D6 against
-Q3's 150 V rating, the 0.6 mm isolation gap, and heat with the lid closed.
+**Reviewed once, by the same hands that drew it**, so it still needs an
+independent eye: [findings](../../../verification/spray-board-review.md). D6's
+clamp voltage against Q3's rating and the 0.6 mm isolation gap came out fine.
+Still open: what happens if Q3 fails short, whether the fuse can interrupt
+61 V DC, the signal level on the demand input, and heat with the lid closed.
 
 `production/` holds draft Gerbers, positions and the parts list.

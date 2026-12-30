@@ -45,7 +45,13 @@ The first command writes the deck DXF, the print STLs, a STEP file and the mass 
 
 ## How the pump is stopped
 
-The pump runs only while every link in this chain agrees. Any one of them stops it.
+The pump runs only while every link in this chain agrees. Any one of them stops
+it - as long as the switch itself works. Every link acts on the gate of one
+MOSFET, so if that MOSFET fails short the pump runs until the battery is
+disconnected, and the fuse will not clear at the working current. The board
+reports the fault; it cannot act on it. If the pump will not stop, land and
+pull the battery before going near the boom. See the
+[board review](../../verification/spray-board-review.md).
 
 | Link | Stops the pump when |
 | --- | --- |

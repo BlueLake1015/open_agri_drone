@@ -36,7 +36,11 @@ A [design draft](../docs/Manufacturing/Spray-Unit.md). These points decide wheth
 | Belly port strength | 7.2 kg would hang from a latch with no published rating. | Ask Arrow, then do the 22 kg hang test. Use the tethers. |
 | Mounting height | Arrow's document says -171 mm. The CAD halves only fit together at -175 mm. | Measure a clipped-together pair. |
 | Weight margin | About 0.6 kg below the 25 kg limit with a full tank. | Weigh everything. Fill less if needed. |
-| Control board | Never built. | Independent review, then the bench tests. |
+| Control board | Never built. A [first review](spray-board-review.md) found seven things to fix or confirm; the four below are the ones that can change the hardware. | An independent reviewer, then the bench tests. |
+| Pump switch failure | Every layer of the cutoff acts on one MOSFET's gate. If that MOSFET fails short the pump cannot be stopped, and the fuse will not clear at the working current. | Decide: a second series element, or say so in the pilot's drill and correct the claim in the build guide. |
+| Demand input | The flight controller's signal reaches a 3.6 V processor pin through a resistor with no clamp. Safe at 3.3 V logic, destructive at 5 V. | [Ask Arrow](questions-for-arrow.md) what the port delivers, and add a clamp diode either way. |
+| Fuse rating | Nobody has confirmed the fuse can interrupt 61 V DC. A full pack holds an arc that mains AC would not. | Read the 154 series datasheet before ordering. |
+| Pump-live sense | The optocoupler runs at 1.5 mA, below its rated test current, into a 10 kΩ pull-up. It works now and fades with age. | Raise the pull-up to 47 kΩ, or order a ranked part. |
 | Altimeter view | The tank clears the radar beam by less than one degree, using a reseller's beam figure. | Test for false readings with a full tank. |
 | Centre of gravity | The pump sits behind centre. | Balance the aircraft with the unit fitted. |
 
@@ -68,6 +72,12 @@ Compared with Arrow's `main` at `5d94e3d`:
 Two lessons come from Arrow's pellet flights ([issue 233](https://github.com/Arrow-air/project-quiver/issues/233)).
 Dispensing continued while the aircraft flew home after losing radio. Powering
 the dispenser from the shared 12 V supply coincided with radio dropouts.
+
+## Open questions for Arrow
+
+Four answers that can change hardware are drafted in
+[questions-for-arrow.md](questions-for-arrow.md), with space to record what
+comes back.
 
 ## Spray missions in the simulator
 
