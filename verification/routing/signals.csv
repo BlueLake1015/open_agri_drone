@@ -1,5 +1,0 @@
-variant,net,length_mm,uncovered_mm,uncovered_pct,max_nearest_mm
-inset,/CAN_H,262.4005113,63.3880045,24.157,2.366513
-inset,/CAN_L,253.5842565,54.537322,21.5066,2.372657
-linked,/CAN_H,262.4005113,10.271989,3.9146,2.366513
-linked,/CAN_L,253.5842565,51.7571404,20.4102,2.372657

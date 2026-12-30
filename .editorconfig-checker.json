@@ -1,4 +1,7 @@
 {
+    "Disable": {
+        "IndentSize": true
+    },
     "Exclude": [
         "flight-test",
         "\\.BIN$",
@@ -9,6 +12,9 @@
         "\\.STEP$",
         "\\.csv$",
         "\\.kicad_sch$",
+        "\\.kicad_sym$",
+        "\\.kicad_mod$",
+        "(fp|sym)-lib-table$",
         "\\.kicad_pcb$",
         "\\.kicad_prl$",
         "\\.kicad_pro$",
@@ -75,10 +81,6 @@
         "\\.ELIBZ$",
         "\\.db$",
         "\\.DB$",
-        "task-grant-bounty/.*/KiCAD-Files/.*",
-        "task-grant-bounty/.*/project-data/.*",
-        "task-grant-bounty/.*/production/.*",
-        "task-grant-bounty/.*/assets/.*",
         "src/pcb/.*\\.html$",
         "src/pcb/.*\\.ini$",
         "src/pcb/.*\\.tmp$",
@@ -90,20 +92,6 @@
         "^docs/Dev-Kit-Guides/Assembly-Guides/BC-PCB\\.md$",
         "^docs/Dev-Kit-Guides/Assembly-Guides/FC-PCB\\.md$",
         "^docs/Dev-Kit-Guides/Assembly-Guides/Main-PCB\\.md$",
-        "^docs/Dev-Kit-Guides/Manufacturing-Guide\\.md$",
-        "^task-grant-bounty/Dev-Kit/Comprehensive-Main-Enclosure-Modification\\.md$",
-        "^task-grant-bounty/Dev-Kit/Ethernet-Setup-Guide\\.md$",
-        "^task-grant-bounty/Dev-Kit/Front-PCB-Update\\.md$",
-        "^task-grant-bounty/Dev-Kit/Improvement-of-Dust-and-Water-Resistance\\.md$",
-        "^task-grant-bounty/Dev-Kit/Main-PCB-Update\\.md$",
-        "^task-grant-bounty/Dev-Kit/Obstacle-Avoidance\\.md$",
-        "^task-grant-bounty/Dev-Kit/PCB-Vibration-Mount\\.md$",
-        "^task-grant-bounty/Dev-Kit/Quiver-Hub-Software\\.md$",
-        "^task-grant-bounty/Dev-Kit/Quiver-SDK\\.md$",
-        "^task-grant-bounty/Dev-Kit/SITL-Evaluation\\.md$",
-        "^task-grant-bounty/Dev-Kit/Sensor-Mount-Remodeling\\.md$",
-        "^task-grant-bounty/Dev-Kit/Structure-Weight-Reduction\\.md$",
-        "^task-grant-bounty/pt3/electronics/0003-Attachment-Interface-PCB/2026-Update/QuiverAttachPCB_V1_4/\\.gitignore$",
-        "^task-grant-bounty/pt3/electronics/0003-Attachment-Interface-PCB/2026-Update/information-note\\.md$"
+        "^docs/Dev-Kit-Guides/Manufacturing-Guide\\.md$"
     ]
 }

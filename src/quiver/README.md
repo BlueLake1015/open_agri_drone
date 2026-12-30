@@ -119,7 +119,7 @@ python -m quiver.assembly --gps here4 -o quiver-here4.step
 ```
 
 In Python, use `make_assembly(primary_gps="here4")` for the Here4. Wren Mini is retired.
-See [Primary GPS Options](../../reviews/Primary-GPS-Options.md) for
+See [Primary GPS Options](https://github.com/Arrow-air/project-quiver/blob/main/reviews/Primary-GPS-Options.md) for
 source geometry, placement evidence, and outstanding physical-fit review.
 
 ## Assembly hierarchy

@@ -11,11 +11,6 @@ build/
 src/export/
 /*.step
 
-# Local editor state for standalone KiCad lessons
-labs/electronics/**/*.kicad_prl
-labs/electronics/**/*-backups/
-labs/electronics/**/~*.lck
-
 # Local KiCad editor state in editable PT3 profiles
 profiles/**/local/**/*.kicad_prl
 profiles/**/local/**/*-backups/

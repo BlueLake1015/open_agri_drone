@@ -8,74 +8,6 @@ For a graphical editor and independent beam and plate sketches, open the
 [frame profile](frame/README.md). Run `python -m quiver.variant editor frame`
 to generate a standalone editor with the current profile data.
 
-## Interface study
-
-The [interface study](interface-study/profile.yaml) adds a separate tube
-edge comparison, landing gear mass assumption and [beacon post sketch](interface-study/sketches/2341.json).
-It leaves both inclined tabs and the slot geometry unchanged. Edit the
-four post locations, bore diameters and shared height with
-`python -m quiver.variant editor interface-study`. Use
-`python -m quiver.variant sketch NAME 2341` to create the sketch in a
-different profile. Do this before adding `post_height_mm: {"2341": 6}`.
-A post edit does not move the beacon or other associated components.
-
-The `arm_edge_mm` option applies a 45-degree outer edge to the motor end
-and registers the length to the modeled stop. The study has no machining
-or structural approval. Use `--joints` and `--interference` to recheck geometry.
-
-The optional `--distribution` flag includes mass, printed geometry and
-the grid study. It requires the four motor sets and S2L group definitions.
-Its tensor cases are stored in `mass/distribution.json`. Changes to the
-viewer are independent of these saved scenarios. See the [complete checks](../verification/INTERFACES.md).
-
-## Seating and print study
-
-The [seating profile](seating-review/profile.yaml) adds the two catalog hinge
-masses and aligns nominal hinge, radar and hub faces. Run the
-[seating checks](../verification/SEATING.md#repeat-the-checks) to generate
-assembly.html with an editable core fill scenario, 13 contact pairs and
-two joint reports. The `--print-budget` option implies `--parts`. It requires
-the selected printed material to be PETG-CF. With `--interference`, use
-`--jobs N` to spread the scan across N processes. One process is the default.
-The `--joints` diagnostic is specific to the four observed arm contacts and
-the pair of original hinge patterns. It stops on an unexpected topology.
-
-## Combined review and offline 3D editor
-
-```sh
-python -m quiver.variant build integrated-review --viewer --interference --parts --board-fit --boards --cli kicad-cli
-python -m quiver.variant build enclosure-review --parts
-python -m quiver.variant editor enclosure-review
-```
-
-The combined command takes several minutes. Exit 1 indicates open findings.
-Open `assembly.html` in the printed review directory using a browser with
-WebGL 2 and gzip DecompressionStream support. No network connection is needed.
-Select a pair or part, rotate by dragging and zoom with the wheel. The display
-mesh uses a 0.05 mm coordinate grid. A notice identifies any faces that failed
-to tessellate. Use the independent solid scan for numerical comparisons.
-Omitting `--interference` disables the pair list. The viewer includes the mass
-worksheet even without `--mass`.
-
-Edit a unit mass to apply it to every instance of that part ID. Download
-`profile.yaml` and place it in a copy of the profile folder before rebuilding.
-The file uses JSON syntax accepted by the YAML loader. The browser only
-previews a subtotal. The rebuild checks geometry and calculates the covered
-subset's centroid and inertia. `mass-groups.yaml` adds a separate subtotal
-for indivisible sets using their documented counts. Remove the corresponding
-group before providing separate member masses. The calculator rejects overlap
-and quantity changes. These groups have no assigned center or inertia.
-
-The [enclosure example](enclosure-review/profile.yaml) edits the four
-3.3 mm bores of the repaired cap to 3.4 mm for a separate CAD experiment.
-It also includes a 3324 sketch. The heatsink drawing stays separate from
-the populated battery-board STEP. Use `sketch NAME 3324` to create the
-sketch elsewhere. These controls do not establish fit or thermal performance.
-The [combined profile](integrated-review/profile.yaml) retains the original
-cap diameters. Every parts export now includes `geometry/inspection.csv`.
-Dimensions use original model axes and DXF coordinates. Tolerance and inspection
-fields are blank and no row grants acceptance.
-
 ## First review
 
 Run these commands from the repository root with the [environment](../START_HERE.md)
@@ -244,7 +176,7 @@ override for the same part. Separate bore-only studies are supported.
 The plate and its PCB follow the change in depth along the spacer normal.
 `bottom_plate_shift_y_mm` translates the bottom plate and its PCB together
 in Y. Independent board offsets are then relative to the plate. The
-[spacer results](../verification/README.md#spacer-stack) cover numerical
+[spacer results](../verification/README.md#board-fit) cover numerical
 alignment. Check the surrounding assembly and fasteners separately.
 
 ## Component records
@@ -289,41 +221,6 @@ overlap. It also retains any failure from `--boards`. It expects a single,
 flat substrate per layout, populated 3331 models and the PT3 four-hole
 pattern. Ambiguous assets or missing inputs stop the run. See the
 [measurement limits](../verification/README.md#board-fit) before interpreting results.
-
-## Battery contact review
-
-Use `python -m quiver.variant build battery-fit --battery-fit` to compare
-the repaired 3410 pack with 2312, 2313 and the placed 3320 assembly.
-The command returns 1 for the recorded overlaps and retains the review
-directory. It uses the same board simplification as the full scan. A
-failed or invalid intersection interrupts the run. The separate
-`battery-fit/` directory contains a summary, one row per intersection
-piece and STEP files in assembly coordinates. These are intersection
-volumes for inspection, never replacement parts. The
-[contact record](../verification/README.md#battery-contact-regions)
-explains how to interpret the zero-based indices.
-
-## Converter lead trial
-
-```sh
-python -m quiver.variant build devkit --mount-fit
-python -m quiver.variant build lead-fit --mount-fit
-```
-
-The first command reports the reference 2311–3310 overlap and exits 1.
-The second uses [the lead profile](lead-fit/profile.yaml). The optional
-`converter_tail_mm` setting gives the modeled protrusion below the substrate
-for the seven observed contacts near PS2 and U4. The example uses 0.5 mm
-to test a geometric hypothesis. It supplies no installation dimension.
-Only positive values below the shortest original protrusion (2.405 mm)
-are accepted. The tool requires the reference 3310 board, STEP revision
-and measured contact axes. Remove the setting to use original geometry.
-
-The setting also applies to the placed board for assembly export, mass
-and full interference checks. `--board-fit` compares the unchanged substrate.
-The local `mount-fit/` report covers one pair only. Open `leads.csv` for
-individual distances and `mount-and-ends.step` for the installed mount
-and exposed lead fragments. There is no solder or vibration model.
 
 ## Assembly interference and partial mass
 
@@ -388,19 +285,14 @@ from a partial model.
 
 The [fit-review profile](fit-review/profile.yaml) extends mechanical-review
 with three imported solid repairs, a corrected GNSS stack and a numerical
-adjustment to the adapter seating. The [mass study](mass-study/profile.yaml)
-uses the same geometry plus eight indicative component masses from the
-[Dev-Kit report](../docs/Engineering-Reports/Dev-Kit-Engineering-Report.md).
-From the repository root with the Python environment activated, run
+adjustment to the adapter seating. From the repository root with the Python environment activated, run
 
 ```sh
 python -m quiver.variant build fit-review --parts --interference
-python -m quiver.variant build mass-study --mass
 python -m quiver.variant build interface-v14 --boards --board-fit
 ```
 
-All three commands use fresh directories. The two reviews with open
-findings return 1 and retain their output. Model repairs can take several
+Both commands use fresh directories and, with open findings, return 1 and retain their output. Model repairs can take several
 minutes. Use the same profile name and combine flags to review one design
 in a single directory. Review the [engineering results](../verification/README.md)
 before considering any downstream use.
@@ -416,52 +308,6 @@ The binary BREP files are native Open CASCADE shapes. Use
 A subsequent STEP export can change topology. The reference models and
 their archived placements are unchanged. Static checks do not test
 cables, screw preload, hinge motion, material compression or build tolerances.
-
-### Plate analysis and drawings
-
-`--parts` also creates nominal SVG sheets and `geometry/circles.csv`
-from the exported DXFs. Coordinates use the original DXF origin. The
-schedule includes stand-alone circles only. Refer to the DXF for arcs,
-slots and other contours. The SVG approximates arcs for display and
-carries no machining tolerances.
-
-Install the optional analysis dependencies alongside the CAD package.
-Use a new output directory for each study. Gmsh needs the platform's
-OpenGL utility library. The default STEP is the reference lower plate.
-To study a profile change, pass the generated plate STEP under `models/`
-as `--step`.
-
-```sh
-python -m pip install -e './src[dev,fea]' -c src/constraints.txt
-python -m quiver.plate_fea --output build/lower-plate-study
-```
-
-The example imposes a 0.01 mm extension in X on opposite straight
-boundaries of a uniform plate. Both ends are free in Y except for one
-node that prevents translation. The calculation uses plane stress with
-illustrative isotropic inputs. Change `--young-mpa`, `--poisson`,
-`--extension-mm` and `--sizes` as required. The two size limits are in
-millimetres, coarse first. The solver checks area, boundary count,
-reactions, strain energy and refinement. Each run records the input
-digest, two Gmsh meshes, numerical arrays and a stress plot. The
-two-dimensional fixture cannot predict bending, vibration, buckling
-or flight loads.
-
-### Package and compare
-
-Use the directories printed by completed builds. The first run is the
-comparison baseline. The example uses shell variables for two output
-paths. Choose a new ZIP path outside the runs.
-
-```sh
-python -m quiver.review_package "$FIRST_RUN" "$SECOND_RUN" --output build/comparison.zip
-```
-
-Open the root README for cost coverage and report links. The package
-contains BOM differences, profile snapshots, recorded checks, generated
-files and SHA-256 checksums. Unpriced entries are listed separately.
-Costs are indicative. The package is for review only. Check which
-profiles, files and checks are included before sharing it.
 
 ## Export and verify
 
@@ -484,97 +330,3 @@ The assembly uses the original cap unless a local replacement or the repair opti
 No profile establishes clearance, structural strength, compliance, electronic
 compatibility or readiness for operation.
 
-## Clearance profile
-
-[clearance-study/profile.yaml](clearance-study/profile.yaml) extends the
-F9P interface comparison. Copy the whole profile directory to retain the
-2341 sketch and the supplier groups. Edit the copy and run
-`python -m quiver.variant build NAME --parts --interference --jobs 4`.
-See [results and limitations](../verification/CLEARANCE.md).
-
-Use `reliefs_mm` for named subtraction tools on the reviewed original
-2211, 2312, 2313, 2321, 2331, 2333, 2411 and 2412 models. Only the active
-receiver mount is available. Six numbers give minimum and maximum XYZ
-corners. Seven give the starting XYZ corner, three positive lengths and
-rotation about the positive Y axis in degrees, in the source STEP frame.
-Tools run in file order. Each must remove material, retain a single valid
-body and preserve the complete cylindrical bore rims. The cap needs
-`repair_cap: true`. Do not combine a relief with a local STEP or bore edits
-on the same part. Face registration requires its original support geometry.
-
-The separate `lower_head_envelope_mm` field takes diameter and height
-for all five lower head envelopes in 2311. Their nominal shanks are
-fixed. Neither the printable body nor FAST-014 changes. Assembly scans
-exclude contacts within the same BOM instance. Review bearing area,
-hardware substitutions, local thickness and sealing separately.
-
-When overriding a supplier-group member in the mass editor, keep the
-downloaded profile and its sketches in a separate folder without the
-overlapping group file. Build that copy with `--mass`. The nine-case
-`--distribution` comparison expects both original groups.
-
-## Offline engineering desk and additive features
-
-The [engineering desk](../verification/DESK.md) exports a profile ZIP
-containing the selected configuration, the 2341 sketch and the supplier
-sets. A download is an independent trial. The in-browser model stays on
-the fixed clearance snapshot until a separate CAD rebuild.
-
-Use `python -m quiver.variant build surface-example --parts` to reproduce
-the standalone [feature examples](surface-example/profile.yaml). The
-`surface_pads_mm` mapping accepts the eight relief-capable part IDs.
-Each named entry contains an outward axis such as `+Z`, a center point
-on a planar face in source coordinates, and a size list. Two dimensions
-specify diameter and height. Three specify width, length and height. Width
-runs along positive X, except on X faces where it runs along positive Y.
-Length follows the cross product of the outward normal and width direction.
-All dimensions are in mm.
-
-The full footprint must fit inside the face, including a conservative
-circumscribed circle for rectangular pads. Reliefs run first. A local
-STEP or bore override on the same part is incompatible. The cap needs
-`repair_cap: true`. Feature changes on registered supports require
-`register_faces: false`. Use a Here4 profile for part 2333. Recheck
-mating geometry, mass, tolerances and support loads after each edit.
-
-## Contours, bore layouts and fit budgets
-
-The [contour example](contour-example/profile.yaml) uses the same pad centers and local
-axes. Replace `size` with `profile`, `operation` and `depth`. A profile contains
-three to 128 distinct local XY points in millimetres. Closure is automatic.
-Choose `boss` for an outward prism or `pocket` for an inward cut with a floor.
-The entire polygon must lie inside one planar face. The conservative disk
-test may reject corners near edges. The feature checks retain complete bore
-rims. They cannot establish minimum wall thickness or joint performance.
-
-The [bore layout](bore-layout/profile.yaml) lets a diameter entry take the
-form `{diameter: 4, offset: [0.1, 0]}`. The two offsets move the entire
-group on the transverse axes in alphabetical order, so an X bore uses
-Y and Z. A numeric diameter retains the original axis. The exporter
-fills each moved hole and cuts a new cylinder, checks volume and matches
-rims one to one after reimport. Other parts and the embedded hardware on
-2311 retain their original positions. Verify mating patterns separately.
-
-Use the [margin study](margin-study/profile.yaml) to reproduce an independent
-clearance comparison. The four enlarged pockets still leave three battery
-conflicts. The [handover](../verification/HANDOVER.md) explains the results,
-saved desk settings, local ZIP rebuild and tolerance forms.
-
-## Individual holes and native channel trial
-
-The [offline studies](../verification/OFFLINE.md) cover the blank-solid
-workflow, the standalone hole editor, the full assembly recheck and
-the local desktop runner. Use the separate
-[native-passage profile](native-passage/profile.yaml) to edit the 2131
-cable channel. Its four inputs use millimetres. Positive drop moves the
-channel center below the mounting plane. The lip extends along positive
-Y. The trial replaces the molded mouth with a straight open U-section.
-The existing 2131 workflows retain the original shape.
-
-
-For a fully sketched 2311 alternative, edit [adapter-recipe.json](adapter-recipe.json)
-or the downloadable mount editor. Generate with
-`python -m quiver.adapter_recipe profiles/adapter-recipe.json --output build/adapter`.
-The deck, sixteen bosses, holes and rib are generated from the recipe.
-The original complex root blends are approximated by circular profiles.
-The reference body stays in the unchanged base assembly.

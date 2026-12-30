@@ -9,7 +9,7 @@ labels: attachment
 
 **Which interface(s)?**
 <!-- bottom / left / right — see the attachment requirements in
-     task-grant-bounty/equipment/attachment/ -->
+     https://github.com/Arrow-air/project-quiver/tree/main/task-grant-bounty/equipment/attachment -->
 
 **Estimated mass and power draw**
 

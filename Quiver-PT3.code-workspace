@@ -5,7 +5,7 @@
   "settings": {
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
     "python.testing.pytestEnabled": true,
-    "python.testing.pytestArgs": ["src/tests", "labs"]
+    "python.testing.pytestArgs": ["src/tests"]
   },
   "tasks": {
     "version": "2.0.0",
@@ -38,7 +38,7 @@
         "type": "process",
         "command": "${workspaceFolder}/.venv/bin/python",
         "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
-        "args": ["-m", "quiver.variant", "build", "mass-study", "--mass"],
+        "args": ["-m", "quiver.variant", "build", "mechanical-review", "--mass"],
         "options": { "cwd": "${workspaceFolder}" },
         "problemMatcher": []
       },
@@ -79,15 +79,15 @@
         "problemMatcher": []
       },
       {
-        "label": "Quiver: quick file checks and labs",
+        "label": "Quiver: quick file checks",
         "type": "process",
         "command": "${workspaceFolder}/.venv/bin/python",
         "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
         "args": [
           "-m", "pytest", "-q",
-          "labs", "src/tests/test_pcb_sources.py",
+          "src/tests/test_pcb_sources.py",
           "src/tests/test_board_review.py",
-          "src/tests/test_firmware_inventory.py", "src/tests/test_variant.py",
+          "src/tests/test_variant.py",
           "src/tests/test_part_review.py", "-k", "not test_complete_part_export",
           "src/tests/test_bom.py::test_bom_validates",
           "src/tests/test_bom.py::test_generated_outputs_are_fresh"
@@ -110,7 +110,7 @@
         "type": "process",
         "command": "${workspaceFolder}/.venv/bin/python",
         "windows": { "command": "${workspaceFolder}/.venv/Scripts/python.exe" },
-        "args": ["-m", "pytest", "-q", "src/tests", "labs"],
+        "args": ["-m", "pytest", "-q", "src/tests"],
         "options": { "cwd": "${workspaceFolder}" },
         "group": { "kind": "test", "isDefault": true },
         "problemMatcher": []

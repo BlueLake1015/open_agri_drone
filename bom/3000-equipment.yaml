@@ -262,4 +262,4 @@ items:
         part_number: "976"
         url: https://nanuk.com/products/nanuk-976
     notes: Foam cut profiles for the case insert are in
-      task-grant-bounty/Dev-Kit/data/ (Foam_1.dxf, Foam_2.dxf).
+      src/manufacturing/foam/ (Foam_1.dxf, Foam_2.dxf).

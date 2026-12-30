@@ -998,13 +998,13 @@ Route HM30 and attachment-interface harnesses while installing the telemetry air
 > positions that line up with the LiDAR in Step 21. The CAD has 3.3 mm
 > through holes over 4.65 mm at those positions. The listed insert is
 > 5.7 mm long. The eight side positions have different geometry.
-> [Review the cap measurements](../../verification/INSTALLED.md#cap-and-lidar)
+> [See the known issues](../../verification/README.md)
 > and obtain the approved joint drawing before fitting hardware or changing
 > the count.
 
 > **Seal length under review.** The two lips of the 2411 groove imply a nominal
 > centerline of 1,091.72 mm for one loop. FAST-036 lists one strip. The
-> [CAD measurement](../../verification/clearance-study/seal.json) excludes
+> CAD measurement excludes
 > compression, stretch, joint and waste allowances. Confirm the stock length,
 > seal specification and joint before cutting.
 - Parts needed:

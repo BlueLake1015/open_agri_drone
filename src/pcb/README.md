@@ -15,11 +15,6 @@ The `production/` folders preserve upstream files. **Main, battery and carrier
 Gerbers predate the local edits.** Keep the editable design and
 historical fabrication files distinct. The [verification record](../../verification/README.md)
 covers the corrected sources and remaining warnings.
-The [separate spacing trial](../../verification/README.md#main-board-spacing-trial)
-changes seven placements on a private copy of 3310. Its drill pattern
-and substrate match the reference board. The populated model still needs
-revision. The [battery drill history](../../verification/README.md#battery-drill-history)
-compares both archived revisions with a temporary export.
 
 Each project's `recovered/` directory holds native KiCad libraries reconstructed
 from its own embedded definitions. Keep them project-local. The
@@ -30,7 +25,7 @@ Avoid bulk updates from these libraries.
 
 Design history, update notes, and superseded board revisions remain with the
 bounty tasks under
-[`task-grant-bounty/pt3/electronics/`](../../task-grant-bounty/pt3/electronics/).
+[`task-grant-bounty/pt3/electronics/`](https://github.com/Arrow-air/project-quiver/tree/main/task-grant-bounty/pt3/electronics).
 
 ## STEP export workflow
 
