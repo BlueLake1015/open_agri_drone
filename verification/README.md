@@ -29,7 +29,10 @@ A [design draft](../docs/Manufacturing/Spray-Unit.md). These points decide wheth
 
 | Area | Problem | What closes it |
 | --- | --- | --- |
-| Pump pressure | The maker gives 5 L/min open flow and 3.5 bar, but no flow at 2.8 bar. | Measure it before buying nozzles. |
+| Pump pressure | The maker gives 5 L/min open flow and 3.5 bar, but no flow in between. On the straight line between those two points the pump cannot reach the first draft's 4 m/s working point, which is why the design now sprays at 3.5 m/s with 0.36 bar in hand. | Measure flow against pressure before buying nozzles. A flatter curve buys back the speed. |
+| Speed band | Spraying only works between about 3.4 and 3.8 m/s: below that the nozzles drop under 1.5 bar and the fans collapse, above it the pump runs out. | Measure the pump, then set the band in the flight plan. Consider a second nozzle size for other rates. |
+| Spray uniformity | The modelled deposit is uneven: 22 % variation over a clean rectangle in the offline model, 33 % in the simulator, against the 10 % the nozzle pattern alone predicts for 2.8 m lanes. Across a lane the model swings about 13.5 to 19.6 L/ha, and the outermost 1.5 m of the field gets much less. | Measure a real pattern on water-sensitive paper (test sheet 2.5), then re-derive the lane spacing. Until then treat the rate as an average, not a guarantee. |
+| Propeller handedness | The CAD labels the front-right and back-left propellers CW, while ArduPilot's quad X turns those two motors counter-clockwise. Probably a labelling convention in the STEP files. | Check which way each motor turns before the first flight, propellers off. |
 | Belly port strength | 7.2 kg would hang from a latch with no published rating. | Ask Arrow, then do the 22 kg hang test. Use the tethers. |
 | Mounting height | Arrow's document says -171 mm. The CAD halves only fit together at -175 mm. | Measure a clipped-together pair. |
 | Weight margin | About 0.6 kg below the 25 kg limit with a full tank. | Weigh everything. Fill less if needed. |
@@ -65,6 +68,14 @@ Compared with Arrow's `main` at `5d94e3d`:
 Two lessons come from Arrow's pellet flights ([issue 233](https://github.com/Arrow-air/project-quiver/issues/233)).
 Dispensing continued while the aircraft flew home after losing radio. Powering
 the dispenser from the shared 12 V supply coincided with radio dropouts.
+
+## Spray missions in the simulator
+
+[spray-mission-sitl.json](spray-mission-sitl.json) records six whole missions
+flown in ArduPilot's simulator with this aircraft's mass and measured power:
+a clean run, a tank that runs out, and four failures. It lists what each one
+did, and what the simulation cannot show. Reproduce any of them with
+`python scripts/run_mission.py --field <field> --failure <case>` from `agri/`.
 
 ## Board checks
 

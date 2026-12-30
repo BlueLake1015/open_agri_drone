@@ -8,7 +8,8 @@ from typing import Any
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DESIGN = REPO_ROOT / "config" / "oad_h6.yaml"
+PROJECT_ROOT = REPO_ROOT.parent   # the whole aircraft repository, one level up
+DEFAULT_DESIGN = REPO_ROOT / "config" / "quiver.yaml"
 
 INCH = 0.0254
 

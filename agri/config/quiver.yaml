@@ -1,0 +1,199 @@
+# =============================================================================
+# Quiver Dev-Kit carrying the 5 litre belly-port spray unit.
+#
+# Read by:
+#   oad/aircraft.py     -> mass, centre of gravity, inertia, power, endurance
+#   oad/sitl_model.py   -> ArduPilot SITL frame model (JSON) and simulator-only
+#                          parameters
+#   oad/spray.py        -> nozzle, pump and application-rate calculations
+#   oad/coverage.py     -> lane spacing, headlands, run-in distances
+#
+# The aircraft numbers come from Arrow's own measurements, not from a sizing
+# calculation: this airframe already exists and has flown. Sources are named on
+# each line. The spray unit numbers come from the mechanical design in
+# src/quiver/attachments/designs/spray_unit/design.py, which is the single
+# source for them; src/tests/test_spray_unit.py fails if the two disagree.
+#
+# Units are SI (m, kg, s, N, W, V, A) unless the key says otherwise
+# (*_mm, *_lpha = litres per hectare, *_lpm = litres per minute).
+#
+# POSITION FRAME, used by every `position:` and `y_positions_m:` below:
+# origin at the airframe centre, x FORWARD, y LEFT, z UP, in metres.
+# The CAD in src/quiver uses x RIGHT, y FORWARD, z UP in millimetres, so
+#   x_here = y_cad / 1000,  y_here = -x_cad / 1000,  z_here = z_cad / 1000.
+# Positions are approximate (about +/-50 mm). They only set the centre of
+# gravity and the inertia used by the simulator; masses are the figures that
+# matter and are sourced individually.
+#
+# NOTHING HERE HAS BEEN FLOWN WITH A SPRAY UNIT FITTED. Values marked MEASURE
+# are catalogue figures or estimates.
+# =============================================================================
+
+name: Quiver Spray
+revision: draft-1
+
+environment:
+  air_density: 1.225          # kg/m^3, ISA sea level 15 C. Hot or high fields: recompute.
+  gravity: 9.80665
+  design_wind_mps: 3.0        # do not spray above about 3 m/s because of drift
+
+# ----------------------------------------------------------------------------
+# Airframe. Quad X, ArduPilot FRAME_CLASS 1, FRAME_TYPE 1 (Arrow's
+# standard-params.param). Motor coordinates are taken from the CAD master:
+# src/quiver/equipment/propulsion/assembly.py puts each motor at
+# (+/-449.4299, +/-449.4299) mm, so the hub-to-motor radius is 635.6 mm.
+# ----------------------------------------------------------------------------
+frame:
+  layout: quad_x
+  n_rotors: 4
+  motor_xy_m: 0.4494          # motor offset along each axis, from the CAD
+  prop_diameter_in: 24        # Hobbywing MFP 24x8.0 (BOM 3112/3122)
+  prop_pitch_in: 8.0
+  prop_blades: 2
+  landing_gear_height: 0.40   # m, airframe centre to ground. MEASURE
+
+# ----------------------------------------------------------------------------
+# Propulsion and battery. 14S LiHV Tattu 4.0, 20 Ah (BOM 3410): 53.2 V nominal,
+# 7.90 kg. The 30 Ah pack leaves only 3.95 kg of payload, which the spray unit
+# exceeds, so the 20 Ah pack is the one this project uses.
+# ----------------------------------------------------------------------------
+propulsion:
+  cells_series: 14
+  cell_nominal_v: 3.80        # LiHV nominal; 14 x 3.80 = 53.2 V as sold
+  cell_full_v: 4.35           # MOT_BAT_VOLT_MAX 60.9 in Arrow's parameters
+  cell_empty_v: 3.35          # Grepow GRPA9A6232 first-cell limit at >= 0.5C
+  battery_capacity_ah: 20.0
+  battery_usable_fraction: 0.75   # Arrow's low-battery stage is 25 % remaining
+  battery_internal_resistance_ohm: 0.012   # estimate. MEASURE
+  max_total_thrust_kgf: 47.0  # PT1 engineering report: "about 45 to 50 kg"
+  mot_thst_expo: 0.74         # Arrow standard-params.param
+  spin_min: 0.10
+  spin_max: 0.95
+  pwm_min: 1050
+  pwm_max: 1950
+  # Whole-aircraft electrical power in figure-eight cruise, from Arrow's T-03
+  # endurance study (docs/Operations/T-03_Endurance-Metrics-Study). These five
+  # flights are what oad/aircraft.py fits its power model to, instead of
+  # guessing a figure of merit. Masses are weighed take-off masses.
+  # `hover_power_w` is the short altitude hold after lift-off, which lasted only
+  # 1.5 to 5 s and is correspondingly noisy; `cruise_power_w` is the whole
+  # figure-eight. Hovering costs slightly more than cruising on this aircraft,
+  # so planning uses the hover fit and gets the pessimistic answer.
+  measured_flights:
+    - {log: 107, mass_kg: 17.21, hover_power_w: 2137, cruise_power_w: 2161, pack: Tattu 20 Ah}
+    - {log: 111, mass_kg: 20.48, hover_power_w: 3045, cruise_power_w: 2777, pack: Longshot 58.5 Ah}
+    - {log: 103, mass_kg: 20.94, hover_power_w: 2911, cruise_power_w: 2884, pack: Tattu 30 Ah}
+    - {log: 105, mass_kg: 24.96, hover_power_w: 4109, cruise_power_w: 3915, pack: Tattu 30 Ah}
+    - {log: 115, mass_kg: 24.98, hover_power_w: 4014, cruise_power_w: 3841, pack: Longshot 58.5 Ah}
+
+# ----------------------------------------------------------------------------
+# Limits and weighed references.
+# ----------------------------------------------------------------------------
+limits:
+  mtow_kg: 25.0               # intended regulatory category
+  aircraft_with_20ah_kg: 17.21  # weighed take-off mass of flight 107, no payload
+  # Arrow's configuration table gives 9.65 kg empty + 7.90 kg pack = 17.55 kg.
+  # The budget below uses the weighed 17.21 kg; if the table is right, every
+  # margin here shrinks by 0.34 kg.
+  spec_aircraft_with_20ah_kg: 17.55
+  attachment_load_kg: null    # Arrow has not published a belly-port rating. ASK
+
+# ----------------------------------------------------------------------------
+# Mass budget. `position` is [x, y, z] in the frame described at the top.
+# `box` gives [dx, dy, dz] for the inertia of a distributed item.
+# `per_arm: true` replicates the item at every motor.
+# ----------------------------------------------------------------------------
+mass_budget:
+  # -- aircraft, weighed by Arrow -------------------------------------------
+  - {name: "propulsion unit (motor + ESC + propeller)", mass: 0.790, per_arm: true, z: 0.0}
+  - {name: "airframe, avionics, enclosure and harness", mass: 6.150,
+     position: [0, 0, 0.0], box: [0.52, 0.52, 0.34]}
+  - {name: "battery 14S 20 Ah", mass: 7.900, position: [-0.026, 0, -0.050],
+     box: [0.332, 0.251, 0.145]}
+  # -- spray unit, from spray_unit/design.py --------------------------------
+  - {name: "spray unit deck, sockets, guides and control box", mass: 0.700,
+     position: [-0.011, 0, -0.210], box: [0.174, 0.300, 0.120]}
+  - {name: "boom with clamps", mass: 0.212, position: [0, 0, -0.400],
+     box: [0.030, 1.240, 0.030]}
+  - {name: "pump", mass: 0.388, position: [-0.143, 0, -0.210], box: [0.076, 0.123, 0.052]}
+  - {name: "jerrycan (empty)", mass: 0.270, position: [-0.014, 0, -0.273],
+     box: [0.145, 0.251, 0.189]}
+  - {name: "nozzle bodies, four", mass: 0.100, position: [0, 0, -0.453],
+     box: [0.030, 1.240, 0.030]}
+  - {name: "flow meter", mass: 0.040, position: [-0.100, 0, -0.230]}
+  - {name: "filter, hose, fittings and cap", mass: 0.170, position: [0, 0, -0.300],
+     box: [0.150, 0.400, 0.200]}
+  - {name: "control board, assembled", mass: 0.070, position: [-0.140, 0, -0.200]}
+  - {name: "straps, screws and tethers", mass: 0.130, position: [0, 0, -0.230],
+     box: [0.150, 0.300, 0.150]}
+  - {name: "wiring", mass: 0.120, position: [0, 0, -0.190], box: [0.150, 0.300, 0.150]}
+  # -- payload --------------------------------------------------------------
+  - {name: "spray liquid (full tank)", mass: 5.000, position: [-0.014, 0, -0.290],
+     box: [0.145, 0.251, 0.140], payload: true}
+
+# ----------------------------------------------------------------------------
+# Spray system. Every number here is also in spray_unit/design.py; that file is
+# the source and src/tests/test_spray_unit.py checks that the two agree.
+# ----------------------------------------------------------------------------
+spray:
+  tank_volume_l: 5.0
+  target_rate_lpha: 20.0      # litres per hectare
+  swath_m: 2.8                # lane spacing
+  # 3.5 m/s, set by the pump: see spray_unit/design.py. The usable band is
+  # 3.4 to 3.8 m/s and it is also what Arrow's WP_SPD is set to.
+  speed_mps: 3.5
+  # Nozzle tips hang 453 mm below the airframe centre and the aircraft sits
+  # 400 mm up on its gear, so at 2.5 m indicated altitude they are about
+  # 2.45 m above bare ground. Subtract the crop height for the canopy gap.
+  height_m: 2.45
+  nozzle:
+    type: ISO 110-01 flat fan with diaphragm check valve (BOM 5203)
+    count: 4
+    q_ref_lpm: 0.40           # ISO 10625 size 01: 0.4 L/min at 3 bar on water
+    p_ref_bar: 3.0
+    p_min_bar: 1.5            # below this the fan collapses and drops coarsen
+    p_max_bar: 3.3            # the pump cannot deliver more (0.35 MPa shut-off)
+    check_valve_crack_bar: 0.5
+    fan_angle_deg: 110
+    effective_angle_deg: 80   # narrowed by rotor downwash. MEASURE
+    y_positions_m: [-0.60, -0.10, 0.10, 0.60]   # +/-100 and +/-600 mm on the boom
+  pump:
+    type: Hobbywing PUMP 5L brushless, run straight from the main battery (BOM 5201)
+    supply_v: 53.2            # 12-14S, 44-60.9 V
+    free_flow_lpm: 5.0        # catalogue open flow. MEASURE against pressure
+    shutoff_bar: 3.5          # 0.35 MPa catalogue maximum
+    deadband: 0.12            # command below which the pump does not turn. MEASURE
+    time_constant_s: 0.35     # flow response of pump plus hose. MEASURE
+    max_current_a: 2.5        # maker's page: working current 2.5 A or less, 60 W rated
+    full_scale_lpm: 3.0       # flow the board delivers at 100 % demand.
+                              # Sets SPRAY_PUMP_RATE: 1.344 / 3.0 / 4 m/s = 11.2 %/(m/s).
+  hose:
+    inner_diameter_mm: 8.0
+    length_m: 2.0
+  flowmeter:
+    type: Seeed M11x1.25 Hall-effect turbine, 0.3-6 L/min (BOM 5204)
+    # The maker publishes no pulses-per-litre figure. Their sample code divides
+    # by 73 to get litres per hour, which implies 73 * 60 = 4380 per litre, and
+    # that is what the board firmware uses (PULSES_PER_L in main.cpp). It is a
+    # guess at the meaning of someone's example code. MEASURE it (test 2b).
+    k_factor_ppl: 4380
+  # Demand channel into the spray board (ArduPilot SERVO9, k_sprayer_pump).
+  # The board turns this demand into its own pump command.
+  pump_servo_channel: 9
+  pump_pwm_off: 1000
+  pump_pwm_max: 2000
+
+# ----------------------------------------------------------------------------
+# Mission planning defaults.
+# ----------------------------------------------------------------------------
+mission:
+  altitude_m: 2.5             # AGL. The nozzles hang 0.45 m below the airframe centre.
+  transit_speed_mps: 5.0
+  accel_mps2: 1.0             # WPNAV_ACCEL-like value, used for the run-in distance
+  sprayer_latency_s: 0.4      # pump spin-up and hose pressurisation. MEASURE
+  edge_buffer_m: 1.0          # spray boundary = field boundary inset by this
+  run_in_m: 3.0               # straight approach before each lane
+  fence_margin_m: 8.0         # geofence = field boundary grown by this
+  max_field_area_ha: 1.0      # the planner refuses larger fields; start small
+  reserve_fraction: 0.25      # battery kept in hand, matching Arrow's low stage
+  transit_time_s: 120.0       # allowance for flying out and back, for planning

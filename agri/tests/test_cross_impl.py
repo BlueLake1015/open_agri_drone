@@ -1,11 +1,14 @@
-"""The control law exists three times (Python, C++, Lua). Two of them can be
+"""The spray rate control law exists twice, in Python and in C++. Both can be
 executed here, so check they agree step for step.
 
 Why this matters: the offline simulator (Python) is what the design decisions
-are based on; the C++ core is what runs on a spray node; the Lua applet is what
-runs on the autopilot. If they drift apart, the simulation stops predicting the
-hardware and every conclusion drawn from it becomes fiction. This test pins
-them together, and the Lua file is checked for the same structure and constants.
+are based on, and the C++ core is what runs on the spray board. If they drift
+apart, the simulation stops predicting the hardware and every conclusion drawn
+from it becomes fiction. This test pins them together.
+
+The autopilot has no third copy. It sends an open-loop demand through
+AC_Sprayer (SPRAY_PUMP_RATE) and the board closes the loop on measured flow,
+so there is one controller, on the board that can actually see the flow meter.
 """
 import re
 import shutil
@@ -23,7 +26,7 @@ NODE_DIR = REPO_ROOT / "firmware" / "spray_node"
 STEP_BIN = NODE_DIR / "build" / "spray_step"
 
 CURVE = {"pwm0": 1324.0, "a": 0.00356882, "b": -1.265e-06}
-CFG = dict(rate=20.0, swath=3.0, kp=120.0, ki=120.0, pwm_off=1000.0, pwm_min=1324.0,
+CFG = dict(rate=20.0, swath=2.8, kp=120.0, ki=120.0, pwm_off=1000.0, pwm_min=1324.0,
            pwm_max=2000.0, max_flow=1.86, tank=5.0)
 
 
@@ -124,38 +127,34 @@ def test_agreement_when_the_pump_saturates():
 
 
 # ------------------------------------------------------------------ Lua
-LUA = (REPO_ROOT / "firmware" / "ardupilot" / "scripts" / "oad_rate_control.lua").read_text()
 
 
-def test_lua_uses_the_same_structure():
-    """We cannot execute the applet here, so pin the parts that must not drift."""
-    assert "q_ref = q_ref + (dt / (REF_TAU + dt)) * (q_target - q_ref)" in LUA
-    assert "integrator + (OAD_KI:get() * err + (pwm - raw) / 0.2) * dt" in LUA
-    assert "err = q_ref - flow" in LUA
-    assert "OAD_RATE:get() * OAD_SWATH:get() * speed * 60.0 / 10000.0" in LUA
+# ---------------------------------------------------------------------------
+# The board carries its own copy of a few design numbers, because it has to
+# work with the flight controller silent. They must match the design file.
+# ---------------------------------------------------------------------------
+MAIN_CPP = (NODE_DIR / "src" / "main.cpp").read_text()
 
 
-def test_lua_defaults_match_the_tuned_gains():
-    kp = float(re.search(r'bind_param\("KP",\s*\d+,\s*([\d.]+)\)', LUA).group(1))
-    ki = float(re.search(r'bind_param\("KI",\s*\d+,\s*([\d.]+)\)', LUA).group(1))
-    assert (kp, ki) == (CFG["kp"], CFG["ki"])
+def _constant(pattern: str) -> float:
+    m = re.search(pattern, MAIN_CPP)
+    assert m, f"no match for {pattern} in main.cpp"
+    return eval(m.group(1).replace("f", ""))     # noqa: S307 - our own source
 
 
-def test_lua_reference_tau_matches_the_design():
-    design = load_design()
-    tau = float(re.search(r"REF_TAU = ([\d.]+)", LUA).group(1))
-    assert tau == pytest.approx(design["spray"]["pump"]["time_constant_s"])
+def test_firmware_agrees_with_the_design_file():
+    """A mismatch here means the board sprays at one rate while the planner
+    and the simulation assume another, and nothing would say so."""
+    sp = load_design()["spray"]
+    assert _constant(r"TANK_L\s*=\s*([\d.f]+)") == sp["tank_volume_l"]
+    assert _constant(r"c\.target_rate_lpha\s*=\s*([\d.f]+)") == sp["target_rate_lpha"]
+    assert _constant(r"c\.swath_m\s*=\s*([\d.f]+)") == sp["swath_m"]
+    assert _constant(r"c\.max_flow_lpm\s*=\s*([\d.f]+)") == sp["pump"]["full_scale_lpm"]
 
 
-def test_lua_param_table_is_consistent():
-    count = int(re.search(r'param:add_table\(PARAM_TABLE_KEY, PARAM_TABLE_PREFIX, (\d+)\)', LUA).group(1))
-    added = re.findall(r'bind_param\("([A-Z_0-9]+)",\s*(\d+)', LUA)
-    assert len(added) == count, "declared parameter count does not match bind_param calls"
-    idx = sorted(int(i) for _, i in added)
-    assert idx == list(range(1, count + 1)), "parameter indices must be 1..n with no gaps"
-
-
-def test_generated_params_cover_every_lua_parameter():
-    from oad.sitl_model import lua_params
-    names = {f"OAD_{n}" for n, _ in re.findall(r'bind_param\("([A-Z_0-9]+)",\s*(\d+)', LUA)}
-    assert names == set(lua_params(load_design()))
+def test_flow_meter_scale_agrees_with_the_design_file():
+    """Pulses per litre is a guess read off the meter maker's example code.
+    Whatever it is, the board and the design file have to hold the same guess,
+    or the simulated flow is not the flow the board would measure."""
+    pulses = _constant(r"PULSES_PER_L\s*=\s*([\d.f]+\s*\*\s*[\d.f]+)")
+    assert pulses == load_design()["spray"]["flowmeter"]["k_factor_ppl"]

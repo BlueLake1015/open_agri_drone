@@ -113,6 +113,53 @@ def test_nozzles_and_pump_stay_in_range():
     assert DESIGN.pump_bar < DESIGN.pump_max_bar
 
 
+def test_pump_can_actually_deliver_the_working_flow():
+    """Shut-off pressure is not the number that matters: the pump has to hold
+    the working pressure AT the working flow. On the catalogue straight line it
+    keeps 0.36 bar in hand at 3.5 m/s and runs out at 3.8 m/s."""
+    assert DESIGN.pump_margin_bar > 0.2
+
+
+def test_the_speed_band_contains_the_design_speed():
+    """Below about 3.4 m/s the nozzles drop under 1.5 bar and the fans
+    collapse; above about 3.8 m/s the pump cannot keep up. The band is narrow
+    because this pump only makes 3.5 bar, so the chosen speed must sit inside
+    it with room for the aircraft to hold speed."""
+    from dataclasses import replace
+    speeds = [s / 100 for s in range(300, 450)]
+    ok = [s for s in speeds
+          if replace(DESIGN, speed_mps=s).nozzle_bar >= 1.5
+          and replace(DESIGN, speed_mps=s).pump_margin_bar > 0]
+    assert min(ok) <= DESIGN.speed_mps - 0.1
+    assert max(ok) >= DESIGN.speed_mps + 0.1
+
+
+def test_spray_software_config_matches_this_design():
+    """`agri/config/quiver.yaml` repeats these numbers for the planner and the
+    simulator. This file is the source; if they drift apart the simulation
+    stops describing the thing being built."""
+    import yaml
+
+    from quiver.bom import REPO_ROOT
+    cfg = yaml.safe_load((REPO_ROOT / "agri/config/quiver.yaml").read_text())
+    sp = cfg["spray"]
+    assert sp["tank_volume_l"] == DESIGN.tank_l
+    assert sp["target_rate_lpha"] == DESIGN.rate_lpha
+    assert sp["swath_m"] == DESIGN.lane_m
+    assert sp["speed_mps"] == DESIGN.speed_mps
+    assert sp["nozzle"]["count"] == len(DESIGN.nozzle_x)
+    assert sp["nozzle"]["q_ref_lpm"] == DESIGN.nozzle_ref_lpm
+    assert sp["nozzle"]["fan_angle_deg"] == DESIGN.fan_deg
+    assert sp["nozzle"]["check_valve_crack_bar"] == DESIGN.check_valve_bar
+    assert sp["pump"]["shutoff_bar"] == DESIGN.pump_max_bar
+    assert sp["pump"]["free_flow_lpm"] == DESIGN.pump_free_flow_lpm
+    # the CAD measures across the aircraft (+X right) in mm, the spray software
+    # measures to the left in metres
+    assert sorted(sp["nozzle"]["y_positions_m"]) == sorted(-x / 1000 for x in DESIGN.nozzle_x)
+    assert cfg["limits"]["mtow_kg"] == MTOW_KG
+    assert cfg["limits"]["aircraft_with_20ah_kg"] == AIRCRAFT_20AH_KG
+
+
 def test_every_part_is_in_the_parts_list(everything):
     from collections import Counter
 

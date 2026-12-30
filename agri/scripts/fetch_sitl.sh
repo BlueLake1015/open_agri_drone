@@ -2,9 +2,10 @@
 # Download the official ArduCopter SITL binary (x86_64 Linux) from
 # firmware.ardupilot.org into third_party/ardupilot_sitl/.
 #
-# The stable build does NOT include the sprayer (its features.txt lists
-# !HAL_SPRAYER_ENABLED), so this script also prints how to build a SITL binary
-# with the sprayer enabled, which scripts/build_sitl_sprayer.sh automates.
+# The spray work needs a binary with the sprayer compiled in
+# (HAL_SPRAYER_ENABLED). The published stable build has it despite what its
+# features.txt says; if yours does not, build your own - see the note printed
+# at the end.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -28,18 +29,16 @@ echo "binary  : $DEST/arducopter"
 cat <<'EOF'
 
 NOTE on features.txt: it lists features the build EXCLUDES (lines start with "!").
-The published stable SITL build lists !HAL_SPRAYER_ENABLED, but that list is
-not reliable for this artefact - the sprayer really is present (verify with
-`python -m scripts.check_sitl_features`, which sets SPRAY_ENABLE and watches
-the simulated pump). If a future build really does drop it, build your own
-with scripts/build_sitl_sprayer.sh.
+The published stable SITL build lists !HAL_SPRAYER_ENABLED, yet the sprayer is
+really there. To check, run any mission from scripts/run_mission.py and look
+for a pump value in flight.csv; to be sure of it, build your own:
+
+    git clone --recursive https://github.com/ArduPilot/ardupilot
+    cd ardupilot && ./waf configure --board sitl && ./waf copter
+    # the sprayer is the SPRAYER feature (HAL_SPRAYER_ENABLED) in
+    # Tools/scripts/build_options.py, on by default for SITL
+
+Then point OAD_SITL_BIN at build/sitl/bin/arducopter.
 
 EOF
 
-# Base SITL defaults from ArduPilot's own autotest (GPL-3.0, ArduPilot project).
-# They calibrate the simulated IMUs/compasses and set RC ranges so the vehicle
-# can pass arming checks. We keep them out of git (third_party/ is ignored).
-BASE="$DEST/copter_base.parm"
-curl -sSfL -o "$BASE" \
-	"https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm"
-echo "base defaults: $BASE"

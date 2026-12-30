@@ -1,0 +1,7 @@
+# Demo field: 80 m x 40 m rectangle (0.32 ha), bigger than one 5 litre tank.
+# Spraying 20 L/ha over the inset area needs about 5.9 L, so the tank runs dry
+# part way through and the low-tank failsafe has to do its job. Home is the
+# ArduPilot SITL default (CMAC, Canberra). Replace with your own field.
+name: demo_0p3ha
+home: {lat: -35.363261, lon: 149.165230, alt: 584}
+boundary: [[0, 0], [80, 0], [80, 40], [0, 40]]

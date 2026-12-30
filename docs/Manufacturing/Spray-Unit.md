@@ -17,12 +17,22 @@ main board to the belly.
 
 | | Value | Basis |
 | --- | --- | --- |
-| Rate and speed | 20 L/ha at 4 m/s on 2.8 m lanes | Choice |
-| Total flow | 1.34 L/min | Calculated |
-| Nozzle and pump pressure | 2.1 and 2.8 bar | Calculated, pump limit 3.5 bar |
-| Area and time per tank | 0.25 ha, 3.7 minutes of spraying | Calculated |
+| Rate and speed | 20 L/ha at 3.5 m/s on 2.8 m lanes | Set by the pump, see below |
+| Total flow | 1.18 L/min | Calculated |
+| Nozzle and pump pressure | 1.6 and 2.3 bar | Calculated; the pump can hold 2.68 bar there |
+| Usable speed band | 3.4 to 3.8 m/s | Fans collapse below, pump runs out above |
+| Area and time per tank | 0.25 ha, 4.25 minutes of spraying | Calculated |
+| Battery per tank | 343 Wh, about 43 % of the usable pack | Fitted to Arrow's flights |
 | Mass, dry and full | about 2.2 and 7.2 kg | CAD and catalogue |
 | Take-off mass with the 20 Ah pack | about 24.4 kg, limit 25 kg | Arrow weighed 17.21 kg without payload |
+
+**Why 3.5 m/s and not 4.** The pump's maker publishes two numbers: 5 L/min with
+the outlet open, and 0.35 MPa working pressure. On the straight line between
+them, the pump can hold 2.56 bar at the 1.34 L/min that 4 m/s needs, and the
+nozzles need 2.82 bar. It does not reach the first draft's working point.
+At 3.5 m/s there is 0.36 bar in hand. Measure the real curve
+([sheet 2a](../Operations/Spray-Unit-Test-Sheets.md#2a-pump-curve--the-most-important-measurement-in-this-project));
+a flatter one buys the speed back, a worse one costs more.
 
 Change dimensions in `src/quiver/attachments/designs/spray_unit/design.py`. Then run:
 
@@ -58,6 +68,34 @@ Simulated with Arrow's ArduPilot version. Times run from the failure:
 | Script stops | at once | keeps going, the board cuts power |
 | Radio loss **without** the script | no permit exists | **14.3 s** |
 
+## Flown in simulation
+
+Those were single failures on a short test flight. The table below is whole
+spray missions: the planner lays out the lanes, ArduPilot flies them in AUTO
+with this aircraft's mass and measured power, and the spray board is replaced
+by a script that drains the tank exactly as the board would. Run them with:
+
+```sh
+cd agri
+python scripts/run_mission.py --field fields/demo_40x24.yaml --out out/demo
+python scripts/run_mission.py --field fields/demo_40x24.yaml --failure radio_loss
+python scripts/run_mission.py --field fields/demo_0p3ha.yaml --out out/big
+```
+
+| Mission | What happened |
+| --- | --- |
+| 0.096 ha field, nothing broken | 12 lanes in 4 min 19 s. 1.35 L used, 18.5 L/ha average, 93 % of the field covered, 2 cm cross-track error. Pack used 4,785 mAh, a quarter of it. The modelled deposit varies by 33 %, which is poor and needs a measured spray pattern to improve. |
+| 0.31 ha field, more than one tank | Sprayed until the tank read 250 mL left at 6 min 11 s, then returned home on its own and landed at 7 min 13 s. 4.75 L out, 78 % of the field. The rest needs a second tank. |
+| Radio loss while spraying | Permit stopped after 0.98 s, pump demand at once, aircraft returned home. |
+| Pilot takes over | Permit and pump stopped at once, aircraft held position. |
+| Main battery below its threshold | Permit stopped after 1.4 s, pump at once, aircraft landed. |
+| Permit script stopped | Permit stopped at once. The autopilot keeps asking for pump flow, which is the case the board's hardware cutoff exists for; in simulation the stand-in board stops too, so the tank stops draining. |
+
+What the simulation cannot show: the simulator has no CAN bus, so the real
+board is not in the loop; the simulated aircraft does not get lighter as it
+sprays; and the pump is assumed to deliver what it is asked for. The spray
+pattern itself is a model, not a measurement.
+
 After the permit stops, the board removes power within 0.3 s in software. The
 hardware does it within 1.5 s by itself, which is a calculated worst case.
 Repeat the simulation from `agri/` with `python -m scripts.permit_sitl path/to/arducopter`.
@@ -66,13 +104,18 @@ Repeat the simulation from `agri/` with `python -m scripts.permit_sitl path/to/a
 
 The full list is in [spray-unit-bom.csv](./spray-unit-bom.csv). Start with these:
 
-1. **Pump 5201.** Measure flow at 2, 2.5, 3 and 3.5 bar. You need at least
-   1.34 L/min at 2.8 bar. If it falls short, fly at 3 m/s, which needs 1.01 L/min.
+1. **Pump 5201.** Measure flow at 2, 2.5, 3 and 3.5 bar
+   ([sheet 2a](../Operations/Spray-Unit-Test-Sheets.md#2a-pump-curve--the-most-important-measurement-in-this-project)).
+   You need 1.18 L/min at 2.3 bar to spray at 3.5 m/s. Below about 3.4 m/s the
+   nozzle fans collapse, so a weaker pump means a lower application rate or
+   bigger nozzles, not just a slower aircraft.
 2. **Jerrycan 5202.** Measure length, width, height and the neck position.
 3. **Quick release 5207.** Measure from the aircraft's lower plate to the payload
    half's bolt face. The CAD assumes 50 mm.
 
-Enter the measurements in `design.py`, then rerun the tests before cutting or printing.
+Enter the measurements in `design.py`, then rerun the tests before cutting or
+printing. The [build pack](./Build-Pack.md) is the full order of work and the
+[test sheets](../Operations/Spray-Unit-Test-Sheets.md) are printable records.
 
 ## Wiring
 

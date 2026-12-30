@@ -16,10 +16,11 @@ removable 5 litre spray unit on its belly port.
 
 Working assumptions, to be replaced by measurements:
 
-- Liquid spraying at 20 litres per hectare on 2.8 m lanes at 4 m/s
+- Liquid spraying at 20 litres per hectare on 2.8 m lanes at 3.5 m/s, which is
+  as fast as the pump can hold the nozzle pressure
 - 20 Ah Tattu 4.0 pack, because the 30 Ah pack leaves only 3.95 kg of payload
-- About 7.2 kg for the full spray unit
-- About 0.25 hectares per tank
+- About 7.2 kg for the full spray unit, 24.4 kg on take-off against a 25 kg limit
+- About 0.25 hectares per tank, two tanks per battery charge
 
 ## Plan
 
@@ -28,12 +29,15 @@ Without parts:
 1. **Clean up.** Done.
 2. **Fix the aircraft version.** Done. See [what differs from Arrow](verification/README.md#what-differs-from-arrows-aircraft).
 3. **Design the spray unit.** First draft done. See the [build guide](docs/Manufacturing/Spray-Unit.md).
-4. **Set up the software.** Retarget `agri/` from the old hexacopter to Quiver.
-   Simulate lost radio, low battery, an empty tank and return-to-home.
-5. **Produce the build pack.** Shopping list, print and cut files, wiring
-   diagrams, assembly steps and test sheets.
+4. **Set up the software.** Done. `agri/` now describes this aircraft, with its
+   mass and power fitted to Arrow's own flight logs. Whole spray missions fly in
+   ArduPilot's simulator, including a lost radio, a low battery, a tank that runs
+   out and the flight home: [results](docs/Manufacturing/Spray-Unit.md#flown-in-simulation).
+5. **Produce the build pack.** Done. [What to buy, make, wire, assemble and
+   test](docs/Manufacturing/Build-Pack.md), with printable
+   [test sheets](docs/Operations/Spray-Unit-Test-Sheets.md).
 
-With parts:
+With parts, following the [build pack](docs/Manufacturing/Build-Pack.md):
 
 1. Buy the battery, connectors, pump and jerrycan. Measure them before ordering boards.
 2. Assemble. Test power, wiring and motors with the propellers off.
@@ -51,6 +55,7 @@ With parts:
 | [src/manufacturing](src/manufacturing/README.md), [src/printing](src/printing/README.md) | Cut and print files |
 | [bom](bom/README.md) | Parts list source |
 | [docs](docs/index.md) | Arrow's build guides, pilot handbook and firmware |
+| [build pack](docs/Manufacturing/Build-Pack.md) | What to buy, make, wire, assemble and test |
 | [profiles](profiles/README.md) | Design variants |
 | [agri](agri/README.md) | Spray control, field coverage and mission software |
 | [verification](verification/README.md) | Known issues and check baselines |

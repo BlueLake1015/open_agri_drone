@@ -83,8 +83,11 @@ items:
     name: Pump, Hobbywing PUMP 5L
     qty: 1
     sourcing: cots
-    spec: 12-14S, 44-60.9 V, 0.35 MPa, 5 L/min open flow, 1050-1950 us control
-    notes: Buy first and measure flow against pressure. Runs straight from the main battery.
+    spec: 12-14S (44-60.9 V), 0.35 MPa working pressure, 5 L/min open flow,
+      1050-1950 us control, 60 W rated, current 2.5 A or less, IP67, 388 g, 123 x 76 x 52 mm
+    notes: Maker's page, checked 2026-12-30. It gives open flow and working pressure but
+      nothing in between, and this design works at 2.3 bar. Buy first and measure flow
+      against pressure. Runs straight from the main battery.
     suppliers:
       - name: Hobbywing
         part_number: PUMP 5L
@@ -93,8 +96,10 @@ items:
     name: Jerrycan, 5 litre HDPE, DIN 51
     qty: 1
     sourcing: cots
-    spec: stackable, about 189 x 145 x 251 mm, UN marked
-    notes: Buy first and measure. Sizes differ between makers.
+    spec: stackable UN jerrycan, HDPE, 251 x 145 x 189 mm, 270 g, DIN 51 neck,
+      43 mm filling opening
+    notes: Seller's page, checked 2026-12-30, EUR 4.35 each including VAT (EUR 3.60 without).
+      Comes with a plain DIN 51 cap; the vented cap is a separate line. Measure before cutting.
     suppliers:
       - name: jerrycanshop.nl
         url: https://www.jerrycanshop.nl/en/go/product/123879009
@@ -108,8 +113,11 @@ items:
     name: Flow Meter, Seeed M11x1.25
     qty: 1
     sourcing: cots
-    spec: 0.3-6 L/min, 0.8 MPa, 5-24 V
-    notes: For water trials. Its body is glass-filled nylon, so confirm chemical resistance before other liquids.
+    spec: 0.3-6 L/min, 0.8 MPa or less, 5-24 V, pulse output, 3 % from 1 to 10 L/min
+    notes: Maker's wiki, checked 2026-12-30. No pulses-per-litre figure is published; the
+      sample code implies 4380 per litre, which is why the firmware starts there and why
+      test sheet 2b calibrates it. For water trials. Its body is glass-filled nylon, so
+      confirm chemical resistance before other liquids.
     suppliers:
       - name: Seeed Studio
         url: https://wiki.seeedstudio.com/M11_1.25_Water_flow_Sensor/

@@ -71,12 +71,17 @@ def test_design_point_sits_inside_the_nozzle_window(design):
 
 def test_speed_window_is_usable(design):
     """The speed range over which the nozzles stay in their pressure window.
-    Outside it, rate control must change nozzles, not just pump speed."""
+    Outside it, rate control must change nozzles, not just pump speed.
+
+    This window is narrow - about 3.4 to 4.0 m/s - because the Hobbywing pump
+    only makes 3.5 bar, so the nozzles cannot be run far up their curve. The
+    design speed has to sit inside it with enough room for the aircraft to
+    hold speed in wind; it is not a wide turn-down ratio like a ground rig."""
     sp = design["spray"]
     noz = NozzleSet.from_design(design)
     lo, hi = noz.speed_window_mps(sp["target_rate_lpha"], sp["swath_m"])
-    assert lo < sp["speed_mps"] < hi
-    assert hi / lo > 1.5        # at least a 1.5:1 turn-down
+    assert lo <= sp["speed_mps"] - 0.1
+    assert hi >= sp["speed_mps"] + 0.1
 
 
 # ------------------------------------------------------------------ pump
@@ -89,16 +94,21 @@ def test_pump_curve_monotonic_and_bounded(design):
 
 
 def test_pump_has_headroom_over_the_design_point(design):
-    """Without headroom the loop saturates on the first headwind."""
+    """Without headroom the loop saturates on the first headwind.
+
+    The margin here is 13 %, not the 50 % a bigger pump would give. It comes
+    from the catalogue curve (5 L/min open, 3.5 bar shut off, a straight line
+    between them), which is all the maker publishes. MEASURE the real curve:
+    if it sags, the answer is a lower ground speed, not a higher rate."""
     sp = design["spray"]
     pump, noz = PumpModel.from_design(design), NozzleSet.from_design(design)
     q = flow_required_lpm(sp["target_rate_lpha"], sp["swath_m"], sp["speed_mps"])
-    assert pump.max_flow(noz) >= 1.2 * q
+    assert pump.max_flow(noz) >= 1.1 * q
 
 
 def test_pump_command_inverse(design):
     pump, noz = PumpModel.from_design(design), NozzleSet.from_design(design)
-    for q in (0.4, 0.8, 1.2, 1.44):
+    for q in (0.4, 0.8, 1.0, 1.2):
         u = pump.command_for_flow(q, noz)
         assert pump.steady_flow(u, noz) == pytest.approx(q, rel=1e-6)
 
@@ -175,7 +185,7 @@ def test_open_loop_law_degrades_away_from_the_design_point(design):
     """This is WHY the project adds a closed loop: the open-loop law is only
     right at one speed, because the pump+nozzle system is not linear."""
     p = design_acsprayer_params(design)
-    rows = open_loop_rate_error(design, p, [2.0, 4.0])
+    rows = open_loop_rate_error(design, p, [2.0, design["spray"]["speed_mps"]])
     assert abs(rows[0]["error_pct"]) > 10
     assert abs(rows[1]["error_pct"]) < 1
 
@@ -235,7 +245,7 @@ def test_overlap_cv_improves_as_lanes_get_closer(design):
 
 
 def test_configured_swath_matches_the_modelled_pattern(design):
-    """config/oad_h6.yaml must not promise a swath the nozzle layout cannot
+    """config/quiver.yaml must not promise a swath the nozzle layout cannot
     deliver. This is the test that fails if you widen the swath without
     re-measuring the pattern."""
     x, prof = lateral_pattern(design)

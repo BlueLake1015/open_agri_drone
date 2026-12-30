@@ -141,15 +141,34 @@ def test_closed_loop_beats_open_loop_off_design(design, pump_fit):
     assert closed_err < open_err / 3
 
 
-def test_closed_loop_rejects_a_weak_pump(design, pump_fit):
-    ctl, flow = closed_loop_run(design, pump_fit, 4.0, n=1200, derate=0.85)
-    target = flow_required_lpm(20, 3, 4.0)
-    assert flow == pytest.approx(target, rel=0.03)
+def _target(design, speed):
+    sp = design["spray"]
+    return flow_required_lpm(sp["target_rate_lpha"], sp["swath_m"], speed)
+
+
+def test_closed_loop_rejects_a_slightly_weak_pump(design, pump_fit):
+    """A pump 5 % down on its curve - the whole margin this design has - must
+    still be driven to the target flow by the integrator."""
+    speed = design["spray"]["speed_mps"]
+    ctl, flow = closed_loop_run(design, pump_fit, speed, n=1200, derate=0.95)
+    assert flow == pytest.approx(_target(design, speed), rel=0.03)
+
+
+def test_a_badly_weak_pump_saturates_instead_of_winding_up(design, pump_fit):
+    """At 15 % down the pump cannot reach the target: there is no headroom to
+    find. The loop must then sit at full command without winding up, so that
+    flow comes back the moment the pump does - and the rate error is the
+    operator's problem to see, not something the controller can hide."""
+    speed = design["spray"]["speed_mps"]
+    ctl, flow = closed_loop_run(design, pump_fit, speed, n=1200, derate=0.85)
+    assert flow < _target(design, speed)
+    assert ctl.pwm == pytest.approx(design["spray"]["pump_pwm_max"], abs=1)
 
 
 def test_closed_loop_works_with_a_2hz_sensor(design, pump_fit):
-    ctl, flow = closed_loop_run(design, pump_fit, 4.0, n=1200, flow_hz=2.0)
-    assert flow == pytest.approx(flow_required_lpm(20, 3, 4.0), rel=0.05)
+    speed = design["spray"]["speed_mps"]
+    ctl, flow = closed_loop_run(design, pump_fit, speed, n=1200, flow_hz=2.0)
+    assert flow == pytest.approx(_target(design, speed), rel=0.05)
 
 
 def test_controller_is_off_below_minimum_speed(design, pump_fit):

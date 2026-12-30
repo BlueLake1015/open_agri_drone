@@ -58,13 +58,20 @@ class SprayUnit:
 
     # Operating point
     rate_lpha: float = 20.0
-    speed_mps: float = 4.0
+    # 3.5 m/s, not the 4 m/s first drafted: at 4 m/s the four nozzles need
+    # 2.82 bar at the pump and the catalogue curve (5 L/min open, 3.5 bar shut
+    # off, straight line between them) only reaches 2.56 bar. 3.5 m/s leaves
+    # 0.36 bar in hand and happens to match Arrow's WP_SPD. The usable band is
+    # 3.4 to 3.8 m/s: below it the fans collapse, above it the pump runs out.
+    # MEASURE the real pump curve; a flatter one buys back the speed.
+    speed_mps: float = 3.5
     lane_m: float = 2.8
     tank_l: float = 5.0
     nozzle_ref_lpm: float = 0.4  # ISO 01 nozzle at 3 bar
     check_valve_bar: float = 0.5
     line_loss_bar: float = 0.2  # MEASURE
     pump_max_bar: float = 3.5
+    pump_free_flow_lpm: float = 5.0
 
     @property
     def deck_bottom(self):
@@ -94,6 +101,16 @@ class SprayUnit:
     @property
     def pump_bar(self):
         return self.nozzle_bar + self.check_valve_bar + self.line_loss_bar
+
+    @property
+    def pump_available_bar(self):
+        """Pressure the pump can hold at the working flow, on the catalogue
+        straight line from 5 L/min at zero bar to 0 L/min at 3.5 bar."""
+        return self.pump_max_bar * (1.0 - self.flow_lpm / self.pump_free_flow_lpm)
+
+    @property
+    def pump_margin_bar(self):
+        return self.pump_available_bar - self.pump_bar
 
     @property
     def area_per_tank_ha(self):

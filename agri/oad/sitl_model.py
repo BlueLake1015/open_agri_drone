@@ -1,24 +1,44 @@
-"""Generate the ArduPilot SITL JSON frame model + parameter file for the design.
+"""ArduPilot SITL frame model and simulator-only parameters for the Quiver.
 
-ArduPilot's SITL multicopter physics (libraries/SITL/SIM_Frame.cpp) takes a JSON
-model and derives everything else from it:
+What this is for
+----------------
+SITL flies real ArduCopter code against simulated physics. The physics come
+from a JSON frame model (libraries/SITL/SIM_Frame.cpp), which derives:
 
-  * drag: from a reference steady flight point (refSpd at refAngle) it solves for
-    momentum drag + bluff-body drag so the simulated vehicle has the right
-    terminal speed;
-  * thrust/power: from hover thrust, hover power (refVoltage * refCurrent) and
-    hoverThrOut it builds the motor model;
-  * inertia: taken from `moment_inertia` or estimated from mass if omitted.
+  * thrust, from the model mass and `hoverThrOut`: motor thrust is proportional
+    to the square of the normalised command and reaches mass*g/hoverThrOut at
+    full command, so `hoverThrOut` sets the thrust margin;
+  * power, from `refVoltage` * `refCurrent` at hover, which also drains the
+    simulated battery;
+  * drag, from a reference steady point (`refSpd` at `refAngle`);
+  * inertia, from `moment_inertia`.
 
-We feed it numbers from `oad.sizing`, so the simulated vehicle is the vehicle we
-calculated - not a stock 2 kg quad. `--model json:path` selects it.
+We fill those from `oad.aircraft`, so the simulated vehicle is the Quiver with
+the spray unit on it, not a stock 2 kg quad.
 
-The SITL sprayer (SIM_Sprayer.cpp) models a *fixed* pump of 0.01 L/s at full
-PWM, a 0.25 L tank and a 20 %/s slew. Its `payload_mass()` feeds back into the
-vehicle mass, so the copter really does get lighter as it sprays. Those
-constants are compile-time, so our 5 L tank at 1.44 L/min cannot be represented
-exactly: in SITL we validate *control, timing and coverage*, and use the offline
-model in `oad.simulate` (and the bench rig) for *volumes*.
+What this is NOT
+----------------
+This does not generate parameters for the real aircraft. Arrow's
+`docs/Operations/firmware/parameters/standard-params.param` is the tuning for
+the real aircraft and `firmware/ardupilot/params/quiver-spray.param` is the
+spray overlay; both are hand-reviewed. Here we only *read* them, so the
+simulated aircraft is flown with the same tuning and the same spray settings,
+and add the handful of parameters that exist only in simulation.
+
+Known simulator limits
+----------------------
+* The simulated aircraft does not get lighter as it sprays. Everything in
+  simulation therefore flies at full take-off mass, which makes endurance
+  pessimistic by roughly a tenth; `oad.aircraft.spray_sortie` is the model that
+  accounts for the draining tank.
+* There is no CAN bus in this build of SITL, so the spray board cannot be on
+  the simulated bus. `sitl/sim_tank.lua` stands in for it: it integrates the
+  pump demand into a tank level and reports it as battery 3 exactly as the
+  board would, which is what drives the low-tank failsafe.
+* Sensors Arrow fits (radar altimeter, lidar, the Tattu bridge) are simulated
+  generically or switched off.
+
+SPDX-License-Identifier: GPL-3.0-or-later
 """
 from __future__ import annotations
 
@@ -26,40 +46,178 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
+from .aircraft import (arm_radius, disc_area, flight_point, full_and_empty,
+                       mass_properties, expand_mass_budget, motor_positions)
+from .config import INCH, PROJECT_ROOT, REPO_ROOT, load_design
 
-from .config import INCH, load_design
-from .sizing import (actuator_from_thrust, arm_radius_for_clearance, expand_mass_budget, hover,
-                     mass_properties, motor_positions, size_design, ardupilot_filter_suggestions,
-                     control_authority)
-from .spray import design_acsprayer_params
+ARROW_PARAMS = PROJECT_ROOT / "docs/Operations/firmware/parameters/standard-params.param"
+SPRAY_PARAMS = REPO_ROOT / "firmware/ardupilot/params/quiver-spray.param"
+TANK_SCRIPT = REPO_ROOT / "firmware/ardupilot/sitl/sim_tank.lua"
+
+# Groups of Arrow's parameters that mean the same thing in simulation: how the
+# aircraft flies and what it does when something fails. Everything else in
+# their file configures hardware this simulator does not have (serial ports,
+# CAN, GPS models, lidar, proximity, Ethernet, logging) and loading it would
+# only produce prearm failures.
+TUNING_PREFIXES = ("ATC_", "MOT_", "WP_", "WPNAV_", "LOIT_", "PILOT_", "LAND_",
+                   "RTL_", "FS_", "FENCE_", "THR_", "FRAME_", "DISARM_")
+# ... except these, which the simulator sets for itself.
+TUNING_EXCLUDE = {"FS_GCS_ENABLE", "FS_GCS_TIMEOUT", "FENCE_RADIUS", "FENCE_ENABLE",
+                  "MOT_PWM_TYPE", "FS_DR_ENABLE", "FS_VIBE_ENABLE"}
+# Battery thresholds are hardware configuration, not tuning, so they are not in
+# the prefixes above - but these two decide when the aircraft gives up and goes
+# home, which is exactly what the simulation is for.
+TUNING_EXTRA = ("BATT_LOW_VOLT", "BATT_CRT_VOLT")
 
 
+def read_param_file(path: str | Path) -> dict[str, float]:
+    """Read an ArduPilot parameter file (`NAME,VALUE` or `NAME VALUE`)."""
+    out: dict[str, float] = {}
+    for line in Path(path).read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if not line:
+            continue
+        parts = line.replace(",", " ").split()
+        if len(parts) >= 2:
+            out[parts[0]] = float(parts[1])
+    return out
+
+
+def arrow_tuning(path: str | Path | None = None) -> dict[str, float]:
+    """Arrow's flight tuning, filtered to what is meaningful in simulation."""
+    params = read_param_file(path or ARROW_PARAMS)
+    return {k: v for k, v in params.items()
+            if (k.startswith(TUNING_PREFIXES) or k in TUNING_EXTRA)
+            and k not in TUNING_EXCLUDE}
+
+
+def spray_overlay(path: str | Path | None = None) -> dict[str, float]:
+    """The real spray parameters, adapted where the simulator differs.
+
+    Only two things change, and both are about hardware the simulator does not
+    have: the tank arrives from a Lua script instead of the CAN bus, and relay
+    2 moves to a pin the simulator provides. Every threshold - when the tank
+    counts as low, what the aircraft then does - is the real one under test.
+    """
+    params = read_param_file(path or SPRAY_PARAMS)
+    params.pop("BATT2_SERIAL_NUM", None)        # no Tattu bridge in simulation
+    params["BATT3_MONITOR"] = 29                # 29 = Scripting, instead of 8 = DroneCAN
+    params.pop("BATT3_SERIAL_NUM", None)
+    params["RELAY2_PIN"] = 1                    # simulator GPIO
+    return params
+
+
+# A simulated aircraft still refuses to arm until its simulated sensors have
+# been calibrated. These are the values ArduPilot's own SITL defaults use
+# (Tools/autotest/default_params/copter.parm): small non-zero offsets, which
+# is how the firmware recognises a calibration as having been done.
+CALIBRATED_SENSORS = {
+    **{f"INS_ACC{n}OFFS_{a}": 0.001 for n in ("", "2") for a in "XYZ"},
+    **{f"INS_ACC{n}SCAL_{a}": 1.001 for n in ("", "2") for a in "XYZ"},
+    **{f"COMPASS_OFS{n}_{a}": v for n in ("", "2")
+       for a, v in (("X", 5.0), ("Y", 13.0), ("Z", -18.0))},
+    # the simulated transmitter sends 1000-2000 on every channel
+    **{f"RC{c}_{k}": v for c in (1, 2, 3, 4, 11)
+       for k, v in (("MIN", 1000), ("MAX", 2000))},
+    **{f"RC{c}_TRIM": 1500 for c in (1, 2, 4)},
+}
+
+
+def simulator_params(design: dict) -> dict[str, float]:
+    """Parameters that exist only because this is a simulation."""
+    pr, sp, ms = design["propulsion"], design["spray"], design["mission"]
+    v_nom = pr["cells_series"] * pr["cell_nominal_v"]
+    return {
+        **CALIBRATED_SENSORS,
+        # main battery: the simulator's own analog monitor, sized like the pack
+        "BATT_MONITOR": 4,
+        "BATT_CAPACITY": int(pr["battery_capacity_ah"] * 1000),
+        "BATT_LOW_MAH": int(pr["battery_capacity_ah"] * 1000 * 0.25),
+        "BATT_CRT_MAH": int(pr["battery_capacity_ah"] * 1000 * 0.15),
+        "BATT_FS_LOW_ACT": 2,                   # return to launch
+        "BATT_FS_CRT_ACT": 1,                   # land
+        "BATT2_MONITOR": 0,                     # the Tattu bridge is not simulated
+        # the simulated pack starts FULL, not at its nominal voltage: starting
+        # at 53.2 V means starting a third discharged, and the aircraft sinks
+        # out of the sky part way through the mission
+        "SIM_BATT_VOLTAGE": round(pr["cells_series"] * pr["cell_full_v"], 1),
+        "SIM_BATT_CAP_AH": pr["battery_capacity_ah"],
+        # radar altimeter: the permit script needs a height, and Arrow's real
+        # one (RNGFND1_TYPE 39, NanoRadar) has no simulator driver
+        "RNGFND1_TYPE": 100,                    # simulated rangefinder
+        "RNGFND1_ORIENT": 25,                   # down
+        "RNGFND1_MIN": 0.7,
+        "RNGFND1_MAX": 90,
+        "RNGFND1_GNDCLR": 0.75,
+        # geofence big enough for a field; Arrow's 60 m circle is for test flights
+        "FENCE_ENABLE": 0,
+        # scripting: the permit script and the stand-in for the spray board
+        "SCR_ENABLE": 1,
+        "SCR_HEAP_SIZE": 200000,
+        "SIM_SPR_ENABLE": 0,                    # see "Known simulator limits"
+        # the simulator has no safety switch
+        "BRD_SAFETY_DEFLT": 0,
+        # The flight is recorded over MAVLink, so the on-board log is dead
+        # weight: at 20x speed it writes hundreds of megabytes and the disk
+        # becomes the thing limiting the simulation.
+        "LOG_BITMASK": 0,
+        "LOG_DISARMED": 0,
+        # mission speed the spray plan asks for; Arrow's WP_SPD is 3.5 m/s,
+        # which is below the 4 m/s this spray rate is calculated at
+        "WP_SPD": ms["transit_speed_mps"],
+        # sim_tank.lua reads these: tank size and the flow at full demand
+        "SCR_USER1": sp["tank_volume_l"],
+        "SCR_USER2": sp["pump"]["full_scale_lpm"],
+    }
+
+
+def sitl_params(design: dict) -> dict[str, float]:
+    """Everything the simulated aircraft is booted with."""
+    p: dict[str, float] = {}
+    p.update(arrow_tuning())
+    p.update(spray_overlay())
+    p.update(simulator_params(design))
+    # Make the autopilot's idea of hover throttle agree with where the frame
+    # model actually hovers. SITL thrust is proportional to the square of the
+    # command, ArduPilot's own curve is (1-expo) u + expo u^2, so the two only
+    # agree if we convert. Without this the aircraft hunts for its hover point
+    # on every takeoff.
+    full, _ = full_and_empty(design)
+    hover_fraction = flight_point(design, full["mass"]).thrust_fraction
+    u = math.sqrt(hover_fraction)
+    e = design["propulsion"]["mot_thst_expo"]
+    p["MOT_THST_HOVER"] = round((1 - e) * u + e * u * u, 3)
+    p["MOT_HOVER_LEARN"] = 0        # keep the value we just computed
+    return p
+
+
+# ---------------------------------------------------------------------------
 def frame_model(design: dict, payload_fraction: float = 1.0) -> dict:
-    """Build the SITL JSON model dict. Motor order matches ArduPilot hexa-X."""
+    """The SITL JSON physics model of this aircraft at this tank level."""
     fr, pr = design["frame"], design["propulsion"]
-    items = expand_mass_budget(design, include_payload=True, payload_fraction=payload_fraction)
-    mp = mass_properties(items)
+    mp = mass_properties(expand_mass_budget(design, include_payload=True,
+                                            payload_fraction=payload_fraction))
     mass = mp["mass"]
+    point = flight_point(design, mass)
     D = fr["prop_diameter_in"] * INCH
-    R = arm_radius_for_clearance(D, fr["prop_tip_clearance"], fr["n_rotors"])
-    h = hover(design, mass)
     v_nom = pr["cells_series"] * pr["cell_nominal_v"]
 
-    # Reference point for the drag solve: a steady 12 m/s cruise at 25 deg lean.
-    # Power there is roughly hover power / cos(angle) (thrust must support the
-    # same weight at a tilt) times a small profile-power allowance.
-    ref_angle = 25.0
-    ref_speed = 12.0
-    ref_power = h.power_electrical_w / math.cos(math.radians(ref_angle)) * 1.15
-    motors = motor_positions(R, fr["layout"])
+    # Drag reference: a steady lean of 25 degrees. Arrow's loiter speed limit is
+    # 12.5 m/s (LOIT_SPEED_MS) and that is the fastest this aircraft is asked to
+    # fly, so we take it as the terminal speed at that lean. UNVERIFIED: nobody
+    # has measured the drag of a Quiver with a jerrycan hanging under it, and
+    # the spray unit adds frontal area the real aircraft did not have.
+    ref_angle, ref_speed = 25.0, 12.5
+    # SIM_Frame.cpp reads refCurrent * refVoltage as the power needed TO HOVER
+    # (see its update_parameters), not the power at the reference speed.
+    hover_power = point.power_w
     model = {
         "mass": round(mass, 3),
-        "diagonal_size": round(2 * R, 3),
+        "diagonal_size": round(2 * arm_radius(design), 3),
         "refSpd": ref_speed,
         "refAngle": ref_angle,
         "refVoltage": round(v_nom, 2),
-        "refCurrent": round(ref_power / v_nom, 2),
+        "refCurrent": round(hover_power / v_nom, 2),
         "refAlt": 0,
         "refTempC": 25,
         "refBatRes": pr["battery_internal_resistance_ohm"],
@@ -67,31 +225,22 @@ def frame_model(design: dict, payload_fraction: float = 1.0) -> dict:
         "battCapacityAh": pr["battery_capacity_ah"],
         "propExpo": pr["mot_thst_expo"],
         "refRotRate": 90,
-        # SITL motor thrust is proportional to the SQUARE of the normalised PWM
-        # command and reaches T_hover/hoverThrOut at full command (SIM_Frame.cpp
-        # update_parameters + SIM_Motor.cpp calc_thrust). Setting hoverThrOut to
-        # the thrust-space hover throttle therefore gives the simulated vehicle
-        # exactly the design thrust margin (1/0.355 = 2.8x weight). The price is
-        # that hover happens at command sqrt(hoverThrOut), not at the actuator
-        # value ArduPilot computes through MOT_THST_EXPO - so the SITL parameter
-        # file overrides MOT_THST_HOVER to match. See docs/09.
-        "hoverThrOut": round(h.mot_thst_hover, 4),
+        "hoverThrOut": round(point.thrust_fraction, 4),
         "pwmMin": pr["pwm_min"],
         "pwmMax": pr["pwm_max"],
         "spin_min": pr["spin_min"],
         "spin_max": pr["spin_max"],
-        "disc_area": round(math.pi * (D / 2) ** 2 * fr["n_rotors"], 4),
+        "disc_area": round(disc_area(D) * fr["n_rotors"], 4),
         "mdrag_coef": 0.2,
         "bbdrag_coef": 1.0,
         "num_motors": fr["n_rotors"],
-        "moment_inertia": [round(float(mp["inertia"][0, 0]), 4),
-                           round(float(mp["inertia"][1, 1]), 4),
-                           round(float(mp["inertia"][2, 2]), 4)],
+        "moment_inertia": [round(float(mp["inertia"][i, i]), 4) for i in range(3)],
     }
-    # SIM_Frame.cpp reads per-motor overrides as FLAT keys motorN_position /
-    # motorN_vector / motorN_yaw (1-indexed), not as a "motors" array.
-    # Positions are in the FRD body frame (x fwd, y RIGHT, z DOWN).
-    for i, m in enumerate(motors, start=1):
+    # SIM_Frame.cpp reads per-motor overrides as flat keys motorN_position /
+    # motorN_vector / motorN_yaw, 1-indexed, in the FRD body frame
+    # (x forward, y RIGHT, z DOWN).
+    for m in motor_positions(design):
+        i = m["motor"]
         model[f"motor{i}_position"] = [round(m["x"], 4), round(-m["y"], 4), 0.0]
         model[f"motor{i}_vector"] = [0.0, 0.0, -1.0]
         model[f"motor{i}_yaw"] = 1.0 if m["spin"] == "CCW" else -1.0
@@ -106,185 +255,31 @@ def write_frame_model(path: str | Path, design: dict | None = None, **kw) -> Pat
     return p
 
 
-# ---------------------------------------------------------------------------
-def ardupilot_params(design: dict, *, for_sitl: bool = False) -> dict[str, float]:
-    """Starting parameter set derived from the design.
-
-    Values that come from a calculation carry a comment in docs/08. Everything
-    tuning-related is a *starting point* - the aircraft must still be tuned.
-    """
-    fr, pr, sp, ms = design["frame"], design["propulsion"], design["spray"], design["mission"]
-    r = size_design(design)
-    full = mass_properties(expand_mass_budget(design))
-    h = hover(design, full["mass"])
-    ac = design_acsprayer_params(design)
-    ch = sp["pump_servo_channel"]
-    p: dict[str, float] = {
-        # --- frame & motors
-        "FRAME_CLASS": 2,           # hexacopter
-        "FRAME_TYPE": 1,            # X
-        "MOT_PWM_TYPE": 0,          # normal PWM (set 6 for DShot600 if ESCs allow)
-        "MOT_PWM_MIN": pr["pwm_min"],
-        "MOT_PWM_MAX": pr["pwm_max"],
-        "MOT_SPIN_ARM": 0.10,
-        "MOT_SPIN_MIN": pr["spin_min"],
-        "MOT_SPIN_MAX": pr["spin_max"],
-        "MOT_THST_EXPO": pr["mot_thst_expo"],
-        "MOT_THST_HOVER": round(h.mot_thst_hover, 3),   # thrust-space: T_hover / T_max
-        "MOT_HOVER_LEARN": 2,
-        "MOT_BAT_VOLT_MAX": round(pr["cells_series"] * pr["cell_full_v"], 1),
-        "MOT_BAT_VOLT_MIN": round(pr["cells_series"] * pr["cell_empty_v"], 1),
-        # --- battery
-        "BATT_MONITOR": 4,
-        "BATT_CAPACITY": int(pr["battery_capacity_ah"] * 1000),
-        "BATT_LOW_VOLT": round(pr["cells_series"] * 3.55, 1),
-        "BATT_CRT_VOLT": round(pr["cells_series"] * 3.40, 1),
-        "BATT_LOW_MAH": int(pr["battery_capacity_ah"] * 1000 * 0.30),
-        "BATT_CRT_MAH": int(pr["battery_capacity_ah"] * 1000 * 0.20),
-        "BATT_FS_LOW_ACT": 2,       # RTL on low battery
-        "BATT_FS_CRT_ACT": 1,       # Land on critical
-        # --- attitude limits from the control-authority calculation
-        "ATC_ACCEL_R_MAX": r["control"]["ATC_ACCEL_R_MAX"],
-        "ATC_ACCEL_P_MAX": r["control"]["ATC_ACCEL_P_MAX"],
-        "ATC_ACCEL_Y_MAX": r["control"]["ATC_ACCEL_Y_MAX"],
-        "ATC_ANG_RLL_P": 4.5,
-        "ATC_ANG_PIT_P": 4.5,
-        "ATC_ANG_YAW_P": 4.5,
-        "ATC_RAT_RLL_P": 0.10, "ATC_RAT_RLL_I": 0.10, "ATC_RAT_RLL_D": 0.004,
-        "ATC_RAT_PIT_P": 0.10, "ATC_RAT_PIT_I": 0.10, "ATC_RAT_PIT_D": 0.004,
-        "ATC_RAT_YAW_P": 0.50, "ATC_RAT_YAW_I": 0.05, "ATC_RAT_YAW_D": 0.0,
-        "ATC_THR_MIX_MAN": 0.5,
-        # --- filtering (large props -> low frequencies)
-        **{k: v for k, v in ardupilot_filter_suggestions(design).items()},
-        # --- navigation for spray lines
-        "WPNAV_SPEED": int(ms["transit_speed_mps"] * 100),
-        "WPNAV_SPEED_UP": 150,
-        "WPNAV_SPEED_DN": 100,
-        "WPNAV_ACCEL": int(ms["accel_mps2"] * 100),
-        "WPNAV_ACCEL_C": 100,
-        "WPNAV_RADIUS": 200,        # cm - tight corners so DO_SPRAYER fires on the line
-        "WPNAV_JERK": 2,
-        "PSC_POSXY_P": 1.0,
-        "PSC_VELXY_P": 2.0,
-        "ANGLE_MAX": 2000,          # 20 deg - a sloshing tank punishes aggressive lean
-        "RTL_ALT": 1500,
-        "LAND_SPEED": 40,
-        # --- safety
-        "FENCE_ENABLE": 1,
-        "FENCE_TYPE": 7,            # max alt + circle + polygon
-        "FENCE_ALT_MAX": 30,
-        "FENCE_RADIUS": 150,
-        "FENCE_ACTION": 1,          # RTL
-        "FS_EKF_ACTION": 1,
-        "FS_THR_ENABLE": 1,
-        "FS_OPTIONS": 0,
-        "AVOID_ENABLE": 0,
-        # --- sprayer (AC_Sprayer)
-        "SPRAY_ENABLE": 1,
-        "SPRAY_PUMP_RATE": ac.pump_rate,
-        "SPRAY_PUMP_MIN": ac.pump_min,
-        "SPRAY_SPEED_MIN": ac.speed_min_cms,
-        "SPRAY_SPINNER": 1300,
-        f"SERVO{ch}_FUNCTION": 22,  # k_sprayer_pump
-        f"SERVO{ch}_MIN": ac.servo_min,
-        f"SERVO{ch}_MAX": ac.servo_max,
-        f"SERVO{ch}_TRIM": ac.servo_min,
-        # --- flow sensor on RPM1 (hall-effect turbine on an AUX pin)
-        "RPM1_TYPE": 2,             # GPIO/AUX pin pulse counting
-        "RPM1_PIN": 54,             # AUX5 on a Pixhawk 6C (see docs/08)
-        # RPM*_SCALING = 1.0 makes RPM:get_rpm() report PULSES PER MINUTE
-        # (AP_RPM: rpm = scaling * 1e6/dt_us * 60). The Lua applet divides
-        # by OAD_FLOW_KF (pulses per litre) to get L/min. See docs/11 test S-3.
-        "RPM1_SCALING": 1.0,
-        "RPM1_MIN": 10,
-        "RPM1_MAX": 20000,
-        # --- logging & scripting
-        "LOG_BITMASK": 180222,
-        "LOG_DISARMED": 0,
-        "SCR_ENABLE": 1,
-        "SCR_HEAP_SIZE": 100000,
-    }
-    if for_sitl:
-        # make MOT_THST_HOVER agree with where the SITL model actually hovers
-        c = math.sqrt(h.mot_thst_hover)
-        e = pr["mot_thst_expo"]
-        p.update({
-            "MOT_THST_HOVER": round((1 - e) * c + e * c * c, 3),
-            "SIM_SPR_ENABLE": 1,
-            "SIM_SPR_PUMP": ch,
-            "SIM_SPR_SPIN": ch + 1,
-            f"SERVO{ch+1}_FUNCTION": 23,   # k_sprayer_spinner
-            f"SERVO{ch+1}_MIN": 1000,
-            f"SERVO{ch+1}_MAX": 2000,
-            # SITL has no AUX GPIOs, so the hall-effect flow sensor cannot be
-            # simulated on a pin: "PreArm: RPM1_PIN=54 invalid" blocks arming.
-            # Flow in SITL comes from SIM_Sprayer instead (see docs/09).
-            "RPM1_TYPE": 0,
-            "RPM1_PIN": -1,
-            "ARMING_CHECK": 1,
-        })
-    return p
-
-
-def lua_params(design: dict, pump_fit: dict | None = None) -> dict[str, float]:
-    """OAD_* parameters for firmware/ardupilot/scripts/oad_rate_control.lua.
-
-    The pump curve comes from the physical model until you run the bench
-    calibration (docs/11 test S-2); then pass the fitted dict and regenerate.
-    """
-    sp = design["spray"]
-    if pump_fit is None:
-        import numpy as np
-        from .spray import NozzleSet, PumpModel, fit_pump_curve
-        noz, pump = NozzleSet.from_design(design), PumpModel.from_design(design)
-        lo, hi = sp["pump_pwm_off"], sp["pump_pwm_max"]
-        pwms = np.linspace(lo, hi, 25)
-        pump_fit = fit_pump_curve(pwms, [pump.steady_flow((p - lo) / (hi - lo), noz) for p in pwms])
-    return {
-        "OAD_ENABLE": 1,
-        "OAD_RATE": sp["target_rate_lpha"],
-        "OAD_SWATH": sp["swath_m"],
-        "OAD_PWM0": round(pump_fit["pwm0"], 0),
-        "OAD_CURVE_A": round(pump_fit["a"], 8),
-        "OAD_CURVE_B": round(pump_fit["b"], 10),
-        "OAD_KP": 120.0,    # from scripts/tune_rate_loop.py
-        "OAD_KI": 120.0,    # from scripts/tune_rate_loop.py
-        "OAD_PWM_MIN": round(pump_fit["pwm0"], 0),
-        "OAD_PWM_MAX": sp["pump_pwm_max"],
-        "OAD_SPD_MIN": 1.0,
-        "OAD_FLOW_KF": sp["flowmeter"]["k_factor_ppl"],
-        "OAD_FLOW_RPMI": 0,
-        "OAD_TANK_L": sp["tank_volume_l"],
-    }
-
-
-def write_params(path: str | Path, design: dict | None = None, *, for_sitl: bool = False,
-                 header: str | None = None) -> Path:
+def write_params(path: str | Path, design: dict | None = None, header: str | None = None) -> Path:
     d = design or load_design()
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    lines = []
-    if header:
-        lines += [f"# {h}" for h in header.strip().splitlines()]
-    params = ardupilot_params(d, for_sitl=for_sitl)
-    if not for_sitl:
-        params.update(lua_params(d))
-    for k, v in params.items():
+    lines = [f"# {h}" for h in (header or "").strip().splitlines() if header]
+    for k, v in sitl_params(d).items():
         lines.append(f"{k},{v:g}" if isinstance(v, float) else f"{k},{v}")
     p.write_text("\n".join(lines) + "\n")
     return p
 
 
+HEADER = """Quiver with the spray unit: SIMULATOR parameters, generated by
+`python -m oad.sitl_model`. Do not load these on an aircraft.
+Flight tuning is read from Arrow's standard-params.param and the spray
+settings from quiver-spray.param; only hardware the simulator lacks is
+changed. Use with --model json:quiver_spray.json and sim_tank.lua."""
+
+
 if __name__ == "__main__":  # pragma: no cover
     import argparse
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="Generate the SITL model for the spray aircraft")
     ap.add_argument("--design")
-    ap.add_argument("--model-out", default="firmware/ardupilot/sitl/oad_h6.json")
-    ap.add_argument("--params-out", default="firmware/ardupilot/params/oad_h6.parm")
-    ap.add_argument("--sitl-params-out", default="firmware/ardupilot/sitl/oad_h6_sitl.parm")
+    ap.add_argument("--model-out", default="firmware/ardupilot/sitl/quiver_spray.json")
+    ap.add_argument("--params-out", default="firmware/ardupilot/sitl/quiver_spray_sitl.parm")
     a = ap.parse_args()
     d = load_design(a.design)
     print(write_frame_model(a.model_out, d))
-    print(write_params(a.params_out, d, header="OAD-H6 starting parameters - generated by oad.sitl_model"))
-    print(write_params(a.sitl_params_out, d, for_sitl=True,
-                       header="OAD-H6 SITL parameters - generated by oad.sitl_model"))
+    print(write_params(a.params_out, d, header=HEADER))

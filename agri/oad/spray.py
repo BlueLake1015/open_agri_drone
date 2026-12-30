@@ -278,7 +278,8 @@ def fit_pump_curve(pwm: Sequence[float], flow_lpm: Sequence[float]) -> dict[str,
     """Fit  Q = a*(pwm - pwm0) + b*(pwm - pwm0)^2  for pwm > pwm0, else 0.
 
     Grid-search pwm0 (the stall PWM), least-squares a, b. Returns the parameters
-    and RMS error. Use it with the bench procedure in docs/11 (catch test at
+    and RMS error. Use it with the catch test in sheet 2c of
+    docs/Operations/Spray-Unit-Test-Sheets.md (catch test at
     6-8 PWM steps).
     """
     x = np.asarray(pwm, float)
@@ -323,7 +324,7 @@ def lateral_pattern(design: dict, dx: float = 0.05) -> tuple[np.ndarray, np.ndar
     centred under the nozzle (flat-fan nozzles give roughly triangular/
     trapezoidal profiles). The sum is normalised to integrate to 1.
     REPLACE this with the measured patternator / water-sensitive-paper
-    profile (docs/11, test S-4) before trusting any swath width.
+    profile (test sheet 2.5) before trusting any swath width.
     """
     sp = design["spray"]
     noz = sp["nozzle"]

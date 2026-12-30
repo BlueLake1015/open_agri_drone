@@ -19,8 +19,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cad = ["cadquery>=2.4"]
-electrical = ["schemdraw>=0.18"]
 dev = ["pytest>=8", "dronecan>=1.0.26"]
 
 [tool.setuptools.packages.find]
@@ -31,6 +29,5 @@ pythonpath = ["."]
 testpaths = ["tests"]
 markers = [
     "sitl: needs the ArduPilot SITL binary (run scripts/fetch_sitl.sh first)",
-    "cad: needs CadQuery",
 ]
 addopts = "-m 'not sitl'"

@@ -7,7 +7,8 @@ low the loop cannot reject a battery sag or a partly blocked nozzle in a
 reasonable time; too high and it chases the quantisation noise of a cheap
 pulse-counting flow meter, hammering the pump.
 
-The plant we tune against (all of it measurable on the bench, docs/11):
+The plant we tune against, all of it measurable on the bench
+(docs/Operations/Spray-Unit-Test-Sheets.md, sheet 2):
   * pump + hose: first order, tau = spray.pump.time_constant_s
   * nozzle set : Q = n q_ref sqrt(P/P_ref), via oad.spray.PumpModel.steady_flow
   * sensor     : pulse counting at `flow_hz`, quantised to whole pulses,

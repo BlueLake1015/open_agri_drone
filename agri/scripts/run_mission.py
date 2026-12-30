@@ -3,6 +3,11 @@
 
     python scripts/run_mission.py --field fields/demo_40x24.yaml --out out/demo
     python scripts/run_mission.py --field fields/demo_40x24.yaml --no-sitl   # fast
+    python scripts/run_mission.py --field fields/demo_0p3ha.yaml --failure radio_loss
+
+The simulated aircraft is the Quiver with the spray unit (oad.sitl_model),
+flown with Arrow's own tuning. `--failure` breaks one thing in the middle of
+the spray run and the report says how long the pump kept going.
 
 Field YAML format (local metres; the frame origin is `home`):
 
@@ -15,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,7 +28,8 @@ import numpy as np
 import yaml
 from shapely.geometry import Polygon
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 from oad.config import load_design                                    # noqa: E402
 from oad.coverage import best_angle, latency_compensation, plan_coverage  # noqa: E402
@@ -31,7 +38,7 @@ from oad.geo import LocalFrame                                        # noqa: E4
 from oad.logs import analyse_flight, compare                          # noqa: E402
 from oad.mission import build_spray_mission, write_fence_file, write_geojson  # noqa: E402
 from oad.simulate import SimConfig, simulate_mission                  # noqa: E402
-from oad.sitl_model import ardupilot_params                           # noqa: E402
+from oad.sitl_model import TANK_SCRIPT, sitl_params                   # noqa: E402
 from oad.spray import (NozzleSet, PumpModel, effective_swath, fit_pump_curve,
                        flow_required_lpm, lateral_pattern)            # noqa: E402
 
@@ -42,6 +49,20 @@ def load_field(path: str | Path) -> dict:
     d["polygon"] = Polygon(d["boundary"])
     d["no_spray_polys"] = [Polygon(p) for p in d.get("no_spray", [])]
     return d
+
+
+def demand_curve(design: dict) -> dict:
+    """What the flight controller's pump output means, in litres per minute.
+
+    On this aircraft output 9 is not wired to a pump: it is a flow request to
+    the spray board, which closes its own loop on the flow meter
+    (spray_guard.cpp: lpm = (demand_us - 1000) / 1000 * full_scale_lpm). So the
+    log reads back as a straight line, and the pump's own curve lives on the
+    board, not here.
+    """
+    sp = design["spray"]
+    lo, hi = sp["pump_pwm_off"], sp["pump_pwm_max"]
+    return {"pwm0": lo, "a": sp["pump"]["full_scale_lpm"] / (hi - lo), "b": 0.0}
 
 
 def modelled_pump_fit(design: dict) -> dict:
@@ -63,6 +84,13 @@ def main() -> int:
     ap.add_argument("--wind", type=float, nargs=2, default=(0.0, 0.0), metavar=("EAST", "NORTH"))
     ap.add_argument("--no-sitl", action="store_true")
     ap.add_argument("--speedup", type=int, default=20)
+    ap.add_argument("--failure", default="none",
+                    help="break one thing during the spray run: none, radio_loss, "
+                         "battery_low, pilot_takeover, script_stops")
+    ap.add_argument("--failure-after", type=float, default=45.0,
+                    help="simulated seconds after the spray switch goes on")
+    ap.add_argument("--instance", type=int, default=0,
+                    help="SITL instance number, so several runs can share a machine")
     ap.add_argument("--cell", type=float, default=0.25, help="deposition grid cell [m]")
     args = ap.parse_args()
 
@@ -122,39 +150,59 @@ def main() -> int:
 
     # ---------------- SITL ------------------------------------------------
     if not args.no_sitl:
-        from oad.sitl import DEFAULT_SITL_BIN, run_mission
-        if not Path(DEFAULT_SITL_BIN).exists():
-            print(f"!! SITL binary missing ({DEFAULT_SITL_BIN}); run scripts/fetch_sitl.sh")
+        from oad.sitl import DEFAULT_SITL_BIN, FAILURES, run_mission
+        binary = Path(os.environ.get("OAD_SITL_BIN", DEFAULT_SITL_BIN))
+        if not binary.exists():
+            print(f"!! SITL binary missing ({binary}); run scripts/fetch_sitl.sh")
         else:
-            params = ardupilot_params(design, for_sitl=True)
-            params["SIM_WIND_SPD"] = float(np.hypot(*args.wind))
-            params["SIM_WIND_DIR"] = float((np.degrees(np.arctan2(args.wind[0], args.wind[1])) + 180) % 360)
+            params = sitl_params(design)
+            runtime = {
+                "SIM_WIND_SPD": float(np.hypot(*args.wind)),
+                "SIM_WIND_DIR": float((np.degrees(np.arctan2(args.wind[0], args.wind[1])) + 180) % 360),
+            }
             home = (frame.lat0, frame.lon0, frame.alt0, 0.0)
-            print("== running ArduPilot SITL ...")
-            base = Path(DEFAULT_SITL_BIN).parent / "copter_base.parm"
-            runtime = {"SIM_WIND_SPD": params.pop("SIM_WIND_SPD"),
-                       "SIM_WIND_DIR": params.pop("SIM_WIND_DIR")}
-            model_json = Path("firmware/ardupilot/sitl/oad_h6.json").resolve()
+            model_json = ROOT / "firmware/ardupilot/sitl/quiver_spray.json"
+            scripts = [ROOT / "firmware/ardupilot/scripts/spray_permit.lua", TANK_SCRIPT]
+            print(f"== running ArduPilot SITL ({FAILURES[args.failure]}) ...")
             rec = run_mission(mb.items, home=home, params=params, workdir=out / "sitl",
                               speedup=args.speedup, alt_m=ms["altitude_m"],
-                              # "hexax" selects the hexa-X motor template; the JSON
-                              # overrides mass, inertia, battery, drag and the motor
-                              # geometry with the numbers from oad.sizing.
-                              frame="hexax", model_json=model_json,
-                              base_defaults=[base] if base.exists() else [],
-                              runtime_params=runtime)
+                              # "quad" is the motor template; the JSON replaces
+                              # mass, inertia, battery, drag and motor geometry
+                              # with the measured Quiver numbers
+                              frame="quad", model_json=model_json, scripts=scripts,
+                              failure=args.failure, failure_after_s=args.failure_after,
+                              instance=args.instance, runtime_params=runtime)
             rec.write_csv(out / "flight.csv")
-            (out / "statustext.log").write_text("\n".join(f"{t:8.2f} {s}" for t, s in rec.texts))
-            fa = analyse_flight(rec.rows, design, plan, frame, pump_fit=pump_fit, cell_m=args.cell)
-            results["sitl"] = fa.metrics
+            (out / "statustext.log").write_text(
+                "\n".join(f"{t:8.2f} {s}" for t, s in rec.texts))
+            fa = analyse_flight(rec.rows, design, plan, frame,
+                                pump_fit=demand_curve(design), cell_m=args.cell)
+            flight = {
+                **fa.metrics,
+                "events": rec.events,
+                "modes": rec.modes,
+                "tank_used_l": round(sp["tank_volume_l"] - min(
+                    (r["tank_l"] for r in rec.rows if r["tank_l"] > 0), default=sp["tank_volume_l"]), 3),
+                "pack_used_mah": round(max((r["consumed_mah"] for r in rec.rows), default=0.0)),
+                "failure": rec.failure_response(),
+            }
+            results["sitl"] = flight
             print(f"== SITL: {fa.metrics['flight_time_s']:.0f} s, "
                   f"applied {fa.metrics['applied_l_from_flow']:.2f} L, "
                   f"mean {fa.metrics['mean_rate_lpha']:.1f} L/ha, CV {fa.metrics['cv_pct']:.1f} %, "
                   f"coverage {fa.metrics['coverage_fraction']*100:.1f} %, "
                   f"xtrack rms {fa.metrics['xtrack_rms_m']:.2f} m")
-            # SITL runs ArduPilot's own open-loop AC_Sprayer, so compare it with
-            # the offline model of the SAME control law
-            print(compare(sim_metrics_all["acsprayer"], fa.metrics))
+            print(f"== tank {flight['tank_used_l']:.2f} L used, pack {flight['pack_used_mah']:.0f} mAh, "
+                  f"modes {' -> '.join(m for _, m in rec.modes)}")
+            if flight["failure"]:
+                f = flight["failure"]
+                print(f"== after {f['failure']} at {f['at_s']} s: permit stopped in "
+                      f"{f['permit_stops_after_s']} s, pump demand in "
+                      f"{f['pump_demand_stops_after_s']} s, then {', '.join(f['modes_after']) or 'no mode change'}")
+            # In SITL the spray board is a Lua stand-in that delivers exactly what
+            # the autopilot asks for, so compare it with the offline run of the
+            # same arrangement: the board closing its own loop.
+            print(compare(sim_metrics_all["closed_loop"], fa.metrics))
             np.save(out / "sitl_deposition_lpha.npy", fa.grid.rate_lpha)
 
     np.save(out / "sim_deposition_lpha.npy", sim.grid.rate_lpha)

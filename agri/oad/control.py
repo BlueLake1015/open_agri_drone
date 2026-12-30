@@ -43,7 +43,7 @@ class PID:
     proportion to the unrealisable demand, so the loop comes off the limit as
     soon as the plant can follow. With `tracking_tc = None` the integrator is
     simply frozen while saturated (conditional integration), which is what
-    ArduPilot's AC_PID does - try both in docs/07, exercise E7-3."""
+    ArduPilot's AC_PID does."""
     kp: float = 0.0
     ki: float = 0.0
     kd: float = 0.0
@@ -212,7 +212,7 @@ class SprayRateController:
 
 
 # ---------------------------------------------------------------------------
-# Teaching helpers used in docs/07
+# Reference shapes, used to judge a tuning run
 # ---------------------------------------------------------------------------
 def second_order_response(wn: float, zeta: float, t: float) -> float:
     """Unit step response of 1/(s^2/wn^2 + 2 zeta s/wn + 1) - the shape every
