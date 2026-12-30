@@ -10,6 +10,7 @@ KiCad projects for the Quiver's distributed PCB architecture.
 | `main_pcb/` | 3310 | `Quiver_PT3_Main_PCB-rounded` (V1.2) | Main PCB — power and data distribution hub. V1.2 is the board on the Dev-Kit aircraft. |
 | `fc_pcb/` | 3330 | `Quiver_PT3_FC_PCB` | Flight Controller PCB — Pix32 V6 adapter board |
 | `attach_pcb/` | 3331 | `QuiverAttachPCB` (V1.4) | Attachment Interface PCB (x3) |
+| `spray_pcb/` | 5301 | `spray_pcb` (rev A) | [Spray control board](spray_pcb/README.md). Design draft, not part of the aircraft. |
 
 The `production/` folders preserve upstream files. **Main, battery and carrier
 Gerbers predate the local edits.** Keep the editable design and

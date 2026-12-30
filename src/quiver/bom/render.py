@@ -154,6 +154,9 @@ def render_markdown(bom: Bom) -> str:
     return "\n".join(lines)
 
 
+SPRAY_UNIT_CSV = DOCS_CSV.with_name("spray-unit-bom.csv")
+
+
 def render(bom: Bom) -> dict:
     """Return {path: content} for all generated outputs."""
     return {DOCS_MD: render_markdown(bom), DOCS_CSV: render_csv(bom)}

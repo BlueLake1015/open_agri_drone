@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from quiver.bom import REPO_ROOT, load_bom
+from quiver.bom import REPO_ROOT, SPRAY_UNIT_FILES, load_bom
 
 
 @pytest.fixture(scope="module")
@@ -22,8 +22,13 @@ def test_board_projects_match_bom(boards):
     expected = {p.parent for p in (REPO_ROOT / "src/pcb").glob("*/*.kicad_pro")}
     assert len(boards) == 4  # PT3 Dev-Kit board types
     assert all(item.design_ref for item in boards)
-    assert len(expected) == len(boards)
-    assert {REPO_ROOT / item.design_ref for item in boards} == expected
+    aircraft = {REPO_ROOT / item.design_ref for item in boards}
+    assert len(aircraft) == len(boards)
+    spray = {REPO_ROOT / item.design_ref for item in load_bom(files=SPRAY_UNIT_FILES).items()
+             if item.sourcing == "pcb-assembly"}
+    # Every KiCad project belongs to one of the two parts lists, and none is missing.
+    assert spray - aircraft == {REPO_ROOT / "src/pcb/spray_pcb"}
+    assert aircraft | spray == expected
 
 
 def check_sheets(root: Path):

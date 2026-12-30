@@ -22,6 +22,7 @@ suite cross-checks part IDs and quantities against the CAD assembly.
 | `3000-equipment.yaml` | Propulsion, sensors, PCBs, battery |
 | `4000-harness.yaml` | Busbars, harness assemblies, harness supplies |
 | `fasteners.yaml` | Screws, rivets, inserts, washers (`FAST-`) |
+| `5000-spray-unit.yaml` | Spray unit, a design draft. Its shopping list is `docs/Manufacturing/spray-unit-bom.csv`. |
 | `consumables.yaml` | Adhesives, filament (`CONS-`), tools (`TOOL-`) |
 
 The [compatibility catalog](compatibility.yaml) is a separate profile input

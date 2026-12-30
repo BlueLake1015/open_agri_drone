@@ -1,30 +1,33 @@
-# Native build of the portable spray controller + its tests.
+# Native build of the portable spray code and its tests.
 #   make test      compile and run the unit tests on this machine
-#   make lib       build spray_core.o only
+#   make tools     helpers the Python tests use
+# The ESP32 image is built with PlatformIO, see platformio.ini.
 CXX ?= g++
 CXXFLAGS ?= -std=c++11 -Wall -Wextra -Wpedantic -O2 -g
 BUILD := build
+HDR := src/spray_core.h src/spray_guard.h src/dronecan_lite.h
 
-.PHONY: test lib clean
-test: $(BUILD)/test_spray_core
+.PHONY: test tools clean
+test: $(BUILD)/test_spray_core $(BUILD)/test_spray_guard
 	@$(BUILD)/test_spray_core
+	@$(BUILD)/test_spray_guard
 
-lib: $(BUILD)/spray_core.o
+tools: $(BUILD)/spray_step $(BUILD)/can_dump
 
-$(BUILD)/test_spray_core: test/test_spray_core.cpp src/spray_core.cpp src/spray_core.h | $(BUILD)
-	$(CXX) $(CXXFLAGS) -o $@ test/test_spray_core.cpp src/spray_core.cpp -lm
+$(BUILD)/test_spray_core: test/test_spray_core.cpp src/spray_core.cpp $(HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ $(filter %.cpp,$^) -lm
 
-$(BUILD)/spray_core.o: src/spray_core.cpp src/spray_core.h | $(BUILD)
-	$(CXX) $(CXXFLAGS) -c -o $@ src/spray_core.cpp
+$(BUILD)/test_spray_guard: test/test_spray_guard.cpp src/spray_guard.cpp src/spray_core.cpp $(HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ $(filter %.cpp,$^) -lm
+
+$(BUILD)/spray_step: tools/spray_step.cpp src/spray_core.cpp $(HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ $(filter %.cpp,$^) -lm
+
+$(BUILD)/can_dump: tools/can_dump.cpp src/dronecan_lite.cpp $(HDR) | $(BUILD)
+	$(CXX) $(CXXFLAGS) -o $@ $(filter %.cpp,$^)
 
 $(BUILD):
 	mkdir -p $(BUILD)
 
 clean:
 	rm -rf $(BUILD)
-
-$(BUILD)/spray_step: tools/spray_step.cpp src/spray_core.cpp src/spray_core.h | $(BUILD)
-	$(CXX) $(CXXFLAGS) -o $@ tools/spray_step.cpp src/spray_core.cpp -lm
-
-.PHONY: tools
-tools: $(BUILD)/spray_step

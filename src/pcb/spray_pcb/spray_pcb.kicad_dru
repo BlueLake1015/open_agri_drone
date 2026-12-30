@@ -1,0 +1,5 @@
+(version 1)
+# Keep the pump side electrically separate from the aircraft's signal side.
+(rule "isolation gap"
+  (condition "(A.hasNetclass('HV') || A.hasNetclass('HV_signal')) && !(B.hasNetclass('HV') || B.hasNetclass('HV_signal'))")
+  (constraint clearance (min 0.6mm)))

@@ -1,0 +1,23 @@
+id,name,category,qty_vehicle,qty_order,sourcing,material,spec,supplier,supplier_part_number,supplier_url,unit_cost_usd,order_cost_usd,order_details,notes
+5101,Deck,"Spray Unit (design draft, not built)",1,1,laser-cut,Aluminum,"3 mm sheet, 5083 or 6061",RapidDirect,,https://www.rapiddirect.com/,,,,"Spray unit part, not in the aircraft assembly. Hangs from the belly port."
+5102,Post Socket,"Spray Unit (design draft, not built)",2,2,3d-print,PETG-CF,,,,,,,,Spray unit part. Left and right are the same print.
+5103,Boom Clamp,"Spray Unit (design draft, not built)",2,2,3d-print,PETG-CF,,,,,,,,Spray unit part. Left and right are the same print.
+5104,Boom Post,"Spray Unit (design draft, not built)",2,1,cut-to-length,Carbon fiber 3K,"16x14 mm tube, cut to 212 mm",RJXHobby,,https://www.rjxhobby.com/,,,one 500 mm length,Spray unit part.
+5105,Boom,"Spray Unit (design draft, not built)",1,1,cut-to-length,Carbon fiber 3K,"16x14 mm tube, cut to 1240 mm",RJXHobby,,https://www.rjxhobby.com/,,,,Spray unit part. Check the longest length the seller will ship.
+5106,Can Guide,"Spray Unit (design draft, not built)",2,2,3d-print,PETG-CF,,,,,,,,Spray unit part.
+5107,Foot,"Spray Unit (design draft, not built)",4,4,3d-print,PETG-CF,,,,,,,,Spray unit part. Carries an M5 screw with a rubber tip that rests on the lower plate.
+5108,Control Box,"Spray Unit (design draft, not built)",1,1,3d-print,PETG-CF,,,,,,,,Spray unit part. Four PG7 cable glands.
+5109,Control Box Lid,"Spray Unit (design draft, not built)",1,1,3d-print,PETG-CF,,,,,,,,Spray unit part. Seal with a bead of neutral-cure silicone.
+5201,"Pump, Hobbywing PUMP 5L","Spray Unit (design draft, not built)",1,1,cots,,"12-14S, 44-60.9 V, 0.35 MPa, 5 L/min open flow, 1050-1950 us control",Hobbywing,PUMP 5L,https://www.hobbywing.com/en/products/one-piece-brushless-water-pump-5l105,,,,Buy first and measure flow against pressure. Runs straight from the main battery.
+5202,"Jerrycan, 5 litre HDPE, DIN 51","Spray Unit (design draft, not built)",1,1,cots,,"stackable, about 189 x 145 x 251 mm, UN marked",jerrycanshop.nl,,https://www.jerrycanshop.nl/en/go/product/123879009,,,,Buy first and measure. Sizes differ between makers.
+5203,Nozzle Body with ISO 110-01 Tip,"Spray Unit (design draft, not built)",4,4,cots,,"flat fan 110 degrees, 0.4 L/min at 3 bar, 0.5 bar diaphragm check valve",,,,,,,TBC. Any body that clamps or screws to a 16 mm tube. The check valve is what stops dripping.
+5204,"Flow Meter, Seeed M11x1.25","Spray Unit (design draft, not built)",1,1,cots,,"0.3-6 L/min, 0.8 MPa, 5-24 V",Seeed Studio,,https://wiki.seeedstudio.com/M11_1.25_Water_flow_Sensor/,,,,"For water trials. Its body is glass-filled nylon, so confirm chemical resistance before other liquids."
+5205,Plumbing Kit,"Spray Unit (design draft, not built)",1,1,cots,,"8 mm hose, tees, 50 mesh filter, vented DIN 51 cap with hose passage, weighted suction hose",jerrycanshop.nl,,https://www.jerrycanshop.nl/en/jerrycan-screw-cap-din51-with-vent.html,,,,TBC. Match the fittings to the pump and nozzle bodies once those are in hand.
+5206,"Can Strap, 25 mm with Cam Buckle","Spray Unit (design draft, not built)",2,2,cots,,,,,,,,,"TBC. Polyester, about 800 mm long."
+5207,"Quick Release, Payload Half","Spray Unit (design draft, not built)",1,1,cots,,,,,,,,,"TBC. Comes with aircraft part 2112, as the other half of the bottom port. Arrow has not published a load rating."
+5208,Safety Tether,"Spray Unit (design draft, not built)",2,2,cots,,"5 mm steel cable or webbing loop with screw-lock carabiner, rated 100 kg or more",,,,,,,TBC. Joins the deck to the frame in case the quick release lets go.
+5301,"Spray Control Board, assembled","Spray Unit (design draft, not built)",1,1,pcb-assembly,,,,,,,,,"Spray unit part. Revision A, never built. Have it reviewed before ordering."
+5302,"Attachment Interface PCB, payload side","Spray Unit (design draft, not built)",1,1,pcb-assembly,,,,,,,,,"Same board as 3331. Fit only the landing pads and connector J1, no spring pins."
+5401,"Harness, Belly Port to Control Board","Spray Unit (design draft, not built)",1,1,harness,,,,,,,,,Spray unit part. Six wires.
+5402,"Harness, Pump Supply","Spray Unit (design draft, not built)",1,1,harness,,,,,,,,,"Main PCB J26 to the control board, with an XT30 pair at the belly."
+5403,"Harness, Pump","Spray Unit (design draft, not built)",1,1,harness,,,,,,,,,Spray unit part. Power and control signal to the pump.

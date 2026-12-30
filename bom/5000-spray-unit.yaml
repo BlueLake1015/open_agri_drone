@@ -1,0 +1,174 @@
+category: "5000"
+name: Spray Unit (design draft, not built)
+items:
+  - id: "5101"
+    name: Deck
+    qty: 1
+    sourcing: laser-cut
+    material: Aluminum
+    spec: 3 mm sheet, 5083 or 6061
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part, not in the aircraft assembly. Hangs from the belly port.
+    suppliers:
+      - name: RapidDirect
+        url: https://www.rapiddirect.com/
+  - id: "5102"
+    name: Post Socket
+    qty: 2
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Left and right are the same print.
+  - id: "5103"
+    name: Boom Clamp
+    qty: 2
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Left and right are the same print.
+  - id: "5104"
+    name: Boom Post
+    qty: 2
+    sourcing: cut-to-length
+    material: Carbon fiber 3K
+    spec: 16x14 mm tube, cut to 212 mm
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    purchase:
+      qty: 1
+      note: one 500 mm length
+    notes: Spray unit part.
+    suppliers:
+      - name: RJXHobby
+        url: https://www.rjxhobby.com/
+  - id: "5105"
+    name: Boom
+    qty: 1
+    sourcing: cut-to-length
+    material: Carbon fiber 3K
+    spec: 16x14 mm tube, cut to 1240 mm
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Check the longest length the seller will ship.
+    suppliers:
+      - name: RJXHobby
+        url: https://www.rjxhobby.com/
+  - id: "5106"
+    name: Can Guide
+    qty: 2
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part.
+  - id: "5107"
+    name: Foot
+    qty: 4
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Carries an M5 screw with a rubber tip that rests on the lower plate.
+  - id: "5108"
+    name: Control Box
+    qty: 1
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Four PG7 cable glands.
+  - id: "5109"
+    name: Control Box Lid
+    qty: 1
+    sourcing: 3d-print
+    material: PETG-CF
+    design_ref: src/quiver/attachments/designs/spray_unit/assembly.py
+    notes: Spray unit part. Seal with a bead of neutral-cure silicone.
+  - id: "5201"
+    name: Pump, Hobbywing PUMP 5L
+    qty: 1
+    sourcing: cots
+    spec: 12-14S, 44-60.9 V, 0.35 MPa, 5 L/min open flow, 1050-1950 us control
+    notes: Buy first and measure flow against pressure. Runs straight from the main battery.
+    suppliers:
+      - name: Hobbywing
+        part_number: PUMP 5L
+        url: https://www.hobbywing.com/en/products/one-piece-brushless-water-pump-5l105
+  - id: "5202"
+    name: Jerrycan, 5 litre HDPE, DIN 51
+    qty: 1
+    sourcing: cots
+    spec: stackable, about 189 x 145 x 251 mm, UN marked
+    notes: Buy first and measure. Sizes differ between makers.
+    suppliers:
+      - name: jerrycanshop.nl
+        url: https://www.jerrycanshop.nl/en/go/product/123879009
+  - id: "5203"
+    name: Nozzle Body with ISO 110-01 Tip
+    qty: 4
+    sourcing: cots
+    spec: flat fan 110 degrees, 0.4 L/min at 3 bar, 0.5 bar diaphragm check valve
+    notes: TBC. Any body that clamps or screws to a 16 mm tube. The check valve is what stops dripping.
+  - id: "5204"
+    name: Flow Meter, Seeed M11x1.25
+    qty: 1
+    sourcing: cots
+    spec: 0.3-6 L/min, 0.8 MPa, 5-24 V
+    notes: For water trials. Its body is glass-filled nylon, so confirm chemical resistance before other liquids.
+    suppliers:
+      - name: Seeed Studio
+        url: https://wiki.seeedstudio.com/M11_1.25_Water_flow_Sensor/
+  - id: "5205"
+    name: Plumbing Kit
+    qty: 1
+    sourcing: cots
+    spec: 8 mm hose, tees, 50 mesh filter, vented DIN 51 cap with hose passage, weighted suction hose
+    notes: TBC. Match the fittings to the pump and nozzle bodies once those are in hand.
+    suppliers:
+      - name: jerrycanshop.nl
+        note: vented and drilled DIN 51 caps
+        url: https://www.jerrycanshop.nl/en/jerrycan-screw-cap-din51-with-vent.html
+  - id: "5206"
+    name: Can Strap, 25 mm with Cam Buckle
+    qty: 2
+    sourcing: cots
+    notes: TBC. Polyester, about 800 mm long.
+  - id: "5207"
+    name: Quick Release, Payload Half
+    qty: 1
+    sourcing: cots
+    notes: TBC. Comes with aircraft part 2112, as the other half of the bottom port. Arrow has not
+      published a load rating.
+  - id: "5208"
+    name: Safety Tether
+    qty: 2
+    sourcing: cots
+    spec: 5 mm steel cable or webbing loop with screw-lock carabiner, rated 100 kg or more
+    notes: TBC. Joins the deck to the frame in case the quick release lets go.
+  - id: "5301"
+    name: Spray Control Board, assembled
+    qty: 1
+    sourcing: pcb-assembly
+    design_ref: src/pcb/spray_pcb/
+    production_bom: src/pcb/spray_pcb/production/bom.csv
+    notes: Spray unit part. Revision A, never built. Have it reviewed before ordering.
+  - id: "5302"
+    name: Attachment Interface PCB, payload side
+    qty: 1
+    sourcing: pcb-assembly
+    design_ref: src/pcb/attach_pcb/
+    production_bom: src/pcb/attach_pcb/production/bom.csv
+    notes: Same board as 3331. Fit only the landing pads and connector J1, no spring pins.
+  - id: "5401"
+    name: Harness, Belly Port to Control Board
+    qty: 1
+    sourcing: harness
+    design_ref: docs/Manufacturing/Spray-Unit.md
+    notes: Spray unit part. Six wires.
+  - id: "5402"
+    name: Harness, Pump Supply
+    qty: 1
+    sourcing: harness
+    design_ref: docs/Manufacturing/Spray-Unit.md
+    notes: Main PCB J26 to the control board, with an XT30 pair at the belly.
+  - id: "5403"
+    name: Harness, Pump
+    qty: 1
+    sourcing: harness
+    design_ref: docs/Manufacturing/Spray-Unit.md
+    notes: Spray unit part. Power and control signal to the pump.

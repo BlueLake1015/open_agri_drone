@@ -92,3 +92,7 @@ jobs:
         working-directory: agri
       - name: Run C++ controller tests
         run: make -C agri/firmware/spray_node test
+      - name: Compile the ESP32 firmware
+        run: |
+          pip install platformio
+          pio run -d agri/firmware/spray_node

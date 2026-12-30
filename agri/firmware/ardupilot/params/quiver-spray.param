@@ -1,0 +1,37 @@
+# Spray unit on the belly port of a Quiver Dev-Kit.
+# DRAFT, simulation only. Load after Arrow's standard parameters and
+# params-battery-20Ah.param. Remove again when the unit is taken off, because
+# the aircraft will not arm without the tank data.
+
+# Pump demand on output 9 (FMU_CH1). 100 % asks the spray board for 3.0 L/min.
+# 20 L/ha on 2.8 m lanes needs 0.336 L/min per m/s, which is 11.2 %.
+SPRAY_ENABLE,1
+SPRAY_PUMP_RATE,11.2
+SPRAY_PUMP_MIN,0
+SPRAY_SPEED_MIN,100
+SERVO9_FUNCTION,22
+SERVO9_MIN,1000
+SERVO9_MAX,2000
+SERVO9_TRIM,1000
+SERVO9_REVERSED,0
+
+# Relay 2 on FMU_CH2 feeds the 12VSW contact. Relay 1 is the main power switch.
+SERVO10_FUNCTION,-1
+RELAY2_FUNCTION,1
+RELAY2_PIN,51
+RELAY2_DEFAULT,0
+SCR_ENABLE,1
+
+# Spray switch on channel 11. Check that it is free on your transmitter.
+RC11_OPTION,300
+
+# The tank reports as battery 3. "mAh" reads as millilitres, amps as litres per hour.
+# Low tank or a board fault: return home.
+BATT2_SERIAL_NUM,0
+BATT3_MONITOR,8
+BATT3_SERIAL_NUM,60
+BATT3_CAPACITY,5000
+BATT3_LOW_MAH,250
+BATT3_FS_LOW_ACT,2
+BATT3_CRT_VOLT,6
+BATT3_FS_CRT_ACT,2

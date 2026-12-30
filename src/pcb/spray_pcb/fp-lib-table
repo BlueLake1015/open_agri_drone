@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "spray")(type "KiCad")(uri "${KIPRJMOD}/spray.pretty")(options "")(descr "Footprints not in the KiCad library"))
+)

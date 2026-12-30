@@ -1,0 +1,170 @@
+---
+title: Spray Unit
+sidebar_label: Spray Unit
+---
+
+# Spray unit build guide
+
+> **Design draft, revision A. Nothing here has been built or tested.** Have
+> someone experienced review the board and the mounting before you order parts.
+> The pump circuit carries up to 61 V. Disconnect the battery before touching it.
+
+A removable 5 litre sprayer for the belly port. It clips on with the aircraft's
+own quick release. The aircraft is not modified, apart from one cable from the
+main board to the belly.
+
+![Spray unit with tank, pump, control box and boom](../images/spray-unit.png)
+
+| | Value | Basis |
+| --- | --- | --- |
+| Rate and speed | 20 L/ha at 4 m/s on 2.8 m lanes | Choice |
+| Total flow | 1.34 L/min | Calculated |
+| Nozzle and pump pressure | 2.1 and 2.8 bar | Calculated, pump limit 3.5 bar |
+| Area and time per tank | 0.25 ha, 3.7 minutes of spraying | Calculated |
+| Mass, dry and full | about 2.2 and 7.2 kg | CAD and catalogue |
+| Take-off mass with the 20 Ah pack | about 24.4 kg, limit 25 kg | Arrow weighed 17.21 kg without payload |
+
+Change dimensions in `src/quiver/attachments/designs/spray_unit/design.py`. Then run:
+
+```sh
+python -m quiver.attachments.designs.spray_unit.assembly --export build/spray-unit
+python -m pytest -q src/tests/test_spray_unit.py
+```
+
+The first command writes the deck DXF, the print STLs, a STEP file and the mass list.
+
+## How the pump is stopped
+
+The pump runs only while every link in this chain agrees. Any one of them stops it.
+
+| Link | Stops the pump when |
+| --- | --- |
+| Flight controller script | Not armed, not in AUTO, no radio, spray switch off, battery or tank low, or too high |
+| Permit signal | It stops alternating. Stuck on, stuck off and a cut wire all count. |
+| Board hardware | The permit has gone, even if the board's own processor has crashed |
+| Board processor | No flow, a leak, an empty tank, or a power switch that does not obey |
+| Pump controller | Its control pulses have been missing for one second |
+| Check valves | Pressure at the nozzles falls below 0.5 bar |
+
+Simulated with Arrow's ArduPilot version. Times run from the failure:
+
+| Failure | Permit signal stops | Pump command stops |
+| --- | ---: | ---: |
+| Radio loss | 1.0 s | 1.0 s |
+| Spray switch off | 0.3 s | 0.3 s |
+| Pilot changes mode | at once | at once |
+| Main battery low | 1.5 s | 2.0 s |
+| Above 5 m | at once | keeps going, the board cuts power |
+| Script stops | at once | keeps going, the board cuts power |
+| Radio loss **without** the script | no permit exists | **14.3 s** |
+
+After the permit stops, the board removes power within 0.3 s in software. The
+hardware does it within 1.5 s by itself, which is a calculated worst case.
+Repeat the simulation from `agri/` with `python -m scripts.permit_sitl path/to/arducopter`.
+
+## Buy and measure first
+
+The full list is in [spray-unit-bom.csv](./spray-unit-bom.csv). Start with these:
+
+1. **Pump 5201.** Measure flow at 2, 2.5, 3 and 3.5 bar. You need at least
+   1.34 L/min at 2.8 bar. If it falls short, fly at 3 m/s, which needs 1.01 L/min.
+2. **Jerrycan 5202.** Measure length, width, height and the neck position.
+3. **Quick release 5207.** Measure from the aircraft's lower plate to the payload
+   half's bolt face. The CAD assumes 50 mm.
+
+Enter the measurements in `design.py`, then rerun the tests before cutting or printing.
+
+## Wiring
+
+Colours are suggestions. Check every cable end to end with a meter.
+
+**5401, belly port to control board.** 24 AWG, about 250 mm. One end plugs into J1
+on the payload-side attachment board, the other is a 6-way Molex Micro-Fit plug.
+
+| Attachment board J1 | Signal | Control board J1 |
+| --- | --- | --- |
+| 6 and 8 | GND | 1 |
+| 10 | 12 V supply | 2 |
+| 2 and 4 | 12VSW, the permit signal | 3 |
+| 12 | FMU_CH1, pump demand | 4 |
+| 11 | CAN high | 5 |
+| 9 | CAN low | 6 |
+
+**5402, pump supply.** 20 AWG, from Main PCB J26 to the belly, ending in a female
+XT30. It mates with J2 on the control board.
+
+| Main PCB J26 | Signal | Control board J2 |
+| --- | --- | --- |
+| 1 | Switched battery negative | 1, marked minus |
+| 2 | Battery positive through the board's 5 A fuse | 2, marked plus |
+
+**5403, pump.** 20 AWG for power, 24 AWG for the signal.
+
+| Control board | Pump wire |
+| --- | --- |
+| J3 pin 1, marked minus | Black |
+| J3 pin 2, marked plus | Red |
+| J4 pin 1 | White, control signal |
+| J4 pin 2 | Brown, signal ground |
+
+**Never join the pump's black or brown wire to the aircraft's GND.** Arrow keeps
+battery negative separate from signal ground, and so does this board.
+
+The flow meter plugs into J5: 1 is 5 V, 2 is the pulse, 3 is GND. An optional
+float switch that closes when the tank is low goes on J6.
+
+## Assembly
+
+1. Cut the deck and print the parts: four walls, 40 % infill, PETG-CF. Print the
+   post sockets and boom clamps so the layers run along the tubes.
+2. Bolt the payload half of the quick release to the deck with M3 screws and
+   locking nuts. Fit the payload-side attachment board.
+3. Fit the four feet with M5 screws and rubber tips. Adjust them until they just
+   touch the lower plate with the unit clipped on.
+4. Clamp the posts into the sockets, then the boom into its clamps.
+5. Fit the nozzles 100 mm and 600 mm either side of centre, fans across the
+   direction of flight.
+6. Strap the empty can under the deck, neck to the right and near the top, with
+   2 mm foam above it.
+7. Band the pump under the rear of the deck.
+8. Plumb: weighted suction hose in the can, filter, pump, flow meter, tees, nozzles.
+9. Screw the control board into its box, seal the cable glands and close the lid.
+10. Fit both safety tethers between the deck and the frame.
+
+Fill the can only with the unit off the aircraft.
+
+## Tests before flight
+
+Stop at the first failure. Use water only.
+
+| Step | Test | Pass |
+| --- | --- | --- |
+| 1 | Control board alone, 12 V supply limited to 0.15 A | 5.0 V and 3.3 V present, green light blinking |
+| 2 | Resistance between GND and J2 minus | Above 1 MΩ |
+| 3 | 48 V limited to 0.5 A on J2, 470 Ω 10 W load on J3, permit held low, then held at 12 V | No voltage on J3 either way |
+| 4 | As 3, with a 10 Hz 12 V square wave as the permit | J3 on after 1 to 1.5 s |
+| 5 | As 4, with PUMP_EN tied to 3.3 V to take the processor out, then stop the wave high and low | J3 off within 1.5 s both times |
+| 6 | Pump and nozzles on a bucket, 3.5 bar for 10 minutes | No leaks |
+| 7 | Collect 1 litre through the flow meter, three times | Within 3 % after calibration |
+| 8 | Collect from each nozzle for one minute | All within 5 % of the mean |
+| 9 | Hang 22 kg from the clipped-on deck for 5 minutes, tethers slack | No movement or damage |
+| 10 | On the aircraft, **propellers off**: spray switch, mode change and radio off while pumping | Pump stops every time |
+| 11 | As 10, while watching radio signal strength | No change when the pump runs |
+| 12 | Altimeter reading with a full tank, pump on and off | No false readings |
+
+Then fly the empty unit, then 2 litres, then 3.5, then 5. Arrow's logged payload
+flights reached 4.5 kg, and the belly port has no published limit. A unit
+holding 2 litres already weighs 4.2 kg.
+
+## Settings
+
+1. Load Arrow's standard parameters, `params-battery-20Ah.param`, then
+   `agri/firmware/ardupilot/params/quiver-spray.param`.
+2. Copy `agri/firmware/ardupilot/scripts/spray_permit.lua` to `APM/scripts/` on the
+   flight controller's SD card.
+3. Measure the pump curve and flow meter factor. Enter them in
+   `agri/firmware/spray_node/src/main.cpp`, then build and flash the board:
+   `pio run -d agri/firmware/spray_node -t upload`.
+
+The tank appears as battery 3. Its "mAh" are millilitres and its "amps" are
+litres per hour. At 250 mL, or on any board fault, the aircraft returns home.

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "spray")(type "KiCad")(uri "${KIPRJMOD}/spray.kicad_sym")(options "")(descr "Parts not in the KiCad library"))
+)

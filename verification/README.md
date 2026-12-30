@@ -11,7 +11,8 @@ CSV and JSON files beside it are the recorded results that the checks compare ag
 | Battery fit | The CAD pack 3410 overlaps the battery board 3320 at both guides and all twelve connector columns, 18 places in total. In the original models it also overlaps prints 2312 and 2313. | Buy the pack and connectors first. Measure the case, guides and mating depth, then correct the CAD. |
 | Battery connector J9/J10 | The layout drills 1.20 mm. Molex drawing SD-46437-9000 asks for a finished plated hole of 1.02 ± 0.05 mm. See [drills](battery-drills.csv). | Agree the finished hole size and press-fit process with the board maker. |
 | Battery pre-charge | Arrow reported a pack without an output switch arcing on insertion and destroying the board's pre-charge circuit ([issue 290](https://github.com/Arrow-air/project-quiver/issues/290)). | Use a Tattu 4.0 pack. Keep the pre-charge circuit. |
-| 20 Ah pack data | The 20 Ah pack does not speak DroneCAN. With the original bridge script the capacity failsafes never act ([issue 286](https://github.com/Arrow-air/project-quiver/issues/286)). | Use Arrow's version 2 bridge once reviewed, and test the failsafes on the bench. |
+| 20 Ah pack data | The 20 Ah pack does not speak DroneCAN. With the original bridge script the capacity failsafes never act ([issue 286](https://github.com/Arrow-air/project-quiver/issues/286)). | Use `tattu_bridge_v2.py`. It decoded all 93 messages of Arrow's recording here, but Arrow has not finished reviewing it. Test the failsafes on the bench. |
+| 20 Ah pack fit | The CAD still shows the 30 Ah pack. The 20 Ah pack comes with a Molex or an ACES plug. | Ask Arrow which plug fits the battery board. Measure the pack. |
 | Main board R8 | The schematic says 100 kΩ, the part code is 10 kΩ. See [resistors](resistor-values.csv). | Ask Arrow, or measure a working board. |
 | Main board spacing | Five component [courtyards](courtyards.json) overlap. | Arrow has assembled this revision. Ask whether they hit a problem. |
 | Navigation cables | J7 and J9 show supply and ground swapped between the wire table and the schematic. | Check with a meter before connecting a receiver. |
@@ -21,6 +22,34 @@ CSV and JSON files beside it are the recorded results that the checks compare ag
 | Fasteners | Step 6 lists two different head types. Step 12 may need eight M2×5 screws, not four. The cap seal needs about 1,092 mm plus allowance. | Dry-fit before buying in quantity. |
 | Weight | 16 CAD instances have no mass. | Weigh every part, then the complete aircraft. |
 | Flight settings | `MOT_BAT_VOLT_MAX`, `MOT_BAT_VOLT_MIN`, `MOT_PWM_TYPE` and `OA_OPTIONS` hold values outside the ArduPilot documentation. | Ask Arrow what they fly with. |
+
+## Spray unit
+
+A [design draft](../docs/Manufacturing/Spray-Unit.md). These points decide whether it works:
+
+| Area | Problem | What closes it |
+| --- | --- | --- |
+| Pump pressure | The maker gives 5 L/min open flow and 3.5 bar, but no flow at 2.8 bar. | Measure it before buying nozzles. |
+| Belly port strength | 7.2 kg would hang from a latch with no published rating. | Ask Arrow, then do the 22 kg hang test. Use the tethers. |
+| Mounting height | Arrow's document says -171 mm. The CAD halves only fit together at -175 mm. | Measure a clipped-together pair. |
+| Weight margin | About 0.6 kg below the 25 kg limit with a full tank. | Weigh everything. Fill less if needed. |
+| Control board | Never built. | Independent review, then the bench tests. |
+| Altimeter view | The tank clears the radar beam by less than one degree, using a reseller's beam figure. | Test for false readings with a full tank. |
+| Centre of gravity | The pump sits behind centre. | Balance the aircraft with the unit fitted. |
+
+## What differs from Arrow's aircraft
+
+Compared with Arrow's `main` at `5d94e3d`:
+
+| Area | Difference | Decision |
+| --- | --- | --- |
+| Boards | Same connections, drills, masks and part positions on all four. Copper is the same apart from a rounding difference of about 0.2 mm in one filled area of the main board. Some printed labels and library links changed. | Keep. Either version makes the same board. |
+| Battery board JP3 | The schematic now says "bridged", like its footprint. | Keep. |
+| CAD | Extra options for design variants. With none selected, every part sits where Arrow put it. | Keep. |
+| Landing gear tubes | The parts list states the cut lengths, 400 and 500 mm. | Keep. |
+| Build guides | Warnings added where the guides contradict the drawings. | Keep until Arrow answers. |
+| Battery | 20 Ah pack instead of 30 Ah. | Ours, for payload. |
+| Spray unit | New. | Ours. |
 
 ## Limits the spray unit must respect
 

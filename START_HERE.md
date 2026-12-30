@@ -11,14 +11,14 @@ removable 5 litre spray unit on its belly port.
 | | Aircraft | Spray unit |
 | --- | --- | --- |
 | Mechanical | Arrow's frame, plus corrections we can justify | New: tank mount, boom, pump mount, belly-port adapter |
-| Electronics | Arrow's four boards | New: fused converter from the main battery, pump driver, flow and tank sensing, independent cutoff |
-| Firmware | ArduPilot. Arrow's build already includes the sprayer. | New: settings, spray controller, cutoff, route planning |
+| Electronics | Arrow's four boards | New: one control board with a fused pump switch, flow and tank sensing, and an independent cutoff |
+| Firmware | ArduPilot. Arrow's build already includes the sprayer. | New: board firmware, permit script and settings. Route planning still uses the old airframe. |
 
 Working assumptions, to be replaced by measurements:
 
-- Liquid spraying at 20 litres per hectare with a 3 m swath at 4 m/s
+- Liquid spraying at 20 litres per hectare on 2.8 m lanes at 4 m/s
 - 20 Ah Tattu 4.0 pack, because the 30 Ah pack leaves only 3.95 kg of payload
-- About 6.8 kg for the full spray unit
+- About 7.2 kg for the full spray unit
 - About 0.25 hectares per tank
 
 ## Plan
@@ -26,9 +26,8 @@ Working assumptions, to be replaced by measurements:
 Without parts:
 
 1. **Clean up.** Done.
-2. **Fix the aircraft version.** Compare every changed file with Arrow's and
-   keep only justified corrections. Switch the parts list to the 20 Ah pack.
-3. **Design the spray unit.** CAD, circuit, wiring and parts list.
+2. **Fix the aircraft version.** Done. See [what differs from Arrow](verification/README.md#what-differs-from-arrows-aircraft).
+3. **Design the spray unit.** First draft done. See the [build guide](docs/Manufacturing/Spray-Unit.md).
 4. **Set up the software.** Retarget `agri/` from the old hexacopter to Quiver.
    Simulate lost radio, low battery, an empty tank and return-to-home.
 5. **Produce the build pack.** Shopping list, print and cut files, wiring
@@ -36,7 +35,7 @@ Without parts:
 
 With parts:
 
-1. Buy the battery and connectors. Measure them before ordering boards.
+1. Buy the battery, connectors, pump and jerrycan. Measure them before ordering boards.
 2. Assemble. Test power, wiring and motors with the propellers off.
 3. Fly empty, then add weight in steps.
 4. Spray water, starting with 2 litres.
@@ -48,7 +47,7 @@ With parts:
 | Path | Contents |
 | --- | --- |
 | [src/quiver](src/quiver/README.md) | Aircraft CAD assembly and checks |
-| [src/pcb](src/pcb/README.md) | Four KiCad board projects |
+| [src/pcb](src/pcb/README.md) | Four aircraft boards and the spray control board |
 | [src/manufacturing](src/manufacturing/README.md), [src/printing](src/printing/README.md) | Cut and print files |
 | [bom](bom/README.md) | Parts list source |
 | [docs](docs/index.md) | Arrow's build guides, pilot handbook and firmware |
@@ -64,7 +63,7 @@ python3.12 -m venv .venv
 python -m pip install -e './src[dev]' -e './agri[dev]' -c src/constraints.txt
 python -m quiver.bom validate
 python -m pytest -q src/tests
-(cd agri && python -m pytest -q)
+(cd agri && python -m pytest -q && make -C firmware/spray_node test)
 ```
 
 The aircraft tests load the full CAD assembly several times and take a while.

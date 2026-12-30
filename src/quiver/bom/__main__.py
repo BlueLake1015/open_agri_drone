@@ -2,15 +2,15 @@
 
 Usage:
     python -m quiver.bom validate          # schema + cross-checks, exit 1 on error
-    python -m quiver.bom render            # write docs/Manufacturing/BOM.md + quiver-bom.csv
+    python -m quiver.bom render            # write docs/Manufacturing/BOM.md + quiver-bom.csv + spray-unit-bom.csv
     python -m quiver.bom render --check    # exit 1 if committed outputs are stale
 """
 
 import argparse
 import sys
 
-from quiver.bom import BomError, load_bom, make_warnings
-from quiver.bom.render import render
+from quiver.bom import SPRAY_UNIT_FILES, BomError, load_bom, make_warnings
+from quiver.bom.render import SPRAY_UNIT_CSV, render, render_csv
 
 
 def main() -> int:
@@ -24,19 +24,21 @@ def main() -> int:
 
     try:
         bom = load_bom()
+        spray_unit = load_bom(files=SPRAY_UNIT_FILES)
     except BomError as exc:
         print(exc, file=sys.stderr)
         return 1
 
-    for warning in make_warnings(bom):
+    for warning in make_warnings(bom) + make_warnings(spray_unit):
         print(f"warning: {warning}", file=sys.stderr)
 
     if args.command == "validate":
         print(f"OK: {sum(1 for _ in bom.items())} items, "
-            f"{bom.meta['config']} config, updated {bom.meta['date']}")
+            f"{bom.meta['config']} config, updated {bom.meta['date']}. "
+            f"Spray unit: {sum(1 for _ in spray_unit.items())} items")
         return 0
 
-    outputs = render(bom)
+    outputs = render(bom) | {SPRAY_UNIT_CSV: render_csv(spray_unit)}
     if args.check:
         stale = [str(p) for p, content in outputs.items()
             if not p.exists() or p.read_text() != content]

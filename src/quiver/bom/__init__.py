@@ -28,6 +28,8 @@ _DATA_FILES = [
     "fasteners.yaml",
     "consumables.yaml",
 ]
+# Kept apart from the aircraft, so a fault in one list cannot change the other.
+SPRAY_UNIT_FILES = ["5000-spray-unit.yaml"]
 
 
 @dataclass
@@ -164,8 +166,8 @@ def _parse_item(raw: dict, category: str, errors: list[str], where: str) -> Item
     return item
 
 
-def load_bom(bom_dir: Path = BOM_DIR) -> Bom:
-    """Parse and validate all BOM files. Raises BomError listing every issue."""
+def load_bom(bom_dir: Path = BOM_DIR, files: list[str] = _DATA_FILES) -> Bom:
+    """Parse and validate the aircraft BOM, or the given files. Raises BomError listing every issue."""
     errors: list[str] = []
 
     meta = yaml.safe_load((bom_dir / "meta.yaml").read_text())
@@ -174,7 +176,7 @@ def load_bom(bom_dir: Path = BOM_DIR) -> Bom:
             errors.append(f"meta.yaml: missing {required}")
 
     categories = []
-    for filename in _DATA_FILES:
+    for filename in files:
         path = bom_dir / filename
         data = yaml.safe_load(path.read_text())
         key = data.get("category")
