@@ -189,17 +189,18 @@ Stop at the first failure. Use water only.
 | Step | Test | Pass |
 | --- | --- | --- |
 | 1 | Control board alone, 12 V supply limited to 0.15 A | 5.0 V and 3.3 V present, green light blinking |
-| 2 | Resistance between GND and J2 minus | Above 1 MΩ |
-| 3 | 48 V limited to 0.5 A on J2, 470 Ω 10 W load on J3, permit held low, then held at 12 V | No voltage on J3 either way |
-| 4 | As 3, with a 10 Hz 12 V square wave as the permit | J3 on after 1 to 1.5 s |
-| 5 | As 4, with PUMP_EN tied to 3.3 V to take the processor out, then stop the wave high and low | J3 off within 1.5 s both times |
-| 6 | Pump and nozzles on a bucket, 3.5 bar for 10 minutes | No leaks |
-| 7 | Collect 1 litre through the flow meter, three times | Within 3 % after calibration |
-| 8 | Collect from each nozzle for one minute | All within 5 % of the mean |
-| 9 | Hang 22 kg from the clipped-on deck for 5 minutes, tethers slack | No movement or damage |
-| 10 | On the aircraft, **propellers off**: spray switch, mode change and radio off while pumping | Pump stops every time |
-| 11 | As 10, while watching radio signal strength | No change when the pump runs |
-| 12 | Altimeter reading with a full tank, pump on and off | No false readings |
+| 2 | Still powered, a 3.3 V then a 5 V square wave into J1 pin 4, measured on PWM_IN at D9's anode | Follows the input up to 3.3 V, and never above 3.7 V on 5 V |
+| 3 | Resistance between GND and J2 minus | Above 1 MΩ |
+| 4 | 48 V limited to 0.5 A on J2, 470 Ω 10 W load on J3, permit held low, then held at 12 V | No voltage on J3 either way |
+| 5 | As 4, with a 10 Hz 12 V square wave as the permit | J3 on after 1 to 1.5 s |
+| 6 | As 5, with PUMP_EN tied to 3.3 V to take the processor out, then stop the wave high and low | J3 off within 1.5 s both times |
+| 7 | Pump and nozzles on a bucket, 3.5 bar for 10 minutes | No leaks |
+| 8 | Collect 1 litre through the flow meter, three times | Within 3 % after calibration |
+| 9 | Collect from each nozzle for one minute | All within 5 % of the mean |
+| 10 | Hang 22 kg from the clipped-on deck for 5 minutes, tethers slack | No movement or damage |
+| 11 | On the aircraft, **propellers off**: spray switch, mode change and radio off while pumping | Pump stops every time |
+| 12 | As 11, while watching radio signal strength | No change when the pump runs |
+| 13 | Altimeter reading with a full tank, pump on and off | No false readings |
 
 Then fly the empty unit, then 2 litres, then 3.5, then 5. Arrow's logged payload
 flights reached 4.5 kg, and the belly port has no published limit. A unit

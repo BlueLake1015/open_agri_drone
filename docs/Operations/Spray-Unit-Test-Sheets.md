@@ -104,23 +104,24 @@ held still at working height. It decides whether 2.8 m lanes are honest.
 
 ## Sheet 3. Board bring-up
 
-Follow the twelve steps in the [spray unit build guide](../Manufacturing/Spray-Unit.md#tests-before-flight)
-and record them here. The pump stays disconnected until step 8.
+Follow the thirteen steps in the [spray unit build guide](../Manufacturing/Spray-Unit.md#tests-before-flight)
+and record them here. The pump stays disconnected until step 9.
 
 | Step | What it proves | Pass | Measured | Signature |
 | --- | --- | --- | --- | --- |
 | 1 | No short between 12VSW and ground | | | |
 | 2 | Board powers up, LED pattern | | | |
-| 3 | DroneCAN node appears, battery 3 shows 5000 mL | | | |
-| 4 | Permit alternating, pump output enabled | | | |
-| 5 | Permit stopped, pump output off within 1.5 s | | | |
-| 6 | Processor held in reset, pump output off | | | |
-| 7 | Flow meter pulses counted correctly | | | |
-| 8 | Pump runs, current within rating | | | |
-| 9 | Demand to flow follows the straight line | | | |
-| 10 | Tank-low switch stops the pump | | | |
-| 11 | No-flow fault raised when the hose is pinched | | | |
-| 12 | Spray switch off stops everything | | | |
+| 3 | A 5 V demand signal never lifts PWM_IN above 3.7 V | | | |
+| 4 | DroneCAN node appears, battery 3 shows 5000 mL | | | |
+| 5 | Permit alternating, pump output enabled | | | |
+| 6 | Permit stopped, pump output off within 1.5 s | | | |
+| 7 | Processor held in reset, pump output off | | | |
+| 8 | Flow meter pulses counted correctly | | | |
+| 9 | Pump runs, current within rating | | | |
+| 10 | Demand to flow follows the straight line | | | |
+| 11 | Tank-low switch stops the pump | | | |
+| 12 | No-flow fault raised when the hose is pinched | | | |
+| 13 | Spray switch off stops everything | | | |
 
 ---
 
