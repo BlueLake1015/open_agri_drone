@@ -6,6 +6,8 @@ AHRS
 Ainstein
 aiohttp
 allcanvas
+analysed
+authorises
 allset
 Alperen
 alperenag
@@ -238,6 +240,7 @@ JLCPCB
 JMRRC
 judgements
 journalctl
+generalises
 JRNPO
 Kalman
 kbit
@@ -688,6 +691,7 @@ HEXA
 hexacopter
 hexax
 HIEGHT
+HIPOWER
 highp
 Hirose
 HMNCS

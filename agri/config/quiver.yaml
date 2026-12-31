@@ -96,7 +96,12 @@ limits:
   # The budget below uses the weighed 17.21 kg; if the table is right, every
   # margin here shrinks by 0.34 kg.
   spec_aircraft_with_20ah_kg: 17.55
-  attachment_load_kg: null    # Arrow has not published a belly-port rating. ASK
+  # No belly-port rating exists and none is coming: the quick release is a
+  # generic clamp bought without a datasheet and the adapter under it is
+  # printed, and Arrow list the analysis as future work. Stays null because
+  # asserting a rating nobody holds would be worse than having none. The
+  # 22 kg / 30 min hang test is what authorises a full tank.
+  attachment_load_kg: null
 
 # ----------------------------------------------------------------------------
 # Mass budget. `position` is [x, y, z] in the frame described at the top.

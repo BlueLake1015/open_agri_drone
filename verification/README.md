@@ -12,8 +12,8 @@ CSV and JSON files beside it are the recorded results that the checks compare ag
 | Battery connector J9/J10 | The layout drills 1.20 mm. Molex drawing SD-46437-9000 asks for a finished plated hole of 1.02 ± 0.05 mm. See [drills](battery-drills.csv). | Agree the finished hole size and press-fit process with the board maker. |
 | Battery pre-charge | Arrow reported a pack without an output switch arcing on insertion and destroying the board's pre-charge circuit ([issue 290](https://github.com/Arrow-air/project-quiver/issues/290)). | Use a Tattu 4.0 pack. Keep the pre-charge circuit. |
 | 20 Ah pack data | The 20 Ah pack does not speak DroneCAN. With the original bridge script the capacity failsafes never act ([issue 286](https://github.com/Arrow-air/project-quiver/issues/286)). | Use `tattu_bridge_v2.py`. It decoded all 93 messages of Arrow's recording here, but Arrow has not finished reviewing it. Test the failsafes on the bench. |
-| 20 Ah pack fit | The CAD still shows the 30 Ah pack. The 20 Ah pack comes with a Molex or an ACES plug. | Ask Arrow which plug fits the battery board. Measure the pack. |
-| Main board R8 | The schematic says 100 kΩ, the part code is 10 kΩ. See [resistors](resistor-values.csv). | Ask Arrow, or measure a working board. |
+| 20 Ah pack fit | The CAD still shows the 30 Ah pack. | Measure the pack. The plug is settled: order the **Molex** variant, because the battery board carries two Molex EXTreme Ten60Power connectors and no ACES footprint ([decision 2](arrow-interface-decisions.md#2-the-plug-is-molex)). |
+| Main board R8 | The KiCad value says 100 kΩ; the part code and the retained Altium value both say 10 kΩ. See [resistors](resistor-values.csv). | Settled: **fit the 10 kΩ**, which is what the BOM orders. R8 sits behind an open jumper and is out of circuit as built, so Arrow's schematic was left alone ([decision 4](arrow-interface-decisions.md#4-main-board-r8-fit-the-10-kω-and-it-changes-nothing)). |
 | Main board spacing | Five component [courtyards](courtyards.json) overlap. | Arrow has assembled this revision. Ask whether they hit a problem. |
 | Navigation cables | J7 and J9 show supply and ground swapped between the wire table and the schematic. | Check with a meter before connecting a receiver. |
 | Other harnesses | 21 of 28 need review: ESC signal pinouts, HM30 connector views, Ethernet pairs, and wire gauges outside connector ratings. See [harness](harness.csv) and [terminals](harness-terminals.csv). | Check each cable end to end against the real connectors. |
@@ -35,12 +35,12 @@ A [design draft](../docs/Manufacturing/Spray-Unit.md). These points decide wheth
 | Check valve spring | The design budgets 0.5 bar for the nozzle check valves. The spring these bodies ship with is 10 psi, 0.69 bar, which would eat 0.14 bar of the 0.36 bar the pump has in hand. | Order the 8 psi spring (0.55 bar) explicitly, and confirm it on arrival. |
 | Spray uniformity | Rests entirely on an unmeasured number. The modelled deposit varies 7 % across a lane and 10.5 % over a whole sprayed 0.3 ha rectangle, which would be acceptable - but that is at an assumed 80 degree effective fan. At 70 degrees it is 13 %, at 60 degrees 22 %, and nobody has measured which it is. Short lanes make it worse: on the 0.1 ha demo field the simulated flight gives 26 %, because the aircraft spends most of each lane accelerating or braking. | Measure the fan on water-sensitive paper (test sheet 2.5). That one measurement decides whether 2.8 m lanes hold. |
 | Propeller handedness | The CAD labels the front-right and back-left propellers CW, while ArduPilot's quad X turns those two motors counter-clockwise. Probably a labelling convention in the STEP files. | Check which way each motor turns before the first flight, propellers off. |
-| Belly port strength | 7.2 kg would hang from a latch with no published rating. | Ask Arrow, then do the 22 kg hang test. Use the tethers. |
+| Belly port strength | 7.2 kg hangs from a latch with no published rating, and there will not be one: the quick release is an unrated COTS clamp, the 30 mm adapter under it is printed PETG-CF, and Arrow's PT3 report lists analysis and destructive testing of the printed structures as future work. | Nothing to ask. The **22 kg hang test is now the rating** — 30 minutes rather than 5, because printed thermoplastic fails by creep. Tethers must be webbing, slack under 100 mm ([decision 1](arrow-interface-decisions.md#1-the-bottom-port-has-no-load-rating-and-asking-would-not-have-produced-one)). |
 | Mounting height | Arrow's document says -171 mm. The CAD halves only fit together at -175 mm. | Measure a clipped-together pair. |
 | Weight margin | About 0.6 kg below the 25 kg limit with a full tank. | Weigh everything. Fill less if needed. |
-| Control board | Never built. A [first review](spray-board-review.md) found seven things to fix or confirm. Two were fixed in the draft the same day: the demand input now has a clamp diode (D9), and the pump-live pull-up R13 is 47 kΩ. The two below can still change the hardware. | An independent reviewer, then the bench tests. |
+| Control board | Never built. A [first review](spray-board-review.md) found seven things to fix or confirm. Two were fixed in the draft the same day: the demand input now has a clamp diode (D9), and the pump-live pull-up R13 is 47 kΩ. One of the two below can still change the hardware. | An independent reviewer, then the bench tests. |
 | Pump switch failure | Every layer of the cutoff acts on one MOSFET's gate. If that MOSFET fails short the pump cannot be stopped; the tank empties in about four minutes. Detected, indicated, not stoppable. | A decision, not a fix. See the [decision note](spray-board-decisions.md). |
-| Fuse breaking capacity | F1 breaks 50 A. A dead short on this pack draws 500 to 2,800 A, so F1 covers overload but not a short circuit, and no fuse of that size would. Arrow's F2 on the main board, which feeds the same branch, is the same series with the same rating. | Ask Arrow whether 50 A is deliberate. See the [decision note](spray-board-decisions.md). |
+| Fuse breaking capacity | F1 breaks 50 A. A dead short on this pack draws 500 to 2,800 A, so F1 covers overload but not a short circuit. Arrow's F2 on the main board, which feeds the same branch, is the same series with the same rating. | Decided: **keep F1**. A cartridge that can break the fault exists (1,000 A at 72 V DC) but melts no faster than Arrow's fuse upstream, so it might simply move the failure inside the aircraft. Effort goes into making a short unlikely instead, and a spare F2 goes in the field kit. See the [decision note](spray-board-decisions.md#decision-1-is-50-a-of-breaking-capacity-enough-here-decided-yes-keep-f1). |
 | Altimeter view | The tank clears the radar beam by less than one degree, using a reseller's beam figure. | Test for false readings with a full tank. |
 | Centre of gravity | The pump sits behind centre. | Balance the aircraft with the unit fitted. |
 
@@ -67,17 +67,22 @@ Compared with Arrow's `main` at `5d94e3d`:
 | Payload with the 30 Ah pack | 3.95 kg | Same report |
 | Heaviest logged payload in the endurance study | 4.50 kg | [T-03 study](../docs/Operations/T-03_Endurance-Metrics-Study/Report_of_T-03_Endurance_Metrics_Study.md) |
 | Payload port power | About 13 W shared by three ports | [Issue 234](https://github.com/Arrow-air/project-quiver/issues/234) |
-| Belly port load rating | Not published | Arrow interface document, version 1.0 draft |
+| Belly port load rating | Not published, and not held by anyone | Arrow interface document, version 1.0 draft; [decision 1](arrow-interface-decisions.md) |
+| Payload capacity, as Arrow state it | 5-8 kg over three interfaces | [Project overview](../docs/index.md) and the repository front page — design intent, not a rating |
 
 Two lessons come from Arrow's pellet flights ([issue 233](https://github.com/Arrow-air/project-quiver/issues/233)).
 Dispensing continued while the aircraft flew home after losing radio. Powering
 the dispenser from the shared 12 V supply coincided with radio dropouts.
 
-## Open questions for Arrow
+## Four interface questions, decided without asking
 
-Four answers that can change hardware are drafted in
-[questions-for-arrow.md](questions-for-arrow.md), with space to record what
-comes back.
+[arrow-interface-decisions.md](arrow-interface-decisions.md) holds four
+questions that were drafted to send to Arrow and were decided here instead.
+Three were answerable from Arrow's own files, which are in this repository: the
+pack plug is Molex, the demand line is 3.3 V and unbuffered, and main board R8
+should be the 10 kΩ its part code names. The fourth has no answer to give — the
+bottom port's load rating has never been calculated or tested by anyone — so
+the hang test became the rating.
 
 ## Spray missions in the simulator
 

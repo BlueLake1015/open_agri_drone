@@ -118,7 +118,9 @@ The full list is in [spray-unit-bom.csv](./spray-unit-bom.csv). Start with these
    bigger nozzles, not just a slower aircraft.
 2. **Jerrycan 5202.** Measure length, width, height and the neck position.
 3. **Quick release 5207.** Measure from the aircraft's lower plate to the payload
-   half's bolt face. The CAD assumes 50 mm.
+   half's bolt face. The CAD assumes 50 mm. It carries no load rating and will
+   not get one - it is a generic clamp bolted to a printed adapter - so step 10
+   of the tests below is what authorises flying a full tank.
 
 Enter the measurements in `design.py`, then rerun the tests before cutting or
 printing. The [build pack](./Build-Pack.md) is the full order of work and the
@@ -151,11 +153,21 @@ XT30. It mates with J2 on the control board.
 > This run is fused at both ends: F2, a 5 A fuse on the aircraft's main board,
 > and F1, 4 A, on ours. Both break 50 A, against a pack that can deliver
 > hundreds of amps into a short, so they cover a stalled pump and not a short
-> circuit. Being 4 A and 5 A of the same family they will not discriminate
-> either, so a fault here can take out the main board's fuse as well. Route the
-> cable clear of edges, and do not leave the aircraft battery connected while
-> anyone works on it. See the
-> [board review](../../verification/spray-board-review.md).
+> circuit. Fitting a cartridge that can break the fault was considered and
+> rejected: it melts no faster than F2 does, so it might simply let the
+> aircraft's fuse blow instead of ours. The protection against a short is
+> therefore how the cable is run, not what is in series with it:
+>
+> * one continuous length, no joints anywhere along it;
+> * strain-relieved at both ends, so nothing pulls on a terminal;
+> * sleeved where it crosses the frame or any edge.
+>
+> Being 4 A and 5 A of the same family the two fuses will not discriminate, so a
+> fault here can take out the main board's fuse as well - **carry a spare F2
+> cartridge**, a 5 A Nano2, because that one is inside the aircraft. Do not
+> leave the aircraft battery connected while anyone works on this cable. See the
+> [board review](../../verification/spray-board-review.md) and the
+> [decision note](../../verification/spray-board-decisions.md).
 
 **5403, pump.** 20 AWG for power, 24 AWG for the signal.
 
@@ -188,7 +200,11 @@ float switch that closes when the tank is low goes on J6.
 7. Band the pump under the rear of the deck.
 8. Plumb: weighted suction hose in the can, filter, pump, flow meter, tees, nozzles.
 9. Screw the control board into its box, seal the cable glands and close the lid.
-10. Fit both safety tethers between the deck and the frame.
+10. Fit both safety tethers between the deck and the frame. **Webbing, not wire
+    rope**, and take up the slack until no more than 100 mm is loose. A 350 mm
+    webbing sling catches the full unit at about 0.97 kN from 100 mm of slack;
+    wire rope of the same length catches it at about 2.4 kN, past the rating of
+    a 2 kN sling.
 
 Fill the can only with the unit off the aircraft.
 
@@ -207,14 +223,18 @@ Stop at the first failure. Use water only.
 | 7 | Pump and nozzles on a bucket, 3.5 bar for 10 minutes | No leaks |
 | 8 | Collect 1 litre through the flow meter, three times | Within 3 % after calibration |
 | 9 | Collect from each nozzle for one minute | All within 5 % of the mean |
-| 10 | Hang 22 kg from the clipped-on deck for 5 minutes, tethers slack | No movement or damage |
+| 10 | Hang 22 kg from the clipped-on deck for 30 minutes, tethers slack. Measure the gap between the quick-release halves at the start and the end | No movement, no damage, and the gap unchanged |
 | 11 | On the aircraft, **propellers off**: spray switch, mode change and radio off while pumping | Pump stops every time |
 | 12 | As 11, while watching radio signal strength | No change when the pump runs |
 | 13 | Altimeter reading with a full tank, pump on and off | No false readings |
 
 Then fly the empty unit, then 2 litres, then 3.5, then 5. Arrow's logged payload
-flights reached 4.5 kg, and the belly port has no published limit. A unit
-holding 2 litres already weighs 4.2 kg.
+flights reached 4.5 kg, and the belly port has no published limit and will not
+get one. A unit holding 2 litres already weighs 4.2 kg.
+
+Re-torque the four M3 screws through the printed adapter after the first three
+flights. PETG relaxes under bolt preload, and a joint that loses preload works
+loose rather than breaking.
 
 ## Settings
 

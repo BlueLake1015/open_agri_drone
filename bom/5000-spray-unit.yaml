@@ -171,10 +171,13 @@ items:
     name: Quick Release, Payload Half
     qty: 1
     sourcing: cots
-    notes: Not something to source separately - it is the payload half of aircraft part 2112 and
-      comes with the bottom port. What is open is its load rating, which Arrow has not published
-      and which the whole 7.2 kg unit hangs from. That is question 1 in
-      verification/questions-for-arrow.md, not a purchasing decision.
+    notes: >-
+      Not something to source separately - it is the payload half of aircraft part 2112 and
+      comes with the bottom port. Its load rating is not published and never will be: 2112 is
+      a generic quick-release clamp bought without a datasheet, the 30 mm adapter under it is
+      printed PETG-CF, and Arrow list analysis of the printed structures as future work. The
+      whole 7.2 kg unit hangs from it, so the 22 kg hang test is the rating. See
+      verification/arrow-interface-decisions.md.
     suppliers:
       - name: Arrow Air
         part_number: "2112"
@@ -183,12 +186,17 @@ items:
     name: Safety Tether
     qty: 2
     sourcing: cots
-    spec: 300 to 400 mm sling, either 5 mm wire rope with swaged thimbles or 25 mm webbing,
-      with a screw-lock carabiner at each end, each rated 2 kN or more
+    spec: 300 to 400 mm sling of 25 mm webbing, with a screw-lock carabiner at each end,
+      each rated 2 kN or more. Webbing, NOT wire rope.
     unit_cost_usd: 9.00
-    notes: Joins the deck to the frame in case the quick release lets go. Rate it for the drop,
-      not the weight - 7.2 kg arrested over a short sling is several times its static load, which
-      is why 2 kN rather than 100 kg. Price is a typical retail figure, not a quote.
+    notes: >-
+      Joins the deck to the frame in case the quick release lets go. Rate it for the drop, not
+      the weight - 7.2 kg arrested over a short sling is several times its static load, which is
+      why 2 kN rather than 100 kg. Webbing only: fitted with 100 mm of slack, a 350 mm webbing
+      sling catches 7.2 kg at about 0.97 kN, while 5 mm wire rope of the same length catches it
+      at about 2.4 kN and is already over its rating. Keep the slack under 100 mm either way.
+      Working in verification/arrow-interface-decisions.md. Price is a typical retail figure,
+      not a quote.
     suppliers:
       - name: any climbing or lifting supplier
         note: commodity part; the rating on the carabiner is what matters

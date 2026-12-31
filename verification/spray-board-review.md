@@ -21,8 +21,8 @@ and what did not.
 | # | Severity | Finding | Status |
 | --- | --- | --- | --- |
 | 1 | High | A short-circuit failure of Q3 defeats every layer of the pump cutoff | Open, needs a decision |
-| 2 | High | The demand input has no clamp, and the flight controller's signal level is unconfirmed | **Fixed**: D9 added |
-| 3 | **High** | The fuse breaks 50 A; a short on this pack draws hundreds to thousands | Open, needs a decision |
+| 2 | High | The demand input has no clamp, and the flight controller's signal level is unconfirmed | **Fixed**: D9 added; level settled at 3.3 V |
+| 3 | **High** | The fuse breaks 50 A; a short on this pack draws hundreds to thousands | **Decided**: F1 stays, accepted risk |
 | 4 | Medium | The pump-live sense has little margin and optocouplers fade with age | **Fixed**: R13 is now 47 kΩ |
 | 5 | Low | Gate drive is 7.8 V against a threshold that can be 5.0 V | Open, measure on the bench |
 | 6 | Low | The inrush claim rests on an unrecorded assumption | Open, catch it on a scope |
@@ -76,9 +76,14 @@ resistor, not a divider: the processor pin sees essentially the full signal.
   the signal is high. It is not rated to do that, and the pin, or the module,
   would be damaged.
 
-Nobody has confirmed which level the attachment port delivers - that is still
-[question 3 for Arrow](questions-for-arrow.md) - so the board was changed to
-work either way.
+Nobody has measured which level the attachment port delivers. Tracing it
+across all four boards settles it on paper: there is no buffer, level shifter
+or logic gate anywhere between the flight controller and the port, so the pin
+is the Pix32 v6's own pin and the level is 3.3 V
+([decision 3](arrow-interface-decisions.md#3-the-demand-line-is-33-v-and-no-part-of-the-aircraft-can-change-it)).
+The board was changed to work either way regardless, and that matters more now
+than it did: because the line is unbuffered end to end, D9 is the only thing
+between a payload wiring mistake and the flight controller's pin.
 
 **The fix.** D9, a Vishay BAT54W Schottky diode in SOD-123, now runs from
 PWM_IN to the 3.3 V rail: anode on the signal, cathode on the rail. It sits
@@ -111,8 +116,10 @@ Measure the pin voltage on the bench before trusting any of this
 
 ### 3. The fuse cannot interrupt a short on this pack (High, was Medium)
 
-F1 is a Littelfuse 0154004.DR, a 4 A Nano2 surface-mount fuse, in the positive
-battery line ahead of the TVS. The placement is right. The part is not.
+F1 is a Littelfuse 0154004.DR in the positive battery line ahead of the TVS -
+an SMF OMNI-BLOK fuse block, type 154, rated 8 A at 125 V, supplied with a 4 A
+0451004 very-fast-acting Nano2 cartridge in it. The placement is right. The
+breaking capacity is not.
 
 The original finding was that its DC rating was unverified. Chasing that turned
 up something worse. Every source for the 154 series - the Littelfuse product
@@ -150,18 +157,28 @@ The battery board has no main pack fuse either: its F1, F2 and F4 are small
 auxiliary parts, and the main path to the motors is unfused, which is normal on
 an aircraft of this kind.
 
-So this is not a part swap, it is a decision about the protection scheme:
+So this is not a part swap, it is a decision about the protection scheme. It
+has since been taken, in the [decision note](spray-board-decisions.md), and the
+short version is:
 
-* **Ask Arrow first.** Either they know something about the fault current that
-  is not in the files - the pack's own protection, say - or F2 has the same
-  gap. Their answer decides whether this is ours to fix.
+* **F1 stays.** A cartridge that can break the fault does exist - a Littelfuse
+  215 Series 5 x 20 mm ceramic at 4 A is rated 1,000 A at 72 V DC - but its
+  melting I²t, 47 A²s, is the same order as the chip fuse Arrow have upstream,
+  so it is a coin toss which one opens first. Losing that toss moves the
+  failure inside the aircraft. Buying certainty means a lower current rating,
+  and the pump's stated 2.5 A maximum closes that off.
 * **Keep F1 for what it can do.** Against a stalled pump or a partial fault
   drawing five or ten amps it works correctly and within its rating. It is
   overload protection, not short-circuit protection, and the build guide should
   not imply otherwise.
-* **Note that 4 A and 5 A of the same family will not discriminate.** A fault
-  on this board is as likely to take out F2 on the main board as F1 on ours,
-  and F2 is the one that needs the aircraft opened up to replace.
+* **4 A and 5 A of the same family will not discriminate.** A fault on this
+  board is as likely to take out F2 on the main board as F1 on ours, and F2 is
+  the one that needs the aircraft opened up to replace - so a spare F2
+  cartridge now goes in the field kit.
+* **The effort goes into making a short unlikely instead.** The pump branch is
+  the only high-voltage wiring this unit adds: one continuous run, no joints
+  along its length, strain-relieved at both ends, sleeved where it crosses the
+  frame.
 
 Until the question is answered, treat the pump feed as protected against
 overload but not against a hard short, and keep the battery disconnected while

@@ -149,8 +149,10 @@ and record them here. The pump stays disconnected until step 9.
 | 4.2 | Full unit mass | 7.20 kg | |
 | 4.3 | Aircraft mass, no payload, 20 Ah pack | 17.21 kg | |
 | 4.4 | Take-off mass, full tank | 24.41 kg, limit 25.00 | |
-| 4.5 | Hang test, 22 kg on the quick release for 10 minutes | No movement | |
-| 4.6 | Safety tethers fitted, both sides | | |
+| 4.5 | Hang test, 22 kg on the quick release for 30 minutes. This is the port's rating - no published one exists | No movement, no damage | |
+| 4.5a | Gap between the quick-release halves, before and after 4.5 | Unchanged. Any growth is the printed adapter creeping | |
+| 4.6 | Safety tethers fitted, both sides. Webbing, not wire rope | | |
+| 4.6a | Slack in each tether with the unit hanging | 100 mm or less | |
 | 4.7 | Centre of gravity, full tank | 15 mm behind centre | |
 | 4.8 | Centre of gravity, empty tank | 15 mm behind centre | |
 | 4.9 | Radar altimeter reading on the ground, full tank | Matches a tape measure | |

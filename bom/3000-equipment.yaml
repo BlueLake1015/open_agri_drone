@@ -239,8 +239,13 @@ items:
       - name: Tattu
         part_number: Tattu 4.0 14S 20000 mAh
         url: https://grepow.com/uav-battery/14s-20000mah-25c-high-power-smart-battery.html
-    notes: Chosen over the 30 Ah pack because it leaves 7.45 kg of payload instead of 3.95 kg.
-      Sold with Molex or ACES plugs. Ask Arrow which one fits the battery board. The CAD
+    notes: >-
+      Chosen over the 30 Ah pack because it leaves 7.45 kg of payload instead of 3.95 kg.
+      Sold with either a Molex or an ACES plug, as separate products. Order the MOLEX one.
+      The battery board carries two Molex EXTreme Ten60Power connectors, J9 and J10
+      (464379206, five power circuits plus one CAN pin each), and no ACES footprint
+      anywhere on it. See verification/arrow-interface-decisions.md. Listings disagree
+      about 25C or 35C for what looks like the same pack - confirm before paying. The CAD
       still shows the 30 Ah pack. Needs tattu_bridge_v2.py and params-battery-20Ah.param.
       No price yet, so the build cost total leaves it out.
   - id: "3501"
