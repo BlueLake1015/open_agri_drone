@@ -132,7 +132,7 @@ The proximity sensor is always configured in `standard-params.param`, but obstac
 
 ### Motors & ESCs
 
-Quiver uses DroneCAN ESCs. Motor outputs 1–4 are mapped via `CAN_D1_UC_ESC_BM = 15`; PWM/DShot output settings are not the primary ESC control path for the standard dev-kit configuration.
+Quiver uses DroneCAN ESCs. Motor outputs 1–4 are mapped via `CAN_D1_UC_ESC_BM = 15`; PWM/DShot output settings are not the primary ESC control path for the standard dev-kit configuration. Each ESC connector nevertheless carries a PWM line as well as CAN, so `MOT_PWM_TYPE` is not idle: it is `0`, normal PWM.
 
 | Parameter | Value | Notes |
 |-----------|-------|-------|
@@ -140,7 +140,7 @@ Quiver uses DroneCAN ESCs. Motor outputs 1–4 are mapped via `CAN_D1_UC_ESC_BM 
 | `MOT_SPIN_ARM` | `0.07` | Low spin on arm |
 | `MOT_SPIN_MIN` | `0.1` | Minimum throttle in-flight |
 | `MOT_SPIN_MAX` | `0.95` | Leaves headroom for control |
-| `MOT_THST_EXPO` | `0.74` | Calibrated for T-Motor MN501S |
+| `MOT_THST_EXPO` | `0.74` | Thrust curve. The note that this was calibrated for a T-Motor MN501S does not match the dev kit, which flies four XRotor X6 PLUS units — treat the value as unverified for this motor |
 
 > ⚠️ `MOT_THST_HOVER` is auto-learned and drone-specific. Not included in standard file.
 
@@ -150,10 +150,12 @@ Quiver uses DroneCAN ESCs. Motor outputs 1–4 are mapped via `CAN_D1_UC_ESC_BM 
 | Parameter | Value | Notes |
 |-----------|-------|-------|
 | `BATT_MONITOR` | `9` | DroneCAN ESC voltage/current monitor |
-| `BATT_CAPACITY` | `30000` | 30Ah — matches Tattu 30Ah pack |
-| `BATT_ARM_VOLT` | `42` | Minimum voltage to arm (~3.5V/cell on 12S) |
-| `MOT_BAT_VOLT_MAX` | `60.9` | Full charge (12S × 4.2V) |
-| `MOT_BAT_VOLT_MIN` | `46.2` | Low threshold (12S × 3.85V) |
+| `BATT_CAPACITY` | `30000` | 30Ah — matches the Tattu 30Ah pack. Load `params-battery-20Ah.param` for the 20Ah pack |
+| `BATT_ARM_VOLT` | `47.5` | Minimum voltage to arm (3.39V/cell on 14S) |
+| `BATT_LOW_VOLT` | `46.2` | Low battery (3.3V/cell on 14S) |
+| `BATT_CRT_VOLT` | `44.8` | Critical battery (3.2V/cell on 14S) |
+| `MOT_BAT_VOLT_MAX` | `60.9` | Full charge (14S × 4.35V, HV cells) |
+| `MOT_BAT_VOLT_MIN` | `46.2` | Thrust-compensation floor (14S × 3.3V, ArduPilot's recommendation) |
 | `BATT_FS_LOW_ACT` | `2` | Low battery → RTL |
 | `BATT_FS_CRT_ACT` | `1` | Critical battery → Land |
 

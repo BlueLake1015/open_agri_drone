@@ -7,6 +7,12 @@
 #
 # Avoidance behavior: BendyRuler path planning, stop+slide mode
 # Safe margins: slow-down at 5m, hard stop at 4m
+#
+# Corrected in this fork: OA_OPTIONS was 1. Bit 0 is Rover-only and is not
+# implemented on any vehicle, and the two bits Copter does define only work
+# under the Dijkstra planner, not BendyRuler. Avoidance is enabled by OA_TYPE
+# and AVOID_ENABLE, which are unchanged. See
+# verification/flight-parameter-decisions.md.
 
 AVOID_ENABLE,3
 AVOID_ACCEL_MAX,3
@@ -29,4 +35,4 @@ OA_DB_QUEUE_SIZE,80
 OA_DB_RADIUS_MIN,0.2
 OA_DB_SIZE,100
 OA_MARGIN_MAX,4
-OA_OPTIONS,1
+OA_OPTIONS,0

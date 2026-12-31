@@ -60,7 +60,12 @@ frame:
 propulsion:
   cells_series: 14
   cell_nominal_v: 3.80        # LiHV nominal; 14 x 3.80 = 53.2 V as sold
-  cell_full_v: 4.35           # MOT_BAT_VOLT_MAX 60.9 in Arrow's parameters
+  # 14 x 4.35 = 60.9 V = MOT_BAT_VOLT_MAX in Arrow's parameters, and 4.35 V is
+  # the HV charge that goes with the 3.80 V nominal the vendor advertises.
+  # The vendor page prints no charge voltage, so CONFIRM on the first charge:
+  # if the pack stops at 58.8 V it is a 4.2 V cell and this becomes 4.20.
+  # See verification/flight-parameter-decisions.md.
+  cell_full_v: 4.35
   cell_empty_v: 3.35          # Grepow GRPA9A6232 first-cell limit at >= 0.5C
   battery_capacity_ah: 20.0
   battery_usable_fraction: 0.75   # Arrow's low-battery stage is 25 % remaining

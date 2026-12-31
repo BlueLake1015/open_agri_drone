@@ -927,3 +927,8 @@ optocouplers
 SLLSER
 unranked
 Espressif
+Lipo
+Norminal
+Linearization
+DSHOT
+Dijkastras

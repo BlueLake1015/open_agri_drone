@@ -247,6 +247,9 @@ items:
       anywhere on it. See verification/arrow-interface-decisions.md. Listings disagree
       about 25C or 35C for what looks like the same pack - confirm before paying. The CAD
       still shows the 30 Ah pack. Needs tattu_bridge_v2.py and params-battery-20Ah.param.
+      Sold as an HV pack at 53.2 V nominal, so 4.35 V per cell, but the vendor page
+      prints no charge voltage: watch the first charge and confirm it reaches 60.9 V,
+      because MOT_BAT_VOLT_MAX depends on it (verification/flight-parameter-decisions.md).
       No price yet, so the build cost total leaves it out.
   - id: "3501"
     name: Remote Control Transmitter

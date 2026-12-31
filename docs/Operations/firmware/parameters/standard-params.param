@@ -9,6 +9,12 @@
 #
 # See the Firmware & Parameters docs page for full documentation
 #
+# Corrected in this fork: MOT_PWM_TYPE was 10, which ArduPilot does not define
+# (the output-type enum ends at 9). It behaves as 0 today only because the
+# firmware falls back to normal PWM for unknown values. See
+# verification/flight-parameter-decisions.md. MOT_BAT_VOLT_MAX 60.9 and
+# MOT_BAT_VOLT_MIN 46.2 are correct for the 14S HV pack and were left alone.
+#
 # ⚠️  After loading, calibrate per-drone:
 #   - Compass (COMPASS_OFS_*, COMPASS_DIA_*, etc.)
 #   - Accelerometer (INS_ACCOFFS_*, INS_ACCSCAL_*)
@@ -182,7 +188,7 @@ MOT_BAT_VOLT_MIN,46.2
 MOT_HOVER_LEARN,2
 MOT_PWM_MAX,1950
 MOT_PWM_MIN,1050
-MOT_PWM_TYPE,10
+MOT_PWM_TYPE,0
 MOT_SAFE_TIME,1
 MOT_SPIN_ARM,0.07
 MOT_SPIN_MAX,0.95

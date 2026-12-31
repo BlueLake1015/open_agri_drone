@@ -11,6 +11,7 @@ This directory holds prose you read and data you do not:
 | [VALIDATION.md](VALIDATION.md) | What evidence a release would need |
 | [spray-board-review.md](spray-board-review.md), [spray-board-decisions.md](spray-board-decisions.md) | The control board's findings and the one open judgement |
 | [arrow-interface-decisions.md](arrow-interface-decisions.md) | Four interface questions settled from Arrow's own files |
+| [flight-parameter-decisions.md](flight-parameter-decisions.md) | Four flight settings settled from the ArduPilot source |
 | [baselines/](baselines) | Generated records the checks compare a later run against. Do not hand-edit; regenerate them. |
 
 ## Fix or confirm before building
@@ -30,7 +31,8 @@ This directory holds prose you read and data you do not:
 | Top cap, Step 20 | A 5.7 mm insert is listed for a 4.65 mm deep hole, in line with the LiDAR. | Get the joint drawing from Arrow. |
 | Fasteners | Step 6 lists two different head types. Step 12 may need eight M2×5 screws, not four. The cap seal needs about 1,092 mm plus allowance. | Dry-fit before buying in quantity. |
 | Weight | 16 CAD instances have no mass. | Weigh every part, then the complete aircraft. |
-| Flight settings | `MOT_BAT_VOLT_MAX`, `MOT_BAT_VOLT_MIN`, `MOT_PWM_TYPE` and `OA_OPTIONS` hold values outside the ArduPilot documentation. | Ask Arrow what they fly with. |
+| Thrust curve | `MOT_THST_EXPO` is 0.74, documented as calibrated for a T-Motor MN501S. The aircraft flies four Hobbywing XRotor X6 PLUS units ([Dev-Kit report](../docs/Engineering-Reports/Dev-Kit-Engineering-Report.md), BOM 3111), so the number was calibrated on a motor this aircraft does not have, or the note is wrong about which. Found while deciding the flight settings. | Ask Arrow which motor produced 0.74, or re-derive it from a thrust stand or a logged hover. It shapes every throttle command, so it is not a label-only problem. |
+| Flight settings | `MOT_BAT_VOLT_MAX`, `MOT_BAT_VOLT_MIN`, `MOT_PWM_TYPE` and `OA_OPTIONS` held values outside the ArduPilot documentation. | Settled without asking: the two voltages are **correct** for a 14S HV pack and only fell outside a published range written for 12S; `MOT_PWM_TYPE` is now **0** because ArduPilot defines no value 10, and `OA_OPTIONS` is now **0** because every bit it has is unimplemented or Dijkstra-only ([flight parameters](flight-parameter-decisions.md)). Confirm the pack charges to 60.9 V on the first charge. |
 
 ## Spray unit
 
@@ -69,6 +71,7 @@ Compared with Arrow's `main` at `5d94e3d`:
 | Python project | `src/pyproject.toml` and `agri/pyproject.toml` replaced by one `pyproject.toml` at the root, and `src/constraints.txt` moved to `constraints.txt`. | Ours. One virtual environment and one `pytest` for both packages. Three files to re-resolve if Arrow ever changes theirs. |
 | `quiver` layout | Our 20 analysis modules moved out of the top level into `quiver/review/` and `quiver/fit/`. Arrow's own modules and packages are untouched. | Ours. Every moved file was added by this fork, so upstream merges are unaffected. |
 | `verification/` layout | Generated records moved from `verification/` into `verification/baselines/`. | Ours. This whole directory is ours. |
+| Flight parameters | `MOT_PWM_TYPE` 10 -> 0 in `standard-params.param`; `OA_OPTIONS` 1 -> 0 in `params-object-avoidance.param`. | Ours. Neither changes how the aircraft flies today; both remove a value the firmware does not define. |
 
 ## Limits the spray unit must respect
 
@@ -95,6 +98,18 @@ pack plug is Molex, the demand line is 3.3 V and unbuffered, and main board R8
 should be the 10 kΩ its part code names. The fourth has no answer to give — the
 bottom port's load rating has never been calculated or tested by anyone — so
 the hang test became the rating.
+
+## Four flight settings, decided from the source
+
+[flight-parameter-decisions.md](flight-parameter-decisions.md) holds the other
+set that was drafted as questions for Arrow. Two were right as written:
+`MOT_BAT_VOLT_MAX` 60.9 and `MOT_BAT_VOLT_MIN` 46.2 are 4.35 V and 3.3 V per
+cell on 14 cells, and only looked wrong because the range in ArduPilot's
+parameter documentation was written for a 12S aircraft. Nothing reads that
+range at runtime, which we confirmed by setting both over MAVLink in the
+simulator and reading them back unchanged. The other two were changed:
+`MOT_PWM_TYPE` 10 is a value the firmware does not define, and `OA_OPTIONS` 1
+is a bit that exists only as a `ToDo` comment in Rover.
 
 ## Spray missions in the simulator
 
