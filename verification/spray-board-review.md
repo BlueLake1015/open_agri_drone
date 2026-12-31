@@ -7,6 +7,9 @@ on the same day and before anyone ordered a panel; the entries below say
 what changed and what the parts now do. The board is still revision A because
 it has never been fabricated.
 
+Two of the findings below are decisions rather than corrections, and they are
+written up for a reviewer in [the decision note](spray-board-decisions.md).
+
 **This is not the independent review the board still needs.** It was done by
 the same party that drew the board, so it catches careless errors, not
 misconceptions. Someone who works with power electronics should look at it
@@ -134,21 +137,35 @@ out around 50 to 300 A of breaking capacity; reaching the thousands means a
 sand-filled ceramic body, which means a cartridge and a holder, not a 6 mm part
 on a payload board.
 
-So this is not a part swap, it is a decision about where protection lives:
+**And Arrow made the same choice.** The aircraft's main board fuses the belly
+port tap with F2, a 0154005.DR - the same 154 series, 5 A instead of 4 A, with
+the same 50 A breaking capacity - sitting between the HV+ bus and J26. So the
+pump branch already has a fuse at its source, and our F1 is the second one in
+the same wire. Two things follow. The supply harness is not unprotected, which
+is worth knowing. And whatever is wrong with F1 is equally wrong with F2, which
+makes this a question about how the whole platform protects its auxiliary
+branches rather than a defect in this board alone.
 
-* **Put it at the battery tap.** A fuse rated for the pack, at the point the
-  pump supply leaves the main battery, protects the harness as well. Which
-  matters, because today the harness between the pack and this board
-  ([5402](../bom/5000-spray-unit.yaml)) is protected by nothing at all - F1
-  sits at the far end of it. Choosing the part needs the pack's real internal
-  resistance, which is itself a `MEASURE` item.
+The battery board has no main pack fuse either: its F1, F2 and F4 are small
+auxiliary parts, and the main path to the motors is unfused, which is normal on
+an aircraft of this kind.
+
+So this is not a part swap, it is a decision about the protection scheme:
+
+* **Ask Arrow first.** Either they know something about the fault current that
+  is not in the files - the pack's own protection, say - or F2 has the same
+  gap. Their answer decides whether this is ours to fix.
 * **Keep F1 for what it can do.** Against a stalled pump or a partial fault
-  drawing five or ten amps it works correctly and within its rating. That is
-  worth having. It is overload protection, not short-circuit protection, and
-  the build guide should not imply otherwise.
+  drawing five or ten amps it works correctly and within its rating. It is
+  overload protection, not short-circuit protection, and the build guide should
+  not imply otherwise.
+* **Note that 4 A and 5 A of the same family will not discriminate.** A fault
+  on this board is as likely to take out F2 on the main board as F1 on ours,
+  and F2 is the one that needs the aircraft opened up to replace.
 
-Until that decision is made, treat the pump feed as unprotected against a hard
-short and keep the battery disconnected while anyone is working on the boom.
+Until the question is answered, treat the pump feed as protected against
+overload but not against a hard short, and keep the battery disconnected while
+anyone is working on the boom.
 
 ### 4. The pump-live sense runs on thin margin (Medium) - fixed, R13 is 47 kΩ
 

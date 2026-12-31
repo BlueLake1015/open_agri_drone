@@ -236,6 +236,7 @@ iדdg
 Jetson
 JLCPCB
 JMRRC
+judgements
 journalctl
 JRNPO
 Kalman
@@ -868,6 +869,7 @@ ulps
 unmodeled
 Unmodeled
 unrealisable
+unfused
 unreviewed
 unrot
 UPFLOW

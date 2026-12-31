@@ -27,8 +27,10 @@ clamp voltage against Q3's rating and the 0.6 mm isolation gap came out fine.
 Three findings were fixed in this draft: D9 now clamps the demand input, R13
 rose from 10 kΩ to 47 kΩ so the pump-live optocoupler keeps working as it ages,
 and the red light now follows the pump instead of the command that asked for it.
-Still open: what happens if Q3 fails short, and that F1 breaks 50 A against a
-pack that can push hundreds of amps into a short. Heat with the lid closed is
+Still open, and written up for a reviewer in
+[two decisions](../../../verification/spray-board-decisions.md): what happens
+if Q3 fails short, and whether 50 A of fuse breaking capacity is enough on a
+branch fed from this pack. Heat with the lid closed is
 no longer open - the board makes about 1.1 W, which lifts the box 4 to 6 K.
 
 `production/` holds draft Gerbers, positions and the parts list.

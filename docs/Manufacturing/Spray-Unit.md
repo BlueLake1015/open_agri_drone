@@ -148,11 +148,13 @@ XT30. It mates with J2 on the control board.
 | 1 | Switched battery negative | 1, marked minus |
 | 2 | Battery positive | 2, marked plus |
 
-> This run is **not fused at its source**. The board's own 4 A fuse is at the
-> far end of it, and in any case it breaks 50 A against a pack that can deliver
-> hundreds of amps into a short: it covers a stalled pump, not a short circuit.
-> Route the cable clear of edges, and do not leave the aircraft battery
-> connected while anyone works on it. See the
+> This run is fused at both ends: F2, a 5 A fuse on the aircraft's main board,
+> and F1, 4 A, on ours. Both break 50 A, against a pack that can deliver
+> hundreds of amps into a short, so they cover a stalled pump and not a short
+> circuit. Being 4 A and 5 A of the same family they will not discriminate
+> either, so a fault here can take out the main board's fuse as well. Route the
+> cable clear of edges, and do not leave the aircraft battery connected while
+> anyone works on it. See the
 > [board review](../../verification/spray-board-review.md).
 
 **5403, pump.** 20 AWG for power, 24 AWG for the signal.
