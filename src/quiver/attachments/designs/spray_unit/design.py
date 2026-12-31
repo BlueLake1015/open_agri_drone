@@ -40,7 +40,17 @@ class SprayUnit:
     tube_od: float = 16.0
     tube_id: float = 14.0
     post_x: float = 139.0
-    nozzle_x: tuple = (-600.0, -100.0, 100.0, 600.0)
+    # Two pairs near the boom tips. The fans must clear the landing skids
+    # (x 258 to 288), which leaves a nozzle either inboard of 173 mm or
+    # outboard of 374 mm; this is the best layout in that window and the
+    # least sensitive to the fan angle, which nobody has measured. Modelled
+    # across-lane variation at a 2.8 m lane, against the old -100/+100 pair:
+    #     fan angle   60    70    80    90   100   110 deg
+    #     -100/+600  33.6  20.2   8.8   1.9   0.3   2.8 %
+    #     -450/+600  21.7  12.9   7.0   2.4   0.3   2.3 %
+    # It is also flatter against lane spacing error. MEASURE the fan (sheet 2.5):
+    # the angle, not the spacing, is what decides whether any of this holds.
+    nozzle_x: tuple = (-600.0, -450.0, 450.0, 600.0)
     nozzle_drop: float = 53.0  # boom axis to nozzle tip. MEASURE
     fan_deg: float = 110.0
 

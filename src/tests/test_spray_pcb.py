@@ -49,9 +49,12 @@ def test_two_switches_in_series_control_the_pump(parts):
     assert (parts["U4"]["1"], parts["U4"]["2"]) == ("DRV_A", "DRV_K")
     assert parts["Q1"] == {"1": "PERMIT_HOLD", "2": "DRV_MID", "3": "DRV_K"}
     assert parts["Q2"] == {"1": "PUMP_EN", "2": "GND", "3": "DRV_MID"}
-    # Nothing else may complete the path around either switch. D5 is an indicator from +5V.
+    # Nothing else may complete the path around either switch, and nothing else
+    # may touch the driver's return. The red indicator used to hang off DRV_K,
+    # which is why it meant "commanded" rather than "live"; it now runs from
+    # the optocoupler that watches the pump instead.
     assert {r for r, p in parts.items() if "DRV_MID" in p.values()} == {"Q1", "Q2"}
-    assert {r for r, p in parts.items() if "DRV_K" in p.values()} == {"U4", "Q1", "D5"}
+    assert {r for r, p in parts.items() if "DRV_K" in p.values()} == {"U4", "Q1"}
 
 
 def test_only_the_alternating_permit_can_hold_the_first_switch(parts):
@@ -92,3 +95,19 @@ def test_firmware_pins_match_the_board(parts):
     for name, net in expected.items():
         gpio = int(re.search(rf"{name} = (?:GPIO_NUM_)?(\d+)", source)[1])
         assert parts["U1"][module_pad[gpio]] == net, name
+
+
+def test_the_red_light_follows_the_pump_not_the_command(parts):
+    """D5 says PUMP LIVE, so it has to be driven by what sees the pump.
+
+    U5's optocoupler straddles the barrier and pulls PUMP_LIVE_N low while the
+    pump has voltage on it. Q4 buffers that - the optocoupler cannot carry an
+    LED on top of its 47 kOhm pull-up - and lights D5 from the 3.3 V rail.
+    """
+    assert parts["Q4"] == {"1": "PUMP_LIVE_N", "2": "+3V3", "3": "LIVE_SW"}
+    assert set(parts["R12"].values()) == {"LIVE_SW", "LIVE_A"}
+    assert set(parts["D5"].values()) == {"LIVE_A", "GND"}
+    assert parts["U5"]["4"] == "PUMP_LIVE_N" and parts["U5"]["3"] == "GND"
+    # and the indicator must not touch the command path at all
+    indicator = set(parts["D5"].values()) | set(parts["R12"].values()) | set(parts["Q4"].values())
+    assert not indicator & {"DRV_K", "DRV_A", "DRV_MID", "+5V"}

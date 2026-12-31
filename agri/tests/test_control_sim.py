@@ -288,6 +288,57 @@ def test_closed_loop_applies_closer_to_target_than_open_loop(design, small_plan,
     assert out["closed_loop"] <= out["acsprayer"] + 1.0
 
 
+def test_deposition_is_independent_of_grid_resolution(design, small_plan, pump_fit):
+    """Refining the grid must not change the answer.
+
+    It used to. Each sample of the across-track pattern was dropped whole into
+    whichever cell its centre fell in, so the result depended on where the grid
+    lines happened to sit: halving the cell size took the modelled variation
+    from 17 % to 33 %, and none of it was real. A cell holds the *average* rate
+    over its area, so a sample now spreads over one cell width, and the sample
+    spacing follows the cell size. Both are needed; either alone still drifts.
+    """
+    out = {}
+    for cell in (0.25, 0.125):
+        r = simulate_mission(design, small_plan, SimConfig(grid_cell_m=cell), pump_fit=pump_fit)
+        out[cell] = r.grid.metrics(r.grid.mask_for_polygon(small_plan.spray_poly),
+                                   design["spray"]["target_rate_lpha"])
+    assert out[0.25]["cv_pct"] == pytest.approx(out[0.125]["cv_pct"], abs=1.5)
+    assert out[0.25]["mean_rate_lpha"] == pytest.approx(out[0.125]["mean_rate_lpha"], rel=0.02)
+
+
+def test_interior_deposit_agrees_with_the_pattern_model(design, small_plan, pump_fit):
+    """Away from the field edge, the map must reproduce the across-track model.
+
+    The two are independent: one tiles a single-pass profile at the lane
+    spacing, the other flies the plan and accumulates litres on a grid. Inside
+    the field they agree. Over the whole sprayed polygon the figure is far
+    worse, and that part is real: the spray boundary is inset from the field
+    boundary, so the outer couple of metres get a single pass instead of two.
+    """
+    from oad.spray import lateral_pattern, overlapped_cv
+    r = simulate_mission(design, small_plan, SimConfig(), pump_fit=pump_fit)
+    interior = r.grid.mask_for_polygon(small_plan.spray_poly.buffer(-2.0))
+    whole = r.grid.mask_for_polygon(small_plan.spray_poly)
+    x, prof = lateral_pattern(design)
+    expected = overlapped_cv(x, prof, design["spray"]["swath_m"]) * 100
+    assert r.grid.metrics(interior, 20.0)["cv_pct"] == pytest.approx(expected, abs=2.0)
+    assert r.grid.metrics(whole, 20.0)["cv_pct"] > expected + 4
+
+
+def test_a_sample_lands_as_a_cell_sized_box(design):
+    """One pulse, deposited between two cells, splits between them."""
+    g = DepositionGrid(0, 0, 4, 4, 1.0)
+    offs, w = np.array([0.0]), np.array([1.0])
+    g.deposit(2.5, 2.0, 0.0, 1.0, offs, w)        # on a cell boundary in y
+    assert g.litres.sum() == pytest.approx(1.0)
+    assert g.litres[1, 2] == pytest.approx(0.5)
+    assert g.litres[2, 2] == pytest.approx(0.5)
+    g = DepositionGrid(0, 0, 4, 4, 1.0)
+    g.deposit(2.5, 2.5, 0.0, 1.0, offs, w)        # dead centre of one cell
+    assert g.litres[2, 2] == pytest.approx(1.0)
+
+
 def test_simulation_is_deterministic(design, small_plan, pump_fit):
     a = simulate_mission(design, small_plan, SimConfig(seed=7), pump_fit=pump_fit)
     b = simulate_mission(design, small_plan, SimConfig(seed=7), pump_fit=pump_fit)

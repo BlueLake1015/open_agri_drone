@@ -778,6 +778,7 @@ oninput
 onlostpointercapture
 onpointerdown
 onpointermove
+Omron
 onsemi
 onwheel
 OPTICALFLOW

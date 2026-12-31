@@ -49,8 +49,9 @@ The pump runs only while every link in this chain agrees. Any one of them stops
 it - as long as the switch itself works. Every link acts on the gate of one
 MOSFET, so if that MOSFET fails short the pump runs until the battery is
 disconnected, and the fuse will not clear at the working current. The board
-reports the fault; it cannot act on it. If the pump will not stop, land and
-pull the battery before going near the boom. See the
+reports the fault; it cannot act on it, and the red light on the board watches
+the pump itself, so it stays lit while the pump has power. If the pump will not
+stop, land and pull the battery before going near the boom. See the
 [board review](../../verification/spray-board-review.md).
 
 | Link | Stops the pump when |
@@ -90,7 +91,7 @@ python scripts/run_mission.py --field fields/demo_0p3ha.yaml --out out/big
 
 | Mission | What happened |
 | --- | --- |
-| 0.096 ha field, nothing broken | 12 lanes in 4 min 19 s. 1.35 L used, 18.5 L/ha average, 93 % of the field covered, 2 cm cross-track error. Pack used 4,785 mAh, a quarter of it. The modelled deposit varies by 33 %, which is poor and needs a measured spray pattern to improve. |
+| 0.096 ha field, nothing broken | 12 lanes in 4 min 18 s. 1.35 L used, 18.4 L/ha average, 94 % of the field covered, 2 cm cross-track error. Pack used 4,789 mAh, a quarter of it. The modelled deposit varies by 26 % on a field this small, where every lane is 21 m long and the aircraft is accelerating or braking for most of it; the offline model gives 10.5 % over a 0.3 ha rectangle. |
 | 0.31 ha field, more than one tank | Sprayed until the tank read 250 mL left at 6 min 11 s, then returned home on its own and landed at 7 min 13 s. 4.75 L out, 78 % of the field. The rest needs a second tank. |
 | Radio loss while spraying | Permit stopped after 0.98 s, pump demand at once, aircraft returned home. |
 | Pilot takes over | Permit and pump stopped at once, aircraft held position. |
@@ -145,7 +146,14 @@ XT30. It mates with J2 on the control board.
 | Main PCB J26 | Signal | Control board J2 |
 | --- | --- | --- |
 | 1 | Switched battery negative | 1, marked minus |
-| 2 | Battery positive through the board's 5 A fuse | 2, marked plus |
+| 2 | Battery positive | 2, marked plus |
+
+> This run is **not fused at its source**. The board's own 4 A fuse is at the
+> far end of it, and in any case it breaks 50 A against a pack that can deliver
+> hundreds of amps into a short: it covers a stalled pump, not a short circuit.
+> Route the cable clear of edges, and do not leave the aircraft battery
+> connected while anyone works on it. See the
+> [board review](../../verification/spray-board-review.md).
 
 **5403, pump.** 20 AWG for power, 24 AWG for the signal.
 
@@ -171,7 +179,7 @@ float switch that closes when the tank is low goes on J6.
 3. Fit the four feet with M5 screws and rubber tips. Adjust them until they just
    touch the lower plate with the unit clipped on.
 4. Clamp the posts into the sockets, then the boom into its clamps.
-5. Fit the nozzles 100 mm and 600 mm either side of centre, fans across the
+5. Fit the nozzles 450 mm and 600 mm either side of centre, fans across the
    direction of flight.
 6. Strap the empty can under the deck, neck to the right and near the top, with
    2 mm foam above it.

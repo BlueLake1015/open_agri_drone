@@ -85,9 +85,12 @@ items:
     sourcing: cots
     spec: 12-14S (44-60.9 V), 0.35 MPa working pressure, 5 L/min open flow,
       1050-1950 us control, 60 W rated, current 2.5 A or less, IP67, 388 g, 123 x 76 x 52 mm
-    notes: Maker's page, checked 2026-12-30. It gives open flow and working pressure but
-      nothing in between, and this design works at 2.3 bar. Buy first and measure flow
-      against pressure. Runs straight from the main battery.
+    unit_cost_usd: 86.00
+    notes: >-
+      Maker's page, checked 2026-12-30. It gives open flow and working pressure but nothing in
+      between, and this design works at 2.3 bar. Buy first and measure flow against pressure.
+      Runs straight from the main battery. The price is a mid-range retail figure rather than a
+      quote - sellers ranged from about USD 70 to USD 112 in December 2026, several out of stock.
     suppliers:
       - name: Hobbywing
         part_number: PUMP 5L
@@ -98,17 +101,34 @@ items:
     sourcing: cots
     spec: stackable UN jerrycan, HDPE, 251 x 145 x 189 mm, 270 g, DIN 51 neck,
       43 mm filling opening
-    notes: Seller's page, checked 2026-12-30, EUR 4.35 each including VAT (EUR 3.60 without).
+    unit_cost_usd: 3.90
+    notes: Seller's page, checked 2026-12-30, EUR 4.35 each including VAT (EUR 3.60 without),
+      converted at 1.08 USD to the euro.
       Comes with a plain DIN 51 cap; the vented cap is a separate line. Measure before cutting.
     suppliers:
       - name: jerrycanshop.nl
         url: https://www.jerrycanshop.nl/en/go/product/123879009
   - id: "5203"
-    name: Nozzle Body with ISO 110-01 Tip
+    name: Nozzle Assembly, ISO 110-01 with Check Valve
     qty: 4
     sourcing: cots
-    spec: flat fan 110 degrees, 0.4 L/min at 3 bar, 0.5 bar diaphragm check valve
-    notes: TBC. Any body that clamps or screws to a 16 mm tube. The check valve is what stops dripping.
+    spec: three pieces per nozzle - a diaphragm check valve body (TeeJet UniJet 8360 series or
+      equivalent, 1/4 in NPT male inlet), a cap and gasket, and an ISO 110-01 flat fan tip
+      (orange, 0.4 L/min at 3 bar, TeeJet XR11001VS or equivalent)
+    notes: >-
+      Order the 8 psi spring, not the standard 10 psi. The design budgets 0.5 bar for the
+      check valve and the pump has only 0.36 bar in hand; a 10 psi spring is 0.69 bar and
+      eats 0.14 bar of that margin before anything else goes wrong. TeeJet publish springs
+      at 2, 5, 8, 10, 15, 20 and 30 psi, so 8 psi (0.55 bar) is the one to ask for.
+      Nothing holds these to the boom yet - see the nozzle bracket gap in
+      verification/README.md. Mainstream bodies clamp to 20, 25 or 28 mm tubing, not the
+      16 mm used here, so a printed bracket is needed and cannot be drawn until a body is
+      in hand and measured.
+    suppliers:
+      - name: TeeJet Technologies
+        part_number: UniJet 8360 body with 8 psi spring, XR11001VS tip, cap and gasket
+        url: https://www.teejet.com/
+        note: reference parts; any maker's equivalent ISO 110-01 tip and 0.5 bar check valve does
   - id: "5204"
     name: Flow Meter, Seeed M11x1.25
     qty: 1
@@ -125,8 +145,12 @@ items:
     name: Plumbing Kit
     qty: 1
     sourcing: cots
-    spec: 8 mm hose, tees, 50 mesh filter, vented DIN 51 cap with hose passage, weighted suction hose
-    notes: TBC. Match the fittings to the pump and nozzle bodies once those are in hand.
+    spec: 2 m of 8 mm bore reinforced PVC hose; four 8 mm barbed tees; one inline 50 mesh
+      filter with 8 mm barbs; one vented DIN 51 cap drilled for the suction hose; one weighted
+      suction foot with strainer; hose clips throughout
+    notes: Each piece is a commodity, but the thread sizes at the pump and at the nozzle bodies
+      are not known until both are in hand, so buy those adapters last. Everything here is for
+      water trials; check seal and hose compatibility before any other liquid.
     suppliers:
       - name: jerrycanshop.nl
         note: vented and drilled DIN 51 caps
@@ -135,19 +159,39 @@ items:
     name: Can Strap, 25 mm with Cam Buckle
     qty: 2
     sourcing: cots
-    notes: TBC. Polyester, about 800 mm long.
+    spec: 25 mm polyester webbing with cam buckle, 800 to 1000 mm long, working load 100 kg or more
+    unit_cost_usd: 4.00
+    notes: A commodity; any cam-buckle strap of this width and length does. Price is a typical
+      retail figure, not a quote. Two straps hold a 5 kg full can, so the load is trivial - they
+      are there to stop it moving, and the length is what matters.
+    suppliers:
+      - name: any webbing or load-restraint supplier
+        note: commodity part, no particular maker
   - id: "5207"
     name: Quick Release, Payload Half
     qty: 1
     sourcing: cots
-    notes: TBC. Comes with aircraft part 2112, as the other half of the bottom port. Arrow has not
-      published a load rating.
+    notes: Not something to source separately - it is the payload half of aircraft part 2112 and
+      comes with the bottom port. What is open is its load rating, which Arrow has not published
+      and which the whole 7.2 kg unit hangs from. That is question 1 in
+      verification/questions-for-arrow.md, not a purchasing decision.
+    suppliers:
+      - name: Arrow Air
+        part_number: "2112"
+        note: supplied as the payload half of the aircraft's bottom port, not bought separately
   - id: "5208"
     name: Safety Tether
     qty: 2
     sourcing: cots
-    spec: 5 mm steel cable or webbing loop with screw-lock carabiner, rated 100 kg or more
-    notes: TBC. Joins the deck to the frame in case the quick release lets go.
+    spec: 300 to 400 mm sling, either 5 mm wire rope with swaged thimbles or 25 mm webbing,
+      with a screw-lock carabiner at each end, each rated 2 kN or more
+    unit_cost_usd: 9.00
+    notes: Joins the deck to the frame in case the quick release lets go. Rate it for the drop,
+      not the weight - 7.2 kg arrested over a short sling is several times its static load, which
+      is why 2 kN rather than 100 kg. Price is a typical retail figure, not a quote.
+    suppliers:
+      - name: any climbing or lifting supplier
+        note: commodity part; the rating on the carabiner is what matters
   - id: "5301"
     name: Spray Control Board, assembled
     qty: 1
@@ -161,7 +205,9 @@ items:
     sourcing: pcb-assembly
     design_ref: src/pcb/attach_pcb/
     production_bom: src/pcb/attach_pcb/production/bom.csv
-    notes: Same board as 3331. Fit only the landing pads and connector J1, no spring pins.
+    unit_cost_usd: 10.00
+    notes: Same board as 3331, and the same price as that line in the aircraft parts list.
+      Fit only the landing pads and connector J1, no spring pins.
   - id: "5401"
     name: Harness, Belly Port to Control Board
     qty: 1

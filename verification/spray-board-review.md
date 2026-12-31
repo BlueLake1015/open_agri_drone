@@ -2,8 +2,8 @@
 
 Reviewed 2026-12-31 against `src/pcb/spray_pcb` at commit `a11f79a`, using the
 schematic netlist, the board file, KiCad 9's rule checker and the component
-datasheets named below. **Findings 2 and 4 were then fixed in the same draft**,
-on the same day and before anyone ordered a panel; the two entries below say
+datasheets named below. **Findings 2, 4 and 7 were then fixed in the same draft**,
+on the same day and before anyone ordered a panel; the entries below say
 what changed and what the parts now do. The board is still revision A because
 it has never been fabricated.
 
@@ -19,11 +19,11 @@ and what did not.
 | --- | --- | --- | --- |
 | 1 | High | A short-circuit failure of Q3 defeats every layer of the pump cutoff | Open, needs a decision |
 | 2 | High | The demand input has no clamp, and the flight controller's signal level is unconfirmed | **Fixed**: D9 added |
-| 3 | Medium | The fuse's DC rating and interrupting capacity are unverified | Open, datasheet unreachable |
+| 3 | **High** | The fuse breaks 50 A; a short on this pack draws hundreds to thousands | Open, needs a decision |
 | 4 | Medium | The pump-live sense has little margin and optocouplers fade with age | **Fixed**: R13 is now 47 kΩ |
 | 5 | Low | Gate drive is 7.8 V against a threshold that can be 5.0 V | Open, measure on the bench |
 | 6 | Low | The inrush claim rests on an unrecorded assumption | Open, catch it on a scope |
-| 7 | Low | The red LED says "pump live" but means "pump commanded" | Open, needs a decision |
+| 7 | Low | The red LED says "pump live" but meant "pump commanded" | **Fixed**: Q4 buffers the optocoupler |
 
 ### 1. A shorted Q3 cannot be switched off (High)
 
@@ -41,12 +41,22 @@ pump is powered while it should not be. It just cannot act on it.
 The README's cutoff table says "Any one of them stops it", which is true of the
 control chain and not true of the switch itself. Either:
 
-* add a second series element that fails differently - a mechanical relay in
-  the pump feed is the obvious one, at a cost in mass and another thing to go
-  wrong; or
+* add a second series element that fails differently; or
 * accept it, say so plainly in the build guide and the pilot's procedure, and
   make the drill explicit: a stuck pump means land now and disconnect the
   battery before approaching the boom.
+
+The first option is harder than it sounds, and it is worth writing down why.
+A relay was the obvious candidate. Small PCB relays are rated **30 V DC**:
+the Panasonic PA-N series and the Omron G5NB-EL and G6DN all give 5 A at 250 V AC and
+5 A at 30 V DC. Breaking 60 V DC at a few amps takes a contactor, and a
+contactor costs a hundred grams or more against a 0.6 kg margin. This is the
+same physics that defeats the fuse in finding 3: direct current at 60 V does
+not want to stop arcing, and nothing small does it well.
+
+That leaves a second MOSFET in series with its own driver - five more parts,
+and it does *not* fail differently, it just makes two independent failures
+necessary instead of one. Worth having, but be honest about what it buys.
 
 Whichever is chosen, the claim in the README needs correcting.
 
@@ -96,19 +106,49 @@ whose pulses are a millisecond long.
 Measure the pin voltage on the bench before trusting any of this
 ([sheet 3, step 3](../docs/Operations/Spray-Unit-Test-Sheets.md#sheet-3-board-bring-up)).
 
-### 3. The fuse's DC rating is unverified (Medium)
+### 3. The fuse cannot interrupt a short on this pack (High, was Medium)
 
 F1 is a Littelfuse 0154004.DR, a 4 A Nano2 surface-mount fuse, in the positive
-battery line ahead of the TVS. The placement is right. What is missing is
-evidence that this fuse can **interrupt 61 V DC**: a fully charged 14S pack
-holds an arc far better than mains AC, which crosses zero a hundred times a
-second. Many small surface-mount fuses carry an AC rating and a much lower DC
-one, or a low breaking current.
+battery line ahead of the TVS. The placement is right. The part is not.
 
-The datasheet could not be reached from here (three mirrors refused or timed
-out). Before ordering, read the 154 series datasheet and confirm the DC voltage
-rating and the DC interrupting rating at 60 V or more. If it falls short, this
-is not a small change: it needs a fuse rated for the pack.
+The original finding was that its DC rating was unverified. Chasing that turned
+up something worse. Every source for the 154 series - the Littelfuse product
+pages and three distributors - gives the same pair of numbers: **125 V AC/DC,
+and a breaking capacity of 50 A**. The voltage is fine. The breaking capacity
+is not remotely enough:
+
+| Wiring between pack and fault | Loop resistance | Current into a dead short |
+| --- | --- | --- |
+| Short leads, two XT30 pairs | 22 mΩ | 2,800 A |
+| A metre of thin wire | 42 mΩ | 1,450 A |
+| Deliberately pessimistic | 112 mΩ | 540 A |
+
+A 14S pack at 60.9 V with roughly 12 mΩ of internal resistance will push
+hundreds to thousands of amps into a bolted fault. Asked to break more current
+than it is rated for, a fuse does not politely fail to clear: it can rupture,
+and the arc can carry on through the wreckage. Even the pessimistic column is
+ten times the rating.
+
+**No fuse in this footprint fixes it.** Surface-mount fuses of this size top
+out around 50 to 300 A of breaking capacity; reaching the thousands means a
+sand-filled ceramic body, which means a cartridge and a holder, not a 6 mm part
+on a payload board.
+
+So this is not a part swap, it is a decision about where protection lives:
+
+* **Put it at the battery tap.** A fuse rated for the pack, at the point the
+  pump supply leaves the main battery, protects the harness as well. Which
+  matters, because today the harness between the pack and this board
+  ([5402](../bom/5000-spray-unit.yaml)) is protected by nothing at all - F1
+  sits at the far end of it. Choosing the part needs the pack's real internal
+  resistance, which is itself a `MEASURE` item.
+* **Keep F1 for what it can do.** Against a stalled pump or a partial fault
+  drawing five or ten amps it works correctly and within its rating. That is
+  worth having. It is overload protection, not short-circuit protection, and
+  the build guide should not imply otherwise.
+
+Until that decision is made, treat the pump feed as unprotected against a hard
+short and keep the battery disconnected while anyone is working on the boom.
 
 ### 4. The pump-live sense runs on thin margin (Medium) - fixed, R13 is 47 kΩ
 
@@ -165,14 +205,30 @@ so charging 10 nF genuinely takes milliseconds - but the current figure is not
 evidence. Either record the assumed capacitance beside the claim, or mark it
 provisional until the turn-on is caught on a scope.
 
-### 7. The red LED means something other than its label (Low)
+### 7. The red LED meant something other than its label (Low) - fixed
 
-D5 is silkscreened "PUMP LIVE" but sits in the driver's LED return path, so it
-shows that the board is *commanding* the pump on. In the one failure where the
-difference matters - Q3 shorted - the pump is live and the LED is dark, which
-is exactly backwards for someone deciding whether the boom is safe to touch.
-Drive it from the optocoupler side, which does see real pump voltage, or
-relabel it "PUMP DRIVE".
+D5 is silkscreened "PUMP LIVE" but sat in the driver's LED return path, so it
+showed that the board was *commanding* the pump on. In the one failure where
+the difference matters - Q3 shorted - the pump is live and that LED is dark,
+which is exactly backwards for someone deciding whether the boom is safe to
+touch. The choice was to relabel it or to make it true.
+
+**The fix.** It is now driven from the side that can see the pump. U5's
+optocoupler already pulls PUMP_LIVE_N low whenever the pump has voltage on it;
+Q4, a BSS84, buffers that and lights D5 from the 3.3 V rail through R12, which
+drops from 1 kΩ to 680 Ω for the lower supply. The buffer is needed rather than
+convenient: finding 4 cut the optocoupler's load to 64 µA precisely so it would
+not have to drive anything, and an LED wants thirty times that. A MOSFET gate
+draws nothing.
+
+The whole indicator branch moved to open board below Q2 to make room. It no
+longer touches DRV_K, which is an improvement in itself - the driver's return
+is part of the cutoff chain, and the fewer things hanging off it the better.
+There is now a test that nothing on that branch touches the command path.
+
+What it still cannot do is light up when the board is unpowered. If the
+aircraft is off, the LED is dark whether or not the pump could run - though
+with the aircraft off the pump has no supply either.
 
 ## What was checked and held up
 
@@ -181,7 +237,7 @@ relabel it "PUMP DRIVE".
 | Firmware pin map against the schematic | All nine signals match, including both CAN pins |
 | Isolator wiring (TI ISO7710, SOIC-8) | Correct: pin 1 and pin 3 are both VCC1 and both are tied to 3.3 V, pin 7 is a no-connect, IN and OUT the right way round |
 | What the isolator does when the processor dies | The part is the F suffix, whose output defaults **low** when its input side loses power, so a dead processor cannot command flow. Verified in the datasheet, not assumed. |
-| Design rule check, rerun here | 0 errors, 0 unconnected, 0 differences between schematic and board, 4 silkscreen warnings. Rerun after the two fixes with the same result. |
+| Design rule check, rerun here | 0 errors, 0 unconnected, 0 differences between schematic and board, 4 silkscreen warnings. Rerun after each of the three fixes with the same result. |
 | Isolation between aircraft and pump sides | The 0.6 mm rule covers all ten pump-side nets; no net is left in the default class |
 | Spacing at the real voltages | Every 53 V net keeps 0.6 mm or more to everything. Ten places are closer, down to 0.26 mm: eight between the isolated 3.3 V signals and the pump return, where only 3.3 V stands across them, and two between that return and the gate network's RC node, which a 1 kΩ resistor holds at return potential and which only swings during switching. Neither is a concern at these voltages. |
 | Current paths | Poured copper on both faces for the battery, pump and return nets, with 1.5 mm tracks; the 0.3 mm tracks on HV_RTN are signal stubs, not the return path |
@@ -193,6 +249,35 @@ relabel it "PUMP DRIVE".
 | Tank level input | Pull-up to 3.3 V with a series resistor, nothing above 3.3 V reaches the pin |
 | Isolated supply preload | R14 loads the unregulated converter so its output cannot drift high at no load |
 | Gate clamp | The 15 V Zener keeps gate-source inside the ±20 V rating |
+
+## Heat with the lid closed
+
+This was on the board's open list. It can be answered with arithmetic, and the
+answer is that the board does not heat its own box.
+
+| Source | Loss |
+| --- | --- |
+| PS1, 12 V to 5 V switcher at 90 % | 0.28 W |
+| U2, the 3.3 V linear regulator | 0.20 W |
+| PS2, the isolated 3.3 V supply | 0.04 W |
+| Q3 at 2.5 A and its worst-case on-resistance | 0.26 W |
+| Processor, CAN, indicators, optocoupler chains | 0.35 W allowance |
+| **Total** | **about 1.1 W** |
+
+The box is roughly 105 x 78 x 45 mm, so about 330 cm² of outside surface. At
+the 6 to 10 W/m²K a small sealed box manages in still air, 1.1 W lifts the
+inside 4 to 6 K above ambient. On a 40 °C day that is 45 °C inside, against an
+85 °C limit on the processor and 125 °C on the regulators. Q3 needs no
+heatsink at 0.26 W.
+
+**Sunlight is the case that matters, not the electronics.** The lid is about
+80 cm²; in full sun a dark one absorbs several watts, which is a few times
+everything the board makes. In flight the rotor wash carries it off. Standing
+on the ground in the sun with the pack connected, it does not. Two cheap
+precautions: print the box and lid in a light colour, and do not leave the
+aircraft sitting in the sun armed. Neither is a measurement, and neither
+replaces one - put a thermometer in the box during the first full-tank ground
+run.
 
 ## Smaller notes, no action needed before ordering
 
@@ -215,5 +300,7 @@ Figures above were read from: the Vishay VOM1271 datasheet (document 83469),
 the Vishay BAT54W datasheet (document 86408, SOD-123), the Texas Instruments
 ISO7710 datasheet (SLLSER9E, revised December 2024), the Infineon IRFR4615PbF
 datasheet, and Lite-On's published transfer-ratio ranks for the LTV-817 family.
-The Littelfuse 154 series datasheet could not be reached, which is why finding
-3 is open rather than answered.
+The Littelfuse 154 series ratings in finding 3 are from Littelfuse's own
+product pages and three distributor listings, which all give 125 V AC/DC and a
+50 A breaking capacity; the series datasheet PDF itself could not be fetched
+from here, and the figure should be confirmed against it.

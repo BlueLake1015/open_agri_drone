@@ -66,6 +66,15 @@ class DepositionGrid:
         The across-track pattern is given as sample offsets [m] with weights that
         sum to 1 (see `pattern_from_design`). Sub-stepping along the path keeps
         fast flight from leaving gaps in the grid.
+
+        Each sample is spread over a cell-sized box rather than dropped into the
+        cell its centre lands in. A cell's value is the *average* rate over that
+        cell, which is the integral of the pattern across it, and spreading a
+        point mass over one cell width is exactly that integral. Dropping it in
+        whole instead makes the answer depend on where the grid lines happen to
+        fall: on this design it put 17 % of across-track variation into a
+        pattern that really has 9 %, and the error grew as the grid was refined.
+        See `test_deposition_is_independent_of_grid_resolution`.
         """
         if volume_l <= 0:
             return
@@ -78,12 +87,19 @@ class DepositionGrid:
             cx, cy = x + ch * travel_m * f, y + sh * travel_m * f
             px = cx + ax * pattern_offsets
             py = cy + ay * pattern_offsets
-            ix = np.floor((px - self.xmin) / self.cell_m).astype(int)
-            iy = np.floor((py - self.ymin) / self.cell_m).astype(int)
-            ok = (ix >= 0) & (ix < self.nx) & (iy >= 0) & (iy < self.ny)
-            if not ok.any():
-                continue
-            np.add.at(self.litres, (iy[ok], ix[ok]), volume_l / n_sub * pattern_weights[ok])
+            share = volume_l / n_sub * pattern_weights
+            # Box of one cell, split between the two cells it straddles on each axis.
+            fx = (px - self.xmin) / self.cell_m - 0.5
+            fy = (py - self.ymin) / self.cell_m - 0.5
+            ix, iy = np.floor(fx).astype(int), np.floor(fy).astype(int)
+            tx, ty = fx - ix, fy - iy
+            for di, wx in ((0, 1.0 - tx), (1, tx)):
+                for dj, wy in ((0, 1.0 - ty), (1, ty)):
+                    jx, jy = ix + di, iy + dj
+                    ok = (jx >= 0) & (jx < self.nx) & (jy >= 0) & (jy < self.ny)
+                    if not ok.any():
+                        continue
+                    np.add.at(self.litres, (jy[ok], jx[ok]), (share * wx * wy)[ok])
 
     # -- metrics ----------------------------------------------------------
     def mask_for_polygon(self, poly) -> np.ndarray:
@@ -122,10 +138,19 @@ class DepositionGrid:
         }
 
 
-def pattern_from_design(design: dict, n_samples: int = 81) -> tuple[np.ndarray, np.ndarray]:
-    """Discrete across-track pattern (offsets [m], weights summing to 1)."""
+def pattern_from_design(design: dict, n_samples: int = 81,
+                        cell_m: float | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Discrete across-track pattern (offsets [m], weights summing to 1).
+
+    Give `cell_m` and the samples are spaced a quarter of a grid cell apart, so
+    that refining the grid cannot open gaps between them. Without it the caller
+    gets whatever `n_samples` asks for, which is only safe on a grid coarser
+    than the sample spacing.
+    """
     from .spray import lateral_pattern
     x, prof = lateral_pattern(design)
+    if cell_m:
+        n_samples = max(n_samples, int(math.ceil((x.max() - x.min()) / (cell_m / 4))) + 1)
     xs = np.linspace(x.min(), x.max(), n_samples)
     w = np.interp(xs, x, prof)
     w = np.clip(w, 0, None)

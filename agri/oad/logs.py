@@ -115,7 +115,7 @@ def analyse_flight(rows: Sequence[dict], design: dict, plan: CoveragePlan, frame
             raise ValueError("need pump_fit (calibration) to infer flow from PWM")
         flow = np.array([pump_curve_eval(pump_fit, p) for p in pwm])
 
-    offsets, weights = pattern_from_design(design)
+    offsets, weights = pattern_from_design(design, cell_m=cell_m)
     grid = DepositionGrid.for_polygon(plan.field_poly, cell_m,
                                       margin_m=max(5.0, float(np.abs(offsets).max()) + 2))
     for i in range(1, len(t)):

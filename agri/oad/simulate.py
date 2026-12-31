@@ -131,7 +131,7 @@ def simulate_mission(design: dict, plan: CoveragePlan, cfg: SimConfig | None = N
         pwm_off=pwm_off, pwm_min=int(pump.deadband * (pwm_max - pwm_off) + pwm_off), pwm_max=pwm_max,
         max_flow_lpm=pump.max_flow(nozzles)))
 
-    offsets, weights = pattern_from_design(design)
+    offsets, weights = pattern_from_design(design, cell_m=cfg.grid_cell_m)
     grid = DepositionGrid.for_polygon(plan.field_poly, cfg.grid_cell_m,
                                       margin_m=max(5.0, float(np.abs(offsets).max()) + 2))
 

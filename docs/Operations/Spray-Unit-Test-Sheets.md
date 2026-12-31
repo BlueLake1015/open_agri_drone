@@ -94,11 +94,27 @@ sheet is filled in. Put the measured mean in both files.
 | 2.1 | Flow per nozzle at 3 bar | 0.40 L/min | |
 | 2.2 | Check valve closing pressure | 0.5 bar | |
 | 2.3 | Pressure at which the fan collapses | about 1.5 bar | |
-| 2.4 | Fan angle at 1.6 bar | 110 degrees | |
-| 2.5 | Even spread across 2.8 m, on paper under the boom at 2.45 m | CV under 10 % | |
+| 2.4 | Fan angle at 1.6 bar, in free air | 110 degrees | |
+| 2.5 | Width one fan covers on the ground, boom at 2.45 m | 4.1 m, an 80 degree effective angle | |
+| 2.6 | Even spread across 2.8 m, on paper under the boom at 2.45 m | CV under 10 % | |
 
-Test 2.5 needs water-sensitive paper in a line across the boom, with the boom
-held still at working height. It decides whether 2.8 m lanes are honest.
+Tests 2.5 and 2.6 need water-sensitive paper in a line across the boom, with
+the boom held still at working height, and they decide whether 2.8 m lanes are
+honest. **2.5 is the one that matters.** A flat fan does not reach the ground
+at its free-air angle, and everything the model says about uniformity turns on
+what it does reach. The design assumes 80 degrees, narrowed from 110 by rotor
+downwash, and nobody has measured it:
+
+| Effective angle | Modelled variation across a lane |
+| --- | --- |
+| 60 degrees | 22 % |
+| 70 degrees | 13 % |
+| 80 degrees, assumed | 7 % |
+| 90 degrees | 2 % |
+
+Measure it with the rotors stopped, then repeat in a hover if you can do it
+safely. If the answer is below about 70 degrees, narrow the lanes rather than
+accepting the rate as an average.
 
 ---
 

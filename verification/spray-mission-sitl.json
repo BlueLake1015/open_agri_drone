@@ -13,49 +13,52 @@
   "runs": {
     "normal": {
       "field": "demo_40x24",
-      "flight_time_s": 259.3,
-      "applied_l": 1.351,
+      "flight_time_s": 258.1,
+      "applied_l": 1.35,
       "tank_used_l": 1.35,
-      "mean_rate_lpha": 18.5,
-      "coverage_fraction": 0.934,
+      "mean_rate_lpha": 18.4,
+      "cv_pct": 25.7,
+      "coverage_fraction": 0.936,
       "xtrack_rms_m": 0.02,
-      "pack_used_mah": 4785,
+      "pack_used_mah": 4783,
       "modes": [
         "AUTO"
       ],
-      "failure": null
+      "failure": {}
     },
     "tank_empty": {
       "field": "demo_0p3ha",
-      "flight_time_s": 433.2,
-      "applied_l": 4.751,
-      "tank_used_l": 4.75,
+      "flight_time_s": 433.1,
+      "applied_l": 4.754,
+      "tank_used_l": 4.755,
       "mean_rate_lpha": 15.7,
-      "coverage_fraction": 0.782,
-      "xtrack_rms_m": 0.018,
-      "pack_used_mah": 8148,
+      "cv_pct": 51.4,
+      "coverage_fraction": 0.781,
+      "xtrack_rms_m": 0.02,
+      "pack_used_mah": 8149,
       "modes": [
         "AUTO",
         "RTL"
       ],
-      "failure": null
+      "failure": {}
     },
     "radio_loss": {
       "field": "demo_40x24",
-      "flight_time_s": 94.3,
+      "flight_time_s": 94.2,
       "applied_l": 0.41,
       "tank_used_l": 0.409,
       "mean_rate_lpha": 5.4,
+      "cv_pct": 157.2,
       "coverage_fraction": 0.273,
       "xtrack_rms_m": 0.02,
-      "pack_used_mah": 1735,
+      "pack_used_mah": 1731,
       "modes": [
         "AUTO",
         "RTL"
       ],
       "failure": {
         "failure": "radio_loss",
-        "at_s": 45.4,
+        "at_s": 45.3,
         "permit_stops_after_s": 0.98,
         "pump_demand_stops_after_s": 0.0,
         "landed": true,
@@ -66,12 +69,13 @@
     },
     "pilot_takeover": {
       "field": "demo_40x24",
-      "flight_time_s": 60.2,
+      "flight_time_s": 59.2,
       "applied_l": 0.41,
-      "tank_used_l": 0.409,
+      "tank_used_l": 0.41,
       "mean_rate_lpha": 5.4,
+      "cv_pct": 156.9,
       "coverage_fraction": 0.273,
-      "xtrack_rms_m": 0.017,
+      "xtrack_rms_m": 0.02,
       "pack_used_mah": 922,
       "modes": [
         "AUTO",
@@ -80,7 +84,7 @@
       "failure": {
         "failure": "pilot_takeover",
         "at_s": 45.3,
-        "permit_stops_after_s": 0.0,
+        "permit_stops_after_s": 0.06,
         "pump_demand_stops_after_s": 0.0,
         "landed": true,
         "modes_after": [
@@ -90,21 +94,22 @@
     },
     "battery_low": {
       "field": "demo_40x24",
-      "flight_time_s": 62.1,
-      "applied_l": 0.41,
+      "flight_time_s": 62.0,
+      "applied_l": 0.411,
       "tank_used_l": 0.409,
       "mean_rate_lpha": 5.4,
+      "cv_pct": 157.0,
       "coverage_fraction": 0.273,
-      "xtrack_rms_m": 0.018,
-      "pack_used_mah": 1064,
+      "xtrack_rms_m": 0.02,
+      "pack_used_mah": 1063,
       "modes": [
         "AUTO",
         "LAND"
       ],
       "failure": {
         "failure": "battery_low",
-        "at_s": 45.4,
-        "permit_stops_after_s": 1.4,
+        "at_s": 45.3,
+        "permit_stops_after_s": 1.36,
         "pump_demand_stops_after_s": 0.0,
         "landed": false,
         "modes_after": [
@@ -114,21 +119,22 @@
     },
     "script_stops": {
       "field": "demo_40x24",
-      "flight_time_s": 258.2,
-      "applied_l": 1.35,
-      "tank_used_l": 0.409,
-      "mean_rate_lpha": 18.5,
-      "coverage_fraction": 0.936,
-      "xtrack_rms_m": 0.018,
-      "pack_used_mah": 4781,
+      "flight_time_s": 259.2,
+      "applied_l": 1.346,
+      "tank_used_l": 0.41,
+      "mean_rate_lpha": 18.4,
+      "cv_pct": 26.2,
+      "coverage_fraction": 0.933,
+      "xtrack_rms_m": 0.02,
+      "pack_used_mah": 4787,
       "modes": [
         "AUTO"
       ],
       "failure": {
         "failure": "script_stops",
-        "at_s": 45.4,
-        "permit_stops_after_s": 0.0,
-        "pump_demand_stops_after_s": 157.32,
+        "at_s": 45.3,
+        "permit_stops_after_s": 0.02,
+        "pump_demand_stops_after_s": 157.48,
         "landed": true,
         "modes_after": []
       }

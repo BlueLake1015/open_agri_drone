@@ -82,6 +82,22 @@ exported. The whole unit comes to 2.204 kg dry, of which 0.92 kg is made here.
 Cut to length yourself: boom 1240 mm and two posts of 212 mm, from 16 x 14 mm
 carbon tube. Cut square, deburr, and seal the ends.
 
+> **One part is missing and cannot be drawn yet: the nozzle bracket.** Nothing
+> in this list holds a nozzle on the boom. Agricultural nozzle bodies clamp to
+> 20, 25 or 28 mm tubing and this boom is 16 mm, so it needs a printed bracket,
+> and that cannot be dimensioned until a nozzle body is in hand and measured.
+> Order the nozzles first. See [known issues](../../verification/README.md).
+
+### What it costs
+
+Not much of it is priced, and the parts list says so rather than guessing. What
+is known: the pump is the expensive item at around USD 86, with retail prices
+ranging from 70 to 112; the can is about USD 4; the payload-side interface board
+is USD 10, the same as the aircraft's own line for it. The nozzles, flow meter,
+plumbing, control board assembly, laser cutting and prints are all unpriced,
+because nobody has asked for a quote. Treat any total you build from this as an
+order of magnitude, not a budget.
+
 ### Spray control board
 
 `src/pcb/spray_pcb/production/` holds the draft gerbers, the parts list and

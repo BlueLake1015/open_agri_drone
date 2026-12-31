@@ -156,7 +156,7 @@ spray:
     check_valve_crack_bar: 0.5
     fan_angle_deg: 110
     effective_angle_deg: 80   # narrowed by rotor downwash. MEASURE
-    y_positions_m: [-0.60, -0.10, 0.10, 0.60]   # +/-100 and +/-600 mm on the boom
+    y_positions_m: [-0.60, -0.45, 0.45, 0.60]   # two pairs near the boom tips, clear of the skids
   pump:
     type: Hobbywing PUMP 5L brushless, run straight from the main battery (BOM 5201)
     supply_v: 53.2            # 12-14S, 44-60.9 V
