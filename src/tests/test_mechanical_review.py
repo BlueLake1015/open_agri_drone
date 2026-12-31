@@ -6,7 +6,8 @@ import pytest
 import yaml
 from build123d import Box, Compound, Pos, import_step
 
-from quiver import interference, mass, variant
+from quiver import mass, variant
+from quiver.fit import interference
 from quiver.design import use_design
 from quiver.supporting_structure.cockpit_enclosure.assembly import make_assembly as enclosure
 

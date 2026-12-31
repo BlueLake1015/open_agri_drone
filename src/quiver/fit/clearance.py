@@ -6,15 +6,15 @@ from pathlib import Path
 
 from build123d import Compound, Plane, SkipClean, Solid, export_brep, import_brep, import_step
 
-from quiver.board_fit import common_volume
+from quiver.fit.board import common_volume
 from quiver.bores import expected_rims, groups, verify_rims
-from quiver.part_review import printable_body, single_body
+from quiver.review.part import printable_body, single_body
 
 
 def source_digest(key):
     from quiver.bom import REPO_ROOT
-    from quiver.network_review import read
-    row, = [r for r in read(REPO_ROOT/"verification/parts.csv") if r["id"] == key]
+    from quiver.review.network import read
+    row, = [r for r in read(REPO_ROOT/"verification/baselines/parts.csv") if r["id"] == key]
     return row["source_sha256"]
 
 
@@ -85,7 +85,7 @@ def export_trial(key, source: Path, settings, target: Path, pads=None):
         body = printable_body(key, shape, source_digest(key), target.parent)
         result, rows = relief(body, settings)
         if pads:
-            from quiver.surface_pads import add
+            from quiver.fit.surface_pads import add
             for name, spec in pads.items():
                 result, volume = add(result, spec)
                 if volume < 0:

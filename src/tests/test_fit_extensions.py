@@ -6,12 +6,14 @@ import pytest
 import yaml
 from build123d import Box, Pos, export_stl, import_brep, import_step
 
-from quiver import battery_fit, board_fit, endpoint_review, variant
-from quiver.board_inventory import procurement
+from quiver import variant
+from quiver.fit import battery, board
+from quiver.review import endpoint
+from quiver.review.inventory import procurement
 from quiver.bom import REPO_ROOT, load_bom
 from quiver.bores import groups
 from quiver.design import use_design
-from quiver.part_review import check_stl, remove_collapsed
+from quiver.review.part import check_stl, remove_collapsed
 
 
 def rows(path):
@@ -22,7 +24,7 @@ def rows(path):
 def test_battery_locates_intersection_without_counting_face_contact(tmp_path):
     pack = Box(10, 10, 10)
     output = tmp_path / "contacts"
-    assert battery_fit.locate({"a": Pos(9, 0, 0) * pack, "b": Pos(-10, 0, 0) * pack}, pack, output) == 1
+    assert battery.locate({"a": Pos(9, 0, 0) * pack, "b": Pos(-10, 0, 0) * pack}, pack, output) == 1
     piece, = rows(output / "contacts.csv")
     assert piece["part"] == "a"
     assert float(piece["volume_mm3"]) == pytest.approx(100)
@@ -32,7 +34,7 @@ def test_battery_locates_intersection_without_counting_face_contact(tmp_path):
 
 
 def test_battery_contacts_agree_with_full_scan():
-    folder = REPO_ROOT / "verification"
+    folder = REPO_ROOT / "verification/baselines"
     scan = rows(folder / "fit-review/pairs.csv")
     pieces = rows(folder / "battery-fit/contacts.csv")
     assert len(pieces) == 23
@@ -52,13 +54,13 @@ def test_spacer_depth_preserves_notch_and_couples_plate_and_board(tmp_path):
     assert import_step(resized["2111"][0]).bounding_box().size.X == pytest.approx(32)
     assert import_step(resized["2131"][0]).bounding_box().size.Z == pytest.approx(28)
     with use_design(design):
-        checks = board_fit.check_spacers()
+        checks = board.check_spacers()
         assert {r["site"] for r in checks} == {"left", "right", "bottom"}
         assert not any(r["misaligned"] for r in checks)
-        board = dict(board_fit.attachment_boards())["bottom"]
-        plate = board_fit.mounts().children[5]
-        assert board_fit.hole_error(board, plate, "bottom") < board_fit.LENGTH_EPS_MM
-    assert board_fit.check_spacers()[2]["plate_error_mm"] == pytest.approx(0.0804276)
+        bottom = dict(board.attachment_boards())["bottom"]
+        plate = board.mounts().children[5]
+        assert board.hole_error(bottom, plate, "bottom") < board.LENGTH_EPS_MM
+    assert board.check_spacers()[2]["plate_error_mm"] == pytest.approx(0.0804276)
 
 
 @pytest.mark.parametrize("data", [
@@ -91,18 +93,18 @@ def test_bore_trial_reopens_and_meshes(tmp_path, key, group, diameter):
 
 def test_endpoint_scope_and_missing_supplier_code():
     assert procurement({"Mouser Part Number": " N/A "}, "")[4] == ""
-    folder = REPO_ROOT / "verification"
+    folder = REPO_ROOT / "verification/baselines"
     pin_rows = [r for r in rows(folder / "harness-pins.csv") if r["id"] == "HAR-0021"]
-    records, issues = endpoint_review.compare_endpoint(21, pin_rows, load_bom().by_id(), {}, [])
+    records, issues = endpoint.compare_endpoint(21, pin_rows, load_bom().by_id(), {}, [])
     assert len(records) == 4 and not issues
     here4 = variant.resolve(variant.profile_path("here4"))
-    records, issues = endpoint_review.compare_endpoint(21, pin_rows, here4.bom.by_id(), {}, [])
+    records, issues = endpoint.compare_endpoint(21, pin_rows, here4.bom.by_id(), {}, [])
     assert "device outside reference" in issues
     assert all(not row[-1] and row[-2] == "unverified" for row in records)
     actual = rows(folder / "endpoints.csv")
     assert len(actual) == 57
     assert Counter(row["comparison"] for row in actual)["same serial role"] == 4
-    assert endpoint_review.role_review("CAN1_H", "CAN_L") == "role differs"
-    assert endpoint_review.role_review("/UART5_RX_TEL2", "RX") == "same serial role"
-    assert endpoint_review.role_review("/UART5_RX_TEL2", "TX") == "complementary serial labels"
-    assert endpoint_review.role_review("ETH1_0A-", "TX+") == "polarity differs"
+    assert endpoint.role_review("CAN1_H", "CAN_L") == "role differs"
+    assert endpoint.role_review("/UART5_RX_TEL2", "RX") == "same serial role"
+    assert endpoint.role_review("/UART5_RX_TEL2", "TX") == "complementary serial labels"
+    assert endpoint.role_review("ETH1_0A-", "TX+") == "polarity differs"

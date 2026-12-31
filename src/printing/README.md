@@ -1,6 +1,6 @@
 # PT3 print geometry review
 
-Run `python -m quiver.part_review` from the repository root. Read
+Run `python -m quiver.review.part` from the repository root. Read
 `build/part-review/parts.csv` alongside the twelve binary STL files.
 The coordinates are in millimetres. Each design appears once. Quantities
 are in the inventory. Mount 2331 belongs to the Holybro configuration

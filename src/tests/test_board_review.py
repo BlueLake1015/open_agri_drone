@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from quiver.board_review import count_findings
+from quiver.review.board import count_findings
 
 BOTH = ["warning", "error"]
 ERROR = {"severity": "error"}
@@ -40,7 +40,7 @@ def test_incomplete_report_is_not_a_pass():
 def test_inventory_counts_library_references_once_per_check(tmp_path):
     import csv
     import json
-    from quiver.board_review import inventory
+    from quiver.review.board import inventory
 
     missing = dict(WARNING, type="lib_symbol_issues", description="Missing 'lab,custom'")
     conflict = dict(ERROR, type="power_pin_not_driven")
@@ -63,7 +63,7 @@ def test_inventory_counts_library_references_once_per_check(tmp_path):
 
 
 def test_connectivity_ignores_order_but_detects_pin_changes(tmp_path):
-    from quiver.board_review import connectivity
+    from quiver.review.board import connectivity
 
     path = tmp_path / "example.xml"
 

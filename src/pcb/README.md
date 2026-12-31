@@ -19,7 +19,7 @@ covers the corrected sources and remaining warnings.
 
 Each project's `recovered/` directory holds native KiCad libraries reconstructed
 from its own embedded definitions. Keep them project-local. The
-[provenance table](../../verification/recovered.csv) identifies the source
+[provenance table](../../verification/baselines/recovered.csv) identifies the source
 sheet or reference for each entry. Vendor origins, 3D assets and differences
 between footprints bearing the same name still require independent review.
 Avoid bulk updates from these libraries.

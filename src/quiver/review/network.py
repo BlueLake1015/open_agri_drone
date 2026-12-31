@@ -10,8 +10,8 @@ import re
 import subprocess
 from xml.etree import ElementTree
 
-from quiver.board_fit import write_csv
-from quiver.circuit_review import rail
+from quiver.fit.board import write_csv
+from quiver.review.circuit import rail
 
 
 def read(path):

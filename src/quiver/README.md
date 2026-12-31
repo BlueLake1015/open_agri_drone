@@ -29,10 +29,42 @@ in STEP file names and module docstrings.
 | 3400 | Battery                   | `equipment/battery/`                               |
 | 4000 | Harness                   | `harness/`                                         |
 
-Two additional folders live outside the BOM hierarchy:
+Three groups of folders live outside the BOM hierarchy:
 
-- **`attachments/designs/`** — Community payload attachment designs
-- **`variants/`** — Major structural variant builds
+- **`attachments/designs/`** — Community payload attachment designs, including
+  the belly-port `spray_unit/`
+- **`review/`** — Static checks over the boards, harness, footprints and parts
+- **`fit/`** — How placed parts sit against each other
+
+## Checks and studies
+
+The analysis modules are grouped by what they answer rather than left flat
+beside the CAD packages.
+
+| Module | Answers |
+| --- | --- |
+| `review.board` | Do the KiCad sources still match the recorded connectivity, rules and courtyards? |
+| `review.circuit`, `review.network` | Do the drawn circuits and the inter-board nets add up? |
+| `review.harness`, `review.endpoint`, `review.terminal` | Do the cables, their ends and their crimps agree with the schematics? |
+| `review.footprint`, `review.inventory` | Do footprints and schematic components match the libraries and the archive? |
+| `review.part` | Are the printed and machined parts manifold, printable and the right size? |
+| `review.sourcing` | Are the purchase candidates and connector drills sane? |
+| `review.drawings`, `review.inspection` | Generate dimensioned sheets and blank per-copy worksheets |
+| `fit.board`, `fit.battery`, `fit.lead`, `fit.parallel` | Does this item fit where it is mounted? |
+| `fit.interference`, `fit.clearance` | What overlaps, and how much room is left? |
+| `fit.seating`, `fit.surface_pads` | Opt-in registration of contacts the rounded vendor poses leave slightly apart |
+
+Most of these compare what they find against a record kept in
+`verification/baselines/`, so passing means the files still agree with what was
+recorded — not that the hardware works. The sheet generators write into
+`build/`, which is disposable.
+
+Run one directly, for example:
+
+```bash
+python -m quiver.review.board      # KiCad rule checks and the connectivity comparison
+python -m quiver.review.part       # mesh and printable-geometry checks
+```
 
 ## STEP file naming
 

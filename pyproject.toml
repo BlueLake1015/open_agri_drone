@@ -1,0 +1,52 @@
+# One project for the whole repository.
+#
+# `quiver` (under src/) is the aircraft CAD and review tooling, inherited from
+# Arrow's project-quiver and extended here. `oad` (under agri/) is the spray
+# software: coverage planning, control simulation, firmware helpers and log
+# analysis. They were separate installable projects until they were merged, so
+# that one virtual environment and one `pytest` cover the repository.
+#
+# Licensing stays split and is not expressed here: the aircraft work follows
+# the repository LICENSE (CERN-OHL-S-2.0) and the spray software follows
+# agri/LICENSE (GPL-3.0-or-later).
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-agri-drone"
+version = "0.1.0"
+description = "Crop-spraying drone built on Arrow's Quiver airframe: CAD, boards, parts list and spray software"
+requires-python = ">=3.10"
+dependencies = [
+    # aircraft CAD and review tooling
+    "build123d>=0.7,<1.0",
+    "ezdxf>=1.4.4",
+    # shared
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6",
+    # spray software
+    "matplotlib>=3.7",
+    "shapely>=2.0",
+    "pymavlink>=2.4.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ocp-vscode>=2.0",
+    "dronecan>=1.0.26",
+]
+
+[tool.setuptools.packages.find]
+where = ["src", "agri"]
+include = ["quiver*", "oad*"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests", "agri/tests"]
+markers = [
+    "sitl: needs the ArduPilot SITL binary (run agri/scripts/fetch_sitl.sh first)",
+]
+addopts = "-m 'not sitl'"

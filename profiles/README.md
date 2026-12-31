@@ -23,6 +23,10 @@ Open the printed directory under `build/variants/custom/`. Each run gets a
 new directory, so an older model cannot appear in a later BOM-only run.
 Keep edits in `profiles/`. The `build/` directory is disposable.
 
+Every directory here except `templates/` is a profile, and each holds a
+`profile.yaml`. `templates/` holds the HTML shells the generators fill in:
+`editor.html.in`, `assembly.html.in` and `interference.html.in`.
+
 | File | Contents |
 | --- | --- |
 | `review.md` | Summary of completed and skipped checks, with links to the current run's evidence |

@@ -92,7 +92,7 @@ def main_board():
         place(main_pcb, (0, 0, _MAIN_PCB_DZ))
         design = current.get()
         if design and design.converter_tail_mm is not None:
-            from quiver.lead_fit import trial
+            from quiver.fit.lead import trial
             source = _DIR / "steps/vendor/3310_main_pcb.step"
             return trial(main_pcb, design.converter_tail_mm, design.steps.get(source, source))
     return main_pcb, []

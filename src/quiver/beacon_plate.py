@@ -6,7 +6,7 @@ from build123d import GeomType, Plane, Solid, export_brep, import_brep, import_s
 
 from quiver.bores import groups
 from quiver.frame import number, outline
-from quiver.part_review import single_body
+from quiver.review.part import single_body
 
 DIGEST = "54e837ad2e78a7ea9769334372b03030184bc3a9c374dc28b15023fd6fd697d2"
 DECK = 39.5

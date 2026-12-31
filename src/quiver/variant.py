@@ -99,7 +99,7 @@ def check_pairings(variant):
     catalog = compatibility()
     items = variant.bom.by_id()
     controller = catalog["controller"]
-    firmware = json.loads((REPO_ROOT / "verification/firmware.json").read_text())
+    firmware = json.loads((REPO_ROOT / "verification/baselines/firmware.json").read_text())
     if (controller["id"] != firmware["controller_bom_id"]
             or controller["target"] != firmware["target"]
             or controller["carrier"] not in catalog["board_models"]
@@ -411,7 +411,7 @@ def resolve(directory: Path) -> Variant:
             local_sources(item, path, steps)
     clearance = dict(fields(raw.get("reliefs_mm", {}), RELIEF_PARTS & items.keys(), "reliefs_mm"))
     if clearance or "lower_head_envelope_mm" in raw:
-        from quiver.clearance import dimensions
+        from quiver.fit.clearance import dimensions
         for key, cuts in clearance.items():
             if not isinstance(cuts, dict) or not cuts:
                 raise ValueError(f"{key}: named reliefs required")
@@ -431,7 +431,7 @@ def resolve(directory: Path) -> Variant:
             raise ValueError("clearance trials require unmodified source parts")
     pads = fields(raw.get("surface_pads_mm", {}), RELIEF_PARTS & items.keys(), "surface_pads_mm")
     if pads:
-        from quiver.surface_pads import validate
+        from quiver.fit.surface_pads import validate
         for key, features in pads.items():
             if (not isinstance(features, dict) or not features or key in bores or (local/key).exists()
                     or features.keys() & clearance.get(key, {}).keys()):
@@ -495,7 +495,7 @@ def resolve(directory: Path) -> Variant:
     if type(register) is not bool:
         raise ValueError("register_faces must be boolean")
     if register:
-        from quiver.seating import SEATS, SUPPORTS
+        from quiver.fit.seating import SEATS, SUPPORTS
         locked = SEATS.keys() | SUPPORTS.keys()
         if (not repair or locked & (bores.keys() | clearance.keys() | pads.keys())
                 or any((local / key).exists() for key in locked)):
@@ -505,7 +505,7 @@ def resolve(directory: Path) -> Variant:
         raise ValueError("bottom_plate_shift_y_mm must be finite")
     tail = raw.get("converter_tail_mm")
     if "converter_tail_mm" in raw:
-        from quiver.lead_fit import check_length
+        from quiver.fit.lead import check_length
         check_length(tail)
         if (local / "3310").exists():
             raise ValueError("converter_tail_mm requires the reviewed main board")
@@ -551,7 +551,7 @@ def build_models(variant, output, *, drawings=False):
     posts = variant.design.post_height_mm
     if variant.plates or variant.beams or spacers or posts:
         from quiver.frame import bottom_spacer, export_model, extract, face_drawings
-        from quiver.part_review import resize_plate
+        from quiver.review.part import resize_plate
         originals = load_bom().by_id()
         (output / "models").mkdir()
         for key, thickness in (variant.plates | variant.beams | spacers | posts).items():
@@ -593,8 +593,8 @@ def build_models(variant, output, *, drawings=False):
             steps[original] = export_bores(key, steps.get(original, original), changes, target)
             resized[key] = (target, None)
     if variant.clearance or variant.pads:
-        from quiver.clearance import export_trial
-        from quiver.board_fit import write_csv
+        from quiver.fit.clearance import export_trial
+        from quiver.fit.board import write_csv
         (output / "models").mkdir(exist_ok=True)
         cuts = []
         added = []
@@ -613,7 +613,7 @@ def build_models(variant, output, *, drawings=False):
             write_csv(output / "surface-pads.csv", added)
     if variant.repair_cap and "2412" not in (variant.bores.keys() | variant.clearance.keys() | variant.pads.keys()):
         from build123d import import_step
-        from quiver.part_review import cap_candidate
+        from quiver.review.part import cap_candidate
         original = REPO_ROOT / variant.bom.by_id()["2412"].design_ref
         target = output / "models/2412_review_candidate.step"
         target.parent.mkdir(exist_ok=True)
@@ -820,41 +820,41 @@ def run(variant, *, parts=False, boards=False, board_fit=False, assembly=False,
             for path in variant.sketches.values():
                 shutil.copy2(path, output / "sketches")
         if parts:
-            from quiver.part_review import generate
+            from quiver.review.part import generate
             (output / "geometry").mkdir()
             generate(output / "geometry", variant.bom, resized=resized)
         if print_budget:
             from quiver.print_budget import study
             study(output / "geometry", output / "printing.json")
         if boards:
-            from quiver.board_review import audit
+            from quiver.review.board import audit
             status = audit(cli, output / "boards", variant.bom)
         if board_fit:
-            from quiver.board_fit import review
+            from quiver.fit.board import review
             fit_status = review(cli, output / "board-fit", variant.bom, design,
                                 compatibility()["board_models"], BOARD_MODELS)
             status = max(status, fit_status)
         if mount_fit:
-            from quiver.lead_fit import review as review_mount
+            from quiver.fit.lead import review as review_mount
             with use_design(design):
                 status = max(status, review_mount(output / "mount-fit"))
         if battery_fit:
-            from quiver.battery_fit import review_battery
+            from quiver.fit.battery import review_battery
             with use_design(design):
                 status = max(status, review_battery(output / "battery-fit"))
         if assembly or mass or interference or viewer or joints:
             from quiver.assembly import export_model, make_assembly
-            from quiver.interference import instances, render, scan
+            from quiver.fit.interference import instances, render, scan
             with use_design(design):
                 model = make_assembly(primary_gps=variant.gps)
             placed = instances(model, variant.bom)
             if design.register_faces:
-                from quiver.board_fit import write_csv
-                from quiver.seating import verify
+                from quiver.fit.board import write_csv
+                from quiver.fit.seating import verify
                 write_csv(output / "seating.csv", verify(placed))
             if joints:
-                from quiver.board_fit import write_csv
-                from quiver.seating import arm_sections, hinge_axes
+                from quiver.fit.board import write_csv
+                from quiver.fit.seating import arm_sections, hinge_axes
                 write_csv(output / "hinges.csv", hinge_axes(placed))
                 sockets = arm_sections(placed, edge=design.arm_edge_mm)
                 write_csv(output / "arms.csv", sockets)
@@ -902,7 +902,7 @@ def editor(variant, *, destination=None):
     }
     data = json.dumps({"parts": parts, "profile": settings, "name": variant.directory.name},
                       allow_nan=False).replace("<", r"\u003c")
-    template = (REPO_ROOT / "profiles/editor.html.in").read_text(encoding="utf-8")
+    template = (REPO_ROOT / "profiles/templates/editor.html.in").read_text(encoding="utf-8")
     target = destination or OUTPUT / variant.directory.name / "editor.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(template.replace("__PROFILE_DATA__", data), encoding="utf-8")
@@ -912,7 +912,7 @@ def editor(variant, *, destination=None):
 def list_bores(variant, ids):
     from build123d import import_step
     from quiver.bores import groups
-    from quiver.part_review import printable_body
+    from quiver.review.part import printable_body
     items = variant.bom.by_id()
     for key in ids:
         if key not in BORE_PARTS or key not in items:

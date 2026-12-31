@@ -104,7 +104,7 @@ def arm_sections(parts, edge=0):
     from math import atan2, degrees
     from build123d import Axis
     from OCP.BRepAdaptor import BRepAdaptor_Surface
-    from quiver.board_fit import common_solids
+    from quiver.fit.board import common_solids
 
     rows = []
     for name, part in sorted(parts.items()):

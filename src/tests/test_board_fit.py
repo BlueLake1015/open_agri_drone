@@ -4,7 +4,7 @@ from math import pi
 import pytest
 from build123d import Box, Cylinder, Pos
 
-from quiver.board_fit import common_volume, compare_body, overlaps, select_body, substrate_face
+from quiver.fit.board import common_volume, compare_body, overlaps, select_body, substrate_face
 
 
 def drilled(x):
@@ -44,7 +44,7 @@ def test_touching_faces_are_not_solid_overlap():
 
 
 def test_interface_candidate_compares_all_supports(tmp_path):
-    from quiver.board_fit import check_mounts
+    from quiver.fit.board import check_mounts
     from quiver.design import use_design
     from quiver.variant import build_models, resolve, profile_path
 
@@ -60,7 +60,7 @@ def test_interface_candidate_compares_all_supports(tmp_path):
 
 
 def test_reference_model_is_still_separate():
-    from quiver.board_fit import attachment_boards, hole_error, mounts
+    from quiver.fit.board import attachment_boards, hole_error, mounts
     plate = mounts().children[1]
     site, board = next(attachment_boards())
     assert site == "right"

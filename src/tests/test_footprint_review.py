@@ -5,7 +5,7 @@ from collections import Counter
 import pytest
 
 from quiver.bom import REPO_ROOT
-from quiver.footprint_review import compare, library_path, pads
+from quiver.review.footprint import compare, library_path, pads
 
 
 def pad(x="0", number="1", drill="1", uuid="source"):
@@ -41,10 +41,10 @@ def test_incomplete_block_rejected():
 
 
 def test_snapshot_covers_every_flagged_footprint():
-    with (REPO_ROOT / "verification/findings.csv").open(newline="") as stream:
+    with (REPO_ROOT / "verification/baselines/findings.csv").open(newline="") as stream:
         issues = Counter((row["board"], row["affected_items"].removeprefix("Footprint "))
                          for row in csv.DictReader(stream) if row["rule"] == "lib_footprint_mismatch")
-    with (REPO_ROOT / "verification/pads.csv").open(newline="") as stream:
+    with (REPO_ROOT / "verification/baselines/pads.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert issues == Counter((r["board"], r["ref"]) for r in rows)
     for row in rows:

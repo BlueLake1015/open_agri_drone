@@ -147,6 +147,6 @@ def render(directory, meshes, profile):
     payload["groups"] = json.loads(budget.read_text())["groups"] if budget.is_file() else []
     printing = directory / "printing.json"
     payload["printing"] = json.loads(printing.read_text()) if printing.is_file() else None
-    template = (REPO_ROOT / "profiles/assembly.html.in").read_text(encoding="utf-8")
+    template = (REPO_ROOT / "profiles/templates/assembly.html.in").read_text(encoding="utf-8")
     safe = json.dumps(payload, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     (directory / "assembly.html").write_text(template.replace("__PT3_DATA__", safe), encoding="utf-8")

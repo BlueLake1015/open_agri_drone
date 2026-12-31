@@ -11,7 +11,7 @@ from OCP.BRep import BRep_Tool
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing
 from OCP.BinTools import BinTools
 
-from quiver.board_fit import common_volume
+from quiver.fit.board import common_volume
 from quiver.common import _flatten
 
 ROOT = Path(__file__).parent / "equipment"

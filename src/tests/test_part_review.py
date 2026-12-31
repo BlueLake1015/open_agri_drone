@@ -7,7 +7,7 @@ import pytest
 from build123d import Axis, Box, export_stl
 
 from quiver.bom import REPO_ROOT
-from quiver.part_review import cap_candidate, check_dxf, check_stl, generate, plate
+from quiver.review.part import cap_candidate, check_dxf, check_stl, generate, plate
 
 
 def test_plate_rejects_wrong_stock_or_broken_profile(tmp_path):
@@ -52,7 +52,7 @@ def read_parts(path: Path):
 def test_complete_part_export(tmp_path):
     generate(tmp_path)
     rows = read_parts(tmp_path / "parts.csv")
-    expected = read_parts(REPO_ROOT / "verification/parts.csv")
+    expected = read_parts(REPO_ROOT / "verification/baselines/parts.csv")
     assert rows.keys() == expected.keys()
     assert len(list(tmp_path.glob("*.stl"))) == 12
     assert len(list(tmp_path.glob("*.dxf"))) == 4

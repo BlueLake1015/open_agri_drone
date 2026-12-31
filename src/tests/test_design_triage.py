@@ -7,10 +7,11 @@ from pathlib import Path
 from build123d import Box, Compound, Pos
 import pytest
 
-from quiver import footprint_review, interference, pcb_sourcing
+from quiver.fit import interference
+from quiver.review import footprint, sourcing
 from quiver.bom import REPO_ROOT, load_bom
 
-RECORDS = REPO_ROOT / "verification"
+RECORDS = REPO_ROOT / "verification/baselines"
 
 
 def read(path):
@@ -20,8 +21,8 @@ def read(path):
 
 def test_source_fields_and_candidates_remain_separate():
     raw = read(RECORDS / "components.csv")
-    catalog = read(pcb_sourcing.CATALOG)
-    result = list(pcb_sourcing.sourcing(raw, catalog))
+    catalog = read(sourcing.CATALOG)
+    result = list(sourcing.sourcing(raw, catalog))
     assert result == read(RECORDS / "sourcing.csv")
     assert Counter(row["status"] for row in result) == {
         "candidate": 89, "source field": 207, "hold": 1, "board feature": 27}
@@ -35,46 +36,46 @@ def test_source_fields_and_candidates_remain_separate():
     assert hold["source_mpn"] == "RC0805FR-0710KL"
     assert hold["candidate_mpn"] == "RC0805FR-07100KL"
     with pytest.raises(ValueError, match="duplicate"):
-        list(pcb_sourcing.sourcing(raw, catalog * 2))
+        list(sourcing.sourcing(raw, catalog * 2))
 
 
 def test_candidate_totals_exclude_held_and_spare_parts():
     counts = {Path(b.design_ref).name: b.qty for b in load_bom().items() if b.sourcing == "pcb-assembly"}
     rows = read(RECORDS / "sourcing.csv")
-    totals = list(pcb_sourcing.candidate_totals(rows, counts))
+    totals = list(sourcing.candidate_totals(rows, counts))
     assert len(totals) == 24 and sum(t["placements"] for t in totals) == 91
     assert [t | {"placements": str(t["placements"])} for t in totals] == read(RECORDS / "candidate-totals.csv")
     assert all("main_pcb R8 " not in t["references"] for t in totals)
     assert next(t["placements"] for t in totals if t["candidate_mpn"] == "2077601281") == 3
     with pytest.raises(ValueError):
-        list(pcb_sourcing.candidate_totals(rows, counts | {"attach_pcb": "AR"}))
+        list(sourcing.candidate_totals(rows, counts | {"attach_pcb": "AR"}))
 
 
 def test_unknown_requirements_do_not_inherit_candidates():
     row, = [r for r in read(RECORDS / "components.csv") if r["board"] == "fc_pcb" and r["ref"] == "C10"]
-    catalog = read(pcb_sourcing.CATALOG)
+    catalog = read(sourcing.CATALOG)
     for change in (dict(value="10uF, 25V, 0805"), dict(footprint="other:0805"), dict(ref="R10")):
-        entry, = pcb_sourcing.sourcing([row | change], catalog)
+        entry, = sourcing.sourcing([row | change], catalog)
         assert not entry["candidate_mpn"] and entry["status"] == "unresolved"
 
 
 def test_drill_review_distinguishes_diameter_and_population():
     layout, = (REPO_ROOT / "src/pcb/battery_pcb").glob("*.kicad_pcb")
     source = layout.read_text()
-    rows = sorted(pcb_sourcing.battery_drills(source), key=lambda r: r["ref"])
+    rows = sorted(sourcing.battery_drills(source), key=lambda r: r["ref"])
     assert [{k: str(v) for k, v in r.items()} for r in rows] == read(RECORDS / "battery-drills.csv")
     assert all(r["nominal_outside_tin"] == 60 and r["ten_per_contact"] for r in rows)
     assert all(r["nominal_grid_match"] and r["max_grid_error_mm"] < 0.00001 for r in rows)
     # Duplicate a hole at another valid grid position. Counts alone would pass.
     duplicate = source.replace("(at -0.000006 -12.2 90)", "(at -0.000006 -9.7 90)")
     assert all(r["ten_per_contact"] and not r["nominal_grid_match"]
-               for r in pcb_sourcing.battery_drills(duplicate))
+               for r in sourcing.battery_drills(duplicate))
     trial = source.replace("(drill 1.2)", "(drill 1.07)").replace('(pad "P1" thru_hole circle',
                                                                   '(pad "P2" thru_hole circle')
     assert all(not r["nominal_outside_tin"] and not r["ten_per_contact"]
-               for r in pcb_sourcing.battery_drills(trial))
+               for r in sourcing.battery_drills(trial))
     with pytest.raises(ValueError):
-        list(pcb_sourcing.battery_drills(source.replace("464379206", "other")))
+        list(sourcing.battery_drills(source.replace("464379206", "other")))
 
 
 def test_attachment_contact_coverage():
@@ -123,5 +124,5 @@ def test_reviewed_pairs_and_nearest_drills():
 def test_nearest_drill_keeps_the_runner_up():
     piece = dict(left="2311_main_pcb_mount-1", right="3310_main_pcb-1", region="1", right_solid="5",
                  xmin_mm="0", xmax_mm="2", ymin_mm="1", ymax_mm="3")
-    result, = footprint_review.nearby_drills([piece], [(5, 5, "U2", "2"), (1, 2, "U1", "3")])
+    result, = footprint.nearby_drills([piece], [(5, 5, "U2", "2"), (1, 2, "U1", "3")])
     assert result == ["1", "5", 1, 2, "U1", "3", 0, 5]

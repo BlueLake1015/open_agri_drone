@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import uuid
 from xml.etree import ElementTree
 
-from quiver.footprint_review import library_path
+from quiver.review.footprint import library_path
 
 
 def footprint_review(footprint, historical):

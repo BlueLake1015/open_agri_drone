@@ -226,7 +226,7 @@ bridges JP5 to move the sensor to its other address.
 
 ### It is two records against one, and the two are the older ones
 
-[resistor-values.csv](resistor-values.csv) keeps, beside each KiCad value, the
+[resistor-values.csv](baselines/resistor-values.csv) keeps, beside each KiCad value, the
 Altium value text retained on the same symbol from the design this board was
 converted from. For R8 that retained value is **`10K`**. So the original
 Altium drawing said 10 kΩ, the part code `RC0805FR-0710KL` says 10 kΩ, and only

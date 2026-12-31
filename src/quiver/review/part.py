@@ -220,9 +220,9 @@ def generate(directory, bom=None, *, resized=None):
         writer.writerow(["id", "gps", "material", "qty", "file", "x_mm", "y_mm", "z_mm",
                          "loops", "triangles", "volume_mm3", "source_sha256"])
         writer.writerows(rows)
-    from quiver.drawings import generate as draw
+    from quiver.review.drawings import generate as draw
     draw(directory)
-    from quiver.inspection import generate as inspect
+    from quiver.review.inspection import generate as inspect
     inspect(directory)
 
 

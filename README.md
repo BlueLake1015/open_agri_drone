@@ -42,15 +42,30 @@ The `docs/` folder is hosted on the [Arrow website](https://arrowair.com/quiver/
 ## Repository Structure
 
 ```
-project-quiver/
+open_agri_drone/
+├── pyproject.toml           # One project: the quiver and oad packages
+├── constraints.txt          # Pinned dependency versions
+├── bom/                     # Parts list source, one YAML file per assembly
 ├── docs/                    # Documentation (hosted at arrowair.com/quiver)
+├── profiles/                # Design variants
 ├── src/
 │   ├── quiver/              # CAD assembly — build123d Python package
-│   ├── pcb/                 # KiCad PCB designs (4 custom boards)
+│   │   ├── review/          # Static checks on boards, harness and parts
+│   │   └── fit/             # Clearance, interference and seating
+│   ├── pcb/                 # KiCad designs: 4 aircraft boards + the spray board
 │   ├── printing/            # 3D print profiles and settings
-│   └── manufacturing/       # DXFs and cut sheets for CNC/laser
-└── verification/            # Known issues and check baselines
+│   ├── manufacturing/       # DXFs and cut sheets for CNC/laser
+│   └── tests/               # Aircraft tests
+├── agri/                    # oad package — spray control, coverage, simulation
+│   ├── oad/                 # Library
+│   ├── firmware/            # ESP32 spray board firmware and ArduPilot scripts
+│   └── tests/               # Spray tests
+└── verification/
+    ├── *.md                 # Known issues, decisions, validation plan
+    └── baselines/           # Generated records the checks compare against
 ```
+
+`build/` holds generated output and is not tracked.
 
 ### CAD Assembly
 

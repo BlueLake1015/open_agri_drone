@@ -9,9 +9,9 @@ from tempfile import TemporaryDirectory
 
 from OCP.BinTools import BinTools
 
-from quiver.board_fit import overlaps, VOLUME_EPS_MM3
+from quiver.fit.board import overlaps, VOLUME_EPS_MM3
 from quiver.common import read_binary
-from quiver.interference import Body, check_candidates
+from quiver.fit.interference import Body, check_candidates
 
 Bounds = namedtuple("Bounds", "min max")
 

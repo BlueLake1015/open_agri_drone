@@ -29,7 +29,7 @@ from pathlib import Path
 
 from build123d import Compound
 
-from quiver.seating import register
+from quiver.fit.seating import register
 from quiver.common import load_step, place
 from quiver.gps import DEFAULT_PRIMARY_GPS, F9P_RECEIVER_POSITION, shifted_f9p_z, validate_primary_gps
 

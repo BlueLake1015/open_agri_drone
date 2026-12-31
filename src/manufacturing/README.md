@@ -1,11 +1,11 @@
 # PT3 mechanical review files
 
-Run `python -m quiver.part_review` in the installed environment from the
+Run `python -m quiver.review.part` in the installed environment from the
 repository root. The command stages all exports and checks them before
 publishing to `build/part-review/`. Use `--output` to select a separate
 directory. Each row of `parts.csv` records the source STEP digest, material,
 quantity, GPS variant, bounds in mm and solid volume in mm³. The
-[reference inventory](../../verification/parts.csv) records the local run.
+[reference inventory](../../verification/baselines/parts.csv) records the local run.
 
 ## Frame sketches and hollow sections
 

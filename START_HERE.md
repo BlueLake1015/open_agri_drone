@@ -48,30 +48,41 @@ With parts, following the [build pack](docs/Manufacturing/Build-Pack.md):
 
 ## Where things are
 
+Two Python packages, one install. `quiver` is the aircraft: CAD, boards, parts
+list and the checks over them. `oad` is the spray unit's software.
+
 | Path | Contents |
 | --- | --- |
-| [src/quiver](src/quiver/README.md) | Aircraft CAD assembly and checks |
+| [src/quiver](src/quiver/README.md) | `quiver` package: aircraft CAD assembly and checks |
+| &nbsp;&nbsp;↳ [review/](src/quiver/review/__init__.py) | Static checks on boards, harness, parts and footprints |
+| &nbsp;&nbsp;↳ [fit/](src/quiver/fit/__init__.py) | Clearance, interference and seating between placed parts |
 | [src/pcb](src/pcb/README.md) | Four aircraft boards and the spray control board |
 | [src/manufacturing](src/manufacturing/README.md), [src/printing](src/printing/README.md) | Cut and print files |
-| [bom](bom/README.md) | Parts list source |
+| [src/tests](src/tests) | Tests for the aircraft side |
+| [agri](agri/README.md) | `oad` package: spray control, field coverage and mission software |
+| [bom](bom/README.md) | Parts list source, one YAML file per assembly |
+| [profiles](profiles/README.md) | Design variants |
 | [docs](docs/index.md) | Arrow's build guides, pilot handbook and firmware |
 | [build pack](docs/Manufacturing/Build-Pack.md) | What to buy, make, wire, assemble and test |
-| [profiles](profiles/README.md) | Design variants |
-| [agri](agri/README.md) | Spray control, field coverage and mission software |
-| [verification](verification/README.md) | Known issues and check baselines |
+| [verification](verification/README.md) | Known issues, decisions and the validation plan |
+| &nbsp;&nbsp;↳ [baselines/](verification/baselines) | Generated check records the tests compare against |
+
+`build/` is disposable output and is not tracked.
 
 ## Set up and check
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e './src[dev]' -e './agri[dev]' -c src/constraints.txt
+python -m pip install -e '.[dev]' -c constraints.txt
 python -m quiver.bom validate
-python -m pytest -q src/tests
-(cd agri && python -m pytest -q && make -C firmware/spray_node test)
+python -m pytest -q                              # aircraft and spray: 501 pass, 4 skip
+make -C agri/firmware/spray_node test            # the C++ controller
 ```
 
-The aircraft tests load the full CAD assembly several times and take a while.
+One virtual environment covers both packages, and `pytest` with no arguments
+runs both suites. The aircraft tests load the full CAD assembly several times
+and take a while; `python -m pytest -q agri/tests` is the fast half.
 
 ## History
 

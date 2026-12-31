@@ -202,8 +202,8 @@ def test_interface_candidate_is_opt_in(workspace):
 
 @pytest.mark.parametrize("erc,fit", [(1, 0), (0, 1), (0, 0)])
 def test_combine_board_results(workspace, monkeypatch, erc, fit):
-    monkeypatch.setattr("quiver.board_review.audit", lambda *args: erc)
-    monkeypatch.setattr("quiver.board_fit.review", lambda *args: fit)
+    monkeypatch.setattr("quiver.review.board.audit", lambda *args: erc)
+    monkeypatch.setattr("quiver.fit.board.review", lambda *args: fit)
     status, path = variant.run(variant.resolve(workspace), boards=True, board_fit=True)
     assert status == max(erc, fit)
     assert (path / "design.json").is_file()

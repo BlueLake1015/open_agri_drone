@@ -3,10 +3,10 @@ from copy import deepcopy
 from math import hypot, isclose
 from build123d import Face, Wire, GeomType, Plane, SkipClean, Solid, Vector
 
-from quiver.board_fit import common_volume
+from quiver.fit.board import common_volume
 from quiver.bores import groups, expected_rims, verify_rims
-from quiver.clearance import dimensions
-from quiver.part_review import single_body
+from quiver.fit.clearance import dimensions
+from quiver.review.part import single_body
 
 
 def validate(spec):

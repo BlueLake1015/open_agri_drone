@@ -3,11 +3,11 @@ import csv
 
 from build123d import Compound, export_step
 
-from quiver.board_fit import common_solids, overlaps, VOLUME_EPS_MM3, write_csv
+from quiver.fit.board import common_solids, overlaps, VOLUME_EPS_MM3, write_csv
 from quiver.common import load_step
 from quiver.equipment.battery.assembly import make_assembly
 from quiver.equipment.pcb.assembly import battery_board
-from quiver.interference import Body
+from quiver.fit.interference import Body
 from quiver.supporting_structure.equipment_mount import assembly as mounts
 
 

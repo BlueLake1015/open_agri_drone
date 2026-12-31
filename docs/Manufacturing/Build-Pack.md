@@ -111,7 +111,7 @@ Arrow's own files and guides:
 [assembly guides](./Assembly-Guides),
 [harness guide](./Harness-Manufacturing-Guide.mdx). The four aircraft boards
 are in `src/pcb/`, each with a `production/` folder. Print and cut geometry is
-regenerated with `python -m quiver.part_review`.
+regenerated with `python -m quiver.review.part`.
 
 ## 3. Wiring
 

@@ -4,9 +4,9 @@ import re
 from itertools import combinations
 from xml.etree import ElementTree
 
-from quiver.harness_review import refs
+from quiver.review.harness import refs
 
-from quiver.pcb_sourcing import PASSIVES
+from quiver.review.sourcing import PASSIVES
 
 
 def read_pads(layout):

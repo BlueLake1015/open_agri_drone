@@ -1,23 +1,32 @@
 # Known issues and check baselines
 
 **Status: do not order boards, build or fly from this repository yet.** Nothing
-here has been tested on real parts. This is the only list of open problems. The
-CSV and JSON files beside it are the recorded results that the checks compare against.
+here has been tested on real parts. This is the only list of open problems.
+
+This directory holds prose you read and data you do not:
+
+| | |
+| --- | --- |
+| This file | The known issues, and what would close each one |
+| [VALIDATION.md](VALIDATION.md) | What evidence a release would need |
+| [spray-board-review.md](spray-board-review.md), [spray-board-decisions.md](spray-board-decisions.md) | The control board's findings and the one open judgement |
+| [arrow-interface-decisions.md](arrow-interface-decisions.md) | Four interface questions settled from Arrow's own files |
+| [baselines/](baselines) | Generated records the checks compare a later run against. Do not hand-edit; regenerate them. |
 
 ## Fix or confirm before building
 
 | Area | Problem | What closes it |
 | --- | --- | --- |
 | Battery fit | The CAD pack 3410 overlaps the battery board 3320 at both guides and all twelve connector columns, 18 places in total. In the original models it also overlaps prints 2312 and 2313. | Buy the pack and connectors first. Measure the case, guides and mating depth, then correct the CAD. |
-| Battery connector J9/J10 | The layout drills 1.20 mm. Molex drawing SD-46437-9000 asks for a finished plated hole of 1.02 ± 0.05 mm. See [drills](battery-drills.csv). | Agree the finished hole size and press-fit process with the board maker. |
+| Battery connector J9/J10 | The layout drills 1.20 mm. Molex drawing SD-46437-9000 asks for a finished plated hole of 1.02 ± 0.05 mm. See [drills](baselines/battery-drills.csv). | Agree the finished hole size and press-fit process with the board maker. |
 | Battery pre-charge | Arrow reported a pack without an output switch arcing on insertion and destroying the board's pre-charge circuit ([issue 290](https://github.com/Arrow-air/project-quiver/issues/290)). | Use a Tattu 4.0 pack. Keep the pre-charge circuit. |
 | 20 Ah pack data | The 20 Ah pack does not speak DroneCAN. With the original bridge script the capacity failsafes never act ([issue 286](https://github.com/Arrow-air/project-quiver/issues/286)). | Use `tattu_bridge_v2.py`. It decoded all 93 messages of Arrow's recording here, but Arrow has not finished reviewing it. Test the failsafes on the bench. |
 | 20 Ah pack fit | The CAD still shows the 30 Ah pack. | Measure the pack. The plug is settled: order the **Molex** variant, because the battery board carries two Molex EXTreme Ten60Power connectors and no ACES footprint ([decision 2](arrow-interface-decisions.md#2-the-plug-is-molex)). |
-| Main board R8 | The KiCad value says 100 kΩ; the part code and the retained Altium value both say 10 kΩ. See [resistors](resistor-values.csv). | Settled: **fit the 10 kΩ**, which is what the BOM orders. R8 sits behind an open jumper and is out of circuit as built, so Arrow's schematic was left alone ([decision 4](arrow-interface-decisions.md#4-main-board-r8-fit-the-10-kω-and-it-changes-nothing)). |
-| Main board spacing | Five component [courtyards](courtyards.json) overlap. | Arrow has assembled this revision. Ask whether they hit a problem. |
+| Main board R8 | The KiCad value says 100 kΩ; the part code and the retained Altium value both say 10 kΩ. See [resistors](baselines/resistor-values.csv). | Settled: **fit the 10 kΩ**, which is what the BOM orders. R8 sits behind an open jumper and is out of circuit as built, so Arrow's schematic was left alone ([decision 4](arrow-interface-decisions.md#4-main-board-r8-fit-the-10-kω-and-it-changes-nothing)). |
+| Main board spacing | Five component [courtyards](baselines/courtyards.json) overlap. | Arrow has assembled this revision. Ask whether they hit a problem. |
 | Navigation cables | J7 and J9 show supply and ground swapped between the wire table and the schematic. | Check with a meter before connecting a receiver. |
-| Other harnesses | 21 of 28 need review: ESC signal pinouts, HM30 connector views, Ethernet pairs, and wire gauges outside connector ratings. See [harness](harness.csv) and [terminals](harness-terminals.csv). | Check each cable end to end against the real connectors. |
-| Sensors | The guide names LiDAR S2L, the Dev-Kit uses S2M1-R2. The MR82 radar may be CAN or UART. See [suppliers](suppliers.csv). | Confirm the exact revision when ordering. |
+| Other harnesses | 21 of 28 need review: ESC signal pinouts, HM30 connector views, Ethernet pairs, and wire gauges outside connector ratings. See [harness](baselines/harness.csv) and [terminals](baselines/harness-terminals.csv). | Check each cable end to end against the real connectors. |
+| Sensors | The guide names LiDAR S2L, the Dev-Kit uses S2M1-R2. The MR82 radar may be CAN or UART. See [suppliers](baselines/suppliers.csv). | Confirm the exact revision when ordering. |
 | Top cap, Step 20 | A 5.7 mm insert is listed for a 4.65 mm deep hole, in line with the LiDAR. | Get the joint drawing from Arrow. |
 | Fasteners | Step 6 lists two different head types. Step 12 may need eight M2×5 screws, not four. The cap seal needs about 1,092 mm plus allowance. | Dry-fit before buying in quantity. |
 | Weight | 16 CAD instances have no mass. | Weigh every part, then the complete aircraft. |
@@ -57,6 +66,9 @@ Compared with Arrow's `main` at `5d94e3d`:
 | Build guides | Warnings added where the guides contradict the drawings. | Keep until Arrow answers. |
 | Battery | 20 Ah pack instead of 30 Ah. | Ours, for payload. |
 | Spray unit | New. | Ours. |
+| Python project | `src/pyproject.toml` and `agri/pyproject.toml` replaced by one `pyproject.toml` at the root, and `src/constraints.txt` moved to `constraints.txt`. | Ours. One virtual environment and one `pytest` for both packages. Three files to re-resolve if Arrow ever changes theirs. |
+| `quiver` layout | Our 20 analysis modules moved out of the top level into `quiver/review/` and `quiver/fit/`. Arrow's own modules and packages are untouched. | Ours. Every moved file was added by this fork, so upstream merges are unaffected. |
+| `verification/` layout | Generated records moved from `verification/` into `verification/baselines/`. | Ours. This whole directory is ours. |
 
 ## Limits the spray unit must respect
 
@@ -86,7 +98,7 @@ the hang test became the rating.
 
 ## Spray missions in the simulator
 
-[spray-mission-sitl.json](spray-mission-sitl.json) records six whole missions
+[spray-mission-sitl.json](baselines/spray-mission-sitl.json) records six whole missions
 flown in ArduPilot's simulator with this aircraft's mass and measured power:
 a clean run, a tank that runs out, and four failures. It lists what each one
 did, and what the simulation cannot show. Reproduce any of them with
@@ -94,8 +106,8 @@ did, and what the simulation cannot show. Reproduce any of them with
 
 ## Board checks
 
-`python -m quiver.board_review` runs KiCad 9 rule checks and compares each
-board's connections with [connectivity.json](connectivity.json). Passing means
+`python -m quiver.review.board` runs KiCad 9 rule checks and compares each
+board's connections with [connectivity.json](baselines/connectivity.json). Passing means
 the files match the record. It does not prove that a board works.
 
 ## Board fit
@@ -106,6 +118,6 @@ plate sits 0.08 mm off its spacer.
 
 ## Overlaps
 
-[fit-review](fit-review/summary.json) records 23 overlapping pairs in the
+[fit-review](baselines/fit-review/summary.json) records 23 overlapping pairs in the
 reference assembly. Some are real conflicts, and some may be simplified models.
-[battery-fit](battery-fit/summary.csv) lists the three pairs that involve the pack.
+[battery-fit](baselines/battery-fit/summary.csv) lists the three pairs that involve the pack.

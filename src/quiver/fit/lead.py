@@ -5,12 +5,12 @@ from math import isclose, pi
 
 from build123d import Compound, Plane, Solid, export_step
 
-from quiver.board_fit import common_solids, write_csv
+from quiver.fit.board import common_solids, write_csv
 from quiver.bom import REPO_ROOT
 from quiver.common import load_step, place
-from quiver.interference import scan
+from quiver.fit.interference import scan
 
-AXES = REPO_ROOT / "verification/fit-review/mount-drills.csv"
+AXES = REPO_ROOT / "verification/baselines/fit-review/mount-drills.csv"
 AXES_HASH = "5a2864d7d79f2e3d348b6832bfaf1496fc62a65ee19116a910cc1aaa0a71d9f0"
 BOARD_HASH = "ddfa71217d99512a2b92945e2e4d6acefd4a35032be559f809394e19ece0cb7a"
 # Nominal unmodified converter ends in the placed STEP, and their cross-sectional areas.

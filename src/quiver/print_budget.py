@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from quiver.part_review import check_stl
+from quiver.review.part import check_stl
 
 
 def occupancy(path, pitch):

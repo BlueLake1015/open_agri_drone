@@ -43,7 +43,7 @@ from pathlib import Path
 
 from build123d import Compound, Plane
 
-from quiver.seating import register
+from quiver.fit.seating import register
 from quiver.common import PETG, load_step, place
 
 _DIR = Path(__file__).parent

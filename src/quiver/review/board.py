@@ -13,10 +13,10 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
-from quiver.circuit_review import audit as circuit_audit
-from quiver.harness_review import audit_harness
-from quiver.pcb_sourcing import write_sourcing
-from quiver.board_inventory import project_courtyards, write_inventory
+from quiver.review.circuit import audit as circuit_audit
+from quiver.review.harness import audit_harness
+from quiver.review.sourcing import write_sourcing
+from quiver.review.inventory import project_courtyards, write_inventory
 from quiver.bom import REPO_ROOT, Bom, load_bom
 
 
@@ -104,7 +104,7 @@ def audit(cli: str, output: Path, bom: Bom | None = None) -> int:
     }:
         raise ValueError("expected the four PT3 board projects from the BOM")
     output.mkdir(parents=True, exist_ok=True)
-    baseline = json.loads((REPO_ROOT / "verification/connectivity.json").read_text())
+    baseline = json.loads((REPO_ROOT / "verification/baselines/connectivity.json").read_text())
     changed = []
     total = Counter()
     versions = set()

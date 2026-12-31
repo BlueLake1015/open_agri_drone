@@ -54,12 +54,19 @@ in `oad/control.py` is the twin of the C++ in `firmware/spray_node`, and
 
 ## Simulation
 
-```sh
-python -m pip install -e '.[dev]'
-python -m pytest -q
-make -C firmware/spray_node test
-pio run -d firmware/spray_node      # ESP32 image, needs PlatformIO
+`oad` installs with the rest of the repository, so set the environment up once
+from the repository root:
 
+```sh
+python -m pip install -e '.[dev]' -c constraints.txt
+python -m pytest -q agri/tests       # or plain `pytest` for the aircraft too
+make -C agri/firmware/spray_node test
+pio run -d agri/firmware/spray_node  # ESP32 image, needs PlatformIO
+```
+
+The rest of this section runs from `agri/`:
+
+```sh
 scripts/fetch_sitl.sh               # or point OAD_SITL_BIN at your own build
 python scripts/run_mission.py --field fields/demo_40x24.yaml --out out/demo
 python scripts/run_mission.py --field fields/demo_40x24.yaml --failure radio_loss

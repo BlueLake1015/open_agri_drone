@@ -8,7 +8,7 @@ from math import isclose, isfinite, pi
 
 from build123d import CenterOf, Compound, GeomType, Plane, SkipClean, Solid, Vector, export_brep, import_brep, import_step
 
-from quiver.part_review import printable_body, single_body
+from quiver.review.part import printable_body, single_body
 
 
 @dataclass(frozen=True)

@@ -9,7 +9,7 @@ from pathlib import Path
 from build123d import Axis, Edge, Face, GeomType, Keep, Plane, Solid, Wire, export_step, import_step
 
 from quiver.design import FRAME_BEAMS
-from quiver.part_review import single_body
+from quiver.review.part import single_body
 
 # Sign of the fixed mating face. Thickness grows away from that face.
 EXTRUSIONS = {"3324": ("-Z",), "2111": ("+X",), "1111": ("-Z",), "1112": ("+Z",), "1113": ("+Z",)}
@@ -162,7 +162,7 @@ def save_sketch(path, data):
 def face_drawings(directory, key, sketches):
     """Separate face views in positive coordinate order, never unfolded stock."""
     from build123d import ExportDXF
-    from quiver.part_review import check_dxf
+    from quiver.review.part import check_dxf
 
     directory.mkdir(exist_ok=True)
     for side, data in sketches.items():
@@ -178,7 +178,7 @@ def face_drawings(directory, key, sketches):
 
 def notched_profile(body, sketch, depth):
     """Rebuild the prismatic stock and transplant the original molded cable passage."""
-    from quiver.board_fit import common_volume
+    from quiver.fit.board import common_volume
 
     if set(sketch) != {"-Z"} or number(sketch["-Z"]["level"]) != -155:
         raise ValueError("2131: expected the original -Z sketch datum at -155 mm")

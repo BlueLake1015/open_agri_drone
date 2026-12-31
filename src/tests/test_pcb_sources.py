@@ -93,7 +93,7 @@ def test_production_lists_agree(boards):
 
 
 def test_recovered_libraries(boards):
-    with (REPO_ROOT / "verification/recovered.csv").open(newline="") as stream:
+    with (REPO_ROOT / "verification/baselines/recovered.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert {row["board"] for row in rows} == {Path(b.design_ref).name for b in boards}
     files = set()

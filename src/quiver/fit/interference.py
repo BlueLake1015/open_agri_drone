@@ -9,7 +9,7 @@ from itertools import combinations
 import json
 from math import isclose, isfinite
 
-from quiver.board_fit import common_solids, overlaps, VOLUME_EPS_MM3
+from quiver.fit.board import common_solids, overlaps, VOLUME_EPS_MM3
 from quiver.placement import POSES_PATH, part_instances, records_for
 
 
@@ -116,7 +116,7 @@ def scan(parts, output, *, jobs=1):
             raise ValueError(f"{name}: no solid geometry")
         shapes[name] = [Body(s) for s in solids]
     if jobs > 1:
-        from quiver.parallel_fit import evaluate
+        from quiver.fit.parallel import evaluate
         parallel = evaluate(parts, jobs)
     pairs = len(parts) * (len(parts) - 1) // 2
     summary = dict(instances=len(parts), instance_pairs=pairs, separated=0, candidates=0,
@@ -177,7 +177,7 @@ def attach_regions(rows, path):
 def render(output, profile):
     """Render a portable review. Older scans have no region coordinates."""
     from quiver.bom import REPO_ROOT
-    template = (REPO_ROOT / "profiles/interference.html.in").read_text(encoding="utf-8")
+    template = (REPO_ROOT / "profiles/templates/interference.html.in").read_text(encoding="utf-8")
     summary = json.loads((output / "summary.json").read_text())
     with (output / "pairs.csv").open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
